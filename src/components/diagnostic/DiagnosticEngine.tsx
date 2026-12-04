@@ -1,0 +1,148 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { DiagnosticTree, QuestionOption } from "@/types/diagnostic";
+import { SafetyGateCard } from "./SafetyGateCard";
+import { QuestionCard } from "./QuestionCard";
+import { ResolutionCard } from "./ResolutionCard";
+
+/**
+ * Interactive diagnostic engine (client component).
+ *
+ * - Renders one focused step at a time over a static server-rendered shell.
+ * - History is an explicit node-id stack: breadcrumbs index into it for
+ *   backtracking, and reset restarts at the tree's start node.
+ * - Step transitions are announced through an aria-live="polite" region.
+ * - Safety-gate enforcement lives in SafetyGateCard (UI disabled state +
+ *   handler guard); this component additionally refuses unknown node ids.
+ */
+
+function computeMaxDepth(tree: DiagnosticTree): number {
+  const depthCache = new Map<string, number>();
+  function depth(nodeId: string, visiting: Set<string>): number {
+    if (depthCache.has(nodeId)) return depthCache.get(nodeId) as number;
+    const node = tree.nodes[nodeId];
+    if (!node || visiting.has(nodeId)) return 0;
+    visiting.add(nodeId);
+    const nextIds =
+      node.type === "safety_gate"
+        ? [node.nextNodeId]
+        : node.type === "question"
+          ? node.options.map((option) => option.nextNodeId)
+          : [];
+    let result = 1;
+    for (const nextId of nextIds) {
+      result = Math.max(result, 1 + depth(nextId, visiting));
+    }
+    visiting.delete(nodeId);
+    depthCache.set(nodeId, result);
+    return result;
+  }
+  return depth(tree.startNodeId, new Set());
+}
+
+export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
+  const [history, setHistory] = useState<string[]>([tree.startNodeId]);
+  const [announcement, setAnnouncement] = useState("");
+
+  const currentNodeId = history[history.length - 1] ?? tree.startNodeId;
+  const node = tree.nodes[currentNodeId];
+  const maxDepth = useMemo(() => computeMaxDepth(tree), [tree]);
+
+  function advance(nextNodeId: string): void {
+    // Defensive guard: unknown ids never render (validator also guarantees this).
+    const nextNode = tree.nodes[nextNodeId];
+    if (!nextNode) return;
+    setHistory((previous) => [...previous, nextNodeId]);
+    setAnnouncement(nextNode.title);
+  }
+
+  function selectOption(option: QuestionOption): void {
+    advance(option.nextNodeId);
+  }
+
+  function goBackTo(index: number): void {
+    const target = tree.nodes[history[index]];
+    if (!target || index < 0 || index >= history.length) return;
+    setHistory(history.slice(0, index + 1));
+    setAnnouncement(`Returned to: ${target.title}`);
+  }
+
+  function reset(): void {
+    const startNode = tree.nodes[tree.startNodeId];
+    setHistory([tree.startNodeId]);
+    setAnnouncement(`Diagnostic restarted: ${startNode?.title ?? "start"}`);
+  }
+
+  const progressPercent = Math.min(100, Math.round((history.length / maxDepth) * 100));
+  const isAtResolution = node?.type === "resolution_diy" || node?.type === "resolution_pro";
+
+  return (
+    <section
+      aria-label="Interactive diagnostic"
+      className="rounded-xl border border-line bg-canvas p-4 shadow-sm sm:p-6"
+    >
+      <nav aria-label="Diagnostic steps" className="overflow-x-auto">
+        <ol className="flex min-w-max items-center gap-1 text-sm">
+          {history.map((historyId, index) => {
+            const historyNode = tree.nodes[historyId];
+            if (!historyNode) return null;
+            const isCurrent = index === history.length - 1;
+            const isFirst = index === 0;
+            return (
+              <li key={`${historyId}-${index}`} className="flex items-center gap-1">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-ink-soft">
+                    →
+                  </span>
+                )}
+                {isCurrent ? (
+                  <span aria-current="step" className="max-w-[180px] truncate rounded-md bg-primary-50 px-2 py-1 font-medium text-primary-800">
+                    {isFirst ? "Start" : historyNode.title}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => goBackTo(index)}
+                    title={historyNode.title}
+                    className="max-w-[160px] truncate rounded-md px-2 py-1 text-ink-soft underline decoration-line underline-offset-2 hover:text-primary-700"
+                  >
+                    {isFirst ? "Start" : historyNode.title}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-canvas-muted">
+        <div
+          aria-hidden="true"
+          className="h-full rounded-full bg-primary-500 transition-all duration-300"
+          style={{ width: `${progressPercent}%` }}
+        />
+      </div>
+      <p className="sr-only">{`Step ${history.length} of about ${maxDepth}`}</p>
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
+
+      <div className="mt-5">
+        {node?.type === "safety_gate" && (
+          <SafetyGateCard key={node.id} node={node} onAcknowledge={advance} />
+        )}
+        {node?.type === "question" && <QuestionCard key={node.id} node={node} onSelect={selectOption} />}
+        {isAtResolution && node && (
+          <ResolutionCard
+            key={node.id}
+            node={node}
+            tree={tree}
+            onRestart={reset}
+            isFinalStep={true}
+          />
+        )}
+      </div>
+    </section>
+  );
+}

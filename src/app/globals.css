@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * FaultFlow semantic design tokens (Tailwind CSS v4 @theme).
+ * Hex values are pinned deliberately for deterministic WCAG AA contrast:
+ *  - primary: vibrant blue — primary actions, links, focus rings
+ *  - safety:  high-visibility amber — safety gates & warnings
+ *  - diy:     emerald — DIY resolutions / "Confirmed Fix"
+ *  - pro:     crimson — Licensed Pro Required hard stops
+ *  - canvas/ink/line: neutral slate document palette
+ * Workshop Mode (dark slate) overrides come from the [data-workshop] block.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: #ffffff;
+  --color-canvas-muted: #f8fafc;
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569;
+  --color-line: #e2e8f0;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-safety-50: #fffbeb;
+  --color-safety-100: #fef3c7;
+  --color-safety-300: #fcd34d;
+  --color-safety-500: #f59e0b;
+  --color-safety-600: #d97706;
+  --color-safety-700: #b45309;
+  --color-safety-800: #92400e;
+  --color-safety-900: #78350f;
+
+  --color-diy-50: #ecfdf5;
+  --color-diy-100: #d1fae5;
+  --color-diy-300: #6ee7b7;
+  --color-diy-500: #10b981;
+  --color-diy-600: #059669;
+  --color-diy-700: #047857;
+  --color-diy-800: #065f46;
+  --color-diy-900: #064e3b;
+
+  --color-pro-50: #fef2f2;
+  --color-pro-100: #fee2e2;
+  --color-pro-300: #fca5a5;
+  --color-pro-500: #ef4444;
+  --color-pro-600: #dc2626;
+  --color-pro-700: #b91c1c;
+  --color-pro-800: #991b1b;
+  --color-pro-900: #7f1d1d;
+
+  /* Workshop Mode palette (WCAG AA on dark slate) */
+  --color-workshop-bg: #0f172a;
+  --color-workshop-surface: #1e293b;
+  --color-workshop-border: #334155;
+  --color-workshop-text: #f1f5f9;
+  --color-workshop-muted: #94a3b8;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+
+  /*
+   * Workshop Mode foundation. Phase 5's WorkshopModeToggle sets
+   * `document.documentElement.dataset.workshop = "true"`; the component also
+   * enforces min-h-[56px] tap targets via utilities at usage sites.
+   */
+  html[data-workshop="true"] {
+    color-scheme: dark;
+  }
+
+  html[data-workshop="true"] body {
+    @apply bg-workshop-bg text-workshop-text;
+  }
+
+  html[data-workshop="true"] :focus-visible {
+    outline-color: var(--color-primary-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

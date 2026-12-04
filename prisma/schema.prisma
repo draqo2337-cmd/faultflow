@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local development uses SQLite. For production, change this datasource to
+// postgresql and run the same migrations against Neon/Supabase/Railway.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model VoteRecord {
+  id              String   @id @default(cuid())
+  treeId          String
+  nodeId          String
+  fixed           Boolean
+  actualCostMinor Int?
+  currency        String?
+  voterHash       String
+  createdAt       DateTime @default(now())
+
+  @@unique([treeId, nodeId, voterHash])
+  @@index([treeId, nodeId])
+  @@index([createdAt])
+}
+
+model ResolutionAggregate {
+  id                   String   @id @default(cuid())
+  treeId               String
+  nodeId               String
+  totalReports         Int      @default(0)
+  fixedCount           Int      @default(0)
+  notFixedCount        Int      @default(0)
+  costReportCount      Int      @default(0)
+  costSumMinorUsd      Int      @default(0)
+  costSumMinorGbp      Int      @default(0)
+  needsEditorialReview Boolean  @default(false)
+  updatedAt            DateTime @updatedAt
+
+  @@unique([treeId, nodeId])
+  @@index([needsEditorialReview])
+}
