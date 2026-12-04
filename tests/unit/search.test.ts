@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { searchIndex } from "@/data/search-index";
+import { boschWasherE18 } from "@/data/trees/bosch-washer-e18";
+import {
+  filterTrees,
+  listFacets,
+  searchTrees,
+  toSearchableTree,
+} from "@/lib/search/trees";
+
+const ids = (trees: ReturnType<typeof searchTrees>) => trees.map((tree) => tree.id);
+
+describe("searchTrees", () => {
+  it("returns every published tree for an empty query", () => {
+    expect(searchTrees(searchIndex, "")).toHaveLength(searchIndex.length);
+    expect(searchTrees(searchIndex, "   ")).toHaveLength(searchIndex.length);
+  });
+
+  it("ranks an exact error code first", () => {
+    const results = searchTrees(searchIndex, "E18");
+    expect(results[0]?.id).toBe("bosch-washer-e18");
+  });
+
+  it("matches symptom phrasing across multiple trees", () => {
+    const results = ids(searchTrees(searchIndex, "not draining"));
+    expect(results).toContain("bosch-washer-e18");
+    expect(results).toContain("whirlpool-dishwasher-not-draining");
+    expect(results).not.toContain("lg-washer-ue");
+  });
+
+  it("requires every query token to match somewhere", () => {
+    expect(searchTrees(searchIndex, "bosch dishwasher")).toHaveLength(0);
+  });
+
+  it("is case-insensitive and finds brands and appliances", () => {
+    expect(ids(searchTrees(searchIndex, "BOSCH"))).toEqual(["bosch-washer-e18"]);
+    expect(ids(searchTrees(searchIndex, "lg"))).toEqual(["lg-washer-ue"]);
+    expect(ids(searchTrees(searchIndex, "dishwasher"))).toEqual([
+      "whirlpool-dishwasher-not-draining",
+    ]);
+  });
+
+  it("returns no results for an unknown symptom", () => {
+    expect(searchTrees(searchIndex, "microwave sparking")).toHaveLength(0);
+  });
+});
+
+describe("filterTrees", () => {
+  it("applies brand, appliance, and difficulty facets together", () => {
+    expect(filterTrees(searchIndex, { brand: "lg" }).map((tree) => tree.id)).toEqual([
+      "lg-washer-ue",
+    ]);
+    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(2);
+    expect(filterTrees(searchIndex, { appliance: "dishwasher" })).toHaveLength(1);
+    expect(
+      filterTrees(searchIndex, { brand: "lg", difficulty: "moderate" }),
+    ).toHaveLength(0);
+  });
+
+  it("combines free-text search with facets", () => {
+    expect(filterTrees(searchIndex, { query: "draining", brand: "bosch" })).toHaveLength(1);
+    expect(filterTrees(searchIndex, { query: "draining", brand: "lg" })).toHaveLength(0);
+  });
+});
+
+describe("listFacets", () => {
+  it("returns distinct brands and appliances in registry order", () => {
+    const facets = listFacets(searchIndex);
+    expect(facets.brands.map((brand) => brand.value)).toEqual(["bosch", "lg", "whirlpool"]);
+    expect(facets.brands[1]?.label).toBe("LG");
+    expect(facets.appliances.map((appliance) => appliance.value)).toEqual([
+      "washer",
+      "dishwasher",
+    ]);
+  });
+});
+
+describe("toSearchableTree", () => {
+  it("builds a serializable summary with a canonical href", () => {
+    const summary = toSearchableTree(boschWasherE18, "Bosch", "Washing Machine");
+    expect(summary.href).toBe("/diagnose/bosch/washer/e18-not-draining");
+    expect(summary.errorCode).toBe("E18");
+    expect(summary.brandLabel).toBe("Bosch");
+    expect(summary).not.toHaveProperty("nodes");
+    expect(JSON.parse(JSON.stringify(summary))).toEqual(summary);
+  });
+});

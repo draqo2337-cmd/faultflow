@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Clock3 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   APPLIANCE_DISPLAY,
   BRAND_DISPLAY,
   getTreesForBrandAppliance,
   listBrandApplianceCombos,
 } from "@/data/trees";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import type { ApplianceType } from "@/types/diagnostic";
 
 interface HubParams {
@@ -56,11 +58,21 @@ export default async function BrandApplianceHubPage({ params }: HubPageProps) {
   if (trees.length === 0) notFound();
   const brandName = BRAND_DISPLAY[brand.toLowerCase()] ?? brand;
   const applianceName = applianceLabel(appliance.toLowerCase());
+  const canonical = `/diagnose/${brand.toLowerCase()}/${appliance.toLowerCase()}`;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Diagnostics", path: "/diagnose" },
+          { name: `${brandName} ${applianceName}`, path: canonical },
+        ])}
+      />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-1 text-sm text-ink-soft">
+          <li><Link href="/" className="hover:text-primary-700">Home</Link></li>
+          <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
           <li><Link href="/diagnose" className="hover:text-primary-700">Diagnostics</Link></li>
           <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
           <li aria-current="page" className="text-ink">{brandName} {applianceName}</li>

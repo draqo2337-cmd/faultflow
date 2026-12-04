@@ -23,7 +23,7 @@ export function QuestionCard({ node, onSelect }: QuestionCardProps) {
           </span>
         )}
       </div>
-      <h2 id={`${node.id}-title`} className="mt-3 text-2xl font-semibold tracking-tight text-ink">
+      <h2 id={`${node.id}-title`} tabIndex={-1} className="mt-3 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink">
         {node.title}
       </h2>
       <p className="mt-3 leading-7 text-ink-soft">{node.prompt}</p>

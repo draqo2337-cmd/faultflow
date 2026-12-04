@@ -1,28 +1,143 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Wrench } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, Search, Wrench, X } from "lucide-react";
+import { SearchDialog } from "@/components/search/SearchDialog";
+import { OPEN_SEARCH_EVENT } from "@/components/search/SearchTrigger";
+import type { SearchableTree } from "@/lib/search/trees";
+import { SITE_NAME } from "@/lib/site";
+import { ThemeToggle } from "./ThemeToggle";
+
+const NAV_ITEMS = [
+  { href: "/diagnose", label: "Diagnostics" },
+  { href: "/fix-or-replace", label: "Fix or replace?" },
+  { href: "/how-it-works", label: "How it works" },
+];
+
+function isActive(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 /**
- * Shared header. Server component for now — Phase 5 adds the SmartSearchBar
- * client component and brand/appliance navigation here.
+ * Site header. The diagnostic search dialog lives here so every page can open
+ * it from the header button, a page-level trigger, or Ctrl/⌘+K.
  */
-export function Header() {
+export function Header({ trees }: { trees: readonly SearchableTree[] }) {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent): void {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+    }
+    function onOpenSearch(): void {
+      setSearchOpen(true);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent): void {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6"
-      >
-        <Link
-          href="/"
-          className="flex items-center gap-2 rounded-md font-semibold tracking-tight text-ink"
-        >
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur print:hidden">
+      <nav aria-label="Main" className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2 rounded-md font-semibold tracking-tight text-ink" aria-label={`${SITE_NAME} home`}>
           <Wrench aria-hidden="true" className="h-5 w-5 text-primary-600" />
-          <span className="text-lg">FaultFlow</span>
+          <span className="text-lg">{SITE_NAME}</span>
         </Link>
-        <span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700">
-          MVP in build
-        </span>
+
+        <ul className="ml-2 hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex min-h-[40px] items-center rounded-md px-3 text-sm font-medium transition-colors ${
+                    active ? "bg-primary-50 text-primary-800" : "text-ink-soft hover:bg-canvas-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search diagnostics"
+            aria-haspopup="dialog"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-canvas px-2.5 text-sm text-ink-soft transition-colors hover:border-primary-500 hover:text-ink lg:px-3"
+          >
+            <Search aria-hidden="true" className="h-5 w-5" />
+            <span className="hidden lg:inline">Search</span>
+            <kbd className="hidden rounded border border-line bg-canvas-muted px-1.5 py-0.5 font-sans text-[11px] lg:inline-block">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((value) => !value)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line bg-canvas text-ink-soft hover:border-primary-500 hover:text-ink md:hidden"
+          >
+            {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
+          </button>
+        </div>
       </nav>
+
+      {menuOpen && (
+        <div id="mobile-nav" className="border-t border-line bg-canvas md:hidden">
+          <ul className="mx-auto w-full max-w-6xl space-y-1 px-4 py-3">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-[48px] items-center rounded-md px-3 font-medium ${
+                      active ? "bg-primary-50 text-primary-800" : "text-ink hover:bg-canvas-muted"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
+      <SearchDialog trees={trees} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

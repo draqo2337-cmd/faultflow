@@ -123,7 +123,7 @@ export function VoteFeedbackWidget({ treeId, nodeId }: VoteFeedbackWidgetProps) 
         <form className="mt-4" onSubmit={(event) => event.preventDefault()}>
           <p className="font-medium text-ink">Did this fix it?</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
-            <button type="button" disabled={submitting} onClick={() => void submitVote(true)} className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-md bg-diy-700 px-4 py-3 font-semibold text-white hover:bg-diy-800 disabled:opacity-60">
+            <button type="button" disabled={submitting} onClick={() => void submitVote(true)} className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-md bg-diy-action px-4 py-3 font-semibold text-white hover:bg-diy-action-hover disabled:opacity-60">
               <Check aria-hidden="true" className="h-5 w-5" />Yes, fixed it
             </button>
             <button type="button" disabled={submitting} onClick={() => void submitVote(false)} className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-md border border-pro-300 bg-canvas px-4 py-3 font-semibold text-pro-800 hover:bg-pro-50 disabled:opacity-60">

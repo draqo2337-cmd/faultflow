@@ -23,6 +23,24 @@ const EMPTY_STATS = {
 };
 
 beforeEach(() => {
+  // Some suites run in the node environment (route handlers, security libs).
+  if (typeof window !== "undefined") {
+    // jsdom does not implement matchMedia consistently; theme components need it.
+    if (typeof window.matchMedia !== "function") {
+      vi.stubGlobal("matchMedia", (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      }));
+    }
+    window.localStorage.clear();
+  }
+
   // Component tests should not depend on a running Next server. API tests
   // replace this stub when testing an outbound Turnstile request.
   vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {

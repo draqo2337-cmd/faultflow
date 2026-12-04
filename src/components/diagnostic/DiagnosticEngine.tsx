@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DiagnosticTree, QuestionOption } from "@/types/diagnostic";
 import { SafetyGateCard } from "./SafetyGateCard";
 import { QuestionCard } from "./QuestionCard";
@@ -13,6 +13,9 @@ import { ResolutionCard } from "./ResolutionCard";
  * - History is an explicit node-id stack: breadcrumbs index into it for
  *   backtracking, and reset restarts at the tree's start node.
  * - Step transitions are announced through an aria-live="polite" region.
+ * - Each new step moves keyboard focus to its heading (without scrolling the
+ *   page unexpectedly) so screen-reader and keyboard users land on the new
+ *   question instead of the button they just pressed.
  * - Safety-gate enforcement lives in SafetyGateCard (UI disabled state +
  *   handler guard); this component additionally refuses unknown node ids.
  */
@@ -48,6 +51,15 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   const currentNodeId = history[history.length - 1] ?? tree.startNodeId;
   const node = tree.nodes[currentNodeId];
   const maxDepth = useMemo(() => computeMaxDepth(tree), [tree]);
+
+  useEffect(() => {
+    if (history.length <= 1) return;
+    const heading = document.getElementById(`${currentNodeId}-title`);
+    if (!heading) return;
+    heading.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    heading.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [currentNodeId, history.length]);
 
   function advance(nextNodeId: string): void {
     // Defensive guard: unknown ids never render (validator also guarantees this).
@@ -123,7 +135,18 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
           style={{ width: `${progressPercent}%` }}
         />
       </div>
-      <p className="sr-only">{`Step ${history.length} of about ${maxDepth}`}</p>
+      <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-ink-soft">
+        <p>{`Step ${history.length} of about ${maxDepth}`}</p>
+        {history.length > 1 && (
+          <button
+            type="button"
+            onClick={reset}
+            className="rounded-md px-2 py-1 font-medium text-primary-700 hover:bg-primary-50"
+          >
+            Start over
+          </button>
+        )}
+      </div>
       <p role="status" aria-live="polite" className="sr-only">
         {announcement}
       </p>
