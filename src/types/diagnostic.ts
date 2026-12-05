@@ -4,7 +4,15 @@
  * interfaces and pass `scripts/validate-trees.ts` graph-integrity checks.
  */
 
-export type ApplianceType = "washer" | "dishwasher" | "dryer" | "refrigerator" | "oven";
+export type ApplianceType =
+  | "washer"
+  | "dishwasher"
+  | "dryer"
+  | "refrigerator"
+  | "oven"
+  | "microwave"
+  | "air_conditioner"
+  | "small_appliance";
 export type CurrencyCode = "USD" | "GBP";
 export type CertaintyLevel = "confirmed_fault" | "possible_cause";
 export type VerificationStatus = "verified" | "needs_review";

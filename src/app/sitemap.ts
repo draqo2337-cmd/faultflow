@@ -1,14 +1,18 @@
 import type { MetadataRoute } from "next";
 import { diagnosticTrees, listBrandApplianceCombos } from "@/data/trees";
 import { absoluteUrl } from "@/lib/seo";
+import { brands } from "@/data/catalog";
+import { errorCodes, getEntryPath } from "@/data/error-codes";
 
 /** Release date for pages without their own review date. */
-const SITE_UPDATED = new Date("2026-12-04T00:00:00.000Z");
+const SITE_UPDATED = new Date("2026-12-05T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/diagnose"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/brands"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/error-codes"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 0.9 },
     { url: absoluteUrl("/fix-or-replace"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/how-it-works"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.6 },
   ];
@@ -27,5 +31,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...hubs, ...trees];
+  const brandHubs: MetadataRoute.Sitemap = brands.map((brand) => ({
+    url: absoluteUrl(`/diagnose/${brand.slug}`),
+    lastModified: SITE_UPDATED,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+  const codes: MetadataRoute.Sitemap = errorCodes.map((entry) => ({
+    url: absoluteUrl(getEntryPath(entry)),
+    lastModified: SITE_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...pages, ...brandHubs, ...hubs, ...trees, ...codes];
 }

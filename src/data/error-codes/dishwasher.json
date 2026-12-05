@@ -1,0 +1,922 @@
+[
+  {
+    "id": "bosch-dishwasher-e24",
+    "slug": "e24",
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E24",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Bosch US dishwasher models covered by the official E24 support page; series not enumerated by source",
+    "title": "Drainage problem / blocked drain filter",
+    "plainEnglishMeaning": "The dishwasher is not draining properly; Bosch identifies a blocked drain filter as the code meaning.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Blocked drain filter",
+      "Blocked drain hose",
+      "Garbage-disposal dishwasher inlet knockout plug not removed after a new disposal installation"
+    ],
+    "safeQuickChecks": [
+      "Check the drain hose for kinks or damage and check that the siphon connection is sealed.",
+      "Check the pump cover beneath the filter for looseness, using the owner's manual to locate it.",
+      "If connected to a newly installed disposal, verify its dishwasher inlet knockout plug was removed."
+    ],
+    "safetyNote": "Use the model's owner's manual for any filter or pump-cover access. Stop and contact Bosch support if the listed checks do not resolve the fault; do not dismantle internal components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Dishwasher Error Code E24: How to Fix & Reset",
+      "publisher": "Bosch",
+      "url": "https://www.bosch-home.com/us/owner-support/dishwashers/error-codes/e24",
+      "evidenceNote": "The official page defines E24 as improper draining due to a blocked drain filter; it lists blocked hose, filter cleaning, and an unremoved new-disposal knockout plug as possible causes and provides consumer checks. It does not enumerate model series."
+    }
+  },
+  {
+    "id": "whirlpool-dishwasher-f8e4",
+    "slug": "f8e4",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F8E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dishwasher models covered by the official error-code reading guide; series not enumerated by source",
+    "title": "Water detected in drip tray",
+    "plainEnglishMeaning": "The dishwasher has detected water in its drip tray.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Water has accumulated in the drip tray",
+      "The float switch may be disconnected",
+      "A water connection may be leaking"
+    ],
+    "safeQuickChecks": [
+      "Check whether the drip tray contains water, following the model manual for access.",
+      "Check whether the float switch is connected if it is safely visible without moving or opening the appliance.",
+      "Visually inspect accessible water connections for signs of leakage."
+    ],
+    "safetyNote": "If water is present or a connection is leaking, stop the cycle and arrange service; do not pull out or tilt a built-in dishwasher or touch wet electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher Error Codes - Reading",
+      "publisher": "Whirlpool",
+      "url": "https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Error_Codes_-_Reading",
+      "evidenceNote": "The official Whirlpool chart maps F8E4 to water detected in drip tray and lists empty drip tray, ensure float switch is connected, and check water connections for leaks. It states exact codes vary by model and does not list series."
+    }
+  },
+  {
+    "id": "whirlpool-dishwasher-f9e1",
+    "slug": "f9e1",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F9E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dishwasher models covered by the official error-code reading guide; series not enumerated by source",
+    "title": "Long drain / not draining",
+    "plainEnglishMeaning": "The dishwasher is taking too long to drain or is not draining.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A dirty or blocked filter",
+      "A kinked, pinched, or clogged drain hose",
+      "A blocked disposer, an unremoved disposer knockout plug, or a blocked air gap"
+    ],
+    "safeQuickChecks": [
+      "Remove and clean the filter as directed in the owner's manual.",
+      "Inspect the accessible drain hose for kinks, pinching, or blockage.",
+      "If installed, check that the disposer is clear and its knockout plug was removed; check an air gap only according to its manufacturer's instructions."
+    ],
+    "safetyNote": "Switch off power before any maintenance that the owner's manual requires to be done with power disconnected. Do not put hands into a garbage disposer; stop if plumbing access or repair is needed.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher Error Codes - Reading",
+      "publisher": "Whirlpool",
+      "url": "https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Error_Codes_-_Reading",
+      "evidenceNote": "The chart maps F9E1 to Long Drain - Not Draining and explicitly recommends filter cleaning, checking the drain hose, disposer/knockout plug, and air gap. It says codes vary by model and does not name series."
+    }
+  },
+  {
+    "id": "whirlpool-dishwasher-h20",
+    "slug": "h20",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "H20",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dishwasher models covered by the official error-code reading guide; series not enumerated by source",
+    "title": "Water not detected",
+    "plainEnglishMeaning": "The dishwasher is not detecting water.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The household water supply to the dishwasher is off",
+      "The water-supply hose is kinked"
+    ],
+    "safeQuickChecks": [
+      "Confirm the water supply valve is on.",
+      "Check the accessible supply hose for kinks."
+    ],
+    "safetyNote": "Do not disconnect a pressurized water line. If the valve or hose is inaccessible or leaking, stop and contact a qualified installer or service technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher Error Codes - Reading",
+      "publisher": "Whirlpool",
+      "url": "https://producthelp.whirlpool.com/Dishwashers/Product_Info/Dishwasher_Product_Assistance/Dishwasher_Error_Codes_-_Reading",
+      "evidenceNote": "The official chart maps H20 to Not Detecting Water and says to ensure the supply is on and the supply hose has no kinks. Series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-dishwasher-4c-4e",
+    "slug": "4c-4e",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dishwasher",
+    "code": "4C, 4E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung dishwasher models covered by the US official error-code guide; series not enumerated by source",
+    "title": "Water supply error",
+    "plainEnglishMeaning": "The dishwasher is not receiving water at the pressure or temperature it requires.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Water pressure is outside the required range",
+      "The incoming water temperature is outside the required range"
+    ],
+    "safeQuickChecks": [
+      "Confirm the water supply shut-off valve is open and visually check the accessible supply line.",
+      "Check the model manual for its requirements; Samsung's general US guidance gives 20–120 psi and 120–149°F for the hot-water supply."
+    ],
+    "safetyNote": "Samsung warns that supply water must not exceed 149°F to avoid severe burns. Do not disconnect plumbing; call a plumber or service technician if pressure or temperature cannot be safely checked at the appliance.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung dishwasher is displaying an error code",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10004499/",
+      "evidenceNote": "The code guide groups 4C and 4E as a water supply error and says pressure or temperature may be insufficient. Its linked official water-supply page gives the general 20–120 psi and 120–149°F ranges. The code guide does not enumerate model series; consult the model manual."
+    }
+  },
+  {
+    "id": "samsung-dishwasher-5c-sc-5e-se",
+    "slug": "5c-sc-5e-se",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dishwasher",
+    "code": "5C, SC, 5E, SE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung dishwasher models covered by the US official error-code guide; series not enumerated by source",
+    "title": "Drain error",
+    "plainEnglishMeaning": "The dishwasher cannot drain.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A sink drain or garbage disposal is blocked",
+      "The drain hose is kinked, bent, pinched, or improperly routed without a required air gap or high loop",
+      "The dishwasher filter or drain area is obstructed by food or debris"
+    ],
+    "safeQuickChecks": [
+      "Check that the sink drains and that the disposal is clear; do not put hands inside the disposal.",
+      "Visually check the accessible drain hose for kinks or damage and confirm the installation uses the required air gap or high loop.",
+      "Clean the filter/drain area only as described in the model's user manual; beware of sharp debris."
+    ],
+    "safetyNote": "Samsung cautions that sharp debris may be present in the drain area. Do not pull out a built-in unit or handle a damaged hose; request service if the hose is damaged or the fault remains.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung dishwasher is displaying an error code",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10004499/",
+      "evidenceNote": "The official error chart groups 5C, SC, 5E, and SE as drain errors and links to Samsung's dishwasher drain guide, which covers sink/disposal blockages, drain-hose routing and kinks, filter/drain debris, and sharp-debris caution. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "lg-dishwasher-ie",
+    "slug": "ie--dishwasher",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "dishwasher",
+    "code": "IE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG dishwasher models covered by the official US error-code guide; exact series not enumerated (guide warns codes can vary by model)",
+    "title": "Water inlet error",
+    "plainEnglishMeaning": "The specified amount of water is not being supplied to the tub.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A household water outage",
+      "A pressed or kinked inlet hose",
+      "A closed water inlet or shut-off valve"
+    ],
+    "safeQuickChecks": [
+      "Check whether other household taps have water.",
+      "Visually check the accessible inlet hose for pressing or kinks.",
+      "If recently installed or moved, check that the sink-cabinet inlet and shut-off valves are open."
+    ],
+    "safetyNote": "Do not disconnect the water line. If opening the valves does not resolve the error, or if the appliance was recently installed, contact the installer or LG service as directed by LG.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "[LG Dishwasher] Guide to Error Codes",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
+      "evidenceNote": "The official guide says IE appears when a specified amount of water is not supplied and lists water outage, bent/pressed hose, and closed inlet valve; it provides the consumer checks. LG cautions that codes differ by model and says the guide was created for all models without identifying series."
+    }
+  },
+  {
+    "id": "lg-dishwasher-oe",
+    "slug": "oe--dishwasher",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "dishwasher",
+    "code": "OE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG dishwasher models covered by the official US error-code guide; exact series not enumerated (guide warns codes can vary by model)",
+    "title": "Water outlet error / not fully drained",
+    "plainEnglishMeaning": "The tub is not fully drained.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Residue is clogging the filter",
+      "The drain hose is pressed, bent, or kinked"
+    ],
+    "safeQuickChecks": [
+      "After the dishwasher has stopped and cooled for 30 minutes, clean and reinstall the filter as instructed by LG.",
+      "Check the drain hose for pressed or kinked sections; LG says to close the shut-off valve before handling the drain hose.",
+      "If recently installed, contact the installation technician rather than altering the installation."
+    ],
+    "safetyNote": "LG warns the tub remains hot after operation and contact can cause burns. Wait at least 30 minutes before cleaning the filter; close the shut-off valve before handling the drain hose.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "[LG Dishwasher] Guide to Error Codes",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
+      "evidenceNote": "The official guide defines OE as the tub not fully draining and identifies filter residue and a pressed/bent outlet hose, with cleaning and hose-check steps and a 30-minute hot-tub warning. It cautions that codes vary by model; series are not listed."
+    }
+  },
+  {
+    "id": "frigidaire-dishwasher-i20",
+    "slug": "i20",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "i20",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire dishwashers covered by the official error-code guide; series not enumerated by source",
+    "title": "Unit did not drain completely",
+    "plainEnglishMeaning": "The dishwasher did not drain completely.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The disposer knockout plug remains in place",
+      "The drain hose is blocked, obstructed, pinched, or restricted",
+      "Food soil is obstructing the filters or sump",
+      "The drain hose is installed below the specified minimum height"
+    ],
+    "safeQuickChecks": [
+      "Check that the disposer knockout plug was removed if a disposer is connected.",
+      "Inspect the accessible drain hose for blockage, pinching, or restriction and verify the manual's required installation height.",
+      "Check that the filters and sump are clear of food soil, following the owner's manual."
+    ],
+    "safetyNote": "Disconnect power before any filter or sump maintenance if the owner's manual instructs it. Do not reach into sharp debris or dismantle plumbing; contact service if the obstruction is inaccessible.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher Error Codes and Alarms Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1829620-dishwasher-error-code-guide",
+      "evidenceNote": "The official guide applies to dishwashers and maps i20 to a unit that did not drain completely. It lists the disposer knockout plug, obstructed/pinched/restricted hose, minimum 32-inch hose height, and filter/sump debris, plus reset options. Series are not enumerated."
+    }
+  },
+  {
+    "id": "indesit-dishwasher-f03",
+    "slug": "f03",
+    "brand": "indesit",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "F03",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Indesit dishwasher models covered by the UK official error-code page; series not enumerated by source",
+    "title": "Water drain failure / timeout",
+    "plainEnglishMeaning": "The dishwasher has a water-drain failure or drain timeout.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A blockage in the drain pipe",
+      "A blockage in the under-sink plumbing"
+    ],
+    "safeQuickChecks": [
+      "Visually check accessible drain-pipe sections for blockage or kinks.",
+      "Check whether the under-sink plumbing is blocked; contact a plumber if clearing it requires disassembly."
+    ],
+    "safetyNote": "The Indesit page recommends an engineer if the fault continues. Do not remove panels or reach into the pump; stop and book service if the basic plumbing checks do not resolve it.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do your dishwasher error codes mean?",
+      "publisher": "Indesit Service UK",
+      "url": "https://indesitservice.co.uk/dishwasher-repair/error-codes",
+      "evidenceNote": "The official Indesit dishwasher page maps F03 to Water drain failure/timeout and tells consumers to check drain-pipe and under-sink-plumbing blockages; it advises booking an engineer if the fault continues. It does not enumerate series."
+    }
+  },
+  {
+    "id": "indesit-dishwasher-f06",
+    "slug": "f06",
+    "brand": "indesit",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "F06",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Indesit dishwasher models covered by the UK official error-code page; series not enumerated by source",
+    "title": "Water fill timeout",
+    "plainEnglishMeaning": "The dishwasher did not fill within the expected time.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Water supply is absent or has insufficient pressure",
+      "The water tap is not fully open",
+      "The fill hose is restricted"
+    ],
+    "safeQuickChecks": [
+      "Confirm water is available and the supply tap is fully on.",
+      "Visually check that the fill hose is not restricted or kinked.",
+      "If pressure remains inadequate or the hose is inaccessible, contact an installer or service technician."
+    ],
+    "safetyNote": "Do not disconnect a pressurized fill hose. Indesit recommends an engineer if the fault continues.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do your dishwasher error codes mean?",
+      "publisher": "Indesit Service UK",
+      "url": "https://indesitservice.co.uk/dishwasher-repair/error-codes",
+      "evidenceNote": "The official Indesit page maps F06 to Water fill timeout and directs users to check for water and sufficient pressure, a fully open tap, and an unrestricted fill hose. It advises booking an engineer if the issue persists; series are not identified."
+    }
+  },
+  {
+    "id": "miele-dishwasher-f11",
+    "slug": "f11",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "F11",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Miele G 1xxx–G 6xxx dishwashers, as explicitly stated in the support article",
+    "title": "Drain fault / water remains in wash cabinet",
+    "plainEnglishMeaning": "For the stated G 1xxx–G 6xxx scope, F11 is displayed when water remains in the wash cabinet; Miele identifies an incorrectly positioned non-return valve or a blocked drain pump with backflow as causes.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The non-return valve is incorrectly positioned",
+      "The drain pump is blocked and water flows back into the wash cabinet"
+    ],
+    "safeQuickChecks": [
+      "Turn off and unplug the dishwasher before any pump inspection, as Miele instructs.",
+      "Check the non-return valve and filter combination are seated correctly, using the Miele instructions.",
+      "If cleaning the pump, beware of hidden glass splinters and stop if debris cannot be safely removed."
+    ],
+    "safetyNote": "Miele explicitly warns of injury from hard-to-see glass splinters in the drain pump and instructs users to switch off and unplug before cleaning. Contact Miele Service if F11 persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F11 (G 1xxx–G 6xxx)",
+      "publisher": "Miele USA",
+      "url": "https://www.mieleusa.com/support/customer-assistance/dishwashing-1316/all/fault_f11_g_1xxxg_6xxx-92911423883",
+      "evidenceNote": "The official page explicitly scopes F11 to G 1xxx–G 6xxx dishwashers with water in the wash cabinet, details the valve-position and blocked-pump causes, gives cleaning instructions, and warns of glass-splinter injury."
+    }
+  },
+  {
+    "id": "amana-dishwasher-f8e1-variant-dishwasher",
+    "slug": "f8e1-dishwasher",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F8E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Dishwasher is not detecting water",
+    "plainEnglishMeaning": "The dishwasher is not detecting incoming water during fill.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The household water supply is off.",
+      "The water-supply hose is kinked."
+    ],
+    "safeQuickChecks": [
+      "Confirm the dishwasher water supply is turned on.",
+      "Inspect the accessible water-supply hose for kinks.",
+      "After correcting the supply, press Start so the dishwasher can attempt to fill and resume the cycle."
+    ],
+    "safetyNote": "Do not reach beneath or move the dishwasher while it is energized or connected to water. If there is a leak, shut off the water supply and arrange service rather than attempting internal repairs.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "8 Pause 1 Pause - pause, repeat - Error Code - Dishwasher",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Dishwashers/Dishwasher/Error_Code_or_Flashing_Lights/Beeping%2F%2FFlashing/8_Pause_1_Pause_-_pause%2C_repeat_-_Error_Code_-_Dishwasher",
+      "evidenceNote": "The named-code section explicitly identifies F8E1 or H20, says the cause is not detecting water, and instructs users to turn on the water supply, check for hose kinks, then press Start. The article is dishwasher-family level and does not name model series; exact model applicability is uncertain."
+    },
+    "aliases": [
+      "H20"
+    ]
+  },
+  {
+    "id": "beko-dishwasher-e01",
+    "slug": "e01",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E01",
+    "models": [
+      "BDIN37550WP"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: BDIN37550WP; applicability beyond these models is not established.",
+    "title": "Chassis water or supply warning",
+    "plainEnglishMeaning": "The dishwasher reports a chassis water-filling fault or a water-supply outage.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Water detected in the chassis, described by Beko as a chassis water-filling fault.",
+      "A water outage or interruption to the water supply."
+    ],
+    "safeQuickChecks": [
+      "Check whether water is available at the supply. If the error persists, switch off the electricity, close the water valve, and contact authorized service."
+    ],
+    "safetyNote": "If the error persists, isolate the dishwasher's electricity and close its water valve as directed by Beko; do not open the appliance or attempt internal repairs.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher User Manual BDIN37550WP",
+      "publisher": "Beko Czechia",
+      "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7640893977-BDIN37550WP/en-GB-7640893977-MDM2-USER-MANUAL-FILE-en-GB.pdf",
+      "evidenceNote": "Section 9.1 explicitly lists E01 with P1 and power-LED flashing, identifies chassis water filling fault and water outage error as causes, and gives supply-check and escalation actions. The manual names model BDIN37550WP; evidence is limited to that model."
+    }
+  },
+  {
+    "id": "beko-dishwasher-e02",
+    "slug": "e02",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E02",
+    "models": [
+      "BDIN37550WP"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: BDIN37550WP; applicability beyond these models is not established.",
+    "title": "Water-inlet filter blocked",
+    "plainEnglishMeaning": "The dishwasher reports a blocked filter associated with its water supply.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A blocked filter; the manual also lists an unspecified alternative cause as “Other.”"
+    ],
+    "safeQuickChecks": [
+      "Switch off the dishwasher's electricity and water supply before disconnecting the water-inlet hose. Check and clean its filter as described in the manual, then reconnect the hose and restore the supplies. If the error continues, close the dishwasher and contact authorized service."
+    ],
+    "safetyNote": "Isolate both electricity and water before removing the inlet hose. Do not continue if the hose or connection leaks; contact authorized service instead.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher User Manual BDIN37550WP",
+      "publisher": "Beko Czechia",
+      "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7640893977-BDIN37550WP/en-GB-7640893977-MDM2-USER-MANUAL-FILE-en-GB.pdf",
+      "evidenceNote": "Section 9.1 lists E02 with P2 blinking and the water-outage and washing indicators illuminated, identifies a blocked filter, and instructs users to isolate electricity and water, remove the inlet hose, and check and clean the filter. The manual names model BDIN37550WP; evidence is limited to that model."
+    }
+  },
+  {
+    "id": "beko-dishwasher-e06",
+    "slug": "e06",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E06",
+    "models": [
+      "BDIN37550WP"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: BDIN37550WP; applicability beyond these models is not established.",
+    "title": "Dishwasher temperature-sensor fault",
+    "plainEnglishMeaning": "The dishwasher has detected a fault with its temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A faulty temperature sensor in the dishwasher."
+    ],
+    "safeQuickChecks": [
+      "If the code persists or washing performance has declined, switch off the dishwasher and arrange authorized service."
+    ],
+    "safetyNote": "This code indicates a sensor fault. Do not open the appliance or attempt sensor or electrical repairs; Beko directs users to authorized service when the fault persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher User Manual BDIN37550WP",
+      "publisher": "Beko Czechia",
+      "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7640893977-BDIN37550WP/en-GB-7640893977-MDM2-USER-MANUAL-FILE-en-GB.pdf",
+      "evidenceNote": "Section 9.1 explicitly lists E06, identifies a faulty dishwasher temperature sensor, and says to close the dishwasher and contact authorized service if the error persists and performance has reduced. The manual names model BDIN37550WP; evidence is limited to that model."
+    }
+  },
+  {
+    "id": "beko-dishwasher-e07",
+    "slug": "e07",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E07",
+    "models": [
+      "BDIN37550WP"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: BDIN37550WP; applicability beyond these models is not established.",
+    "title": "Flowmeter fault",
+    "plainEnglishMeaning": "The dishwasher has detected a fault with its flowmeter.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A faulty flowmeter."
+    ],
+    "safeQuickChecks": [
+      "If the code persists, switch off the electricity, close the water valve, and contact authorized service."
+    ],
+    "safetyNote": "Do not attempt internal flowmeter or electrical repairs. Isolate electricity and close the water valve if the persistent-fault procedure is needed, then use authorized service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dishwasher User Manual BDIN37550WP",
+      "publisher": "Beko Czechia",
+      "url": "https://www.beko.com/content/dam/czechia-cz-aem/czechia-cz-aemProductCatalog/product-documents/7640893977-BDIN37550WP/en-GB-7640893977-MDM2-USER-MANUAL-FILE-en-GB.pdf",
+      "evidenceNote": "Section 9.1 explicitly lists E07 with P2 and F1/F2 flashing, identifies a faulty flowmeter, and directs users with a persistent fault to cut electricity, close the valve, and contact authorized service. The manual names model BDIN37550WP; evidence is limited to that model."
+    }
+  },
+  {
+    "id": "kitchenaid-dishwasher-f9e1",
+    "slug": "f9e1",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F9E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Dishwasher long-drain condition",
+    "plainEnglishMeaning": "The dishwasher is taking too long to drain.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A kinked, pinched, clogged, or incorrectly routed drain hose.",
+      "A clogged dishwasher filter, drain, air gap, or garbage disposer, or a disposer knockout plug left in place after installation.",
+      "Excessive suds from dish soap or too much detergent."
+    ],
+    "safeQuickChecks": [
+      "Inspect and clean the removable dishwasher filter.",
+      "Check the visible drain hose for kinks or pinching; check for obvious drain or disposer obstruction.",
+      "If newly connected to a disposer, verify the disposer inlet knockout plug was removed; do not dismantle plumbing if unsure.",
+      "If suds are present, turn the dishwasher off and let them dissipate; use only automatic-dishwasher detergent."
+    ],
+    "safetyNote": "Do not reach into moving or energized parts. Stop if there is standing water near electrical components or a leak; arrange service rather than opening the appliance.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F9E1 - Dishwasher",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Dishwashers/Dishwasher/Error_Code_or_Flashing_Lights/Error_Codes/F9E1_-_Dishwasher",
+      "evidenceNote": "Article explicitly labels F9E1 as Potential Cause: Long Drain and lists the drain/filter/hose/disposer/air-gap/suds checks. It names no model series; models is empty and applicability to particular models is uncertain."
+    }
+  },
+  {
+    "id": "kitchenaid-dishwasher-f8e1",
+    "slug": "f8e1",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F8E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Dishwasher not detecting water",
+    "plainEnglishMeaning": "The dishwasher is not detecting incoming water.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The water supply is turned off.",
+      "A kink in the water-supply hose."
+    ],
+    "safeQuickChecks": [
+      "Check that the dishwasher water-supply valve is on.",
+      "Inspect the visible water-supply hose for kinks.",
+      "After correcting the supply issue, press Start once and see whether the dishwasher fills and resumes."
+    ],
+    "safetyNote": "Do not pull out or open the dishwasher to work on its water or electrical connections. If the supply connection leaks or the code remains, shut off the water if safe and contact service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "8 Pause 1 Pause - pause, repeat - Error Code - Dishwasher",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Dishwashers/Dishwasher/Error_Code_or_Flashing_Lights/Beeping%2F%2FFlashing/8_Pause_1_Pause_-_pause%2C_repeat_-_Error_Code_-_Dishwasher",
+      "evidenceNote": "Article explicitly states F8E1 or H20 Error Code, Potential Cause: Not Detecting Water, and gives water-valve and hose checks. It names no model series; models is empty and applicability to particular models is uncertain."
+    },
+    "aliases": [
+      "H20"
+    ]
+  },
+  {
+    "id": "kitchenaid-dishwasher-f8e4",
+    "slug": "f8e4",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "dishwasher",
+    "code": "F8E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Dishwasher F8E4 water/float-switch troubleshooting",
+    "plainEnglishMeaning": "The manufacturer directs F8E4 troubleshooting to check for water in the drip tray, float-switch connection, water-supply connection, and excessive suds; the article does not provide one definitive code definition.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Water in the drip tray or a water-supply connection issue; the article directs users to inspect these conditions.",
+      "A float switch that is not connected properly.",
+      "Excessive suds, which can push water out of the dishwasher."
+    ],
+    "safeQuickChecks": [
+      "If the dishwasher was recently installed, visually check for water at accessible connection points without loosening fittings.",
+      "Look for visible water in the drip tray only if it is readily accessible; do not pull the tray if that risks straining its connected float-switch wire.",
+      "If suds are visible, turn the dishwasher off and let them dissipate; use only automatic-dishwasher detergent.",
+      "To silence and clear the displayed code, press Cancel once, then again, as the article directs."
+    ],
+    "safetyNote": "For a professionally installed dishwasher displaying F8E4, KitchenAid says to turn off the water supply, press Cancel once, keep power on, and keep the door closed. Do not disconnect float-switch wiring or handle internal parts; call service if water is present or the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F8E4 - Dishwasher",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Dishwashers/Dishwasher/Error_Code_or_Flashing_Lights/Error_Codes/F8E4_-_Dishwasher",
+      "evidenceNote": "Article is explicitly headed F8E4 and directs troubleshooting to water supply, float switch, drip tray, suds, and professional-installation precautions, but does not state a single potential-cause definition. No model series is named; models is empty and scope is uncertain."
+    }
+  },
+  {
+    "id": "siemens-dishwasher-e09",
+    "slug": "e09",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E09",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Heating-system fault",
+    "plainEnglishMeaning": "The dishwasher has detected a fault in its heating system; Siemens directs the user to service rather than describing a household repair.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A fault in the dishwasher heating system; the support page does not identify a specific failed part or root cause."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and contact Siemens service, quoting the code exactly.",
+      "Do not run internal electrical or heating-system diagnostics."
+    ],
+    "safetyNote": "Heating-system and internal electrical repairs must be left to qualified service personnel. Do not remove panels or probe the appliance while connected to power.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "publisher": "Siemens Home Appliances Germany",
+      "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
+      "evidenceNote": "The Siemens Germany dishwasher list explicitly groups E09, 6104 and E61-04 and identifies a heating-system fault. Siemens' related Ireland list independently directs users with the heating fault to service. The generic German page says codes appear on digital-display models and may not apply to every dishwasher; no model series is named, so verify by E-Nr/manual."
+    },
+    "aliases": [
+      "6104",
+      "E61-04"
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-e14",
+    "slug": "e14",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E14",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water-protection / water-inlet fault",
+    "plainEnglishMeaning": "The dishwasher's water-protection system has activated after a filling-system or water-inlet problem was detected.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A filling-system fault or a problem with the water supply/inlet."
+    ],
+    "safeQuickChecks": [
+      "Check that the external supply tap has flow and that the inlet hose is not kinked.",
+      "If the fault recurs, stop and contact Siemens service."
+    ],
+    "safetyNote": "Do not open the dishwasher or attempt to reset or bypass its water-protection system. If water is leaking, close the tap and contact qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "publisher": "Siemens Home Appliances Germany",
+      "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
+      "evidenceNote": "The Siemens Germany list groups E14, E3000 and E30-00, states that water protection activated because a filling-system or water-inlet fault was detected, and recommends checking inlet flow and hose routing. It states that codes appear only on digital-display models and may not apply to every appliance; no model series is named."
+    },
+    "aliases": [
+      "E3000",
+      "E30-00"
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-e15",
+    "slug": "e15",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E15",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water in the base tray",
+    "plainEnglishMeaning": "The dishwasher reports water in its floor/base tray.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Water has accumulated in the dishwasher base tray; the support list does not state the source of the water."
+    ],
+    "safeQuickChecks": [
+      "Turn off the water tap.",
+      "Contact Siemens service and quote the displayed code and alias; do not tilt or dismantle the dishwasher."
+    ],
+    "safetyNote": "Do not open or tilt the dishwasher to drain the base tray. Water near electrical components can be hazardous; keep the appliance off and use qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "publisher": "Siemens Home Appliances Germany",
+      "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
+      "evidenceNote": "The Siemens Germany list explicitly groups E15, E3100 and E31-00, states that water is in the floor tray, and instructs users to close the tap and call Siemens service. Its general caveat says the codes apply to digital-display dishwashers and may not fit every model; no series is named."
+    },
+    "aliases": [
+      "E3100",
+      "E31-00"
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-e18-variant-dishwasher",
+    "slug": "e18-dishwasher",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E18",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water-inlet fault",
+    "plainEnglishMeaning": "The dishwasher has detected a problem with the incoming water supply.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A kinked inlet hose.",
+      "A closed, blocked or scaled-up tap.",
+      "A blocked inlet filter."
+    ],
+    "safeQuickChecks": [
+      "Check that the supply tap is open and that the external inlet hose is not kinked.",
+      "If checking or cleaning an inlet filter, follow the exact model manual and close the tap first; do not immerse an AquaStop safety device."
+    ],
+    "safetyNote": "Close the water tap before disconnecting any hose. The AquaStop contains an electric valve and must not be immersed in water; stop if the connection leaks and contact service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "publisher": "Siemens Home Appliances Germany",
+      "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
+      "evidenceNote": "The Siemens Germany list groups E18, E3200 and E32-00 and names a water-inlet fault; it lists a kinked hose, closed/blocked/scaled tap and blocked inlet filter as possible causes. Its water-inlet guidance warns not to immerse the electric-valve AquaStop device. The code list is generic and may not apply to every digital-display model; no series is named."
+    },
+    "aliases": [
+      "E3200",
+      "E32-00"
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-e22",
+    "slug": "e22",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E22",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Filter system dirty or clogged",
+    "plainEnglishMeaning": "The dishwasher reports a soiled or clogged filter system.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Debris or soil has clogged the dishwasher filter system."
+    ],
+    "safeQuickChecks": [
+      "Inspect and clean the filter system as shown in the appliance's user manual.",
+      "If the filter is damaged, inaccessible or the code returns after cleaning, stop and contact Siemens service."
+    ],
+    "safetyNote": "Switch the dishwasher off before handling filters and follow the E-Nr-specific manual. Do not reach into the pump or remove internal covers while clearing a filter blockage.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "publisher": "Siemens Home Appliances Germany",
+      "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
+      "evidenceNote": "The Siemens Germany page explicitly groups E22, E9240 and E92-40, identifies a dirty or clogged filter system, and advises checking the filter system. It notes that codes appear only on digital-display appliances and the list may not apply to every model; no series is named."
+    },
+    "aliases": [
+      "E9240",
+      "E92-40"
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-e23-variant-dishwasher",
+    "slug": "e23-dishwasher",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E23",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Wastewater pump fault",
+    "plainEnglishMeaning": "The dishwasher has detected a fault with its wastewater pump.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A wastewater-pump fault; Siemens states that this error can only be remedied by Customer Service and does not identify a specific underlying component."
+    ],
+    "safeQuickChecks": [
+      "Record the code and contact Siemens service.",
+      "Do not dismantle the pump or reach inside the appliance to investigate."
+    ],
+    "safetyNote": "Leave pump and electrical diagnosis to qualified Siemens service personnel; switch off the dishwasher if it is behaving abnormally and do not remove panels.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error codes on Siemens Dishwashers",
+      "publisher": "Siemens Home Appliances Ireland",
+      "url": "https://www.siemens-home.bsh-group.com/ie/customer-service/support/troubleshooting/problems/dishcare/dishcare-error-codes",
+      "evidenceNote": "The Siemens Ireland error-code page explicitly identifies E23 as a wastewater-pump fault and says it can only be remedied by Customer Service. The same page cautions that the list is for digital-display models and recommended actions may not apply to every appliance; it names no model series."
+    }
+  },
+  {
+    "id": "candy-dishwasher-e02-variant-dishwasher",
+    "slug": "e02-dishwasher",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E02",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water inlet problem",
+    "plainEnglishMeaning": "The dishwasher cannot fill with water.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A closed water tap or interrupted supply.",
+      "A blocked inlet hose or clogged inlet filter.",
+      "Water pressure below 0.3 MPa.",
+      "Incorrect inlet or drain hose positioning."
+    ],
+    "safeQuickChecks": [
+      "Check that the water tap is open and the household water supply is working.",
+      "Visually check for a kinked or crushed inlet hose.",
+      "If accessible under the user manual's instructions, inspect and clean the inlet filter without dismantling the dishwasher."
+    ],
+    "safetyNote": "Switch off and unplug the dishwasher before handling hoses or filters, and close the water tap before disconnecting any hose. Contact service if a hose is damaged or the fault persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
+      "evidenceNote": "The official code entry explicitly identifies E02 as a water-inlet/fill failure and documents checks for the tap, inlet hose, filter, pressure, supply, and hose positioning. It names no applicable dishwasher model series; model scope is uncertain."
+    }
+  },
+  {
+    "id": "candy-dishwasher-e03-variant-dishwasher",
+    "slug": "e03-dishwasher",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E03",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Drain circuit problem",
+    "plainEnglishMeaning": "The dishwasher cannot pump out the water.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A dirty filter inside the tub.",
+      "A blocked household drain or obstructed drain hose."
+    ],
+    "safeQuickChecks": [
+      "Check and clean the tub filter as directed in the user manual.",
+      "Visually check that the drain hose is not kinked or blocked and that the household drain is clear."
+    ],
+    "safetyNote": "Switch off and unplug the dishwasher before filter maintenance. Beware of residual hot water and sharp debris; do not dismantle the pump or appliance.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
+      "evidenceNote": "The official code entry explicitly identifies E03 as a drain-circuit fault and lists the tub filter, wall drain, and drain hose checks. The page does not name model series, so applicability is uncertain."
+    }
+  },
+  {
+    "id": "candy-dishwasher-e04",
+    "slug": "e04",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E04",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water leak detected",
+    "plainEnglishMeaning": "The dishwasher has detected a water-leak problem.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A water leak, indicated by Candy as the problem associated with E04; the support page does not specify the leak location or cause."
+    ],
+    "safeQuickChecks": [
+      "Look for water on the floor around the dishwasher without pulling the appliance out or removing panels.",
+      "If the cycle is running, do not open the door casually; Candy warns that water may splash."
+    ],
+    "safetyNote": "If water is leaking, switch off power at the breaker only if it is safe to do so, avoid standing water near electrical equipment, and close the water supply. Arrange qualified service; do not open panels.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
+      "evidenceNote": "The official E04 entry identifies a water-leak problem and instructs users to check for water on the floor, cautioning that opening the door during a cycle can cause splashing. No specific model series or leak cause is named; scope is uncertain."
+    }
+  }
+]

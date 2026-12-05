@@ -4,6 +4,59 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-05
+
+The catalog expansion release adds a source-cited global code directory and 12
+new interactive diagnostic trees while retaining the v0.2.0 diagnostic, voting,
+calculator, theme, and deployment behavior.
+
+### Added
+
+- **Eight appliance categories and 24 code-bearing brands** across American,
+  Chinese, Korean, and European regions. The modular category JSON files contain
+  **339 source-cited error-code entries**: 117 washers, 29 dishwashers, 20
+  refrigerators, 34 dryers, 42 ovens/ranges, 16 microwaves, 59 air conditioners,
+  and 22 small-appliance entries.
+- **Model-scope evidence:** 57 entries include one or more model identifiers or
+  series explicitly named by their cited source (145 mentions across 27 unique
+  names). Entries without such evidence have empty model lists or explicit
+  uncertainty notes; source-family scope is not presented as an exact model list.
+- **Brand directory and hubs:** `/brands` groups all directory brands by region;
+  `/diagnose/[brand]` shows each brand's available code entries and trees.
+- **Error-code directory and SEO guides:** `/error-codes` provides instant
+  search/filtering by brand, appliance, region and severity with pagination;
+  `/error-codes/[brand]/[code]` provides a dedicated source, model-scope,
+  severity, likely-cause and safety-check page for each unique entry.
+- **Expanded command-palette search:** all error-code entries are indexed with
+  source-listed aliases, model identifiers and symptom text.
+- **12 source-cited, safety-gated trees** (15 total): Samsung washer 4C/4E and
+  5E/SE; Whirlpool washer F21; Maytag washer F5 E2; Haier washer E2; Midea washer
+  E10/E30; Hisense refrigerator not cooling; LG refrigerator Er IF; Samsung dryer
+  HE; Bosch dishwasher E15; GE dishwasher not starting; and Gree/Midea mini-split
+  E1/E6.
+- **Catalog integrity, search and route tests**, plus per-record source, enum,
+  content, severity, safety-note, alias and unique-page-path checks.
+
+### Changed
+
+- Updated global navigation and the diagnose finder for the expanded catalog;
+  added category and brand links, regional counts, sitemap coverage, and canonical
+  metadata for directory, brand-hub and code-guide pages.
+- Bumped the package and shared site version to `0.3.0`; updated README feature
+  and data-layout documentation.
+
+### Evidence notes
+
+- Code meanings and checks remain bounded by each cited source. Model-series
+  applicability is not inferred when the source does not list models. A few
+  entries intentionally preserve ambiguous, generic, regional or model-family
+  scoped source language rather than resolving it by guesswork.
+- All new trees pass the existing graph validator, including its mandatory
+  safety-gate checks.
+- Release checks pass: `npm run validate:trees` (15 trees), `npm test`
+  (126/126 tests across 18 files), `npm run lint`, `npm run typecheck`, and
+  `npm run build`.
+
 ## [0.2.0] - 2026-12-04
 
 The "find and decide" release: visitors can now search the whole site, filter the

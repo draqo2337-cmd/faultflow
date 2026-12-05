@@ -2,6 +2,7 @@ import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
 import { boschWasherE18 } from "./bosch-washer-e18";
 import { lgWasherUe } from "./lg-washer-ue";
 import { whirlpoolDishwasherNotDraining } from "./whirlpool-dishwasher-not-draining";
+import { expandedDiagnosticTrees } from "./expanded";
 
 /**
  * Canonical tree registry — the single source of truth for all published
@@ -13,12 +14,20 @@ export const diagnosticTrees: readonly DiagnosticTree[] = [
   boschWasherE18,
   lgWasherUe,
   whirlpoolDishwasherNotDraining,
+  ...expandedDiagnosticTrees,
 ];
 
 export const BRAND_DISPLAY: Record<string, string> = {
   bosch: "Bosch",
   lg: "LG",
   whirlpool: "Whirlpool",
+  samsung: "Samsung",
+  maytag: "Maytag",
+  haier: "Haier",
+  midea: "Midea",
+  hisense: "Hisense",
+  ge: "GE Appliances",
+  gree: "GREE",
 };
 
 export const APPLIANCE_DISPLAY: Record<ApplianceType, string> = {
@@ -27,6 +36,9 @@ export const APPLIANCE_DISPLAY: Record<ApplianceType, string> = {
   dryer: "Dryer",
   refrigerator: "Refrigerator",
   oven: "Oven",
+  microwave: "Microwave",
+  air_conditioner: "Air conditioner / mini-split",
+  small_appliance: "Small appliance",
 };
 
 export function registryKey(brand: string, appliance: string, slug: string): string {

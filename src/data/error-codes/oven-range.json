@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "ge-oven-range-f0",
+    "slug": "f0",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F0",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Keypanel problem",
+    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Keypanel problem identified by GE.",
+      "Keypanel replacement may be needed, as stated by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f1",
+    "slug": "f1",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Keypanel problem",
+    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Keypanel problem identified by GE.",
+      "Keypanel replacement may be needed, as stated by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f2-or-f20",
+    "slug": "f2-or-f20",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F2 or F20",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Oven temperature exceeded threshold",
+    "plainEnglishMeaning": "For an unknown reason, oven temperature exceeded a preset threshold.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Oven temperature exceeded the preset threshold; GE does not specify why."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f3",
+    "slug": "f3",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Oven sensor fault",
+    "plainEnglishMeaning": "GE says the oven sensor usually needs replacement.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Oven sensor fault/replacement need identified by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f350",
+    "slug": "f350",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F350",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Upper cooling-fan circuit/obstruction",
+    "plainEnglishMeaning": "An issue is present in the upper cooling-fan circuit, or the cooling fan is obstructed.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Upper cooling-fan circuit issue.",
+      "Cooling-fan obstruction."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f4",
+    "slug": "f4",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Oven sensor fault",
+    "plainEnglishMeaning": "GE says the oven sensor usually needs replacement.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Oven sensor fault/replacement need identified by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f5",
+    "slug": "f5",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Electronic-control fault",
+    "plainEnglishMeaning": "GE says the electronic control usually needs replacement.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Electronic-control fault/replacement need identified by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f6",
+    "slug": "f6",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F6",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Keypanel problem",
+    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Keypanel problem identified by GE.",
+      "Keypanel replacement may be needed, as stated by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f7",
+    "slug": "f7",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F7",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Keypanel problem",
+    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Keypanel problem identified by GE.",
+      "Keypanel replacement may be needed, as stated by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f8",
+    "slug": "f8",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F8",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Electronic-control fault",
+    "plainEnglishMeaning": "GE says the electronic control usually needs replacement.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Electronic-control fault/replacement need identified by GE."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-f9",
+    "slug": "f9",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Door-lock-circuit failure",
+    "plainEnglishMeaning": "A component has failed somewhere in the door-lock circuit.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Failure of a component in the door-lock circuit; GE does not identify which component."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-fc",
+    "slug": "fc",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "FC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Door-lock-circuit failure",
+    "plainEnglishMeaning": "A component has failed somewhere in the door-lock circuit.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Failure of a component in the door-lock circuit; GE does not identify which component."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "ge-oven-range-fd",
+    "slug": "fd",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "FD",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
+    "title": "Probe or receptacle fault",
+    "plainEnglishMeaning": "Either the probe or its receptacle may need replacement.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Probe may need replacement.",
+      "Probe receptacle may need replacement."
+    ],
+    "safeQuickChecks": [
+      "Record the exact displayed code and model number before contacting service.",
+      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
+    ],
+    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
+      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f1",
+    "slug": "f1--oven-range",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Shorted key pad",
+    "plainEnglishMeaning": "The range control identifies a shorted keypad.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Shorted keypad, as specified by Frigidaire."
+    ],
+    "safeQuickChecks": [
+      "For this code, Frigidaire says to disconnect range power for up to 30 seconds, then restore it.",
+      "If the code remains or returns, note it and arrange Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges Error Code F1 - Shorted Key Pad",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846381-ranges-error-code-f1-shorted-key-pad",
+      "evidenceNote": "This separate Frigidaire article explicitly applies to electric ranges, defines F1 as “Shorted Key Pad,” and allows a power disconnect for up to 30 seconds; persistent issues are referred for service."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f10",
+    "slug": "f10",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F10",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Thermal runaway",
+    "plainEnglishMeaning": "The code is labeled thermal runaway; the overview does not provide a causal diagnosis or code-specific consumer fix.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Thermal-runaway condition reported by the range; underlying cause is not specified in this guide."
+    ],
+    "safeQuickChecks": [
+      "Stop the oven function and allow the appliance to cool without touching hot surfaces.",
+      "Record the code and contact Frigidaire if it remains or returns."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "Frigidaire lists F10 as “Thermal Runaway” for electric ranges; no cause or code-specific reset is given on this guide."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f12",
+    "slug": "f12",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F12",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Micro identification",
+    "plainEnglishMeaning": "The code is labeled “Micro Identification”; the guide does not expand the phrase.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Micro-identification fault as named by Frigidaire; further cause is unspecified."
+    ],
+    "safeQuickChecks": [
+      "Record the exact code and consult the model-specific manual.",
+      "If it persists, contact Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "The guide names F12 “Micro Identification” under electric-range codes but supplies no further explanation or owner repair steps."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f13",
+    "slug": "f13",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F13",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "E prompt failure",
+    "plainEnglishMeaning": "The code is labeled “E Prompt Failure.”",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "E-prompt failure as named by Frigidaire; further cause is unspecified."
+    ],
+    "safeQuickChecks": [
+      "Record the exact code and consult the model-specific manual.",
+      "If it persists, contact Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "The guide names F13 “E Prompt Failure” under electric-range codes but supplies no further explanation or owner repair steps."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f3-f20-f26",
+    "slug": "f3-f20-f26",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F3 / F20 / F26",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Communication error",
+    "plainEnglishMeaning": "All three displayed codes are grouped by Frigidaire as communication errors.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Communication error reported by the control; the guide does not identify the affected components."
+    ],
+    "safeQuickChecks": [
+      "Record the exact code and consult the model-specific manual.",
+      "If it persists, contact Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "Frigidaire groups F3, F20, and F26 together under “Communication Error”; no model series or component-level diagnosis is provided."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f30",
+    "slug": "f30",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F30",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Open probe",
+    "plainEnglishMeaning": "The range reports an open probe circuit.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Open probe condition, as specified by Frigidaire."
+    ],
+    "safeQuickChecks": [
+      "If a probe was in use, discontinue that probe function and record the code.",
+      "If the error remains or returns, contact Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "The guide lists F30 as “Open Probe”; it provides no repair steps or series scope."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f31",
+    "slug": "f31",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F31",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Shorted probe",
+    "plainEnglishMeaning": "The range reports a shorted probe circuit.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Shorted probe condition, as specified by Frigidaire."
+    ],
+    "safeQuickChecks": [
+      "If a probe was in use, discontinue that probe function and record the code.",
+      "If the error remains or returns, contact Frigidaire service."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "The guide lists F31 as “Shorted Probe”; it provides no repair steps or series scope."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f40-f41",
+    "slug": "f40-f41",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F40 / F41",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Cooktop lock out",
+    "plainEnglishMeaning": "Both codes are labeled cooktop lock out.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Cooktop lock-out condition reported by the range; underlying cause is unspecified."
+    ],
+    "safeQuickChecks": [
+      "Stop using the affected cooktop control and record the exact code.",
+      "Consult the model manual or contact Frigidaire if the condition persists."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "Frigidaire groups F40 and F41 as “Cooktop Lock Out”; the guide covers electric ranges but does not enumerate model series."
+    }
+  },
+  {
+    "id": "frigidaire-oven-range-f90-f91-f92-f93-f94",
+    "slug": "f90-f91-f92-f93-f94",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F90 / F91 / F92 / F93 / F94",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
+    "title": "Door lock issue",
+    "plainEnglishMeaning": "All five codes are grouped as a door-lock issue.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Door-lock issue reported by the range; the guide does not identify the failed part."
+    ],
+    "safeQuickChecks": [
+      "Do not force the oven door or latch.",
+      "Record the exact code and contact Frigidaire service if it persists."
+    ],
+    "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Ranges - Error Code Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
+      "evidenceNote": "Frigidaire groups F90–F94 as “Door Lock Issue”; no component-level diagnosis or model series is named."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-24",
+    "slug": "c-24",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-24",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung ranges and wall ovens covered by the US troubleshooting guide; no model series are listed, and model-specific variations are possible.",
+    "title": "Rapid temperature rise detected",
+    "plainEnglishMeaning": "The oven sensor detects temperature rising faster than normal; Samsung says a covered or partly covered rear cooktop vent is a common reason.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Rear cooktop vent is blocked or partly blocked, per Samsung.",
+      "Temperature is rising faster than the normal rate, as detected by the sensor."
+    ],
+    "safeQuickChecks": [
+      "Remove an object covering the rear cooktop vent.",
+      "Samsung also advises opening and closing the door a few times or turning the oven off and leaving the door open for one minute to cool."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung range or wall oven error codes",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10003529/",
+      "evidenceNote": "Samsung US describes C-24, the rapid-rise detection, and the rear vent check/cooling steps."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-f0",
+    "slug": "c-f0",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-F0",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung ranges and wall ovens covered by the US troubleshooting guide; no model series are listed, and model-specific variations are possible.",
+    "title": "Electronics communication error",
+    "plainEnglishMeaning": "Communication has failed between components in the range electronics. Samsung notes a software remedy for selected induction-range models.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Communication error between range-electronics components, as stated by Samsung.",
+      "For NSI6D*9100, NSI6D*9300, and NSI6D*9500 induction ranges, Samsung identifies a software issue with an update remedy; it does not state a separate physical cause."
+    ],
+    "safeQuickChecks": [
+      "Power-reset the range as described by Samsung.",
+      "For NSI6D*9100, NSI6D*9300, or NSI6D*9500, follow Samsung’s documented SmartThings/firmware-update steps; otherwise request service if the code returns."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung range or wall oven error codes",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10003529/",
+      "evidenceNote": "US guide defines C-F0 as an electronics communication error and names NSI6D*9100/9300/9500 induction models for a specific firmware-update path. This code’s cause/remedy is model-specific."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-d0",
+    "slug": "c-d0",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-d0",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "Button problem",
+    "plainEnglishMeaning": "A button has been pressed and held for a period of time.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A control button remains pressed/held for a period of time, the specific condition Samsung states.",
+      "Water or residue around buttons is a check Samsung recommends ruling out; it is not stated as the code’s definitive cause."
+    ],
+    "safeQuickChecks": [
+      "Clean the buttons with a damp cloth and ensure no water remains on or around them.",
+      "Turn the oven off and try again."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide defines C-d0 as a button problem triggered by a button being held; it recommends cleaning/drying buttons and restarting."
+    }
+  },
+  {
+    "id": "samsung-oven-range-dc-or-de",
+    "slug": "dc-or-de",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "dC or dE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "Divider check needed",
+    "plainEnglishMeaning": "The divider is missing during Dual Cook or inserted during Single Cook.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Divider removed during Dual Cook mode.",
+      "Divider inserted during Single Cook mode."
+    ],
+    "safeQuickChecks": [
+      "Ensure the divider is installed for Dual Cook and removed for Single Cook.",
+      "Turn the oven off and restart; if needed, isolate power for 30 seconds or more as the guide says."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide groups dC/dE as “Divider check needed” and specifies the two mode/divider mismatch conditions and restart steps."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-d1",
+    "slug": "c-d1",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-d1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "Door-lock malfunction",
+    "plainEnglishMeaning": "Samsung identifies a door-lock malfunction.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Door-lock malfunction; the guide does not identify a specific failed component."
+    ],
+    "safeQuickChecks": [
+      "Turn the oven off and restart it.",
+      "If the code remains, switch power off for 30 seconds or more, then reconnect."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide defines C-d1 as door-lock malfunction and provides a restart/power-cycle step; no model series are identified."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-20-c-21-c-22",
+    "slug": "c-20-c-21-c-22",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-20 / C-21 / C-22",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "Sensor malfunctions",
+    "plainEnglishMeaning": "All three codes are grouped as sensor malfunctions.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Sensor malfunction reported by the oven; the guide does not identify which sensor or underlying cause."
+    ],
+    "safeQuickChecks": [
+      "Turn the oven off and restart it.",
+      "If the code remains, switch power off for 30 seconds or more; contact Samsung if it continues."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide groups C-20, C-21, and C-22 as sensor malfunctions and gives a restart/power-cycle check; sensor identity is not specified."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-f1",
+    "slug": "c-f1",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-F1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "EEPROM read/write condition",
+    "plainEnglishMeaning": "This code occurs only during EEPROM read/write, according to Samsung.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "EEPROM read/write condition during which Samsung says C-F1 occurs; no underlying cause is supplied."
+    ],
+    "safeQuickChecks": [
+      "Turn the oven off and restart it.",
+      "If the code remains, isolate power for 30 seconds or more; contact Samsung if it persists."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide states C-F1 only occurs during EEPROM read/write and gives a restart/power-cycle step."
+    }
+  },
+  {
+    "id": "samsung-oven-range-c-f2",
+    "slug": "c-f2",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "C-F2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung oven models covered by the UK information-code guide; Samsung warns that code design and meaning may vary by model and directs users to the model manual.",
+    "title": "Touch IC communication problem",
+    "plainEnglishMeaning": "Communication remains faulty between the Touch IC and the Main or Sub micom.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Maintained communication problem between Touch IC and Main micom.",
+      "Maintained communication problem between Touch IC and Sub micom."
+    ],
+    "safeQuickChecks": [
+      "Turn the oven off and restart it.",
+      "If the code remains, isolate power for 30 seconds or more; contact Samsung if it persists."
+    ],
+    "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Check out the information codes on my oven",
+      "publisher": "Samsung",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
+      "evidenceNote": "The UK guide defines C-F2 as a maintained communication issue between Touch IC and Main or Sub micom; the source does not give series-level scope."
+    }
+  },
+  {
+    "id": "lg-oven-range-f9",
+    "slug": "f9",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "F9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG range models represented by the US error-code guide; it offers electric-range, radiant-cooktop, and gas-range selectors but does not list individual model series or code-by-series applicability.",
+    "title": "Upper oven not heating properly",
+    "plainEnglishMeaning": "The upper oven is not heating properly.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Upper-oven heating fault identified by LG; the guide does not specify a failed component."
+    ],
+    "safeQuickChecks": [
+      "Press CLEAR/OFF and retry the original function.",
+      "If F9 returns, turn off the range breaker for 30 seconds; if it persists, request service."
+    ],
+    "safetyNote": "Do not open the range or attempt sensor, fan, latch, or board repairs. LG permits the stated control reset/power interruption only; if the code returns or a step cannot be performed, discontinue use and arrange LG service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Range - Error Codes List",
+      "publisher": "LG Electronics",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "evidenceNote": "LG defines F9 as the upper oven not heating properly and gives CLEAR/OFF/retry followed by a 30-second breaker reset and service if unresolved."
+    }
+  },
+  {
+    "id": "lg-oven-range-f10",
+    "slug": "f10",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "F10",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG range models represented by the US error-code guide; it offers electric-range, radiant-cooktop, and gas-range selectors but does not list individual model series or code-by-series applicability.",
+    "title": "Upper-oven door-locking system failure",
+    "plainEnglishMeaning": "The upper-oven door-locking system has failed.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Upper-oven door-locking system failure identified by LG; the guide does not identify the failed part."
+    ],
+    "safeQuickChecks": [
+      "Press CLEAR/OFF and retry the original function.",
+      "If F10 returns, turn off the range breaker for 30 seconds; if it persists, request service."
+    ],
+    "safetyNote": "Do not open the range or attempt sensor, fan, latch, or board repairs. LG permits the stated control reset/power interruption only; if the code returns or a step cannot be performed, discontinue use and arrange LG service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Range - Error Codes List",
+      "publisher": "LG Electronics",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "evidenceNote": "LG defines F10 as an upper-oven door-locking system failure and gives reset steps; internal latch repair is not suggested."
+    }
+  },
+  {
+    "id": "lg-oven-range-f11",
+    "slug": "f11",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "F11",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG range models represented by the US error-code guide; it offers electric-range, radiant-cooktop, and gas-range selectors but does not list individual model series or code-by-series applicability.",
+    "title": "Communication error",
+    "plainEnglishMeaning": "The range control reports a communication error.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Communication error identified by LG; the guide does not specify which components are involved."
+    ],
+    "safeQuickChecks": [
+      "Press CLEAR/OFF and retry the original function.",
+      "If F11 returns, turn off the range breaker for 30 seconds; if it persists, request service."
+    ],
+    "safetyNote": "Do not open the range or attempt sensor, fan, latch, or board repairs. LG permits the stated control reset/power interruption only; if the code returns or a step cannot be performed, discontinue use and arrange LG service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Range - Error Codes List",
+      "publisher": "LG Electronics",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "evidenceNote": "LG defines F11 as a communication error and gives CLEAR/OFF/retry followed by a 30-second breaker reset and service if unresolved."
+    }
+  },
+  {
+    "id": "lg-oven-range-f16",
+    "slug": "f16",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "F16",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG range models represented by the US error-code guide; it offers electric-range, radiant-cooktop, and gas-range selectors but does not list individual model series or code-by-series applicability.",
+    "title": "Oven sensor issue",
+    "plainEnglishMeaning": "The oven has an oven-sensor issue.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Oven sensor issue identified by LG; the guide does not specify the sensor failure mode or cause."
+    ],
+    "safeQuickChecks": [
+      "Press CLEAR/OFF and retry the original function.",
+      "If F16 returns, turn off the range breaker for 30 seconds; if it persists, request service."
+    ],
+    "safetyNote": "Do not open the range or attempt sensor, fan, latch, or board repairs. LG permits the stated control reset/power interruption only; if the code returns or a step cannot be performed, discontinue use and arrange LG service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Range - Error Codes List",
+      "publisher": "LG Electronics",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "evidenceNote": "LG defines F16 as an oven sensor issue and gives reset steps; sensor testing/replacement is not an owner check."
+    }
+  },
+  {
+    "id": "lg-oven-range-f17",
+    "slug": "f17",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "oven-range",
+    "code": "F17",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG range models represented by the US error-code guide; it offers electric-range, radiant-cooktop, and gas-range selectors but does not list individual model series or code-by-series applicability.",
+    "title": "Convection fan error",
+    "plainEnglishMeaning": "The range reports a convection-fan error.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Convection-fan error identified by LG; the guide does not state whether the fan or its control circuit is at fault."
+    ],
+    "safeQuickChecks": [
+      "Press CLEAR/OFF and retry the original function.",
+      "If F17 returns, turn off the range breaker for 30 seconds; if it persists, request service."
+    ],
+    "safetyNote": "Do not open the range or attempt sensor, fan, latch, or board repairs. LG permits the stated control reset/power interruption only; if the code returns or a step cannot be performed, discontinue use and arrange LG service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Range - Error Codes List",
+      "publisher": "LG Electronics",
+      "url": "https://www.lg.com/us/support/help-library/lg-range-error-codes-list--20150154166283",
+      "evidenceNote": "LG defines F17 as a convection fan error and gives reset steps; it does not identify a model series or authorize fan repair."
+    }
+  },
+  {
+    "id": "amana-oven-range-f9",
+    "slug": "f9",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Possible miswired electrical supply or line-voltage disturbance",
+    "plainEnglishMeaning": "F9 or F9 E0 can indicate a miswired household outlet or appliance connection, a voltage disturbance such as power-line noise, or a key pressed too soon during power-up.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A household outlet or appliance electrical connection may be miswired, especially after recent installation.",
+      "Power-supply line noise during an outage may be detected as incorrect voltage.",
+      "A keypad press within 10 seconds of power-up may trigger the display."
+    ],
+    "safeQuickChecks": [
+      "If safe and familiar, reset power at the circuit breaker for one minute, then restore power and see whether the code returns.",
+      "If the appliance was recently installed or the code returns, have a qualified electrician verify the electrical supply; do not inspect or rewire connections yourself."
+    ],
+    "safetyNote": "Ranges and wall ovens use high-voltage 240V circuits. Do not rewire the outlet, junction box, or appliance terminal block; miswiring can cause lethal shock or fire. Use a licensed/qualified electrician for supply verification.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error Codes for Cooking Appliances",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Cooking/Wall_Ovens_and_Ranges/Product_Info/Oven_Product_Assistance/Error_Codes_for_Cooking_Appliances",
+      "evidenceNote": "The page explicitly lists F9 or F9 E0 and the possible causes, recommends a one-minute breaker reset, and warns against DIY rewiring because of 240V shock/fire risk. It discusses ranges and wall ovens among cooking appliances but names no model series; exact model applicability is uncertain."
+    },
+    "aliases": [
+      "F9 E0"
+    ]
+  },
+  {
+    "id": "amana-oven-range-f1-1",
+    "slug": "f1-1",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F1-1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Possible oven temperature sensor, control, or wiring fault",
+    "plainEnglishMeaning": "The range may have a problem with its oven temperature sensor, electronic control, or associated wiring.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Oven temperature sensor, control, or associated wiring problem."
+    ],
+    "safeQuickChecks": [
+      "Switch off power at the circuit breaker for one minute, restore it, and monitor the oven for one minute to see whether the code returns.",
+      "Verify normal oven operation only if the code clears; arrange service if it reappears."
+    ],
+    "safetyNote": "Use only the external circuit breaker for a reset. Do not open the range or touch sensor wiring or internal components; arrange qualified service if the code returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F1-1 - Error Code -Range",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F1/F1-1_-_Error_Code_-Range",
+      "evidenceNote": "Names F1-1 and documents possible oven temperature sensor, control, or associated wiring problems, with a one-minute breaker reset and monitoring instructions. Page is range-family documentation without a named model series; exact model applicability is uncertain."
+    }
+  },
+  {
+    "id": "amana-oven-range-f0-e0",
+    "slug": "f0-e0",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F0 E0",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Oven control cannot identify the specific fault",
+    "plainEnglishMeaning": "The electronic oven control cannot recognize what type of problem has occurred; a component in the control system, the electronic control, or associated wiring may be involved.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A component of the oven control system, the electronic control, or associated wiring may be faulty."
+    ],
+    "safeQuickChecks": [
+      "Switch off power at the circuit breaker for one minute, restore it, and monitor the oven for one minute.",
+      "Verify normal oven operation only if the code clears; arrange service if it reappears."
+    ],
+    "safetyNote": "Use only the external circuit breaker for a reset. Do not open the range or attempt control-system or wiring repairs; arrange qualified service if the code returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F0 E0 - Error Code - Range",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F0/F0_E0_-_Error_Code_-_Range",
+      "evidenceNote": "Explicitly names F0 E0, says the electronic oven control cannot recognize the problem, lists a control-system component/control/wiring as possible causes, and gives a one-minute breaker reset and monitoring procedure. Page is range-family documentation without a named model series; exact model applicability is uncertain."
+    }
+  },
+  {
+    "id": "beko-oven-range-er-5",
+    "slug": "er-5",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "oven-range",
+    "code": "Er 5",
+    "models": [
+      "BBIM173N0BMPE"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: BBIM173N0BMPE; applicability beyond these models is not established.",
+    "title": "Meat-probe communication error",
+    "plainEnglishMeaning": "The oven cannot communicate correctly with its meat probe.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A meat-probe communication error, as identified by Beko."
+    ],
+    "safeQuickChecks": [
+      "Remove the meat probe and set the function-selection knob to Off (0). The manual says cooking may continue without the probe; contact authorized service before using the probe again."
+    ],
+    "safetyNote": "Do not attempt to repair the oven or probe wiring yourself. Beko directs users to authorized service for use of the meat probe after this error.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Built-in Oven User Manual BBIM173N0BMPE",
+      "publisher": "Beko Germany",
+      "url": "https://www.beko.com/content/dam/germany-de-aem/germany-de-aemProductCatalog/product-documents/7739182928-BBIM173N0BMPE/de-DE-7739182928-202309291420316-User-Manual---File-Longde-DE.pdf",
+      "evidenceNote": "The manual's error-code table explicitly lists Er 5 as a meat-probe communication error and instructs users to contact authorized service for probe cooking, or remove the probe and turn the function selector to Off (0) to cook without it. The manual names model BBIM173N0BMPE; evidence is limited to that model."
+    }
+  },
+  {
+    "id": "kitchenaid-oven-range-f2-e1",
+    "slug": "f2-e1",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F2 E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Range user-interface or keypad fault indication",
+    "plainEnglishMeaning": "The manufacturer says this code may indicate a problem with the user interface or keypad, control, or associated wiring; its article also recommends checking that cool range grates are installed correctly and level.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A problem with the user interface or keypad, control, or associated wiring, as stated in KitchenAid's article.",
+      "Improperly installed or unlevel grates are identified by the same article as a condition to check."
+    ],
+    "safeQuickChecks": [
+      "Only when the range is cool, check whether the grates sit level and wobble; if needed, switch their positions as the article suggests.",
+      "If safe and accessible, reset power at the circuit breaker for one minute, then monitor the range; do not remove panels."
+    ],
+    "safetyNote": "Do not touch or repair internal wiring, control boards, or keypad components. Use the breaker only if it is safe to do so; if the code returns, arrange qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F2 E1 - Error Code - Range",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F2/F2_E1_-_Error_Code_-_Range",
+      "evidenceNote": "Article names F2 E1, describes possible user-interface/keypad/control/wiring problem, and provides grate and power-reset checks. It identifies the appliance category as Ranges but no model series; models is empty and exact model scope is uncertain."
+    }
+  },
+  {
+    "id": "kitchenaid-oven-range-f3-e4",
+    "slug": "f3-e4",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F3 E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Range meat-probe connection check",
+    "plainEnglishMeaning": "KitchenAid's F3 E4 range article directs users to verify that the meat probe is securely inserted in its receptacle, then reset power if needed; it does not give a more specific fault definition.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A meat probe that is not securely inserted in the probe receptacle is the condition KitchenAid instructs users to check."
+    ],
+    "safeQuickChecks": [
+      "When the oven and probe are cool, ensure the probe plug is fully and securely seated in its receptacle.",
+      "If the error remains, reset power at the circuit breaker for one minute only if safe, then verify operation."
+    ],
+    "safetyNote": "Do not touch a hot probe or receptacle. Do not open the range or attempt wiring repairs; contact service if the code returns after the simple check and reset.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F3 E4 - Error Code - Range",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F3/F3_E4_-_Error_Code_-_Range",
+      "evidenceNote": "Article is explicitly titled F3 E4 - Error Code - Range and specifically directs users to verify secure meat-probe insertion and optionally reset power. It does not state a definitive underlying fault or model series; models is empty and exact model scope is uncertain."
+    }
+  },
+  {
+    "id": "kitchenaid-oven-range-f9-1",
+    "slug": "f9-1",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "oven-range",
+    "code": "F9-1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Range oven-door latch or lock-switch fault indication",
+    "plainEnglishMeaning": "The manufacturer says this code may indicate a problem with the oven door latch, door-lock switch, or associated wiring.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A problem with the oven door latch, door-lock switch, or associated wiring."
+    ],
+    "safeQuickChecks": [
+      "If the oven is in an active cycle, allow it to cool and do not force the locked door.",
+      "A one-minute power reset at the breaker is the manufacturer's stated first step; if the fault recurs, schedule service."
+    ],
+    "safetyNote": "Do not force the door or access the latch, lock switch, or wiring. The suspected parts are internal; leave diagnosis and repair to a qualified appliance technician if a breaker reset does not resolve the code.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F9-1 - Error Code - Range",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Wall_Ovens_and_Ranges/Ranges/Error_Codes/Starts_with_F/Starts_with_F9/F9-1_-_Error_Code_-_Range",
+      "evidenceNote": "Article title names F9-1 and its reset guidance explicitly states possible oven-door-latch, door-lock-switch, or associated-wiring problems. No model series is named; models is empty and exact model scope is uncertain."
+    }
+  }
+]

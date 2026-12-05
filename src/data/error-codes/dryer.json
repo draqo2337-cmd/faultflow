@@ -1,0 +1,1065 @@
+[
+  {
+    "id": "samsung-dryer-9c1",
+    "slug": "9c1--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "9C1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Power supply / electronic-control check",
+    "plainEnglishMeaning": "The dryer reports that its electronic control needs checking; Samsung directs the user to verify that the power supply is proper and the power cord is plugged in.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Power is not being supplied properly",
+      "The power cord is not plugged in"
+    ],
+    "safeQuickChecks": [
+      "Confirm the power cord is plugged into its outlet",
+      "Check whether the household circuit has power without opening the appliance"
+    ],
+    "safetyNote": "Do not open the cabinet or test wiring. If the supply or cord appears damaged, stop and contact a qualified electrician or Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung groups 9C1/9E1 and 9C2/9E2 under electronic-control checks, and specifically instructs users to check proper power and cord connection; the article warns codes can differ by model."
+    }
+  },
+  {
+    "id": "samsung-dryer-9e1",
+    "slug": "9e1--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "9E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Power supply / electronic-control check",
+    "plainEnglishMeaning": "The dryer reports that its electronic control needs checking; Samsung directs the user to verify that the power supply is proper and the power cord is plugged in.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Power is not being supplied properly",
+      "The power cord is not plugged in"
+    ],
+    "safeQuickChecks": [
+      "Confirm the power cord is plugged into its outlet",
+      "Check whether the household circuit has power without opening the appliance"
+    ],
+    "safetyNote": "Do not open the cabinet or test wiring. If the supply or cord appears damaged, stop and contact a qualified electrician or Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The UK table documents 9E1 as an alias in the 9C1/9E1 group and supplies the same power and cord checks; exact series are not given."
+    }
+  },
+  {
+    "id": "samsung-dryer-9c2",
+    "slug": "9c2--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "9C2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Power supply / electronic-control check",
+    "plainEnglishMeaning": "The dryer reports that its electronic control needs checking; Samsung directs the user to verify that the power supply is proper and the power cord is plugged in.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Power is not being supplied properly",
+      "The power cord is not plugged in"
+    ],
+    "safeQuickChecks": [
+      "Confirm the power cord is plugged into its outlet",
+      "Check whether the household circuit has power without opening the appliance"
+    ],
+    "safetyNote": "Do not open the cabinet or test wiring. If the supply or cord appears damaged, stop and contact a qualified electrician or Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung groups 9C2/9E2 under electronic-control checks and specifies checking power supply and cord connection; model series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-dryer-9e2",
+    "slug": "9e2--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "9E2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Power supply / electronic-control check",
+    "plainEnglishMeaning": "The dryer reports that its electronic control needs checking; Samsung directs the user to verify that the power supply is proper and the power cord is plugged in.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Power is not being supplied properly",
+      "The power cord is not plugged in"
+    ],
+    "safeQuickChecks": [
+      "Confirm the power cord is plugged into its outlet",
+      "Check whether the household circuit has power without opening the appliance"
+    ],
+    "safetyNote": "Do not open the cabinet or test wiring. If the supply or cord appears damaged, stop and contact a qualified electrician or Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The UK table documents 9E2 as an alias in the 9C2/9E2 group and gives power/cord checks; exact series are not listed."
+    }
+  },
+  {
+    "id": "samsung-dryer-dc",
+    "slug": "dc--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "dC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Door open",
+    "plainEnglishMeaning": "The dryer detects an open door. A door that is not shut or laundry caught in the door can prevent operation; Samsung notes Child Lock can also produce the message when the door is opened on some models.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The door is not fully closed",
+      "Laundry is caught in the door opening",
+      "Child Lock is active on a model that reports this when the door is opened"
+    ],
+    "safeQuickChecks": [
+      "Remove any laundry caught at the door edge",
+      "Close the door fully and restart",
+      "Check the model manual for Child Lock behavior"
+    ],
+    "safetyNote": "Do not force a damaged door or latch. Stop using the dryer if the door will not latch securely.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung lists dC and dE as door-open codes and instructs users to close the door, check for trapped laundry and consider Child Lock; series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-dryer-de",
+    "slug": "de--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "dE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Door open",
+    "plainEnglishMeaning": "The dryer detects an open door. A door that is not shut or laundry caught in the door can prevent operation; Samsung notes Child Lock can also produce the message when the door is opened on some models.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The door is not fully closed",
+      "Laundry is caught in the door opening",
+      "Child Lock is active on a model that reports this when the door is opened"
+    ],
+    "safeQuickChecks": [
+      "Remove any laundry caught at the door edge",
+      "Close the door fully and restart",
+      "Check the model manual for Child Lock behavior"
+    ],
+    "safetyNote": "Do not force a damaged door or latch. Stop using the dryer if the door will not latch securely.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The UK source explicitly groups dE with dC as a door-open code and provides the same door/laundry/Child Lock guidance."
+    }
+  },
+  {
+    "id": "samsung-dryer-df",
+    "slug": "df",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "dF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Door-switch fault",
+    "plainEnglishMeaning": "Samsung identifies an incorrect door switch. The door-lock/switch circuit or its wiring may need service.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A faulty door switch",
+      "Loose or damaged wiring in the door/lock switch circuit"
+    ],
+    "safeQuickChecks": [
+      "Check only for visible external door or latch damage",
+      "If the code persists, arrange Samsung service"
+    ],
+    "safetyNote": "Do not unplug the dryer and then open panels to inspect wiring; the manufacturer directs internal wiring checks to service-level work. Stop if the latch is damaged.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung defines dF as an incorrect door switch and describes loose/damaged wiring or switch replacement; it recommends a service centre for replacement."
+    }
+  },
+  {
+    "id": "samsung-dryer-nc",
+    "slug": "nc",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "NC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Lint-filter problem",
+    "plainEnglishMeaning": "The dryer reports a lint-filter problem; Samsung directs the user to check the lint-filter assembly.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Lint is obstructing the filter",
+      "The lint-filter assembly has a problem"
+    ],
+    "safeQuickChecks": [
+      "Remove and clean the lint filter",
+      "Check that the filter assembly is seated as shown in the model manual"
+    ],
+    "safetyNote": "Clean only user-removable filters as described in the manual. Do not reach into a powered dryer or dismantle the filter housing.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The table groups NC/NC1 as Check filter and calls it a lint-filter problem, directing users to inspect the filter assembly; model series are not stated."
+    }
+  },
+  {
+    "id": "samsung-dryer-nc1",
+    "slug": "nc1",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "NC1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Lint-filter problem",
+    "plainEnglishMeaning": "The dryer reports a lint-filter problem; Samsung directs the user to check the lint-filter assembly.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Lint is obstructing the filter",
+      "The lint-filter assembly has a problem"
+    ],
+    "safeQuickChecks": [
+      "Remove and clean the lint filter",
+      "Check that the filter assembly is seated as shown in the model manual"
+    ],
+    "safetyNote": "Clean only user-removable filters as described in the manual. Do not reach into a powered dryer or dismantle the filter housing.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung lists NC1 alongside NC for a lint-filter problem and advises checking the filter assembly; no series are named."
+    }
+  },
+  {
+    "id": "samsung-dryer-5c",
+    "slug": "5c--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "5C",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Drainage problem",
+    "plainEnglishMeaning": "The dryer reports a drainage malfunction. Samsung lists pump malfunction, frozen or damaged drainage hose, and a full water tank among the checks or conditions associated with this code.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Drain pump malfunction",
+      "Drain hose is bent, damaged or frozen",
+      "Water tank is full"
+    ],
+    "safeQuickChecks": [
+      "Empty the water tank",
+      "Check the accessible drain hose for bends or damage",
+      "If frozen, use Samsung's stated warm-towel method rather than heat tools"
+    ],
+    "safetyNote": "Do not open the pump or use flame/electrical heaters to thaw a hose. If drainage remains blocked or the code returns, contact Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung groups 5C/5E as Check drainage and specifies drain/pump malfunction, frozen hose, or full tank, with user-level emptying and hose checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-5e",
+    "slug": "5e--dryer",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "5E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Drainage problem",
+    "plainEnglishMeaning": "The dryer reports a drainage malfunction. Samsung lists pump malfunction, frozen or damaged drainage hose, and a full water tank among the checks or conditions associated with this code.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Drain pump malfunction",
+      "Drain hose is bent, damaged or frozen",
+      "Water tank is full"
+    ],
+    "safeQuickChecks": [
+      "Empty the water tank",
+      "Check the accessible drain hose for bends or damage",
+      "If frozen, use Samsung's stated warm-towel method rather than heat tools"
+    ],
+    "safetyNote": "Do not open the pump or use flame/electrical heaters to thaw a hose. If drainage remains blocked or the code returns, contact Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The source lists 5E as an alias of 5C in the drainage group and gives the same pump, hose, and tank checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-tc",
+    "slug": "tc",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "tC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Air-temperature sensor problem",
+    "plainEnglishMeaning": "Samsung identifies an air-temperature sensor problem. It advises cleaning the lint filter or heat exchanger and checking for restricted airflow.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Air-temperature sensor problem",
+      "Lint filter or heat exchanger is clogged",
+      "Vent system is restricted"
+    ],
+    "safeQuickChecks": [
+      "Clean the user-removable lint filter",
+      "Check accessible venting for visible restriction",
+      "Use only model-manual instructions for heat-exchanger cleaning"
+    ],
+    "safetyNote": "Do not remove internal panels or probe sensors. Stop using the dryer if it overheats; contact Samsung service if the code remains.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The official table groups tC/tE as an air-temperature sensor problem and recommends filter/heat-exchanger cleaning plus vent restriction checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-te",
+    "slug": "te",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "tE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Air-temperature sensor problem",
+    "plainEnglishMeaning": "Samsung identifies an air-temperature sensor problem. It advises cleaning the lint filter or heat exchanger and checking for restricted airflow.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Air-temperature sensor problem",
+      "Lint filter or heat exchanger is clogged",
+      "Vent system is restricted"
+    ],
+    "safeQuickChecks": [
+      "Clean the user-removable lint filter",
+      "Check accessible venting for visible restriction",
+      "Use only model-manual instructions for heat-exchanger cleaning"
+    ],
+    "safetyNote": "Do not remove internal panels or probe sensors. Stop using the dryer if it overheats; contact Samsung service if the code remains.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The official table lists tE as an alias of tC in the air-temperature-sensor group and gives the same lint, heat-exchanger and vent checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-tc5",
+    "slug": "tc5",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "tC5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Compressor-temperature sensor problem",
+    "plainEnglishMeaning": "Samsung identifies a compressor-temperature sensor problem and recommends a brief restart plus checks for lint and restricted venting.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Compressor-temperature sensor problem",
+      "Lint screen is clogged",
+      "Vent system is restricted"
+    ],
+    "safeQuickChecks": [
+      "Wait two to three minutes and restart as Samsung directs",
+      "Clean the user-removable lint screen",
+      "Check accessible venting for restriction"
+    ],
+    "safetyNote": "Do not access the compressor or internal sensors. If the code remains after the stated user checks, contact Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung groups tC5/tE5 as a compressor-temperature sensor problem and lists restart, lint-screen and vent checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-te5",
+    "slug": "te5",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "tE5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Compressor-temperature sensor problem",
+    "plainEnglishMeaning": "Samsung identifies a compressor-temperature sensor problem and recommends a brief restart plus checks for lint and restricted venting.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Compressor-temperature sensor problem",
+      "Lint screen is clogged",
+      "Vent system is restricted"
+    ],
+    "safeQuickChecks": [
+      "Wait two to three minutes and restart as Samsung directs",
+      "Clean the user-removable lint screen",
+      "Check accessible venting for restriction"
+    ],
+    "safetyNote": "Do not access the compressor or internal sensors. If the code remains after the stated user checks, contact Samsung service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The UK page lists tE5 alongside tC5 as a compressor-temperature sensor problem and gives identical checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-ts",
+    "slug": "ts",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "tS",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung U.S. dryer models covered by the U.S. error-code guide; series not enumerated",
+    "title": "Temperature or temperature-sensor issue",
+    "plainEnglishMeaning": "Samsung classifies tS as a temperature error relating to temperature or its sensor; a clogged lint screen or vent can trap heat and trigger this family of alerts.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Temperature-sensor issue",
+      "Lint screen is clogged",
+      "Vent system is restricted and trapping heat"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint screen",
+      "Check accessible exhaust venting for blockage",
+      "Request service if the code persists after cleaning"
+    ],
+    "safetyNote": "Do not open the dryer or test sensors. Stop operation if the dryer is unusually hot and arrange service if cleaning does not clear the code.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung dryer displays an error code",
+      "publisher": "Samsung US",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10001006/",
+      "evidenceNote": "Samsung groups tS with temperature errors, says they concern temperature or its sensors, and identifies clogged lint screen/vent as the most common cause; no model series are listed."
+    }
+  },
+  {
+    "id": "samsung-dryer-t5",
+    "slug": "t5",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "t5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung U.S. dryer models covered by the U.S. error-code guide; series not enumerated",
+    "title": "Temperature or temperature-sensor issue",
+    "plainEnglishMeaning": "Samsung classifies t5 as a temperature error relating to temperature or its sensor; a clogged lint screen or vent can trap heat and trigger this family of alerts.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Temperature-sensor issue",
+      "Lint screen is clogged",
+      "Vent system is restricted and trapping heat"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint screen",
+      "Check accessible exhaust venting for blockage",
+      "Request service if the code persists after cleaning"
+    ],
+    "safetyNote": "Do not open the dryer or test sensors. Stop operation if the dryer is unusually hot and arrange service if cleaning does not clear the code.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung dryer displays an error code",
+      "publisher": "Samsung US",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10001006/",
+      "evidenceNote": "The article explicitly includes t5 in the temperature-error group and lists lint/vent obstruction as the common heat-trapping cause; exact series are not stated."
+    }
+  },
+  {
+    "id": "samsung-dryer-hc",
+    "slug": "hc",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "HC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Compressor overheating / high-temperature heating check",
+    "plainEnglishMeaning": "Samsung describes HC as compressor overheating or a high-temperature heating check. Its listed checks include the household breaker, lint filter, and technician-level heater wiring.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Overheating or high-temperature heating condition",
+      "A tripped household circuit breaker",
+      "Lint-filter obstruction"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint filter",
+      "Check the household breaker and reset only if safe and appropriate",
+      "If the code persists, contact Samsung service"
+    ],
+    "safetyNote": "Do not inspect heater wiring yourself. Samsung labels wiring inspection as requiring a licensed professional; stop using the dryer if it overheats.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "The table groups HC/HE as compressor overheating/high-temperature heating check and advises breaker, licensed-professional wiring, and lint-filter checks."
+    }
+  },
+  {
+    "id": "samsung-dryer-he",
+    "slug": "he",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "dryer",
+    "code": "HE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
+    "title": "Compressor overheating / high-temperature heating check",
+    "plainEnglishMeaning": "Samsung describes HE as compressor overheating or a high-temperature heating check. This source does not define HE as a general no-heat code.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Overheating or high-temperature heating condition",
+      "A tripped household circuit breaker",
+      "Lint-filter obstruction"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint filter",
+      "Check the household breaker and reset only if safe and appropriate",
+      "If the code persists, contact Samsung service"
+    ],
+    "safetyNote": "Do not inspect heater wiring yourself. Samsung labels wiring inspection as requiring a licensed professional; stop using the dryer if it overheats.",
+    "linkedTreeSlug": "samsung-dryer-he-not-heating",
+    "source": {
+      "title": "Samsung Tumble Dryer error codes - what do they mean?",
+      "publisher": "Samsung UK",
+      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
+      "evidenceNote": "Samsung's UK table lists HC/HE as compressor overheating/high-temperature heating check; it does not name model series and cautions that codes may vary by model."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-af",
+    "slug": "af",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "AF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Restricted airflow",
+    "plainEnglishMeaning": "The lint screen or exhaust vent is clogged or airflow is restricted. Whirlpool says a crushed, kinked or overly complex vent run can contribute.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Lint screen or vent is clogged",
+      "Vent is crushed or kinked",
+      "Vent route has too many turns"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint screen",
+      "Check the accessible vent run for crushing or kinks",
+      "Check the exterior exhaust hood for visible lint or blockage"
+    ],
+    "safetyNote": "If airflow remains poor, stop relying on the dryer and arrange professional vent cleaning; do not dismantle inaccessible ductwork.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "AF or Check Vent - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/AF_or_%22Check_Vent%22/AF_or_%22Check_Vent%22_-_Dryer",
+      "evidenceNote": "Whirlpool defines AF as restricted airflow and lists clogged lint screen/vent, crushed or kinked vent, and excessive turns; article is not scoped to model series."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-f4-e3",
+    "slug": "f4-e3",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F4 E3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Restricted airflow",
+    "plainEnglishMeaning": "The dryer detects restricted airflow, commonly from a clogged lint screen or vent, or a crushed, kinked or overly complex vent run.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Lint screen or exhaust vent is clogged",
+      "Vent run is crushed or kinked",
+      "Vent run has too many turns"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint screen",
+      "Check accessible ducting between dryer and wall for crushing or kinks",
+      "Check the outdoor exhaust hood for visible lint"
+    ],
+    "safetyNote": "If the alert persists, have the full vent run professionally inspected or cleaned. Do not dismantle inaccessible ducts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F4 E3 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E3_-_Error_Code_-_Dryer",
+      "evidenceNote": "Whirlpool explicitly defines F4 E3 as restricted airflow and gives lint-screen, crushed/kinked vent and vent-route checks; no model series are specified."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-f4-e4",
+    "slug": "f4-e4",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F4 E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Low or no line voltage",
+    "plainEnglishMeaning": "The home power supply may not be providing the voltage needed for the dryer heater to turn on.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A breaker on one side of the electric dryer's two-pole supply has tripped",
+      "The supply is not providing the required 240 volts",
+      "The power cord may be incorrectly installed"
+    ],
+    "safeQuickChecks": [
+      "Check whether both dryer circuit breakers are tripped",
+      "Power-cycle the breaker once as the manufacturer describes",
+      "Ask a qualified electrician to verify voltage or cord installation"
+    ],
+    "safetyNote": "Do not touch terminal screws or remove the terminal cover. Whirlpool says to unplug the dryer before terminal inspection and directs voltage checks to a qualified electrician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F4 E4 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E4_-_Error_Code_-_Dryer",
+      "evidenceNote": "Whirlpool defines F4 E4 as low/no line voltage and describes tripped breakers, 240-volt supply and cord installation checks, directing electrical checks to a qualified electrician."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-l2",
+    "slug": "l2",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "L2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Low or no line voltage",
+    "plainEnglishMeaning": "The home power supply may not be providing the voltage needed for the dryer heater to turn on; the dryer may continue to run without heat.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A breaker on one side of the electric dryer's two-pole supply has tripped",
+      "The supply is not providing the required 240 volts",
+      "The power cord may be incorrectly installed"
+    ],
+    "safeQuickChecks": [
+      "Check whether both dryer circuit breakers are tripped",
+      "Power-cycle the breaker once as the manufacturer describes",
+      "Ask a qualified electrician to verify voltage or cord installation"
+    ],
+    "safetyNote": "Do not touch terminal screws or remove the terminal cover. Whirlpool says to unplug the dryer before terminal inspection and directs voltage checks to a qualified electrician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "L2 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Other_Error_Codes/L2_-_Error_Code_-_Dryer",
+      "evidenceNote": "Whirlpool defines L2 as low/no line voltage and explains breakers, 240-volt supply and power-cord installation; model series are not listed."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-f4-e1",
+    "slug": "f4-e1",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F4 E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Heater-system problem",
+    "plainEnglishMeaning": "There may be a problem with the heater or heater relays.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Heater fault",
+      "Heater-relay fault"
+    ],
+    "safeQuickChecks": [
+      "Power-cycle the dryer at its breaker for one minute as Whirlpool directs",
+      "Run a timed-dry cycle once and observe whether the code returns",
+      "Arrange service if it recurs"
+    ],
+    "safetyNote": "Do not open the dryer or inspect heater components or wiring. Heater-system diagnosis and repair should be handled by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F4 E1 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E1_-_Error_Code_-_Dryer",
+      "evidenceNote": "The official code page labels F4 E1 Heater System and states that the heater or heater relays may be at fault; it gives a power cycle and service guidance."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-f3-e2",
+    "slug": "f3-e2",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F3 E2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Moisture-sensor issue",
+    "plainEnglishMeaning": "Five consecutive loads were dried without moisture-sensor data being registered. A small load or an unlevel dryer may keep clothes from contacting the sensor.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The dryer is not level",
+      "A very small load or single item does not contact the moisture sensors",
+      "Moisture-sensor data is not registering"
+    ],
+    "safeQuickChecks": [
+      "Check dryer levelness and adjust only the accessible leveling feet",
+      "Try a larger load or an Automatic cycle rather than a single-item timed cycle",
+      "Press Power to clear and restart as Whirlpool directs"
+    ],
+    "safetyNote": "Do not reach inside the dryer while it is running or remove panels to access the sensors. Contact service if the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F3 E2 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F3_E2_-_Error_Code_-_Dryer",
+      "evidenceNote": "Whirlpool states F3E2 follows five loads without moisture-sensor data and identifies an unlevel dryer and very small loads as causes; it provides leveling/load checks."
+    }
+  },
+  {
+    "id": "whirlpool-dryer-f7-e1",
+    "slug": "f7-e1",
+    "brand": "whirlpool",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F7 E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Whirlpool dryer models addressed by Product Help; series not enumerated",
+    "title": "Motor-system problem",
+    "plainEnglishMeaning": "There may be a problem with the motor, control, or associated wiring.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Motor fault",
+      "Control fault",
+      "Associated wiring fault"
+    ],
+    "safeQuickChecks": [
+      "Power-cycle the dryer at its breaker for one minute as Whirlpool directs",
+      "Run a timed-dry cycle once and watch for recurrence",
+      "Arrange service if the code returns"
+    ],
+    "safetyNote": "Do not open the cabinet or inspect motor wiring. Internal motor and control diagnosis should be performed by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F7 E1 - Error Code - Dryer",
+      "publisher": "Whirlpool Product Help",
+      "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F7_E1_-_Error_Code_-_Dryer",
+      "evidenceNote": "Whirlpool names F7 E1 as a motor-system code and lists motor, control or associated wiring as possible faults; reset/monitoring steps are supplied."
+    }
+  },
+  {
+    "id": "electrolux-dryer-ef1",
+    "slug": "ef1",
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "EF1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Electrolux laundry dryer models covered by the U.S. error-code guide; series not enumerated",
+    "title": "Ventilation blockage",
+    "plainEnglishMeaning": "The dryer detects a ventilation blockage. Electrolux directs users to check the lint filter, exhaust tube and vent exit.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Lint filter is blocked with lint",
+      "Exhaust tube has a bend, restriction or blockage",
+      "Vent exit is obstructed"
+    ],
+    "safeQuickChecks": [
+      "Clean the lint filter",
+      "Check the accessible exhaust tube for bends or restrictions",
+      "Look for visible blockage at the outside vent exit"
+    ],
+    "safetyNote": "Do not dismantle the appliance or inaccessible ducting. Electrolux notes this may be an installation issue; contact the installer or a vent professional if it remains blocked.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Laundry Dryer Error Code Guide",
+      "publisher": "Electrolux Owner Support",
+      "url": "https://owner.electrolux.com/support-articles/article/1820071-laundry-dryer-error-code-guide",
+      "evidenceNote": "The official U.S. guide defines EF1 as ventilation blockage and specifies lint filter, exhaust tube, vent-exit checks and installer follow-up; model series are not given."
+    }
+  },
+  {
+    "id": "electrolux-dryer-e-42",
+    "slug": "e-42",
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E 42",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Electrolux laundry dryer models covered by the U.S. error-code guide; series not enumerated",
+    "title": "Door open",
+    "plainEnglishMeaning": "The dryer reports that its door is open or not fully closed.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The door is blocked from closing",
+      "The door has not been fully closed"
+    ],
+    "safeQuickChecks": [
+      "Check for laundry or objects blocking the door",
+      "Close the door fully and retry"
+    ],
+    "safetyNote": "Do not force the door or defeat its safety interlock. If it will not close or latch normally, stop and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Laundry Dryer Error Code Guide",
+      "publisher": "Electrolux Owner Support",
+      "url": "https://owner.electrolux.com/support-articles/article/1820071-laundry-dryer-error-code-guide",
+      "evidenceNote": "Electrolux lists E 42 as Door Open and says to ensure the door is not blocked and is fully closed; exact series are not specified."
+    }
+  },
+  {
+    "id": "bosch-dryer-e03",
+    "slug": "e03",
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E03",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Bosch dryers covered by the U.S. Owner Support error-code guide; series not enumerated",
+    "title": "Condensation-drainage hose blocked or kinked",
+    "plainEnglishMeaning": "The condensation-drainage hose is blocked or kinked, which can prevent proper drainage.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Drainage hose is blocked",
+      "Drainage hose is kinked"
+    ],
+    "safeQuickChecks": [
+      "Check the accessible hose route for a kink",
+      "Ensure the hose is installed without sharp bends",
+      "Contact Bosch support if drainage remains blocked"
+    ],
+    "safetyNote": "Do not open the dryer or disconnect a hot appliance. Follow the model manual for any hose handling and stop if water leaks or the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Dryer Error Codes",
+      "publisher": "Bosch Home Appliances US",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes",
+      "evidenceNote": "Bosch defines E03 as a blocked or kinked condensation drainage hose and links further instructions; series are not enumerated."
+    }
+  },
+  {
+    "id": "bosch-dryer-e63",
+    "slug": "e63",
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E63",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Bosch dryers covered by the U.S. Owner Support error-code guide; series not enumerated",
+    "title": "Heating-element failure",
+    "plainEnglishMeaning": "Bosch identifies E63 as a heating-element failure.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Heating element has failed",
+      "Heating element or its connections may be damaged"
+    ],
+    "safeQuickChecks": [
+      "Stop the cycle and switch off power if safe",
+      "Check the model manual for the exact code and arrange authorized service",
+      "Do not attempt internal element inspection"
+    ],
+    "safetyNote": "Although the Bosch guide mentions visual element inspection, this involves internal electrical components. Do not remove panels or touch wiring; leave diagnosis and repair to an authorized technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Dryer Error Codes",
+      "publisher": "Bosch Home Appliances US",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes",
+      "evidenceNote": "Bosch lists E63 as a heating-element failure and advises professional support if visible checks do not resolve it; the public page does not identify series."
+    }
+  },
+  {
+    "id": "miele-dryer-f50",
+    "slug": "f50",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "F50",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Miele tumble dryers covered by the U.S. support article; series not enumerated",
+    "title": "Overload, software fault after door opening, or technical fault (scenario-dependent)",
+    "plainEnglishMeaning": "Miele says F50 may appear when the drum is too full; after opening the door to add laundry it may indicate a software fault; it can also indicate a technical fault. These scenarios have different actions and are not collapsed into one diagnosis.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The selected program's maximum load has been exceeded",
+      "A software fault occurred after the door was opened to add laundry",
+      "A technical fault is present"
+    ],
+    "safeQuickChecks": [
+      "Reduce the load to the program's stated maximum",
+      "If it appeared after opening the door to add laundry, switch the appliance off and on as Miele directs",
+      "Contact Miele Service if the technical-fault message remains"
+    ],
+    "safetyNote": "Do not force the drum or attempt electrical resets beyond Miele's stated off/on instruction. Persistent or technical-fault cases require Miele Service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F50 - Tumble Dryer",
+      "publisher": "Miele USA",
+      "url": "https://www.mieleusa.com/support/customer-assistance/tumble_dryer-1322/all/fault_f50-91860607627",
+      "evidenceNote": "Miele's F50 article explicitly gives three context-dependent explanations: drum too full, software fault after adding laundry, and technical fault; it does not list model series."
+    }
+  },
+  {
+    "id": "candy-dryer-e03-variant-dryer",
+    "slug": "e03-dryer",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E03",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Water drainage problem",
+    "plainEnglishMeaning": "The dryer has a problem with its water drainage circuit.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Something stuck in the pump.",
+      "A water container that is too full.",
+      "A kinked or obstructed drain hose or blocked household drain."
+    ],
+    "safeQuickChecks": [
+      "Empty the water container.",
+      "Check that accessible filters are clean.",
+      "If the dryer is connected to a drain hose, visually check that the hose is not kinked or obstructed and that the household drain is clear."
+    ],
+    "safetyNote": "Switch off and unplug the dryer before cleaning or checking user-accessible filters. Do not reach into the pump or dismantle the appliance; seek service if the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
+      "evidenceNote": "Candy's official dryer code listing identifies E03 as a water-drain circuit problem and names a pump obstruction, full water container, kinked/blocked drain hose, and blocked household drain. No model series is stated; applicability is uncertain."
+    }
+  },
+  {
+    "id": "candy-dryer-e07",
+    "slug": "e07",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E07",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Lint-clogged filter restricting ventilation",
+    "plainEnglishMeaning": "Lint is clogging the filter and preventing proper airflow.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Lint obstructing the filter and restricting ventilation."
+    ],
+    "safeQuickChecks": [
+      "Clean the user-accessible lint filter following the dryer manual."
+    ],
+    "safetyNote": "Switch off and unplug the dryer before cleaning. Let hot components cool and do not remove covers or reach into internal ventilation parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
+      "evidenceNote": "The official dryer code entry explicitly maps E07 to a lint-obstructed filter preventing correct ventilation and recommends cleaning the filter. It identifies no model series; model scope is uncertain."
+    }
+  },
+  {
+    "id": "candy-dryer-e14",
+    "slug": "e14",
+    "brand": "candy",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E14",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Installation environment too cold",
+    "plainEnglishMeaning": "The ambient temperature at the installation location is too low for the dryer to operate.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A room that is too cold for the appliance.",
+      "The dryer was recently moved from a cold location and has not acclimatized."
+    ],
+    "safeQuickChecks": [
+      "Check that the dryer is installed in a normal domestic environment that is not too cold.",
+      "If recently moved from a cold place, wait at least one hour before use, as Candy advises."
+    ],
+    "safetyNote": "Do not use the dryer in an unsuitable environment or attempt internal repairs. If it remains in a cold location or E14 persists after acclimatization, consult the manual or authorized service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
+      "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
+      "evidenceNote": "The official dryer code entry names E14, attributes it to installation ambient temperature being too low, and advises checking the environment or waiting an hour after moving from a cold place. No model series is identified; applicability is uncertain."
+    }
+  }
+]

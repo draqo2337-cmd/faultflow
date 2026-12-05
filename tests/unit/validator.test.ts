@@ -78,8 +78,8 @@ function cloneFixture(): DiagnosticTree {
 
 describe("diagnostic tree graph validation", () => {
   it("accepts every seed tree and the registry", () => {
-    const results = validateAllTrees(diagnosticTrees, { today: "2026-12-03" });
-    expect(results).toHaveLength(3);
+    const results = validateAllTrees(diagnosticTrees, { today: "2026-12-05" });
+    expect(results).toHaveLength(15);
     for (const result of results) {
       expect(result.issues, `${result.treeId}: ${JSON.stringify(result.issues)}`).toEqual([]);
       expect(result.ok).toBe(true);

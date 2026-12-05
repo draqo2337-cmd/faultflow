@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock3, Search, X } from "lucide-react";
 import { searchTrees, type SearchableTree } from "@/lib/search/trees";
-import { REPORT_ISSUE_URL } from "@/lib/site";
 
 interface SearchDialogProps {
   trees: readonly SearchableTree[];
@@ -13,7 +13,7 @@ interface SearchDialogProps {
   onClose: () => void;
 }
 
-const SUGGESTED_QUERIES = ["E18", "UE", "Clean light", "Not draining", "Bosch"];
+const SUGGESTED_QUERIES = ["E18", "F21", "E15", "Not draining", "Midea"];
 
 /**
  * Site-wide diagnostic search.
@@ -128,7 +128,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-600" />
           <h2 id={`${dialogId}-title`} className="sr-only">
-            Search diagnostics
+            Search diagnostics and error codes
           </h2>
           <input
             ref={inputRef}
@@ -138,7 +138,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={results[activeIndex] ? optionId(activeIndex) : undefined}
-            aria-label="Search diagnostics by symptom, brand, or error code"
+            aria-label="Search diagnostics and error codes by symptom, brand, model, or code"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -183,7 +183,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         )}
 
         <p role="status" aria-live="polite" className="px-4 pt-3 text-xs text-ink-soft">
-          {results.length} {results.length === 1 ? "diagnostic" : "diagnostics"}
+            {results.length} {results.length === 1 ? "result" : "results"}
           {query ? ` matching “${query}”` : ""}
         </p>
 
@@ -205,16 +205,16 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
-                      <span>{tree.brandLabel} · {tree.applianceLabel}</span>
+                  <span>{tree.kind === "error-code" ? "Error code" : "Diagnostic"} · {tree.brandLabel} · {tree.applianceLabel}</span>
                       {tree.errorCode && (
                         <span className="rounded-full bg-primary-100 px-2 py-0.5 font-semibold text-primary-800">
                           {tree.errorCode}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1">
+                      {tree.estimatedTimeMinutes > 0 && <span className="inline-flex items-center gap-1">
                         <Clock3 aria-hidden="true" className="h-3.5 w-3.5" />
                         {tree.estimatedTimeMinutes} min
-                      </span>
+                      </span>}
                     </span>
                     <span className="mt-1 block truncate font-medium text-ink">{tree.title}</span>
                   </span>
@@ -225,25 +225,23 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
           </ul>
         ) : (
           <div className="px-4 py-8 text-center">
-            <p className="text-ink">No diagnostic tree matches “{query}”.</p>
+            <p className="text-ink">No diagnostic or error-code result matches “{query}”.</p>
             <p className="mt-2 text-sm text-ink-soft">
-              Only source-verified trees are published. Request this fault and we will track it.
+              Try a model number, brand, symptom, or common code alias. Only sourced codes and trees are listed.
             </p>
-            <a
-              href={REPORT_ISSUE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/error-codes"
               className="mt-4 inline-flex min-h-[44px] items-center rounded-md border border-line px-4 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-primary-50"
             >
-              Request a diagnostic tree
-            </a>
+              Browse the error-code directory
+            </Link>
           </div>
         )}
 
         <div className="flex items-center justify-between gap-4 border-t border-line bg-canvas-muted px-4 py-2.5 text-xs text-ink-soft">
           <span className="hidden sm:inline">↑ ↓ to navigate · Enter to open · Esc to close</span>
           <span className="sm:hidden">Tap a result to open</span>
-          <span className="font-medium">{trees.length} published trees</span>
+          <span className="font-medium">{trees.length} searchable records</span>
         </div>
       </div>
     </div>

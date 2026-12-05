@@ -1,0 +1,654 @@
+[
+  {
+    "id": "samsung-refrigerator-21e",
+    "slug": "21e",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "21E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Freezer fan error",
+    "plainEnglishMeaning": "The refrigerator electronics are not sensing rotational feedback from the freezer fan when it should be turning.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The freezer fan is frozen, potentially after a door was left open",
+      "A gap in the door gasket can allow conditions that freeze the fan",
+      "The fan motor may have failed"
+    ],
+    "safeQuickChecks": [
+      "Check that the freezer is not overpacked and that the door can close completely",
+      "Check that the door gasket contacts fully around the door",
+      "If choosing to defrost the unit, protect food and follow the model's manual; request service if the code returns"
+    ],
+    "safetyNote": "Do not remove panels or work on the fan or wiring. Defrosting can warm stored food; protect or relocate perishables and follow the model manual. If the code recurs, arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide defines 21E as a freezer fan error caused by absent rotational feedback; it names a frozen fan, door-left-open/gasket-gap conditions, and possible fan motor failure, and directs checking door closure/gasket and defrosting or service. The article does not list supported model series."
+    }
+  },
+  {
+    "id": "samsung-refrigerator-22e-22c",
+    "slug": "22e-22c",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "22E, 22C",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Refrigerator fan error",
+    "plainEnglishMeaning": "The refrigerator fan has an error; Samsung says it can occur after the refrigerator runs with its door left open too long.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The refrigerator door was left open too long",
+      "A refrigerator fan problem is present"
+    ],
+    "safeQuickChecks": [
+      "If the code appears, unplug the refrigerator and leave its doors open for a few hours as Samsung directs",
+      "Restart and close the doors; if the code returns, request Samsung service"
+    ],
+    "safetyNote": "A prolonged door-open defrost can warm food. Protect perishables and do not remove panels or attempt fan repairs. Contact service if the code returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide groups 22E and 22C as a fridge fan error, notes that leaving the door open too long can cause it, and recommends unplugging with doors open for a few hours followed by service if it returns. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-refrigerator-83e",
+    "slug": "83e",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "83E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Compressor abnormal current detection error",
+    "plainEnglishMeaning": "Abnormal current to the compressor has been detected.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A power surge",
+      "Another electrical anomaly affecting the refrigerator"
+    ],
+    "safeQuickChecks": [
+      "Samsung directs unplugging the refrigerator or switching off its circuit breaker for 60 seconds, then restoring power",
+      "If the code returns, request Samsung service"
+    ],
+    "safetyNote": "Do not inspect or touch compressor wiring or electrical components. Use only the external plug or breaker for the stated reset; seek service if the code persists or returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide defines 83E as Compressor Abnormal Current Detection Error and says abnormal compressor current may follow a power surge or other electrical anomaly; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-refrigerator-85e",
+    "slug": "85e",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "85E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Compressor under-voltage error",
+    "plainEnglishMeaning": "The refrigerator detected an under-voltage condition at the compressor.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A brownout or under-voltage event",
+      "Another power-source anomaly"
+    ],
+    "safeQuickChecks": [
+      "Samsung directs unplugging the refrigerator or switching off its circuit breaker for 60 seconds, then restoring power",
+      "If the code returns, request Samsung service"
+    ],
+    "safetyNote": "Do not inspect compressor wiring or electrical components. Use only the external plug or breaker for the stated reset; seek service if the code persists or returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide defines 85E as Compressor Under Voltage Error and says a brownout may have occurred; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-refrigerator-86e",
+    "slug": "86e",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "86E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Compressor over-voltage error",
+    "plainEnglishMeaning": "The refrigerator detected an over-voltage condition at the compressor.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A power surge, including a possible storm-related surge",
+      "Another electrical anomaly affecting the power supply"
+    ],
+    "safeQuickChecks": [
+      "Samsung directs unplugging the refrigerator or switching off its circuit breaker for 60 seconds, then restoring power",
+      "If the code returns, request Samsung service"
+    ],
+    "safetyNote": "Do not inspect compressor wiring or electrical components. Use only the external plug or breaker for the stated reset; seek service if the code persists or returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide defines 86E as Compressor Over Voltage Error and says a power surge may have occurred; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "samsung-refrigerator-88-88",
+    "slug": "88-88",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "88 88",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung refrigerators covered by the US support guide; the guide does not enumerate model series",
+    "title": "Communication fault",
+    "plainEnglishMeaning": "The refrigerator has a communication fault, which can occur if power is disrupted during boot-up.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Power was disrupted during boot-up",
+      "A power surge or other electrical anomaly caused a communication fault"
+    ],
+    "safeQuickChecks": [
+      "Samsung directs unplugging the refrigerator or switching off its circuit breaker for 60 seconds, then restoring power",
+      "If the code returns, request Samsung service"
+    ],
+    "safetyNote": "Do not inspect internal wiring or electronic boards. Use only the external plug or breaker for the stated reset; seek service if the code persists or returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Samsung refrigerator error codes",
+      "publisher": "Samsung US Support",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
+      "evidenceNote": "The official guide lists 88 88 as a communication fault and states that power disruption during boot-up can cause it; the article also recommends a 60-second power reset for this grouped voltage/power-error section and service if the code returns. Model series are not enumerated."
+    }
+  },
+  {
+    "id": "lg-refrigerator-er-e-ff",
+    "slug": "er-e-ff",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "ER(E) FF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG refrigerator models covered by the US support guide; its note says the guide was created for all models, but does not enumerate series",
+    "title": "Freezer fan motor abnormality",
+    "plainEnglishMeaning": "The freezer fan motor is not operating normally; the fan may be locked by ice or frost.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The freezer fan motor is not operating normally",
+      "Ice or frost around the fan motor has locked it"
+    ],
+    "safeQuickChecks": [
+      "Reset power by unplugging or using the dedicated breaker for about five minutes",
+      "If frost is suspected, LG describes a full defrost with doors open; its stated duration is one day in summer or three days in winter",
+      "Request service if the same code returns or if protecting stored food during defrost is a concern"
+    ],
+    "safetyNote": "Do not disassemble the freezer or touch the fan. A long defrost can thaw food; move/protect food and follow LG's model-specific instructions. Use the power cord or dedicated breaker only as directed.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "LG Refrigerator - Troubleshooting an E FF or E rF Error Code",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/lg-refrigerator-troubleshooting-an-e-ff-or-e-rf-error-code--20153150964030",
+      "evidenceNote": "LG says ER(E) FF means the freezer fan motor does not operate normally and may occur when ice/frost locks the fan; it gives the reset and defrost steps, recommends service for repeat codes, and warns to seek service if stored food is a concern. The page says it was created for all models but does not name series."
+    }
+  },
+  {
+    "id": "lg-refrigerator-er-if",
+    "slug": "er-if",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "ER IF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG refrigerator models covered by LG Canada's IF-code support article; no model series are named",
+    "title": "Icemaker fan motor abnormality",
+    "plainEnglishMeaning": "The icemaker fan motor has an abnormality; frost on the fan can prevent it from turning.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Frost has accumulated on the icemaker fan and prevents rotation",
+      "The icemaker fan motor is not operating normally"
+    ],
+    "safeQuickChecks": [
+      "Unplug the refrigerator or turn off its breaker for four hours, as LG directs, to melt hidden frost or ice",
+      "While power is off, check for items blocking vents inside the unit",
+      "If the code persists, contact LG or arrange service"
+    ],
+    "safetyNote": "Do not disassemble or attempt to repair the fan. Use the plug or breaker to isolate power as directed, and account for food warming during the four-hour shutdown. The support article does not specify model series.",
+    "linkedTreeSlug": "lg-refrigerator-er-if-ice-maker-fan",
+    "source": {
+      "title": "IF Error Code",
+      "publisher": "LG Canada Support",
+      "url": "https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT20098080-1351258076981/",
+      "evidenceNote": "The official article says ER IF indicates an icemaker fan motor abnormality, usually frost accumulation stopping the fan; it directs a four-hour power-off defrost, checking for blocked internal vents, and repair support if needed. It does not enumerate model series."
+    }
+  },
+  {
+    "id": "frigidaire-refrigerator-h-or-hi",
+    "slug": "h-or-hi",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "H or HI",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire refrigerators covered by the official alarm guide; model series vary and are not enumerated",
+    "title": "High-temperature alarm",
+    "plainEnglishMeaning": "The refrigerator or freezer temperature has exceeded its high-temperature threshold; the alarm can activate after the door has been left open too long.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A refrigerator or freezer door was left open for an extended period",
+      "A door was not fully closed or sealed"
+    ],
+    "safeQuickChecks": [
+      "Close the door and confirm it closes fully",
+      "Check that the door seal contacts properly around the door",
+      "Allow the compartment temperature to return to its normal range; the alarm may remain active until then"
+    ],
+    "safetyNote": "Treat the alarm as a possible food-temperature issue. Keep doors closed and check food safety if the compartment has been warm; do not rely on clearing or muting the alarm as proof that food is safe.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Error Code H or HI - High Temperature",
+      "publisher": "Frigidaire Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1917064-refrigerator-error-code-h-or-hi-high-temperature",
+      "evidenceNote": "The official refrigerator page identifies H/HI as a high-temperature condition and names an extended-open door and door-seal/closure issues among likely causes; it directs checking closure and seal. Frigidaire's alarm guide says the alert remains active until temperature returns to normal. Neither page enumerates a model series."
+    }
+  },
+  {
+    "id": "frigidaire-refrigerator-pf",
+    "slug": "pf",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "PF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire refrigerators covered by the official alarm guide; model series vary and are not enumerated",
+    "title": "Power failure or power-surge indication",
+    "plainEnglishMeaning": "The refrigerator is indicating a power outage or power surge; a high-temperature alarm may also occur.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A power outage",
+      "A power surge"
+    ],
+    "safeQuickChecks": [
+      "After power has been restored, acknowledge the alert with the Alarm Reset control",
+      "If needed, use the model-dependent reset described by Frigidaire: unplug for 30 seconds or use the breaker, then reconnect",
+      "Check for a separate high-temperature alarm if power was out for an extended period"
+    ],
+    "safetyNote": "Use only the controls, plug, or breaker described in the owner's manual. A prolonged outage may have warmed food; assess food safety separately from clearing the display.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do the alarms or error messages mean on my French-Door refrigerator?",
+      "publisher": "Frigidaire Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1853035-what-do-the-alarms-or-error-messages-mean-on-my-french-door-refrigerator-",
+      "evidenceNote": "The official article lists PF as Power Failure, directs acknowledging it after power returns, and warns a long outage may also trigger High Temp. Frigidaire's general refrigerator code guide explicitly defines PF as power outage or power surge and describes model-dependent alert/reset methods. The articles do not enumerate model series."
+    }
+  },
+  {
+    "id": "miele-refrigerator-f383",
+    "slug": "f383",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "F383",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Miele refrigeration appliances covered by the US fault guide; model series are not specified",
+    "title": "Icemaker water-inlet fault",
+    "plainEnglishMeaning": "The ice-maker water inlet is faulty.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The fresh-water inlet hose is kinked, if fitted",
+      "The inlet filter is soiled",
+      "The water container is incorrectly installed or its float switch is stuck, if fitted",
+      "A software fault or a fault affecting the ice-production magnet"
+    ],
+    "safeQuickChecks": [
+      "If present and accessible, check the fresh-water hose for a kink and the water container for correct seating",
+      "If the appliance uses a water container, check whether its float moves freely; clean the container as directed",
+      "If the fault persists or the guide's magnet check cannot be completed safely, contact Miele Service"
+    ],
+    "safetyNote": "Do not open electrical or refrigeration-system panels. Follow the exact appliance manual before cleaning filters or handling water components; contact Miele if the fault persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F383",
+      "publisher": "Miele USA Support",
+      "url": "https://www.mieleusa.com/support/customer-assistance/refrigeration-1317/all/fault_f383-154717868683",
+      "evidenceNote": "Miele defines F383 as an ice-maker water-inlet fault and lists kinked hose, dirty filter, misseated container, stuck float, software fault, and magnet fault, with consumer checks and service direction. The support page is for refrigeration but does not name model series."
+    }
+  },
+  {
+    "id": "amana-refrigerator-f",
+    "slug": "f",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "F",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Flashing F display",
+    "plainEnglishMeaning": "A flashing F is an error indication on the refrigerator display. The Amana article instructs a power reset and recommends service if it persists, but does not identify a specific failed component.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The source does not specify a component-level cause; persistence after reset indicates the issue needs service."
+    ],
+    "safeQuickChecks": [
+      "Turn the refrigerator off at its circuit breaker or unplug it for one minute, then restore power.",
+      "Confirm the cooling function is on and watch the display for one minute; schedule service if F returns."
+    ],
+    "safetyNote": "Do not remove electrical covers or work on wiring. If using a breaker reset is not familiar or safe, leave it to a qualified person; arrange service if the indicator returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Flashing \"F\" - Error Code - Side by Side Refrigerator",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Refrigeration/Full-Size_Refrigerators/Side_By_Side_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Flashing_%22F%22_-_Error_Code_-_Side_by_Side_Refrigerator",
+      "evidenceNote": "Explicitly calls a flashing F an error code and gives a one-minute power reset, cooling-function check, and service threshold. The page path identifies the side-by-side refrigerator family, but names no specific model series; exact model applicability is uncertain."
+    }
+  },
+  {
+    "id": "amana-refrigerator-po",
+    "slug": "po",
+    "brand": "amana",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "PO",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Power outage indicator and elevated freezer temperature",
+    "plainEnglishMeaning": "PO means refrigerator power was interrupted and the freezer temperature rose to 18°F (-8°C) or higher. The display sounds an alert and waits for the user to acknowledge the outage.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The refrigerator's power supply was off long enough for the freezer temperature to reach 18°F (-8°C) or higher."
+    ],
+    "safeQuickChecks": [
+      "Acknowledge the outage by pressing MEASURED FILL under Confirm; the PO indicator then clears and the display returns to Home."
+    ],
+    "safetyNote": "The alert documents a freezer-temperature rise; do not assume temperature-sensitive food is safe solely because the alert is acknowledged. Follow applicable food-safety guidance if food may have thawed or warmed.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "PO Error Code - Refrigerator",
+      "publisher": "Amana Product Help",
+      "url": "https://producthelp.amana.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Blinking_Lights/PO_Error_Code_-_Refrigerator",
+      "evidenceNote": "Defines PO as Power Outage, gives the 18°F (-8°C) freezer-temperature threshold, alert behavior, and acknowledgment via MEASURED FILL under Confirm. The page path identifies a French-door bottom-freezer family, but names no model series; exact model applicability is uncertain."
+    }
+  },
+  {
+    "id": "daewoo-refrigerator-f1",
+    "slug": "f1",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "F1",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Freezer sensor malfunction",
+    "plainEnglishMeaning": "The freezer (F) temperature sensor is malfunctioning.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Short circuit in the F-sensor circuit",
+      "Disconnected F-sensor wiring"
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and check whether the freezer is still maintaining temperature.",
+      "Do not remove panels or inspect sensor wiring; arrange qualified service."
+    ],
+    "safetyNote": "Unplug the refrigerator before service. Sensor wiring and internal electrical diagnostics must be handled by a qualified technician; do not probe live circuits.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the Error LED display sequence. Its Self-diagnosis table gives F1 as F-sensor malfunction, detected by short circuit or wire disconnection. The table formats the code as 'F 1'; the display sequence prints 'F1'."
+    },
+    "aliases": [
+      "F 1"
+    ]
+  },
+  {
+    "id": "daewoo-refrigerator-r1",
+    "slug": "r1",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "R1",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Refrigerator compartment sensor malfunction",
+    "plainEnglishMeaning": "The refrigerator-compartment (R) temperature sensor is malfunctioning.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Short circuit in the R-sensor circuit",
+      "Disconnected R-sensor wiring"
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and check whether the refrigerator compartment is still maintaining temperature.",
+      "Do not remove panels or inspect sensor wiring; arrange qualified service."
+    ],
+    "safetyNote": "Unplug the refrigerator before service. Sensor wiring and internal electrical diagnostics must be handled by a qualified technician; do not probe live circuits.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the Error LED display sequence. Its Self-diagnosis table gives R1 as R-sensor malfunction, detected by short circuit or wire disconnection. The table formats the code as 'R 1'; the display sequence prints 'R1'."
+    },
+    "aliases": [
+      "R 1"
+    ]
+  },
+  {
+    "id": "daewoo-refrigerator-d1",
+    "slug": "d1",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "D1",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Defrost sensor malfunction",
+    "plainEnglishMeaning": "The D-sensor used in defrost control is malfunctioning.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Short circuit in the D-sensor circuit",
+      "Disconnected D-sensor wiring",
+      "The manual also lists D-sensor temperature above −5 °C while the compressor is off as a detection condition."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and note any abnormal frost or cooling behavior.",
+      "Do not access the defrost sensor, heater, or internal wiring; arrange qualified service."
+    ],
+    "safetyNote": "Unplug the refrigerator before service. The defrost heater and internal sensor circuits present electrical hazards; repairs must be performed by a qualified technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table gives D1 as D-sensor malfunction and specifies short circuit, wire disconnection, and the stated temperature/compressor detection condition. The table formats the code as 'D 1'; the display sequence prints 'D1'."
+    },
+    "aliases": [
+      "D 1"
+    ]
+  },
+  {
+    "id": "daewoo-refrigerator-d0",
+    "slug": "d0",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "D0",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Door switch malfunction",
+    "plainEnglishMeaning": "The control detects the door switch as continuously open for an hour.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The door switch remains open continuously for one hour."
+    ],
+    "safeQuickChecks": [
+      "Check that the refrigerator and freezer doors close fully and that food or shelves are not obstructing them.",
+      "If the code remains after the doors are closed, stop troubleshooting and contact qualified service."
+    ],
+    "safetyNote": "Do not remove covers or attempt to adjust or replace the internal door switch while the refrigerator is powered. Internal electrical work should be performed by a qualified technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Error LED display sequence includes D0, and the Self-diagnosis table identifies it as door switch malfunction, detected when the door switch is left open continually for an hour. The table formats the code as 'D 0'; the sequence prints 'D0'."
+    },
+    "aliases": [
+      "D 0"
+    ]
+  },
+  {
+    "id": "daewoo-refrigerator-f3",
+    "slug": "f3",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "F3",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Defrost malfunction",
+    "plainEnglishMeaning": "The defrost cycle reached its 90-minute time limit without ending through the D-sensor at 13 °C.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The D-sensor did not end the heater-on defrost cycle at 13 °C, so defrost ended by the 90-minute time limit."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and note visible frost or cooling changes.",
+      "Do not access the defrost heater, sensor, or internal wiring; arrange qualified service."
+    ],
+    "safetyNote": "Unplug the refrigerator before service. Defrost-heater and internal electrical diagnostics can cause shock or burn hazards and must be performed by a qualified technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table identifies F3 as defrost malfunction and states that it occurs when D-sensor does not stop defrost at 13 °C, instead stopping at the 90-minute period. The table formats the code as 'F 3'; the display sequence prints 'F3'."
+    },
+    "aliases": [
+      "F 3"
+    ]
+  },
+  {
+    "id": "daewoo-refrigerator-c1",
+    "slug": "c1",
+    "brand": "daewoo",
+    "region": "Korean",
+    "appliance": "refrigerator",
+    "code": "C1",
+    "models": [
+      "FR-510M",
+      "FR-540M",
+      "FR-510P",
+      "FR-540P"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
+    "title": "Compressor cycle malfunction",
+    "plainEnglishMeaning": "The manual classifies this as a cycle/compressor malfunction when the D-sensor remains above −5 °C despite three hours of continuous compressor operation.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The D-sensor temperature remains above −5 °C although the compressor has run continuously for three hours; the manual labels this a cycle/compressor malfunction."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and note whether the refrigerator is failing to cool.",
+      "Do not attempt compressor, refrigerant, or sealed-system checks; contact qualified service."
+    ],
+    "safetyNote": "Unplug the refrigerator before service. Compressor and sealed-system work involves electrical and refrigerant hazards and must only be performed by qualified technicians.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
+      "publisher": "DAEWOO ELECTRONICS CO., LTD.",
+      "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the C1 display code. The diagnosis text says the D-sensor is above −5 °C although the compressor has run continuously for three hours, and labels C1 'Cycle malfunction / Compressor malfunction'. The table formats the code as 'C 1'; the display sequence prints 'C1'."
+    },
+    "aliases": [
+      "C 1"
+    ]
+  },
+  {
+    "id": "kitchenaid-refrigerator-po",
+    "slug": "po",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "PO",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
+    "title": "Refrigerator power-outage indicator",
+    "plainEnglishMeaning": "The refrigerator lost power and the freezer temperature reached 18°F (-8°C) or higher; PO appears and an alert sounds until the outage is acknowledged.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A power interruption to the refrigerator, with the freezer warming to at least 18°F (-8°C)."
+    ],
+    "safeQuickChecks": [
+      "Acknowledge the power outage by pressing MEASURED FILL under Confirm, as the display directs.",
+      "Check that the refrigerator has power and is cooling again.",
+      "Assess food safety after the temperature excursion using authoritative food-safety guidance; the PO alert alone does not determine whether food is safe."
+    ],
+    "safetyNote": "Treat the temperature excursion as a possible food-safety issue. Do not taste suspect food to determine safety; follow official food-safety guidance. Do not open electrical panels.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "PO Error Code - Refrigerator",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/PO_Error_Code_-_Refrigerator",
+      "evidenceNote": "Article explicitly defines PO as Power Outage and specifies the freezer threshold, alert behavior, and MEASURED FILL acknowledgment. Source path scopes the article to French Door Bottom Freezer Refrigerator, but names no model series; models is empty, so exact model applicability is uncertain."
+    }
+  }
+]

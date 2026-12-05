@@ -1,0 +1,56 @@
+export const APPLIANCE_CATEGORIES = [
+  "washing-machine",
+  "dishwasher",
+  "refrigerator",
+  "dryer",
+  "oven-range",
+  "microwave",
+  "air-conditioner",
+  "small-appliances",
+] as const;
+
+export type CatalogAppliance = (typeof APPLIANCE_CATEGORIES)[number];
+export type CatalogRegion = "American" | "Chinese" | "Korean" | "European";
+export type ErrorSeverity = "diy" | "caution" | "pro_only";
+
+export interface ApplianceCategoryInfo {
+  slug: CatalogAppliance;
+  label: string;
+  plural: string;
+}
+
+export interface BrandInfo {
+  slug: string;
+  name: string;
+  region: CatalogRegion;
+  country: string;
+}
+
+export interface ErrorCodeEntry {
+  id: string;
+  slug: string;
+  brand: string;
+  region: CatalogRegion;
+  appliance: CatalogAppliance;
+  code: string;
+  /** Alternate spellings explicitly listed by the cited source. */
+  aliases?: string[];
+  models: string[];
+  /** True only when the cited source names actual affected model identifiers/series. */
+  modelSeriesVerified: boolean;
+  /** Transparent source-scoped applicability text, not a substitute for model-specific verification. */
+  modelScopeNote: string;
+  title: string;
+  plainEnglishMeaning: string;
+  severity: ErrorSeverity;
+  likelyCauses: string[];
+  safeQuickChecks: string[];
+  safetyNote: string;
+  linkedTreeSlug: string | null;
+  source: {
+    title: string;
+    publisher: string;
+    url: string;
+    evidenceNote: string;
+  };
+}

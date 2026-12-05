@@ -95,6 +95,8 @@ const VERDICT_STYLES: Record<
 
 export function FixOrReplaceCalculator() {
   const searchParams = useSearchParams();
+  const sourceBrand = searchParams.get("brand");
+  const sourceCode = searchParams.get("code");
   const [currency, setCurrency] = useState<Currency>(
     searchParams.get("currency") === "GBP" ? "GBP" : "USD",
   );
@@ -137,6 +139,12 @@ export function FixOrReplaceCalculator() {
             ))}
           </div>
         </div>
+
+        {sourceBrand && sourceCode && (
+          <p role="status" className="mt-4 rounded-lg border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">
+            Comparing options for <strong>{sourceBrand} {sourceCode}</strong>. Enter the actual repair quote and replacement price below; no price has been assumed.
+          </p>
+        )}
 
         <div className="mt-5 space-y-5">
           <NumberField

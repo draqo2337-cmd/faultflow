@@ -27,13 +27,15 @@ describe("Header", () => {
     render(<Header trees={searchIndex} />);
     expect(screen.getByRole("link", { name: "Diagnostics" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "How it works" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "Brands" })).toHaveAttribute("href", "/brands");
+    expect(screen.getByRole("link", { name: "Error codes" })).toHaveAttribute("href", "/error-codes");
   });
 
   it("opens and closes the search dialog", async () => {
     const user = userEvent.setup();
     render(<Header trees={searchIndex} />);
 
-    await user.click(screen.getByRole("button", { name: "Search diagnostics" }));
+    await user.click(screen.getByRole("button", { name: "Search diagnostics and error codes" }));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
 

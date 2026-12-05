@@ -1,0 +1,720 @@
+[
+  {
+    "id": "miele-small-appliances-f-1",
+    "slug": "f-1",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Wheel raised",
+    "plainEnglishMeaning": "The robot vacuum detects that a wheel is raised; place it on a level floor surface.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A wheel is lifted off the floor",
+      "The robot vacuum is not resting on a level surface"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Place it on a level floor and reset the message using the manual's restart/control steps."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch before troubleshooting; do not touch the roller brush while powered.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The manual is designated HS18 and includes en-US instructions. Its Fault messages section (listed on page 38) prints F 1 as a wheel-raised fault and directs placing the switched-off cleaner on a level floor."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-2",
+    "slug": "f-2",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Dirty sensors",
+    "plainEnglishMeaning": "The sensors are dirty; the same message may appear at startup if the collision sensor is over empty space, such as at an edge.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Sensors are dirty",
+      "At startup, the collision sensor is located above empty space at an edge"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Clean the sensors as described in the manual.",
+      "If it is near an edge, move it onto a safe, level floor area."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch before troubleshooting; do not touch the roller brush while powered.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table labels F 2 'Dirty sensors', directs sensor cleaning, and notes the edge/collision-sensor condition as an alternate trigger."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-3",
+    "slug": "f-3",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Filter not recognized",
+    "plainEnglishMeaning": "The robot does not recognize the dust box and exhaust-filter assembly as installed.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The dust box with exhaust filter is not installed",
+      "The dust-box/filter assembly is not recognized in its installed position"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Insert the dust box with its exhaust filter into the robot as directed in the manual."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch before troubleshooting; do not touch the roller brush while powered.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table names F 3 'Filter not recognized' and directs inserting the dust box with exhaust filter. The manual does not identify a more specific failed component."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-4",
+    "slug": "f-4",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Drive wheels overloaded",
+    "plainEnglishMeaning": "The drive wheels are overloaded, commonly because they are dirty or the robot is stuck.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Dirt, threads, or hair on the drive wheels",
+      "The robot vacuum is stuck"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Check the drive wheels for dirt, threads, or hair and remove debris as directed."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch before troubleshooting; do not touch moving parts while powered.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table defines F 4 as 'Drive wheels overloaded', advises checking for dirt and removing threads or hair, and says the message also appears when the robot is stuck."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-5",
+    "slug": "f-5",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Brushes overloaded",
+    "plainEnglishMeaning": "The roller brush or side brushes are overloaded, for example by dirt or objects caught in the cleaner.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The roller brush or side brushes are dirty",
+      "Objects are caught in the robot vacuum cleaner"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off at the side I/0 switch before checking brushes.",
+      "Check and clean the roller and side brushes as described in the manual."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled and identifies injury risk from its rotating roller brush. Switch it off at the side I/0 switch before cleaning or touching brushes.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table defines F 5 as 'Brushes overloaded', directs checking/cleaning roller and side brushes, and says objects may be caught in the cleaner."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-6",
+    "slug": "f-6",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 6",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Fan motor overloaded",
+    "plainEnglishMeaning": "The fan motor is overloaded; the manual directs emptying and cleaning the dust box and cleaning or replacing the exhaust filter.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The dust box is full or dirty",
+      "The exhaust filter is dirty or needs replacement"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Empty and clean the dust box.",
+      "Clean or replace the exhaust filter following the manual."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch first; do not immerse the cleaner or accessories in water.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table defines F 6 as 'Fan motor overloaded' and gives the dust-box and exhaust-filter actions."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-7",
+    "slug": "f-7",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 7",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Internal error or operating-temperature fault",
+    "plainEnglishMeaning": "The manual gives two F 7 descriptions: an internal system error, or the robot being outside its permitted ambient operating temperature.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Internal system error",
+      "Ambient operating temperature is outside the permitted range"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off and back on using the side I/0 switch, as the manual directs.",
+      "If the message persists, stop troubleshooting and contact Miele service."
+    ],
+    "safetyNote": "The manual's wording is ambiguous between an internal system error and an ambient-temperature fault. Do not open the appliance; switch it off before handling and seek authorized service if the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US fault table places 'Internal system error or fault' and 'Robot vacuum cleaner outside of its permitted ambient operating temperature' in the F 7 entry, then directs switching off and on. It does not clarify which condition applies in a given instance."
+    }
+  },
+  {
+    "id": "miele-small-appliances-f-8",
+    "slug": "f-8",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "small-appliances",
+    "code": "F 8",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "HS18 robot vacuum cleaner",
+    "title": "Front wheel dirty",
+    "plainEnglishMeaning": "The front wheel, its cover, or the wheel recess is dirty or obstructed.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Threads or hair on the front wheel",
+      "Dirt on the wheel cover or recess"
+    ],
+    "safeQuickChecks": [
+      "Switch the robot off before handling the fault.",
+      "Check the front wheel, cover, and recess; remove threads or hair and clean as described in the manual."
+    ],
+    "safetyNote": "The manual warns that the robot may start without warning while faults are handled. Switch it off at the side I/0 switch before cleaning; do not immerse it in water.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "HS18 Operating Instructions: Robot Vacuum Cleaner",
+      "publisher": "Miele",
+      "url": "https://media.miele.com/downloads/03/1e/03_96106053F20B1EEDA9C2FBF0F851031E.pdf",
+      "evidenceNote": "The HS18 en-US Fault messages table defines F 8 as 'Front wheel dirty' and tells the user to check the wheel, cover, and recess, removing threads or hair and cleaning them."
+    }
+  },
+  {
+    "id": "midea-small-appliances-as",
+    "slug": "as",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "AS",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Humidity sensor error",
+    "plainEnglishMeaning": "The dehumidifier reports a humidity-sensor error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Humidity sensor error detected; the manual does not identify a more specific failed component."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit and plug it back in once.",
+      "If the code persists, contact Midea Customer Service; do not open the appliance."
+    ],
+    "safetyNote": "Do not open the dehumidifier or touch electrical parts. If the sensor fault remains after the manual's power-cycle step, contact customer service or an authorized technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT / MAD50S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The manual cover lists all seven model numbers in the models field. Its 'Error Codes and Protection Code' table defines AS as 'Humidity sensor error' and directs unplug/replug, then customer service if it persists. The source specifies only this fault category, not a component-level root cause."
+    }
+  },
+  {
+    "id": "midea-small-appliances-es",
+    "slug": "es",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "ES",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Evaporator tube-temperature sensor error",
+    "plainEnglishMeaning": "The dehumidifier reports an error from the evaporator tube-temperature sensor.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Evaporator tube-temperature sensor error detected; the manual does not identify a more specific failed component."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit and plug it back in once.",
+      "If the code persists, contact Midea Customer Service; do not open the appliance."
+    ],
+    "safetyNote": "Do not open the dehumidifier or handle internal wiring or refrigerant components. Contact customer service or an authorized technician if the code returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT / MAD50S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The manual cover lists all seven model numbers in the models field. The code table defines ES as 'Tube Temperature sensor of the evaporator error' and directs unplug/replug, then customer service if it persists."
+    }
+  },
+  {
+    "id": "midea-small-appliances-p2",
+    "slug": "p2",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "P2",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Bucket fill-level protection",
+    "plainEnglishMeaning": "The bucket has reached the selected fill level; empty it and correctly return the bucket to the unit. Other Midea series distinguish bucket-full and bucket-position details by pump configuration, so this definition is limited to the listed Cube models.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Collected water has reached the selected bucket fill level",
+      "The bucket may need to be placed back into the unit correctly after emptying"
+    ],
+    "safeQuickChecks": [
+      "Slowly remove and empty the bucket, taking care not to spill water.",
+      "Push the bucket back into the unit properly and verify the display clears."
+    ],
+    "safetyNote": "Unplug before cleaning or maintenance. When removing the bucket, do not touch internal parts; avoid spilling water near electrical parts. If the code persists with an emptied, correctly seated bucket, contact Midea service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT / MAD50S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The cover lists the supported models. The table says P2 means 'Bucket has reached the set Fill Level' and directs emptying the bucket and placing it in the unit properly. The manual's troubleshooting text also connects P2 with this protection condition. Model-specific pump wording differs in Midea's separate MAD22/35/50C1/P1/PS manual, so that interpretation is not merged here."
+    }
+  },
+  {
+    "id": "midea-small-appliances-ec",
+    "slug": "ec",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "EC",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Refrigerant-leak detection",
+    "plainEnglishMeaning": "The unit displays EC when it detects refrigerant leakage; Midea directs customer-service contact if the error persists.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Refrigerant-leak detection is reported; the manual does not identify the leak location or cause."
+    ],
+    "safeQuickChecks": [
+      "Check only that the code remains visible after normal operation; do not remove covers or inspect refrigerant parts.",
+      "Contact Midea Customer Service if the code persists."
+    ],
+    "safetyNote": "Refrigerant-system inspection and repair are not consumer checks. Do not open the sealed system or attempt to handle refrigerant; arrange authorized service for a persistent EC indication.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The manual cover lists the model scope. Its code table says the display shows EC when the unit detects refrigerant leakage and directs customer-service contact if the error persists. The source gives no consumer diagnostic or leak-repair procedure."
+    }
+  },
+  {
+    "id": "midea-small-appliances-e3",
+    "slug": "e3--small-appliances",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "E3",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Unit malfunction",
+    "plainEnglishMeaning": "The dehumidifier reports an unspecified unit malfunction.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Unspecified unit malfunction; the manual does not diagnose the failed subsystem."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit and plug it back in once.",
+      "If E3 persists, contact Midea Customer Service rather than opening the unit."
+    ],
+    "safetyNote": "Do not open the dehumidifier or attempt electrical repairs. If the fault remains after the manual's power-cycle step, contact customer service or an authorized technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The manual cover lists the model scope. Its code table defines E3 as 'Unit malfunction' and directs unplug/replug, then customer service if the error persists; it gives no more detailed cause."
+    }
+  },
+  {
+    "id": "midea-small-appliances-eb",
+    "slug": "eb",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "Eb",
+    "models": [
+      "MAD20S1QWT",
+      "MAD35S1QWT",
+      "MAD50S1QWT",
+      "MAD50PS1QWT",
+      "MAD50PS1QWT-B",
+      "MAD50PS1QGR",
+      "MAD50PS1QWT-S"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "MAD20S1QWT; MAD35S1QWT; MAD50S1QWT; MAD50PS1QWT; MAD50PS1QWT-B; MAD50PS1QGR; MAD50PS1QWT-S",
+    "title": "Bucket removed or incorrectly positioned",
+    "plainEnglishMeaning": "For pump-feature units, the bucket is removed or not in the right position.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The bucket has been removed",
+      "The bucket is not seated in the right position"
+    ],
+    "safeQuickChecks": [
+      "Check that the bucket is present and replace it in the right position.",
+      "Confirm the pump hose has not fallen off when the bucket was removed; reinstall it only as the manual shows."
+    ],
+    "safetyNote": "When removing the bucket, do not touch parts inside the appliance. If the pump hose has detached, follow the manual's external reinstallation instructions; do not open the cabinet or touch electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User Manual: Midea Dehumidifier MAD20S1QWT / MAD35S1QWT and pump variants",
+      "publisher": "Midea",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "evidenceNote": "The manual cover lists models including pump variants. The code table defines Eb as the bucket being removed or incorrectly positioned and limits the display behavior to pump-feature units. Its water-removal instructions warn not to touch internal parts and show how to reinstall a detached pump hose."
+    }
+  },
+  {
+    "id": "ge-small-appliances-p1",
+    "slug": "p1",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "small-appliances",
+    "code": "P1",
+    "models": [
+      "APEW50LZ"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "APEW50LZ",
+    "title": "Pump-out mode water not being pumped",
+    "plainEnglishMeaning": "On 50-pint built-in-pump models, P1 appears when Pump Out Mode is on but water is not being pumped out while the unit runs.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The pump hose is not properly installed",
+      "The bucket is not securely in place"
+    ],
+    "safeQuickChecks": [
+      "Check that the pump hose is properly installed on the dehumidifier.",
+      "Check that the bucket is securely in place.",
+      "Unplug the unit for 30 seconds, then reconnect it to reset."
+    ],
+    "safetyNote": "Do not open the unit or handle electrical parts. If P1 returns after the hose, bucket, and reset checks, stop and consult the model manual or qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dehumidifier - Fault or Error Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17024",
+      "evidenceNote": "GE's official fault-code article defines the pump-out condition, gives the hose, bucket, and 30-second reset checks, and says P1 applies to 50-pint built-in-pump models. The official APEW50LZ Owner Center identifies APEW50LZ as a 50-pint portable dehumidifier with built-in pump: https://products.geappliances.com/appliance/gea-specs/APEW50LZ/support."
+    }
+  },
+  {
+    "id": "ge-small-appliances-e01",
+    "slug": "e01",
+    "brand": "ge",
+    "region": "American",
+    "appliance": "small-appliances",
+    "code": "E01",
+    "models": [
+      "HM70EP"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HM70EP",
+    "title": "Pump-out mode water not being pumped",
+    "plainEnglishMeaning": "On 70-pint built-in-pump models, E01 appears when Pump Out Mode is on but water is not being pumped out while the unit runs.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The pump hose is not properly installed",
+      "The bucket is not securely in place"
+    ],
+    "safeQuickChecks": [
+      "Check that the pump hose is properly installed on the dehumidifier.",
+      "Check that the bucket is securely in place.",
+      "Unplug the unit for 30 seconds, then reconnect it to reset."
+    ],
+    "safetyNote": "Do not open the unit or handle electrical parts. If E01 returns after the hose, bucket, and reset checks, stop and consult the model manual or qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Dehumidifier - Fault or Error Codes",
+      "publisher": "GE Appliances",
+      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=17024",
+      "evidenceNote": "GE's official fault-code article defines the pump-out condition, gives the hose, bucket, and 30-second reset checks, and says E01 applies to 70-pint built-in-pump models. The official HM70EP Owner Center identifies this model as a 70-pint dehumidifier with a built-in drain pump: https://products.geappliances.com/appliance/gea-specs/HM70EP/support."
+    }
+  },
+  {
+    "id": "galanz-small-appliances-e1",
+    "slug": "e1",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "E1",
+    "models": [
+      "GLDC12S110A"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GLDC12S110A; applicability beyond these models is not established.",
+    "title": "Internal component failure",
+    "plainEnglishMeaning": "The coffee maker has detected a component failure inside the machine.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An unspecified component failure inside the machine; the manufacturer does not identify a particular component for E1."
+    ],
+    "safeQuickChecks": [
+      "Contact Galanz at 1-800-562-0738 for troubleshooting and warranty support. The manual does not give a user repair or reset procedure for this code."
+    ],
+    "safetyNote": "Do not attempt to repair this machine yourself or remove its bottom cover. The manual states there are no user-serviceable parts and that repair should be performed by authorized service personnel only.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Grind & Brew Coffee Maker User Manual, Model GLDC12S110A",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2021/05/GLDC12S110A-User-Manual.pdf",
+      "evidenceNote": "The Troubleshooting Guide explicitly lists Error code E1/E2/E3 as Component failure inside the machine and says not to repair it yourself, directing users to Galanz support. This manual names only model GLDC12S110A; code coverage beyond that model is not established."
+    }
+  },
+  {
+    "id": "galanz-small-appliances-e2",
+    "slug": "e2",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "E2",
+    "models": [
+      "GLDC12S110A"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GLDC12S110A; applicability beyond these models is not established.",
+    "title": "Internal component failure",
+    "plainEnglishMeaning": "The coffee maker has detected a component failure inside the machine.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An unspecified component failure inside the machine; the manufacturer does not identify a particular component for E2."
+    ],
+    "safeQuickChecks": [
+      "Contact Galanz at 1-800-562-0738 for troubleshooting and warranty support. The manual does not give a user repair or reset procedure for this code."
+    ],
+    "safetyNote": "Do not attempt to repair this machine yourself or remove its bottom cover. The manual states there are no user-serviceable parts and that repair should be performed by authorized service personnel only.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Grind & Brew Coffee Maker User Manual, Model GLDC12S110A",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2021/05/GLDC12S110A-User-Manual.pdf",
+      "evidenceNote": "The Troubleshooting Guide explicitly lists Error code E1/E2/E3 as Component failure inside the machine and says not to repair it yourself, directing users to Galanz support. This manual names only model GLDC12S110A; code coverage beyond that model is not established."
+    }
+  },
+  {
+    "id": "galanz-small-appliances-e3",
+    "slug": "e3",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "small-appliances",
+    "code": "E3",
+    "models": [
+      "GLDC12S110A"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GLDC12S110A; applicability beyond these models is not established.",
+    "title": "Internal component failure",
+    "plainEnglishMeaning": "The coffee maker has detected a component failure inside the machine.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An unspecified component failure inside the machine; the manufacturer does not identify a particular component for E3."
+    ],
+    "safeQuickChecks": [
+      "Contact Galanz at 1-800-562-0738 for troubleshooting and warranty support. The manual does not give a user repair or reset procedure for this code."
+    ],
+    "safetyNote": "Do not attempt to repair this machine yourself or remove its bottom cover. The manual states there are no user-serviceable parts and that repair should be performed by authorized service personnel only.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Grind & Brew Coffee Maker User Manual, Model GLDC12S110A",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2021/05/GLDC12S110A-User-Manual.pdf",
+      "evidenceNote": "The Troubleshooting Guide explicitly lists Error code E1/E2/E3 as Component failure inside the machine and says not to repair it yourself, directing users to Galanz support. This manual names only model GLDC12S110A; code coverage beyond that model is not established."
+    }
+  },
+  {
+    "id": "kitchenaid-small-appliances-err1",
+    "slug": "err1",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "small-appliances",
+    "code": "Err1",
+    "models": [
+      "KCM5 series"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: KCM5 series; applicability beyond these models is not established.",
+    "title": "KCM5 coffee maker cold-water or cold-location error",
+    "plainEnglishMeaning": "On coffee makers with models starting KCM5, Err1 may appear when the machine is near an outside wall in a cold climate or the water is very cold.",
+    "severity": "diy",
+    "likelyCauses": [
+      "The coffee maker is near an outside wall in a cold climate.",
+      "The water being used is quite cold."
+    ],
+    "safeQuickChecks": [
+      "Move the coffee maker to a warmer location.",
+      "Try slightly warmer water, as the manufacturer advises."
+    ],
+    "safetyNote": "Do not immerse the appliance or handle its plug with wet hands. Unplug it before cleaning; use only normal consumer checks and stop if the unit shows electrical damage or overheating.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error Codes - Automatic Coffee Maker",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Drip/Troubleshooting/Error_Codes_-_Automatic_Coffee_Maker",
+      "evidenceNote": "Manufacturer chart explicitly scopes this entry to models that start with KCM5 and defines Err1 with the cold-location/cold-water conditions and warmer-location/water remedy. Model series is therefore named in source."
+    }
+  },
+  {
+    "id": "kitchenaid-small-appliances-err2",
+    "slug": "err2",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "small-appliances",
+    "code": "Err2",
+    "models": [
+      "KCM5 series"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: KCM5 series; applicability beyond these models is not established.",
+    "title": "KCM5 coffee maker displaced electrical component",
+    "plainEnglishMeaning": "On coffee makers with models starting KCM5, Err2 means an electrical component has become dislocated inside the coffee maker; KitchenAid says there is no repair for this issue.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An electrical component has been dislocated within the coffee maker."
+    ],
+    "safeQuickChecks": [
+      "Confirm the displayed code is Err2 and the model starts with KCM5.",
+      "Stop using the coffee maker and contact KitchenAid support or service; the manufacturer says there is no repair for this issue."
+    ],
+    "safetyNote": "Do not open or attempt to repair the appliance. Disconnect it from power if it can be unplugged safely, and keep it out of use pending manufacturer guidance.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error Codes - Automatic Coffee Maker",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Drip/Troubleshooting/Error_Codes_-_Automatic_Coffee_Maker",
+      "evidenceNote": "Manufacturer chart explicitly scopes this entry to models that start with KCM5, states Err2 means an electrical component has been dislocated, and says there is no repair for the issue."
+    }
+  },
+  {
+    "id": "kitchenaid-small-appliances-err3",
+    "slug": "err3",
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "small-appliances",
+    "code": "Err3",
+    "models": [
+      "KCM5 series"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: KCM5 series; applicability beyond these models is not established.",
+    "title": "KCM5 coffee maker temperature-sensing/heating fault",
+    "plainEnglishMeaning": "On models starting KCM5, Err3 means the control detected that temperature was not changing during warm-keeping as expected.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The sensor may have become dislocated from the heater.",
+      "The heater may have failed.",
+      "The heater's thermal fuse may have blown."
+    ],
+    "safeQuickChecks": [
+      "Confirm the displayed code is Err3 and the model starts with KCM5.",
+      "Stop using the appliance and contact KitchenAid support or service; the manufacturer states there is no repair for this issue."
+    ],
+    "safetyNote": "Do not open, test, or repair the heater, sensor, or thermal fuse. Disconnect power if safe and leave the appliance unused pending manufacturer guidance.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error Codes - Automatic Coffee Maker",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Drip/Troubleshooting/Error_Codes_-_Automatic_Coffee_Maker",
+      "evidenceNote": "Manufacturer chart explicitly scopes this entry to models that start with KCM5, defines the sensor temperature behavior behind Err3, identifies sensor/heater/thermal-fuse possibilities, and says there is no repair for the issue."
+    }
+  }
+]

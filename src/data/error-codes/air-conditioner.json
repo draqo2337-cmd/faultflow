@@ -1,0 +1,1869 @@
+[
+  {
+    "id": "lg-air-conditioner-ch01",
+    "slug": "ch01",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH01",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH01)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch02",
+    "slug": "ch02",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH02",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH02)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch06",
+    "slug": "ch06",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH06",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH06)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch12",
+    "slug": "ch12",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH12",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH12)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch41",
+    "slug": "ch41",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH41",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH41)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch42",
+    "slug": "ch42",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH42",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH42)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch43",
+    "slug": "ch43",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH43",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH43)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch44",
+    "slug": "ch44",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH44",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH44)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch45",
+    "slug": "ch45",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH45",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH45)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch46",
+    "slug": "ch46",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH46",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH46)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch47",
+    "slug": "ch47",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH47",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH47)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch48",
+    "slug": "ch48",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH48",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (CH48)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e1",
+    "slug": "e1",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (E1)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e2",
+    "slug": "e2",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (E2)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e3",
+    "slug": "e3",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (E3)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e7",
+    "slug": "e7",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E7",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (E7)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e8",
+    "slug": "e8",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E8",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (E8)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-f2",
+    "slug": "f2",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "F2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (F2)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-f3",
+    "slug": "f3",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "F3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Sensor-related fault (F3)",
+    "plainEnglishMeaning": "LG groups this code with its sensor-related codes; the support article does not assign a more specific sensor or component meaning to this individual code.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature or pipe sensor fault (LG-listed group-level possible cause).",
+      "Sensor is loose or disconnected (LG-listed group-level possible cause).",
+      "Main circuit board error (LG-listed group-level possible cause).",
+      "Temporary electrical issue (LG-listed group-level possible cause)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the unit, or switch off its breaker if the plug is inaccessible; wait about five minutes and restore power.",
+      "If the same code returns, stop using the unit and request LG service; do not open the cabinet or replace internal parts."
+    ],
+    "safetyNote": "Do not disassemble the air conditioner or handle internal wiring, sensors, boards, refrigerant, or mains-voltage components. LG warns internal repair can cause fire, electric shock, serious injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch21",
+    "slug": "ch21",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH21",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Outdoor compressor/control-circuit fault (CH21)",
+    "plainEnglishMeaning": "LG groups this code with codes indicating a problem with the outdoor-unit compressor or its control circuits; the article does not provide a more specific per-code diagnosis.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Outdoor-unit compressor problem (LG-listed group-level cause).",
+      "Compressor drive or protection circuit error (LG-listed group-level cause).",
+      "Faulty electrical component in the outdoor unit (LG-listed group-level cause).",
+      "Temporary power issue (LG-listed group-level cause)."
+    ],
+    "safeQuickChecks": [
+      "Perform the manufacturer-described five-minute power reset once.",
+      "If the code persists or returns, stop using the unit and request LG service."
+    ],
+    "safetyNote": "Do not open the outdoor unit or touch compressor, control boards, wiring, refrigerant lines, or mains-voltage components. LG says persistent errors require service; internal repair risks electric shock, fire, injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch23",
+    "slug": "ch23",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH23",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Outdoor compressor/control-circuit fault (CH23)",
+    "plainEnglishMeaning": "LG groups this code with codes indicating a problem with the outdoor-unit compressor or its control circuits; the article does not provide a more specific per-code diagnosis.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Outdoor-unit compressor problem (LG-listed group-level cause).",
+      "Compressor drive or protection circuit error (LG-listed group-level cause).",
+      "Faulty electrical component in the outdoor unit (LG-listed group-level cause).",
+      "Temporary power issue (LG-listed group-level cause)."
+    ],
+    "safeQuickChecks": [
+      "Perform the manufacturer-described five-minute power reset once.",
+      "If the code persists or returns, stop using the unit and request LG service."
+    ],
+    "safetyNote": "Do not open the outdoor unit or touch compressor, control boards, wiring, refrigerant lines, or mains-voltage components. LG says persistent errors require service; internal repair risks electric shock, fire, injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch26",
+    "slug": "ch26",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH26",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Outdoor compressor/control-circuit fault (CH26)",
+    "plainEnglishMeaning": "LG groups this code with codes indicating a problem with the outdoor-unit compressor or its control circuits; the article does not provide a more specific per-code diagnosis.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Outdoor-unit compressor problem (LG-listed group-level cause).",
+      "Compressor drive or protection circuit error (LG-listed group-level cause).",
+      "Faulty electrical component in the outdoor unit (LG-listed group-level cause).",
+      "Temporary power issue (LG-listed group-level cause)."
+    ],
+    "safeQuickChecks": [
+      "Perform the manufacturer-described five-minute power reset once.",
+      "If the code persists or returns, stop using the unit and request LG service."
+    ],
+    "safetyNote": "Do not open the outdoor unit or touch compressor, control boards, wiring, refrigerant lines, or mains-voltage components. LG says persistent errors require service; internal repair risks electric shock, fire, injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-ch29",
+    "slug": "ch29",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "CH29",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Outdoor compressor/control-circuit fault (CH29)",
+    "plainEnglishMeaning": "LG groups this code with codes indicating a problem with the outdoor-unit compressor or its control circuits; the article does not provide a more specific per-code diagnosis.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Outdoor-unit compressor problem (LG-listed group-level cause).",
+      "Compressor drive or protection circuit error (LG-listed group-level cause).",
+      "Faulty electrical component in the outdoor unit (LG-listed group-level cause).",
+      "Temporary power issue (LG-listed group-level cause)."
+    ],
+    "safeQuickChecks": [
+      "Perform the manufacturer-described five-minute power reset once.",
+      "If the code persists or returns, stop using the unit and request LG service."
+    ],
+    "safetyNote": "Do not open the outdoor unit or touch compressor, control boards, wiring, refrigerant lines, or mains-voltage components. LG says persistent errors require service; internal repair risks electric shock, fire, injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "lg-air-conditioner-e9",
+    "slug": "e9",
+    "brand": "lg",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "E9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "LG air conditioners (LG support article says guide was created for all models; no series numbers enumerated)",
+    "title": "Outdoor compressor/control-circuit fault (E9)",
+    "plainEnglishMeaning": "LG groups this code with codes indicating a problem with the outdoor-unit compressor or its control circuits; the article does not provide a more specific per-code diagnosis.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Outdoor-unit compressor problem (LG-listed group-level cause).",
+      "Compressor drive or protection circuit error (LG-listed group-level cause).",
+      "Faulty electrical component in the outdoor unit (LG-listed group-level cause).",
+      "Temporary power issue (LG-listed group-level cause)."
+    ],
+    "safeQuickChecks": [
+      "Perform the manufacturer-described five-minute power reset once.",
+      "If the code persists or returns, stop using the unit and request LG service."
+    ],
+    "safetyNote": "Do not open the outdoor unit or touch compressor, control boards, wiring, refrigerant lines, or mains-voltage components. LG says persistent errors require service; internal repair risks electric shock, fire, injury, or death.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Troubleshoot Error Codes CH01, CH02, CH06, CH12, CH41, CH42, CH43, CH44, CH45, CH46, CH47, CH48, E1, E2, E3, E7, E8, F2, F3, CH21, CH23, CH26, CH29, and E9 on Your LG Air Conditioner",
+      "publisher": "LG USA Support",
+      "url": "https://www.lg.com/us/support/help-library/how-to-troubleshoot-error-codes-ch01-ch02-ch06-ch12-ch41-ch42-ch43-ch44-ch45-ch46-ch47-ch48-e1-e2-e3-e7-e8-f2-f3-ch21-ch23-ch26-ch29-and-e9-on-your-lg-air-conditioner--20155399529696",
+      "evidenceNote": "LG states the listed sensor-group codes indicate a sensor-related problem and lists possible shared causes (sensor fault/disconnection, board error, temporary electrical issue); it groups the compressor codes as outdoor compressor/control-circuit problems. It instructs a five-minute power reset and service if the code persists; the article says it was created for all models and does not map each code to a distinct component."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-as",
+    "slug": "as",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "AS",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Room-temperature thermistor failure",
+    "plainEnglishMeaning": "Room temperature thermistor failure.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Failed room-temperature thermistor (stated fault).",
+      "Underlying sensor/circuit failure mode is not distinguished in the support article."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If AS returns, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not remove covers or attempt sensor/electrical repairs; persistent code should be handled by Frigidaire support.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-es",
+    "slug": "es",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "ES",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Indoor defrost thermistor or humidity sensor failure",
+    "plainEnglishMeaning": "Indoor defrost thermistor failure or humidity sensor failure.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Indoor defrost thermistor failure (one of the documented alternatives).",
+      "Humidity sensor failure (one of the documented alternatives)."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If ES returns, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not remove covers or attempt sensor/electrical repairs; persistent code should be handled by Frigidaire support.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-hs",
+    "slug": "hs",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "HS",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Air-discharge thermistor failure",
+    "plainEnglishMeaning": "Air discharge thermistor failed.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Failed air-discharge thermistor (stated fault).",
+      "The article does not distinguish the underlying sensor/circuit failure mode."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If HS returns, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not remove covers or attempt sensor/electrical repairs; persistent code should be handled by Frigidaire support.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-p1",
+    "slug": "p1",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "P1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Bottom tray full",
+    "plainEnglishMeaning": "The bottom tray is full and needs draining.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Water has accumulated in the bottom tray (documented meaning).",
+      "The tray may still contain water from the prior season/first seasonal start (manufacturer notes this possibility)."
+    ],
+    "safeQuickChecks": [
+      "Power off and carefully move the unit to a suitable drain location; remove the bottom drain plug and let water drain.",
+      "Unplug for up to 30 seconds, reconnect, and check whether the code clears."
+    ],
+    "safetyNote": "Keep the unit upright while moving; avoid water near the plug or electrical parts. Do not open the cabinet. If draining cannot be done safely or code persists, contact service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-f1",
+    "slug": "f1--air-conditioner",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "F1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Freeze protection engaged",
+    "plainEnglishMeaning": "Freeze protection is engaged.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Freeze-protection condition is active (stated meaning).",
+      "The source does not specify a distinct underlying cause for F1."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If F1 returns, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not open or service internal parts; repeated freeze-protection codes require manufacturer support.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-f2",
+    "slug": "f2--air-conditioner",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "F2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Freeze protection",
+    "plainEnglishMeaning": "Freeze protection.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Freeze-protection condition is active (stated meaning).",
+      "The source does not specify a distinct underlying cause for F2."
+    ],
+    "safeQuickChecks": [
+      "Allow the unit to defrost for five minutes.",
+      "If the code returns after reset, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not open or service internal parts; repeated protection codes require manufacturer support.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-ec",
+    "slug": "ec",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "EC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Communications error",
+    "plainEnglishMeaning": "Communication error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Communication fault (stated meaning).",
+      "The article does not identify the failed communication component."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If EC returns, contact Frigidaire support."
+    ],
+    "safetyNote": "Do not open the cabinet or handle control wiring; persistent communication faults require service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "frigidaire-air-conditioner-lc",
+    "slug": "lc",
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "air-conditioner",
+    "code": "LC",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Frigidaire Room Air Conditioners (article applicability; no model-series numbers listed)",
+    "title": "Communication error between indoor/outdoor units",
+    "plainEnglishMeaning": "Communication error between indoor and outdoor units.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Communication fault between indoor and outdoor units (stated meaning).",
+      "The article does not identify the failed wire or board."
+    ],
+    "safeQuickChecks": [
+      "Unplug the appliance for up to 30 seconds and reconnect it.",
+      "If LC returns, contact Frigidaire support; do not inspect inter-unit wiring yourself."
+    ],
+    "safetyNote": "Do not access inter-unit wiring, remove covers, or work on mains-voltage parts. Use manufacturer-authorized service for recurring LC.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Room Air Conditioners - Error Code Guide",
+      "publisher": "Frigidaire Owner Support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1927618-room-air-conditioners-error-codes",
+      "evidenceNote": "The official article explicitly applies to Room Air Conditioners, lists each code's definition and prescribes a 30-second unplug/replug reset; for AS, ES, HS and EC/LC it says contact support if the code returns. P1 steps specify careful draining and reset; F2 specifies five-minute defrost."
+    }
+  },
+  {
+    "id": "samsung-air-conditioner-c1-or-21-on-loop",
+    "slug": "c1-or-21-on-loop",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "C1 or 21 on loop",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung indoor air conditioners (Samsung notes code/display format varies by model and model year; no series numbers listed)",
+    "title": "Room-temperature sensor fault",
+    "plainEnglishMeaning": "Defective room temperature sensor error.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Defective room temperature sensor error. (Samsung-stated fault).",
+      "Samsung directs these alarms to authorized service and does not state another distinct root cause."
+    ],
+    "safeQuickChecks": [
+      "Write down the displayed code and note whether its prefix is E or C; Samsung says the prefix can vary by model/year.",
+      "Contact a Samsung service center; do not attempt internal repairs."
+    ],
+    "safetyNote": "Samsung classifies these as codes requiring authorized service. Do not open the appliance, probe wiring, or handle internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error codes on Samsung indoor air conditioner",
+      "publisher": "Samsung Gulf Support",
+      "url": "https://www.samsung.com/ae/support/home-appliances/error-codes-on-samsung-indoor-air-conditioner/",
+      "evidenceNote": "Samsung lists these exact code formats and meanings under codes requiring authorized service. It warns display/alarm codes can differ by model and the first letter may differ by model/year; its instructions are to contact a Samsung service center. No series number is supplied."
+    }
+  },
+  {
+    "id": "samsung-air-conditioner-c1-or-22-on-loop",
+    "slug": "c1-or-22-on-loop",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "C1 or 22 on loop",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung indoor air conditioners (Samsung notes code/display format varies by model and model year; no series numbers listed)",
+    "title": "Heat-exchanger temperature sensor fault",
+    "plainEnglishMeaning": "Defective heat exchanger temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Defective heat exchanger temperature sensor. (Samsung-stated fault).",
+      "Samsung directs these alarms to authorized service and does not state another distinct root cause."
+    ],
+    "safeQuickChecks": [
+      "Write down the displayed code and note whether its prefix is E or C; Samsung says the prefix can vary by model/year.",
+      "Contact a Samsung service center; do not attempt internal repairs."
+    ],
+    "safetyNote": "Samsung classifies these as codes requiring authorized service. Do not open the appliance, probe wiring, or handle internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error codes on Samsung indoor air conditioner",
+      "publisher": "Samsung Gulf Support",
+      "url": "https://www.samsung.com/ae/support/home-appliances/error-codes-on-samsung-indoor-air-conditioner/",
+      "evidenceNote": "Samsung lists these exact code formats and meanings under codes requiring authorized service. It warns display/alarm codes can differ by model and the first letter may differ by model/year; its instructions are to contact a Samsung service center. No series number is supplied."
+    }
+  },
+  {
+    "id": "samsung-air-conditioner-c1-or-54-on-loop",
+    "slug": "c1-or-54-on-loop",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "C1 or 54 on loop",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung indoor air conditioners (Samsung notes code/display format varies by model and model year; no series numbers listed)",
+    "title": "Indoor fan not rotating",
+    "plainEnglishMeaning": "The fan is not rotating.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The fan is not rotating. (Samsung-stated fault).",
+      "Samsung directs these alarms to authorized service and does not state another distinct root cause."
+    ],
+    "safeQuickChecks": [
+      "Write down the displayed code and note whether its prefix is E or C; Samsung says the prefix can vary by model/year.",
+      "Contact a Samsung service center; do not attempt internal repairs."
+    ],
+    "safetyNote": "Samsung classifies these as codes requiring authorized service. Do not open the appliance, probe wiring, or handle internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error codes on Samsung indoor air conditioner",
+      "publisher": "Samsung Gulf Support",
+      "url": "https://www.samsung.com/ae/support/home-appliances/error-codes-on-samsung-indoor-air-conditioner/",
+      "evidenceNote": "Samsung lists these exact code formats and meanings under codes requiring authorized service. It warns display/alarm codes can differ by model and the first letter may differ by model/year; its instructions are to contact a Samsung service center. No series number is supplied."
+    }
+  },
+  {
+    "id": "samsung-air-conditioner-c1-or-63-on-loop",
+    "slug": "c1-or-63-on-loop",
+    "brand": "samsung",
+    "region": "Korean",
+    "appliance": "air-conditioner",
+    "code": "C1 or 63 on loop",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Samsung indoor air conditioners (Samsung notes code/display format varies by model and model year; no series numbers listed)",
+    "title": "Main-control-board EEPROM data fault",
+    "plainEnglishMeaning": "Incorrect or deleted data in the EEPROM for the main control board.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Incorrect or deleted data in the EEPROM for the main control board. (Samsung-stated fault).",
+      "Samsung directs these alarms to authorized service and does not state another distinct root cause."
+    ],
+    "safeQuickChecks": [
+      "Write down the displayed code and note whether its prefix is E or C; Samsung says the prefix can vary by model/year.",
+      "Contact a Samsung service center; do not attempt internal repairs."
+    ],
+    "safetyNote": "Samsung classifies these as codes requiring authorized service. Do not open the appliance, probe wiring, or handle internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error codes on Samsung indoor air conditioner",
+      "publisher": "Samsung Gulf Support",
+      "url": "https://www.samsung.com/ae/support/home-appliances/error-codes-on-samsung-indoor-air-conditioner/",
+      "evidenceNote": "Samsung lists these exact code formats and meanings under codes requiring authorized service. It warns display/alarm codes can differ by model and the first letter may differ by model/year; its instructions are to contact a Samsung service center. No series number is supplied."
+    }
+  },
+  {
+    "id": "gree-air-conditioner-e1",
+    "slug": "e1",
+    "brand": "gree",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GREE Livo Plus 30K/36K 230V B revision (exact series covered by service manual)",
+    "title": "System high-pressure protection",
+    "plainEnglishMeaning": "High-pressure protection of system; on this series, the fault stops cooling/drying loads except the indoor fan and stops the complete unit in heating.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Refrigerant charge is excessive (manual-listed possible reason).",
+      "Poor heat exchange or a poor heat-dissipation environment (manual-listed reason).",
+      "Outdoor ambient temperature is too high (manual-listed reason)."
+    ],
+    "safeQuickChecks": [
+      "With power off, check only that the indoor and outdoor air inlets/outlets are visibly unobstructed.",
+      "Check/clean only user-accessible filters as described in the owner instructions; if the code remains, arrange qualified HVAC service."
+    ],
+    "safetyNote": "Hard stop: do not handle refrigerant, pressure gauges, service valves, coils requiring panel removal, or mains-voltage components. GREE manuals reserve installation/service for trained qualified personnel; refrigerant pressure work is pro-only.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Livo Plus Service Manual, 30K/36K 230V B revision",
+      "publisher": "GREE Comfort",
+      "url": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-service-manual-30k-36k-230v-b.pdf",
+      "evidenceNote": "The manual identifies Livo Plus 30K/36K 230V B revision units and lists E1 as high-pressure protection; listed causes include excess refrigerant, poor heat exchange and high ambient temperature. Its high-pressure troubleshooting includes checking airflow/blocked filters/coils, but pressure/refrigerant and internal electrical measurements are service work."
+    }
+  },
+  {
+    "id": "gree-air-conditioner-e6",
+    "slug": "e6",
+    "brand": "gree",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E6",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "GREE residential mini-split systems; exact model series varies by service manual (E6 guide describes residential mini-splits)",
+    "title": "Indoor/outdoor communication failure",
+    "plainEnglishMeaning": "Communication failure between the indoor and outdoor units. GREE notes that E6 does not by itself prove the outdoor main board is defective.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Incorrect wire or wire splice between units (GREE says these are common causes).",
+      "Damaged/interrupted communication wiring.",
+      "A board or connected accessory fault may also disrupt communication; exact component needs diagnosis."
+    ],
+    "safeQuickChecks": [
+      "Record when E6 appears (at startup or after several minutes) for the technician; GREE says timing can help direct diagnosis.",
+      "Without removing covers, visually note any exposed cable damage along the accessible inter-unit cable route and contact the installer/service technician."
+    ],
+    "safetyNote": "Hard stop: do not open electrical compartments, disconnect terminals, test voltage, or handle mains wiring. GREE’s voltage and service-tool diagnostics are for qualified technicians; no consumer mains-voltage work.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "GREE Mini Split E6 Error Code Troubleshooting Guide",
+      "publisher": "GREE Comfort",
+      "url": "https://www.greecomfort.com/news-and-events/gree-mini-split-e6-error-code-troubleshooting-guide/",
+      "evidenceNote": "GREE defines E6 on residential mini-splits as indoor/outdoor communication failure and documents wrong wire/splices as common causes. Its detailed wire/voltage/service-tool diagnostics are technician tasks; guide advises investigating wiring before condemning boards."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-e1",
+    "slug": "e1",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea VRF one-way cassette indoor units (manual family; exact model suffix not listed in the extracted code table)",
+    "title": "Indoor/outdoor communication error",
+    "plainEnglishMeaning": "Communication error between indoor and outdoor units on the Midea VRF one-way cassette family.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Indoor/outdoor communication wires not connected properly (manual-listed).",
+      "Interference from high-voltage wires or other electromagnetic sources (manual-listed).",
+      "Communication wire too long or damaged main PCB (manual-listed)."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and contact the supplier/service engineer; do not access wiring.",
+      "Check only that the remote is set normally and the unit has no obvious external damage; leave code diagnosis to a professional."
+    ],
+    "safetyNote": "Midea states these codes should only be investigated by a professional technician. Do not open powered panels or touch inter-unit/mains wiring. Never handle refrigerant or high-voltage components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "One-way Cassette VRF Indoor Unit Installation and Operation Manual",
+      "publisher": "Midea Building Technologies",
+      "url": "https://mbt.midea.com/content/dam/midea-aem/mbt/hvac-goods/midea-products-category/vrfs/vrf-idu/one-way-cassette/pdf1.pdf",
+      "evidenceNote": "Manual's error-code definitions list E1 as communication error between indoor/outdoor units and E6 as fan error; its fault table gives respective possible causes. It states non-mode-conflict codes should be referred to a supplier/service engineer and investigated only by professional technicians. This is a model-family-specific VRF one-way cassette manual, not a universal Midea mapping."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-e6",
+    "slug": "e6",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E6",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea VRF one-way cassette indoor units (manual family; exact model suffix not listed in the extracted code table)",
+    "title": "Indoor fan error",
+    "plainEnglishMeaning": "Fan error on the Midea VRF one-way cassette family (not a communication or high-pressure code).",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Fan stuck or blocked (manual-listed).",
+      "Fan motor disconnected or malfunctioning (manual-listed).",
+      "Abnormal power supply or damaged main PCB (manual-listed)."
+    ],
+    "safeQuickChecks": [
+      "Record the code and contact the supplier/service engineer.",
+      "Without inserting anything into the unit, note whether there is visible external obstruction; do not remove the panel or reach into the fan."
+    ],
+    "safetyNote": "Midea states these codes should only be investigated by a professional technician. Do not open panels, touch a fan or wiring, or work on mains-voltage components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "One-way Cassette VRF Indoor Unit Installation and Operation Manual",
+      "publisher": "Midea Building Technologies",
+      "url": "https://mbt.midea.com/content/dam/midea-aem/mbt/hvac-goods/midea-products-category/vrfs/vrf-idu/one-way-cassette/pdf1.pdf",
+      "evidenceNote": "Manual's error-code definitions list E1 as communication error between indoor/outdoor units and E6 as fan error; its fault table gives respective possible causes. It states non-mode-conflict codes should be referred to a supplier/service engineer and investigated only by professional technicians. This is a model-family-specific VRF one-way cassette manual, not a universal Midea mapping."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-e2",
+    "slug": "e2",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E2",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea Duo Smart Inverter portable AC model MP12SVWBA3RCM (manual-specific; E3 applies to select models)",
+    "title": "Evaporator temperature-sensor error",
+    "plainEnglishMeaning": "Evaporator temperature sensor error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Evaporator temperature sensor fault (manual-stated).",
+      "Underlying sensor/circuit failure detail is not specified in the user manual."
+    ],
+    "safeQuickChecks": [
+      "Turn off the unit and check only for obvious external airflow obstructions; restart it once.",
+      "If the code persists, turn off and unplug the unit and contact Midea customer service."
+    ],
+    "safetyNote": "Unplug before any cleaning or service. Do not open the casing, handle internal wiring, or wash the unit with water; contact customer service for a persistent fault.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Midea Duo Smart Inverter 3-in-1 Portable Air Conditioner User Manual",
+      "publisher": "Midea Canada",
+      "url": "https://www.midea.com/content/dam/midea-aem/ca/air-conditioners/portable-air-conditioners/14000-btu-12000-btu-sacc-duo-smart-inverter-3-in-1-portable-air-conditioner-mp12svwba3rcm/MP12SVWBA3RCM_Manual_EN.pdf",
+      "evidenceNote": "Manual's exact error/protection code list covers model MP12SVWBA3RCM: E2 evaporator sensor, E3 condenser sensor (select models), E4 display-panel communication, and P1 bottom tray full. It prescribes checking obstructions/restarting and unplugging/contacting support if malfunction persists; P1 draining steps are detailed in manual."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-e3",
+    "slug": "e3--air-conditioner",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E3",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea Duo Smart Inverter portable AC model MP12SVWBA3RCM (manual-specific; E3 applies to select models)",
+    "title": "Condenser temperature-sensor error",
+    "plainEnglishMeaning": "Condenser temperature sensor error (select models).",
+    "severity": "caution",
+    "likelyCauses": [
+      "Condenser temperature sensor fault (manual-stated, select models).",
+      "Underlying sensor/circuit failure detail is not specified in the user manual."
+    ],
+    "safeQuickChecks": [
+      "Turn off the unit and check only for obvious external airflow obstructions; restart it once.",
+      "If the code persists, turn off and unplug the unit and contact Midea customer service."
+    ],
+    "safetyNote": "Unplug before any cleaning or service. Do not open the casing, handle internal wiring, or wash the unit with water; contact customer service for a persistent fault.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Midea Duo Smart Inverter 3-in-1 Portable Air Conditioner User Manual",
+      "publisher": "Midea Canada",
+      "url": "https://www.midea.com/content/dam/midea-aem/ca/air-conditioners/portable-air-conditioners/14000-btu-12000-btu-sacc-duo-smart-inverter-3-in-1-portable-air-conditioner-mp12svwba3rcm/MP12SVWBA3RCM_Manual_EN.pdf",
+      "evidenceNote": "Manual's exact error/protection code list covers model MP12SVWBA3RCM: E2 evaporator sensor, E3 condenser sensor (select models), E4 display-panel communication, and P1 bottom tray full. It prescribes checking obstructions/restarting and unplugging/contacting support if malfunction persists; P1 draining steps are detailed in manual."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-e4",
+    "slug": "e4",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea Duo Smart Inverter portable AC model MP12SVWBA3RCM (manual-specific; E3 applies to select models)",
+    "title": "Display-panel communication error",
+    "plainEnglishMeaning": "Display panel communication error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Communication fault between display panel and control (manual-stated).",
+      "Underlying failed connection/board is not distinguished by the user manual."
+    ],
+    "safeQuickChecks": [
+      "Turn off the unit and check only for obvious external airflow obstructions; restart it once.",
+      "If the code persists, turn off and unplug the unit and contact Midea customer service."
+    ],
+    "safetyNote": "Unplug before any cleaning or service. Do not open the casing, handle internal wiring, or wash the unit with water; contact customer service for a persistent fault.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Midea Duo Smart Inverter 3-in-1 Portable Air Conditioner User Manual",
+      "publisher": "Midea Canada",
+      "url": "https://www.midea.com/content/dam/midea-aem/ca/air-conditioners/portable-air-conditioners/14000-btu-12000-btu-sacc-duo-smart-inverter-3-in-1-portable-air-conditioner-mp12svwba3rcm/MP12SVWBA3RCM_Manual_EN.pdf",
+      "evidenceNote": "Manual's exact error/protection code list covers model MP12SVWBA3RCM: E2 evaporator sensor, E3 condenser sensor (select models), E4 display-panel communication, and P1 bottom tray full. It prescribes checking obstructions/restarting and unplugging/contacting support if malfunction persists; P1 draining steps are detailed in manual."
+    }
+  },
+  {
+    "id": "midea-air-conditioner-p1",
+    "slug": "p1",
+    "brand": "midea",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "P1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeNote": "Midea Duo Smart Inverter portable AC model MP12SVWBA3RCM (manual-specific; E3 applies to select models)",
+    "title": "Bottom condensate tray full",
+    "plainEnglishMeaning": "Bottom tray is full; collected water must be drained.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Bottom tray has reached the full-water protection level (manual-stated).",
+      "Drainage not completed/condensate accumulated in the tray."
+    ],
+    "safeQuickChecks": [
+      "Turn off the unit and carefully move it to a drain location; remove the bottom drain plug and let water drain.",
+      "Reinstall the plug securely and restart; if P1 repeats, call for service."
+    ],
+    "safetyNote": "Move the appliance carefully and keep water away from electrical connections. Unplug before cleaning/service and do not open the cabinet.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Midea Duo Smart Inverter 3-in-1 Portable Air Conditioner User Manual",
+      "publisher": "Midea Canada",
+      "url": "https://www.midea.com/content/dam/midea-aem/ca/air-conditioners/portable-air-conditioners/14000-btu-12000-btu-sacc-duo-smart-inverter-3-in-1-portable-air-conditioner-mp12svwba3rcm/MP12SVWBA3RCM_Manual_EN.pdf",
+      "evidenceNote": "Manual's exact error/protection code list covers model MP12SVWBA3RCM: E2 evaporator sensor, E3 condenser sensor (select models), E4 display-panel communication, and P1 bottom tray full. It prescribes checking obstructions/restarting and unplugging/contacting support if malfunction persists; P1 draining steps are detailed in manual."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-e1",
+    "slug": "e1",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E1",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Indoor room-temperature sensor failure",
+    "plainEnglishMeaning": "The indoor unit reports a fault with its room-temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged indoor room-temperature sensor.",
+      "Poor sensor contact or damaged sensor wiring.",
+      "Damaged indoor-unit main PCB."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and the indoor-unit model; do not remove covers or handle wiring.",
+      "If the code remains, stop troubleshooting and contact AUX service or a qualified HVAC technician."
+    ],
+    "safetyNote": "Do not open the indoor unit or work on electrical components. Diagnosis and repair of the sensor, wiring, or PCB should be left to a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists E1 as room-temperature sensor failure under High Wall (C-Series), with the room sensor, its contact/wiring, and indoor main PCB named as possible causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-e2",
+    "slug": "e2",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E2",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Outdoor coil sensor failure",
+    "plainEnglishMeaning": "The outdoor coil/defrost-temperature sensor circuit has a fault.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged outdoor defrost-temperature sensor.",
+      "Poor sensor contact or damaged sensor wiring.",
+      "Damaged outdoor-unit main PCB."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and the indoor-unit model; do not remove covers or handle wiring.",
+      "If the code remains, contact AUX service or a qualified HVAC technician."
+    ],
+    "safetyNote": "Do not open the outdoor unit or work on electrical components. Sensor, wiring, and PCB diagnosis should be performed by a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists E2 as outdoor coil sensor failure under High Wall (C-Series) and identifies the defrost-temperature sensor, its contact/wiring, and outdoor main PCB as possible causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-e4",
+    "slug": "e4",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E4",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Indoor fan motor failure",
+    "plainEnglishMeaning": "The indoor unit reports a fault with its PG motor or DC fan.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Low voltage.",
+      "Poor wiring.",
+      "Damaged indoor-unit main PCB.",
+      "Damaged fan motor."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not reach into the fan or remove unit covers.",
+      "If the code remains, request service from AUX or a qualified HVAC technician."
+    ],
+    "safetyNote": "Do not touch the fan or open the unit. Electrical, motor, and PCB checks must be performed by a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists E4 as PG motor or DC fan failure under High Wall (C-Series); it names low voltage, poor wiring, indoor main PCB damage, and motor damage. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-e5",
+    "slug": "e5",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E5",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Indoor/outdoor communication failure",
+    "plainEnglishMeaning": "The indoor and outdoor units are not communicating correctly.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged indoor-unit main PCB.",
+      "Damaged outdoor-unit main PCB.",
+      "Poor wiring between units."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not inspect or handle inter-unit wiring.",
+      "If the fault persists, contact AUX service or a qualified HVAC technician."
+    ],
+    "safetyNote": "Do not open either unit or handle inter-unit electrical wiring. Communication wiring and PCB diagnosis should be left to a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists E5 as internal/external communication failure under High Wall (C-Series), with indoor/outdoor main PCB damage and poor wiring as causes. An AUX-hosted troubleshooting guide's general index explicitly prints this reference code as E5 (5E), supporting the documented alias; model coverage for that alias notation is not further specified. AUX guide: https://www.auxbg.com/web/files/products/202210/36788/7339doc.pdf"
+    },
+    "aliases": [
+      "5E"
+    ]
+  },
+  {
+    "id": "aux-air-conditioner-f0",
+    "slug": "f0",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "F0",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Outdoor fan failure",
+    "plainEnglishMeaning": "The outdoor unit reports a failure of its fan motor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged outdoor-unit fan motor."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; visually check from a safe distance that the outdoor unit is not obstructed, without reaching through the grille or moving anything near the fan.",
+      "If the fan does not run normally or the code remains, contact AUX service or a qualified HVAC technician."
+    ],
+    "safetyNote": "Keep hands and objects away from the outdoor fan and grille. Do not open the unit; fan-motor and electrical repairs require a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists F0 as outdoor fan failure under High Wall (C-Series) and names motor damage as a possible cause. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-f2",
+    "slug": "f2",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "F2",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "PFC protection failure",
+    "plainEnglishMeaning": "The air conditioner has detected a fault in its power-factor-correction protection circuit.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged PFC circuit components.",
+      "Damaged reactor."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not reset repeatedly or open the unit.",
+      "Arrange diagnosis by AUX service or a qualified HVAC technician."
+    ],
+    "safetyNote": "This code involves power electronics. Do not open the unit or attempt electrical repair; service must be performed by a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists F2 as PFC protection failure under High Wall (C-Series), identifying damaged PFC circuit components and reactor damage as causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-f3",
+    "slug": "f3",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "F3",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Compressor start or operation failure",
+    "plainEnglishMeaning": "The compressor has failed to start correctly or has gone out of step during operation.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Compressor power line not connected.",
+      "Incorrect compressor phase-sequence connection.",
+      "Damaged compressor.",
+      "System blockage."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not open the outdoor unit or inspect compressor wiring.",
+      "Contact AUX service or a qualified HVAC technician for diagnosis."
+    ],
+    "safetyNote": "Compressor and power-wiring work is not a user repair. Do not open the unit or touch wiring; use a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists F3 as compressor startup failure or out-of-step operation under High Wall (C-Series); it names disconnected compressor power line, incorrect sequence connection, compressor damage, and system blockage as causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-f4",
+    "slug": "f4",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "F4",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Outdoor exhaust-temperature sensor failure",
+    "plainEnglishMeaning": "The outdoor unit reports a fault with its compressor-discharge temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged outdoor discharge-temperature sensor.",
+      "Poor sensor contact or damaged sensor wiring.",
+      "Damaged outdoor-unit main PCB."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not remove covers or handle sensor wiring.",
+      "If the code remains, arrange service with AUX or a qualified HVAC technician."
+    ],
+    "safetyNote": "Do not open the outdoor unit or work near hot compressor components. Sensor, wiring, and PCB diagnosis should be performed by a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists F4 as outdoor exhaust sensor failure under High Wall (C-Series) and names discharge-sensor damage, poor contact, damaged wiring, and outdoor main PCB damage as possible causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-f8",
+    "slug": "f8",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "F8",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Outdoor control-board communication failure",
+    "plainEnglishMeaning": "The outdoor driver board and outdoor main control board are not communicating correctly.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged outdoor driver PCB.",
+      "Damaged outdoor main PCB.",
+      "Poor wiring."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not open the outdoor unit or inspect board wiring.",
+      "Contact AUX service or a qualified HVAC technician if the code persists."
+    ],
+    "safetyNote": "Do not open the outdoor unit or handle electrical components. Board and wiring diagnosis requires a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists F8 as communication error between the driver PCB and main PCB of the outdoor unit under High Wall (C-Series); it names damage to either board and poor wiring as causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "aux-air-conditioner-fa",
+    "slug": "fa",
+    "brand": "aux",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "FA",
+    "models": [
+      "High Wall (C-Series)"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: High Wall (C-Series); applicability beyond these models is not established.",
+    "title": "Outdoor suction-temperature sensor failure",
+    "plainEnglishMeaning": "The outdoor unit reports a fault with its suction-temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Damaged outdoor suction-temperature sensor.",
+      "Poor sensor contact or damaged sensor wiring.",
+      "Damaged outdoor-unit main PCB."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and model; do not remove covers or handle sensor wiring.",
+      "Contact AUX service or a qualified HVAC technician for diagnosis."
+    ],
+    "safetyNote": "Do not open the outdoor unit or handle electrical components. Sensor, wiring, and PCB diagnosis should be performed by a qualified HVAC technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Air Conditioner Error Codes & FAQs",
+      "publisher": "AUX Air USA",
+      "url": "https://us.auxair.com/error-codes-faq",
+      "evidenceNote": "The manufacturer's table lists FA as a suction-temperature sensor fault under High Wall (C-Series) and names sensor damage, poor contact, damaged wiring, and outdoor main PCB damage as possible causes. The evidence is limited to the listed C-Series category."
+    }
+  },
+  {
+    "id": "tcl-air-conditioner-e1-variant-air-conditioner",
+    "slug": "e1-air-conditioner",
+    "brand": "tcl",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E1",
+    "models": [
+      "TAC-09CSD/XA81I",
+      "TAC-12CSD/XA81I",
+      "TAC-18CSD/XA81I"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I; applicability beyond these models is not established.",
+    "title": "Indoor room-temperature sensor failure",
+    "plainEnglishMeaning": "The indoor unit reports a failure of its room-temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The indoor room-temperature sensor or indoor-unit PCB is faulty."
+    ],
+    "safeQuickChecks": [
+      "Note the code and arrange service. Do not open the unit or test the sensor or PCB."
+    ],
+    "safetyNote": "TCL warns that repair attempts may cause personal injury or property damage and says the service manual is intended for people with adequate electrical, electronic, and mechanical experience. Do not open the unit or handle internal wiring.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Inverter air conditioner Service Manual — TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I",
+      "publisher": "TCL",
+      "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/maylaysia/download/air-conditioners/xa81i/ac-new-elite-series-inverter.pdf",
+      "evidenceNote": "Section 3.1 lists E1 as indoor room-temperature sensor failure and identifies the indoor sensor and PCB as the relevant components. Section 3.2.2 provides the diagnostic flow. The manual cover names these three applicable model series."
+    }
+  },
+  {
+    "id": "tcl-air-conditioner-e2-variant-air-conditioner",
+    "slug": "e2-air-conditioner",
+    "brand": "tcl",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E2",
+    "models": [
+      "TAC-09CSD/XA81I",
+      "TAC-12CSD/XA81I",
+      "TAC-18CSD/XA81I"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I; applicability beyond these models is not established.",
+    "title": "Indoor coil-temperature sensor failure",
+    "plainEnglishMeaning": "The indoor unit reports a failure of its coil-temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The indoor coil-temperature sensor or indoor-unit PCB is faulty."
+    ],
+    "safeQuickChecks": [
+      "Note the code and arrange service. Do not open the unit or test the sensor or PCB."
+    ],
+    "safetyNote": "TCL warns that repair attempts may cause personal injury or property damage and says the service manual is intended for people with adequate electrical, electronic, and mechanical experience. Do not open the unit or handle internal wiring.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Inverter air conditioner Service Manual — TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I",
+      "publisher": "TCL",
+      "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/maylaysia/download/air-conditioners/xa81i/ac-new-elite-series-inverter.pdf",
+      "evidenceNote": "Section 3.1 lists E2 as indoor coil-temperature sensor failure and identifies the indoor sensor and PCB as the relevant components. Section 3.2.2 groups E2 with E1 in the sensor diagnostic flow. The manual cover names these three applicable model series."
+    }
+  },
+  {
+    "id": "tcl-air-conditioner-e4-variant-air-conditioner",
+    "slug": "e4-air-conditioner",
+    "brand": "tcl",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E4",
+    "models": [
+      "TAC-09CSD/XA81I",
+      "TAC-12CSD/XA81I",
+      "TAC-18CSD/XA81I"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I; applicability beyond these models is not established.",
+    "title": "Cooling-system abnormality",
+    "plainEnglishMeaning": "The air conditioner reports an abnormality in its cooling system.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Refrigerant gas leakage or insufficient refrigerant.",
+      "A blocked two-way or three-way valve.",
+      "A blocked system."
+    ],
+    "safeQuickChecks": [
+      "Note the code and stop using the unit if cooling remains abnormal; arrange qualified air-conditioning service. Do not inspect valves or refrigerant pressure yourself."
+    ],
+    "safetyNote": "Do not open refrigerant lines, operate service valves, or attempt refrigerant charging. TCL's service manual reserves repair for people with adequate electrical, electronic, and mechanical experience and warns of injury and property damage.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Inverter air conditioner Service Manual — TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I",
+      "publisher": "TCL",
+      "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/maylaysia/download/air-conditioners/xa81i/ac-new-elite-series-inverter.pdf",
+      "evidenceNote": "Section 3.1 identifies E4 as an AC cooling-system abnormality and lists gas leakage and blocked two-/three-way valves. Section 3.2.3 describes insufficient gas and a blocked system in its troubleshooting flow. The manual cover names these three applicable model series."
+    }
+  },
+  {
+    "id": "tcl-air-conditioner-e6",
+    "slug": "e6",
+    "brand": "tcl",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E6",
+    "models": [
+      "TAC-09CSD/XA81I",
+      "TAC-12CSD/XA81I",
+      "TAC-18CSD/XA81I"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I; applicability beyond these models is not established.",
+    "title": "Indoor fan-motor abnormality",
+    "plainEnglishMeaning": "The indoor unit reports that its PG or DC fan motor is not operating normally.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A fault involving the fan motor, fan blade, or PCB."
+    ],
+    "safeQuickChecks": [
+      "Note the code and arrange service. Do not remove covers or touch the fan assembly."
+    ],
+    "safetyNote": "TCL warns that repair attempts may cause personal injury or property damage and says the service manual is intended for people with adequate electrical, electronic, and mechanical experience. Do not open the unit or handle internal wiring or fan components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Inverter air conditioner Service Manual — TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I",
+      "publisher": "TCL",
+      "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/maylaysia/download/air-conditioners/xa81i/ac-new-elite-series-inverter.pdf",
+      "evidenceNote": "Section 3.1 lists E6 as an indoor PG/DC fan-motor abnormality and names the motor, fan blade, and PCB in the remark. Section 3.2.4 provides a troubleshooting flow. The manual cover names these three applicable model series."
+    }
+  },
+  {
+    "id": "tcl-air-conditioner-e9",
+    "slug": "e9",
+    "brand": "tcl",
+    "region": "Chinese",
+    "appliance": "air-conditioner",
+    "code": "E9",
+    "models": [
+      "TAC-09CSD/XA81I",
+      "TAC-12CSD/XA81I",
+      "TAC-18CSD/XA81I"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I; applicability beyond these models is not established.",
+    "title": "IPM or compressor-drive control abnormality",
+    "plainEnglishMeaning": "The outdoor unit reports an abnormality in the IPM module or compressor-drive control.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An outdoor-unit PCB or compressor fault.",
+      "The manual explains E9 can follow six consecutive stops caused by IPM protection (P0)."
+    ],
+    "safeQuickChecks": [
+      "Record E9 and any preceding displayed protection code, then arrange qualified service. Do not open the outdoor unit or attempt a reset-and-repair sequence."
+    ],
+    "safetyNote": "Do not open the outdoor unit or handle its high-voltage inverter, PCB, or compressor. TCL warns that repair attempts may cause personal injury or property damage and limits the service manual to people with adequate technical experience.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Inverter air conditioner Service Manual — TAC-09CSD/XA81I, TAC-12CSD/XA81I, TAC-18CSD/XA81I",
+      "publisher": "TCL",
+      "url": "https://aws-obg-image-lb-4.tcl.com/content/dam/brandsite/region/maylaysia/download/air-conditioners/xa81i/ac-new-elite-series-inverter.pdf",
+      "evidenceNote": "Section 3.1 identifies E9 as an IPM/compressor-driving-control abnormality and lists the outdoor PCB and compressor as potential components. Section 3.2.6 says E9 follows six continuous stops for IPM protection (P0) and gives additional technician diagnostic steps. The manual cover names these three applicable model series."
+    }
+  }
+]

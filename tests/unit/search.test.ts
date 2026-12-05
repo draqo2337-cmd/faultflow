@@ -29,14 +29,22 @@ describe("searchTrees", () => {
   });
 
   it("requires every query token to match somewhere", () => {
-    expect(searchTrees(searchIndex, "bosch dishwasher")).toHaveLength(0);
+    expect(searchTrees(searchIndex, "bosch whirlpool")).toHaveLength(0);
   });
 
   it("is case-insensitive and finds brands and appliances", () => {
-    expect(ids(searchTrees(searchIndex, "BOSCH"))).toEqual(["bosch-washer-e18"]);
-    expect(ids(searchTrees(searchIndex, "lg"))).toEqual(["lg-washer-ue"]);
+    expect(ids(searchTrees(searchIndex, "BOSCH"))).toEqual([
+      "bosch-dishwasher-e15-basepan-water",
+      "bosch-washer-e18",
+    ]);
+    expect(ids(searchTrees(searchIndex, "lg"))).toEqual([
+      "lg-refrigerator-er-if-ice-maker-fan",
+      "lg-washer-ue",
+    ]);
     expect(ids(searchTrees(searchIndex, "dishwasher"))).toEqual([
       "whirlpool-dishwasher-not-draining",
+      "bosch-dishwasher-e15-basepan-water",
+      "ge-dishwasher-not-starting-dead-control",
     ]);
   });
 
@@ -49,12 +57,13 @@ describe("filterTrees", () => {
   it("applies brand, appliance, and difficulty facets together", () => {
     expect(filterTrees(searchIndex, { brand: "lg" }).map((tree) => tree.id)).toEqual([
       "lg-washer-ue",
+      "lg-refrigerator-er-if-ice-maker-fan",
     ]);
-    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(2);
-    expect(filterTrees(searchIndex, { appliance: "dishwasher" })).toHaveLength(1);
+    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(13);
+    expect(filterTrees(searchIndex, { appliance: "dishwasher" })).toHaveLength(3);
     expect(
       filterTrees(searchIndex, { brand: "lg", difficulty: "moderate" }),
-    ).toHaveLength(0);
+    ).toHaveLength(1);
   });
 
   it("combines free-text search with facets", () => {
@@ -66,11 +75,16 @@ describe("filterTrees", () => {
 describe("listFacets", () => {
   it("returns distinct brands and appliances in registry order", () => {
     const facets = listFacets(searchIndex);
-    expect(facets.brands.map((brand) => brand.value)).toEqual(["bosch", "lg", "whirlpool"]);
+    expect(facets.brands.map((brand) => brand.value)).toEqual([
+      "bosch", "lg", "whirlpool", "samsung", "maytag", "haier", "midea", "hisense", "ge", "gree",
+    ]);
     expect(facets.brands[1]?.label).toBe("LG");
     expect(facets.appliances.map((appliance) => appliance.value)).toEqual([
       "washer",
       "dishwasher",
+      "refrigerator",
+      "dryer",
+      "air_conditioner",
     ]);
   });
 });

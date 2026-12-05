@@ -5,6 +5,8 @@ import { DiagnosticFinder } from "@/components/search/DiagnosticFinder";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { searchIndex } from "@/data/search-index";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { applianceCategories, brands } from "@/data/catalog";
+import { errorCodes } from "@/data/error-codes";
 
 export const metadata: Metadata = {
   title: "Browse appliance diagnostics",
@@ -43,12 +45,24 @@ export default function DiagnoseIndexPage() {
           Browse appliance diagnostics
         </h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Search by error code, brand, or symptom, then narrow the list by appliance and difficulty.
+          Search interactive diagnostics by error code, brand, or symptom. The catalog directory also covers eight appliance categories and 24 listed global brands.
           Every physical inspection path starts with a mandatory safety gate.
         </p>
       </header>
 
-      <DiagnosticFinder trees={searchIndex} />
+      <section aria-labelledby="catalog-categories" className="mt-7">
+        <h2 id="catalog-categories" className="text-lg font-semibold text-ink">Browse error codes by appliance</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {applianceCategories.map((category) => {
+            const count = errorCodes.filter((entry) => entry.appliance === category.slug).length;
+            return <li key={category.slug}><Link href={`/error-codes?appliance=${category.slug}`} className="flex min-h-12 items-center justify-between rounded-lg border border-line bg-canvas px-3 text-sm hover:border-primary-500"><span className="font-medium text-ink">{category.plural}</span><span className="text-ink-soft">{count}</span></Link></li>;
+          })}
+        </ul>
+        <h2 className="mt-5 text-sm font-semibold text-ink">Browse by brand</h2>
+        <div className="mt-2 flex flex-wrap gap-2">{brands.map((brand) => <Link key={brand.slug} href={`/diagnose/${brand.slug}`} className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-soft hover:border-primary-500 hover:text-primary-700">{brand.name}</Link>)}</div>
+      </section>
+
+      <div className="mt-7"><DiagnosticFinder trees={searchIndex} /></div>
 
       <p className="mt-8 flex items-start gap-2 rounded-xl border border-line bg-canvas-muted p-4 text-sm leading-6 text-ink-soft">
         <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-diy-700" />

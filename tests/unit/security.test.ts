@@ -40,7 +40,6 @@ describe("vote dedupe helpers", () => {
   });
 
   it("produces distinct hashes per tree and node", () => {
-    const request = new Request("http://localhost:3000/api/votes", { headers: { cookie: "faultflow_voter=voter-000000000001" } });
     expect(computeVoterHash(salt, "voter-1", "tree", "node-a")).not.toBe(computeVoterHash(salt, "voter-1", "tree", "node-b"));
     expect(computeVoterHash(salt, "voter-1", "tree", "node-a")).toBe(computeVoterHash(salt, "voter-1", "tree", "node-a"));
   });

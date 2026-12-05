@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ExternalLink, ShieldCheck, Wrench } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { brandBySlug, categoryBySlug } from "@/data/catalog";
+import { errorCodes, findErrorCode } from "@/data/error-codes";
+import { diagnosticTrees } from "@/data/trees";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import type { ErrorCodeEntry } from "@/types/catalog";
+
+type Props = { params: Promise<{ brand: string; code: string }> };
+
+export async function generateStaticParams() {
+  return errorCodes.map((entry) => ({ brand: entry.brand, code: entry.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { brand, code } = await params;
+  const entry = findErrorCode(brand, code);
+  if (!entry) return { title: "Error code not found" };
+  const label = brandBySlug(entry.brand)?.name ?? entry.brand;
+  const title = `${label} ${entry.appliance.replaceAll("-", " ")} ${entry.code}: ${entry.title}`;
+  const description = `${entry.plainEnglishMeaning} Source scope: ${entry.modelScopeNote}`;
+  return {
+    title,
+    description,
+    keywords: [entry.code, label, ...entry.models, entry.title, ...entry.likelyCauses],
+    alternates: { canonical: `/error-codes/${entry.brand}/${entry.slug}` },
+    openGraph: { title: `${title} | FaultFlow`, description, url: `/error-codes/${entry.brand}/${entry.slug}`, type: "article" },
+  };
+}
+
+function linkedTree(entry: ErrorCodeEntry) {
+  if (!entry.linkedTreeSlug) return undefined;
+  return diagnosticTrees.find((tree) => tree.id === entry.linkedTreeSlug || tree.slug === entry.linkedTreeSlug);
+}
+
+export default async function ErrorCodePage({ params }: Props) {
+  const { brand: brandSlug, code: codeSlug } = await params;
+  const entry = findErrorCode(brandSlug, codeSlug);
+  if (!entry) notFound();
+  const brand = brandBySlug(entry.brand);
+  const label = brand?.name ?? entry.brand;
+  const applianceLabel = categoryBySlug(entry.appliance)?.label ?? entry.appliance;
+  const canonical = `/error-codes/${entry.brand}/${entry.slug}`;
+  const tree = linkedTree(entry);
+  const treeUrl = tree ? `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}` : undefined;
+  const title = `${label} ${applianceLabel} ${entry.code}: ${entry.title}`;
+
+  return <article className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+    <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Error codes", path: "/error-codes" }, { name: label, path: `/diagnose/${entry.brand}` }, { name: entry.code, path: canonical }])} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: title, description: entry.plainEnglishMeaning, dateModified: "2026-12-05", mainEntityOfPage: absoluteUrl(canonical), author: { "@type": "Organization", name: "FaultFlow" }, publisher: { "@type": "Organization", name: "FaultFlow" }, citation: entry.source.url }} />
+    <nav aria-label="Breadcrumb" className="text-sm text-ink-soft"><Link href="/error-codes" className="inline-flex min-h-9 items-center gap-1 hover:text-primary-700"><ArrowLeft aria-hidden="true" className="h-4 w-4" />All error codes</Link></nav>
+    <header className="mt-5">
+      <div className="flex flex-wrap items-center gap-2 text-sm text-ink-soft"><span>{label}</span><span aria-hidden="true">·</span><span>{applianceLabel}</span><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.severity === "pro_only" ? "bg-pro-100 text-pro-900" : entry.severity === "caution" ? "bg-safety-100 text-safety-900" : "bg-diy-100 text-diy-900"}`}>{entry.severity.replace("_", " ")}</span></div>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl"><span className="font-mono">{entry.code}</span> — {entry.title}</h1>
+      {entry.aliases?.length ? <p className="mt-2 text-sm text-ink-soft">Also listed as: <span className="font-mono">{entry.aliases.join(", ")}</span></p> : null}
+      <p className="mt-4 text-lg leading-8 text-ink-soft">{entry.plainEnglishMeaning}</p>
+    </header>
+
+    <section className="mt-7 rounded-xl border border-line bg-canvas p-5" aria-labelledby="model-scope"><h2 id="model-scope" className="text-lg font-semibold text-ink">Model applicability</h2>
+      {entry.modelSeriesVerified && entry.models.length ? <><p className="mt-2 text-sm text-ink-soft">Model series explicitly named by the cited source:</p><ul className="mt-2 flex flex-wrap gap-2">{entry.models.map((model) => <li key={model} className="rounded-full bg-canvas-muted px-3 py-1 font-mono text-sm text-ink">{model}</li>)}</ul></> : <p className="mt-2 text-sm leading-6 text-ink-soft">The source does not identify exact affected model series. Its documented scope is: <strong className="font-medium text-ink">{entry.modelScopeNote}</strong> Confirm the fault meaning against the exact model manual before using these checks.</p>}
+    </section>
+
+    <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <section className="rounded-xl border border-line bg-canvas p-5" aria-labelledby="causes"><h2 id="causes" className="flex items-center gap-2 text-lg font-semibold text-ink"><Wrench aria-hidden="true" className="h-5 w-5 text-primary-600" />Likely causes in the cited source scope</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">{entry.likelyCauses.map((cause) => <li key={cause}>{cause}</li>)}</ul></section>
+      <section className="rounded-xl border border-line bg-canvas p-5" aria-labelledby="quick-checks"><h2 id="quick-checks" className="flex items-center gap-2 text-lg font-semibold text-ink"><ShieldCheck aria-hidden="true" className="h-5 w-5 text-diy-700" />Safe quick checks</h2><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-ink-soft">{entry.safeQuickChecks.map((check) => <li key={check}>{check}</li>)}</ol></section>
+    </div>
+
+    <aside className="mt-6 rounded-xl border border-safety-300 bg-safety-50 p-5"><h2 className="font-semibold text-ink">Safety note</h2><p className="mt-2 text-sm leading-6 text-ink-soft">{entry.safetyNote}</p></aside>
+
+    <section className="mt-6 rounded-xl border border-line bg-canvas p-5" aria-labelledby="source"><h2 id="source" className="text-lg font-semibold text-ink">Manufacturer source</h2><p className="mt-2 text-sm font-medium text-ink">{entry.source.title} · {entry.source.publisher}</p>{entry.source.evidenceNote && <p className="mt-2 text-sm leading-6 text-ink-soft">{entry.source.evidenceNote}</p>}<a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary-700 hover:underline">Read cited source <ExternalLink aria-hidden="true" className="h-4 w-4" /></a></section>
+
+    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      {treeUrl && <Link href={treeUrl} className="rounded-xl bg-action p-4 text-sm font-semibold text-white hover:bg-action-hover"><span className="block">Open the interactive diagnostic</span><span className="mt-1 block font-normal text-white/80">A source-cited tree is available for a related fault.</span></Link>}
+      <Link href={`/fix-or-replace?brand=${encodeURIComponent(label)}&code=${encodeURIComponent(entry.code)}`} className="rounded-xl border border-line bg-canvas p-4 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-canvas-muted"><span className="block">Compare repair or replacement</span><span className="mt-1 block font-normal text-ink-soft">The calculator will keep this code as context; enter your actual quote and replacement cost.</span></Link>
+    </div>
+  </article>;
+}

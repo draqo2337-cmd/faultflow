@@ -11,7 +11,7 @@ function statusText(): string {
 describe("DiagnosticFinder", () => {
   it("lists every published tree by default", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
-    expect(statusText()).toMatch(/3 of 3/);
+    expect(statusText()).toMatch(/15 of 15/);
     expect(screen.getByRole("heading", { name: /Bosch Washer E18/i })).toBeInTheDocument();
   });
 
@@ -19,7 +19,7 @@ describe("DiagnosticFinder", () => {
     const user = userEvent.setup();
     render(<DiagnosticFinder trees={searchIndex} />);
     await user.type(screen.getByRole("searchbox"), "e18");
-    expect(statusText()).toMatch(/1 of 3/);
+    expect(statusText()).toMatch(/1 of 15/);
     expect(screen.queryByRole("heading", { name: /LG front-load/i })).not.toBeInTheDocument();
   });
 
@@ -28,11 +28,11 @@ describe("DiagnosticFinder", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
     await user.type(screen.getByRole("searchbox"), "draining");
     await user.click(screen.getByRole("button", { name: "LG" }));
-    expect(statusText()).toMatch(/0 of 3/);
+    expect(statusText()).toMatch(/0 of 15/);
     expect(screen.getByText(/No published tree matches those filters/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Show all diagnostics/i }));
-    expect(statusText()).toMatch(/3 of 3/);
+    expect(statusText()).toMatch(/15 of 15/);
     expect(screen.getByRole("searchbox")).toHaveValue("");
   });
 
@@ -43,6 +43,6 @@ describe("DiagnosticFinder", () => {
     expect(easy).toHaveAttribute("aria-pressed", "false");
     await user.click(easy);
     expect(easy).toHaveAttribute("aria-pressed", "true");
-    expect(statusText()).toMatch(/1 of 3/);
+    expect(statusText()).toMatch(/1 of 15/);
   });
 });

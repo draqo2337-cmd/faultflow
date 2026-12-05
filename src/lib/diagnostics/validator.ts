@@ -79,7 +79,16 @@ export interface ValidateOptions {
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const BRAND_PATTERN = /^[a-z0-9]+$/;
-const APPLIANCE_TYPES = new Set(["washer", "dishwasher", "dryer", "refrigerator", "oven"]);
+const APPLIANCE_TYPES = new Set([
+  "washer",
+  "dishwasher",
+  "dryer",
+  "refrigerator",
+  "oven",
+  "microwave",
+  "air_conditioner",
+  "small_appliance",
+]);
 
 export function isValidIsoDate(value: string): boolean {
   if (!ISO_DATE_PATTERN.test(value)) return false;

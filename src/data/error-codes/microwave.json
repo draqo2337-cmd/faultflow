@@ -1,0 +1,523 @@
+[
+  {
+    "id": "hisense-microwave-e-1",
+    "slug": "e-1",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-1",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Undervoltage fault",
+    "plainEnglishMeaning": "The microwave detected startup voltage below its rated range.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Startup supply voltage is below the rated range",
+      "An electrical supply or circuit fault may be present"
+    ],
+    "safeQuickChecks": [
+      "Check the model rating label and have the outlet supply checked against its rated range; do not probe live wiring.",
+      "If safe, check the household outlet and breaker/fuse as the manual directs; contact customer service if supply and circuit checks do not resolve it."
+    ],
+    "safetyNote": "Do not open the microwave or attempt electrical or high-voltage repairs. Stop use and contact qualified service if the code persists or the outlet/circuit appears faulty.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 lists E-1 as an undervoltage fault and directs checking startup voltage against the rated range, then contacting customer service if circuit faults are not found. The manual also says to check the wall socket and household fuse when its basic operating checks fail."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-2",
+    "slug": "e-2",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-2",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Overvoltage fault",
+    "plainEnglishMeaning": "The microwave detected startup voltage above its rated range.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Startup supply voltage is above the rated range",
+      "An electrical supply or circuit fault may be present"
+    ],
+    "safeQuickChecks": [
+      "Check the model rating label and have the outlet supply checked against its rated range; do not probe live wiring.",
+      "If safe, check the household outlet and breaker/fuse as the manual directs; contact customer service if supply and circuit checks do not resolve it."
+    ],
+    "safetyNote": "Do not open the microwave or attempt electrical or high-voltage repairs. Stop use and contact qualified service if the code persists or the outlet/circuit appears faulty.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 lists E-2 as an overvoltage fault and directs checking startup voltage against the rated range, then contacting customer service if circuit faults are not found."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-4",
+    "slug": "e-4",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-4",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Overheating fault",
+    "plainEnglishMeaning": "The microwave has detected an overheating condition.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Overheating condition reported by the control",
+      "A cooling-related issue is possible; the manual specifically recommends listening for the fan"
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven and allow it to cool for at least 30 minutes.",
+      "After reconnecting, listen for the fan; if the code does not immediately return, the manual allows a 30-second cup-of-water test.",
+      "Contact customer service if the code reappears."
+    ],
+    "safetyNote": "Do not open the microwave or touch internal components. If it overheats again, stop using it and arrange qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 identifies E-4 as overheating and gives the unplug/cool-for-at-least-30-minutes, listen-for-fan, conditional 30-second cup-of-water test, and contact-service-if-recurrent steps."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-5",
+    "slug": "e-5",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-5",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Magnetron malfunction",
+    "plainEnglishMeaning": "The microwave reports a magnetron malfunction; the manual says to check whether the magnetron's service life has been exceeded.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Magnetron malfunction",
+      "Magnetron service life may have been exceeded"
+    ],
+    "safeQuickChecks": [
+      "Read the model/date information on the appliance label and contact Hisense to determine the applicable service-life guidance.",
+      "Do not continue troubleshooting internally; contact customer service for assistance."
+    ],
+    "safetyNote": "Magnetron and high-voltage repairs are for qualified technicians only. Never remove the cover or attempt to access internal parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 identifies E-5 as magnetron malfunction and directs checking manufacture date/service life and contacting customer service if the limit is exceeded. The manual's safety section reserves repairs involving protective covers and microwave radiation to trained service personnel."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-7",
+    "slug": "e-7",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-7",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "High-voltage resonance fault",
+    "plainEnglishMeaning": "The microwave reports a fault in its high-voltage resonance system.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "High-voltage resonance fault reported by the control",
+      "An internal high-voltage circuit issue is possible; the manual does not identify a component-level cause"
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, and reconnect it as the manual directs.",
+      "Only if the code does not immediately return, perform the manual's 30-second cup-of-water test; contact customer service if it recurs."
+    ],
+    "safetyNote": "Do not open the microwave or attempt high-voltage diagnosis or repair. Recurring faults require qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 identifies E-7 as a high-voltage resonance fault and specifies a 10-second power disconnect/reconnect, a conditional 30-second cup-of-water test, and customer service if the code recurs."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-8",
+    "slug": "e-8",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-8",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Surge protection fault",
+    "plainEnglishMeaning": "The microwave reports a surge-protection fault (the manual labels it “SUR”).",
+    "severity": "caution",
+    "likelyCauses": [
+      "Surge-protection fault reported by the control",
+      "An outlet or supply issue is possible; the manual suggests trying another outlet"
+    ],
+    "safeQuickChecks": [
+      "Move the oven to a different suitable outlet as the manual directs.",
+      "If appropriate and the code does not persist, perform the manual's 30-second cup-of-water test; contact customer service if the code recurs."
+    ],
+    "safetyNote": "Do not use a damaged outlet or extension arrangement, and do not open the microwave. Stop if the fault recurs and contact qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 labels E-8 as SUR (surge protection fault), suggests moving the oven to another outlet and warming a cup of water for 30 seconds, and says to contact customer service if the error recurs."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-a",
+    "slug": "e-a",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-A",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "Auxiliary power-supply fault",
+    "plainEnglishMeaning": "The microwave reports a fault in its auxiliary power supply.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Auxiliary power-supply fault reported by the control",
+      "Startup voltage outside the rated range may contribute; the manual directs checking rated voltage"
+    ],
+    "safeQuickChecks": [
+      "Check the model rating label and have the outlet supply checked against the rated voltage; do not probe live wiring.",
+      "Contact customer service if the fault recurs."
+    ],
+    "safetyNote": "Do not open the microwave or attempt electrical repair. Have supply-voltage checks performed safely and leave internal diagnosis to qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 identifies E-A as an auxiliary power-supply fault, directs confirming startup voltage is within the rated range, and says to contact customer service if the code recurs."
+    }
+  },
+  {
+    "id": "hisense-microwave-e-c",
+    "slug": "e-c",
+    "brand": "hisense",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "E-C",
+    "models": [
+      "HMAS3411BMV",
+      "HMAS3411WMV",
+      "HMAS3411SSV",
+      "HMAS3411DSV"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
+    "title": "High-voltage output fault",
+    "plainEnglishMeaning": "The microwave reports a fault in its high-voltage output.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "High-voltage output fault reported by the control",
+      "An internal high-voltage circuit issue is possible; the manual does not identify a component-level cause"
+    ],
+    "safeQuickChecks": [
+      "Clear the error and, as the manual directs, attempt to warm a cup of water for 30 seconds.",
+      "Contact customer service if the error recurs."
+    ],
+    "safetyNote": "Do not open the microwave or attempt high-voltage diagnosis or repair. Recurring faults require qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "User and Installation Manual: Microwave Oven, models HMAS3411BMV/HMAS3411WMV/HMAS3411SSV/HMAS3411DSV",
+      "publisher": "Hisense New Zealand",
+      "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
+      "evidenceNote": "The cover names all four models. Page 26 identifies E-C as a high-voltage output fault and instructs clearing the error, trying a 30-second cup-of-water test, and contacting customer service if it recurs."
+    }
+  },
+  {
+    "id": "galanz-microwave-er35",
+    "slug": "er35",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er35",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Magnetron failure",
+    "plainEnglishMeaning": "The oven has detected a magnetron failure.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Magnetron failure, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Clear the error and heat a cup of water for 30 seconds. If the code returns or the water does not heat, contact Galanz customer service at 1-800-562-0738."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table lists Er35 as Magnetron Failure and gives the cup-of-water test and customer-service escalation. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er36",
+    "slug": "er36",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er36",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Power surge detected",
+    "plainEnglishMeaning": "The oven has detected a power surge.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A detected power surge, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, and plug it back in. If the code does not return immediately, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table lists Er36 as Power Surge Detected and gives the unplug/reconnect sequence, follow-up cup-of-water test, and customer-service escalation. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er37",
+    "slug": "er37",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er37",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "High voltage detected",
+    "plainEnglishMeaning": "The oven has detected a high-voltage condition.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A detected high-voltage condition, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Move the oven to a different outlet and heat a cup of water for 30 seconds. If the code recurs, contact Galanz customer service at 1-800-562-0738."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table lists Er37 as High Voltage Detected and recommends a different outlet, a cup-of-water test, and customer-service escalation if it recurs. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er38",
+    "slug": "er38",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er38",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Inverter malfunction",
+    "plainEnglishMeaning": "The oven has detected an inverter malfunction.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Inverter malfunction, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, and reconnect it. If the code does not immediately return, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er39",
+    "slug": "er39",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er39",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Inverter malfunction",
+    "plainEnglishMeaning": "The oven has detected an inverter malfunction.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Inverter malfunction, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, and reconnect it. If the code does not immediately return, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er40",
+    "slug": "er40",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er40",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Inverter malfunction",
+    "plainEnglishMeaning": "The oven has detected an inverter malfunction.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Inverter malfunction, as identified by the manufacturer's code table."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, and reconnect it. If the code does not immediately return, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er60",
+    "slug": "er60",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er60",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Humidity sensor error",
+    "plainEnglishMeaning": "The oven has detected a humidity-sensor error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Humidity sensor error; the manual's sensor-cooking instructions give a sensor short circuit or open circuit as examples of a detected error."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, reconnect it, and try sensor cooking a cup of water. If the error recurs, contact Galanz customer service at 1-800-562-0738."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  },
+  {
+    "id": "galanz-microwave-er61",
+    "slug": "er61",
+    "brand": "galanz",
+    "region": "Chinese",
+    "appliance": "microwave",
+    "code": "Er61",
+    "models": [
+      "GEWWD13S1SV11"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
+    "title": "Humidity sensor error",
+    "plainEnglishMeaning": "The oven has detected a humidity-sensor error.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Humidity sensor error; the manual's sensor-cooking instructions give a sensor short circuit or open circuit as examples of a detected error."
+    ],
+    "safeQuickChecks": [
+      "Unplug the oven, wait 10 seconds, reconnect it, and try sensor cooking a cup of water. If the error recurs, contact Galanz customer service at 1-800-562-0738."
+    ],
+    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
+      "publisher": "Galanz Americas Limited Company",
+      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
+      "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
+    }
+  }
+]

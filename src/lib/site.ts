@@ -2,10 +2,10 @@
 export const SITE_NAME = "FaultFlow";
 export const SITE_TAGLINE = "Diagnose the fault. Decide with confidence.";
 export const SITE_DESCRIPTION =
-  "Fast, source-verified Yes/No diagnostic trees for broken washing machines and dishwashers — with safety gates, honest community fix data, and a Fix-vs-Replace calculator.";
+  "Source-cited appliance error codes and safety-gated interactive diagnostics across eight home-appliance categories, with an honest repair-or-replace calculator.";
 
 /** Keep in sync with package.json — tests/unit/version.test.ts enforces it. */
-export const SITE_VERSION = "0.2.0";
+export const SITE_VERSION = "0.3.0";
 
 /** Public source repository, used for corrections and content feedback. */
 export const REPOSITORY_URL = "https://github.com/draqo2337-cmd/faultflow";

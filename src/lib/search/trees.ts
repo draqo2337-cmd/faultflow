@@ -10,6 +10,7 @@ import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
  */
 
 export interface SearchableTree {
+  kind?: "diagnostic" | "error-code";
   id: string;
   href: string;
   brand: string;
@@ -136,6 +137,7 @@ export function toSearchableTree(
   applianceLabel: string,
 ): SearchableTree {
   return {
+    kind: "diagnostic",
     id: tree.id,
     href: `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`,
     brand: tree.brand,

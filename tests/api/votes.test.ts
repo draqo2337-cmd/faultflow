@@ -10,7 +10,6 @@ import { whirlpoolDishwasherNotDraining } from "@/data/trees/whirlpool-dishwashe
 const TREE_ID = "bosch-washer-e18";
 const NODE_ID = "r-filter-cleaned";
 const OTHER_NODE_ID = "r-hose-kink-cleared";
-const SALT = "faultflow-test-only-salt-32-characters";
 
 function voteRequest(body: unknown, headers: Record<string, string> = {}): Request {
   return new Request("http://localhost:3000/api/votes", {

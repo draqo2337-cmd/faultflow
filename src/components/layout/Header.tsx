@@ -12,6 +12,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { href: "/diagnose", label: "Diagnostics" },
+  { href: "/brands", label: "Brands" },
+  { href: "/error-codes", label: "Error codes" },
   { href: "/fix-or-replace", label: "Fix or replace?" },
   { href: "/how-it-works", label: "How it works" },
 ];
@@ -87,7 +89,7 @@ export function Header({ trees }: { trees: readonly SearchableTree[] }) {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search diagnostics"
+            aria-label="Search diagnostics and error codes"
             aria-haspopup="dialog"
             className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-canvas px-2.5 text-sm text-ink-soft transition-colors hover:border-primary-500 hover:text-ink lg:px-3"
           >
