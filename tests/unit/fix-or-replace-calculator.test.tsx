@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -22,6 +22,7 @@ function MarketSwitcher() {
 }
 
 beforeEach(() => {
+  for (const key of ["handoff", "appliance", "brand", "code", "replace"]) searchParams.delete(key);
   searchParams.set("repair", "300");
   searchParams.set("currency", "GBP");
   push.mockReset();
@@ -33,6 +34,36 @@ describe("FixOrReplaceCalculator", () => {
     expect(screen.getByLabelText(/Repair quote/)).toHaveValue(300);
     expect(screen.getByRole("button", { name: "GBP" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: /Too close to call/i })).toBeInTheDocument();
+  });
+
+  it("keeps Pro Handoff values blank and withholds a verdict until required details are entered", () => {
+    searchParams.delete("repair");
+    searchParams.set("handoff", "diagnostic");
+    searchParams.set("brand", "bosch");
+    searchParams.set("code", "E24 / E25");
+    searchParams.set("appliance", "dishwasher");
+    searchParams.set("currency", "EUR");
+    render(<FixOrReplaceCalculator />);
+
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(null);
+    expect(screen.getByLabelText(/New appliance price/)).toHaveValue(null);
+    expect(screen.getByLabelText(/Delivery \/ installation/)).toHaveValue(null);
+    expect(screen.getAllByText("Not entered")).toHaveLength(2);
+    expect(screen.getByLabelText(/Monthly energy saving/)).toHaveValue(null);
+    expect(screen.getByRole("button", { name: "EUR" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/Dishwasher · E24 \/ E25/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No comparison yet" })).toBeInTheDocument();
+    expect(screen.queryByText(/Over the next/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Reset example numbers/i })).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Repair quote/), { target: { value: "280" } });
+    fireEvent.change(screen.getByLabelText(/New appliance price/), { target: { value: "720" } });
+    fireEvent.change(screen.getByLabelText(/Delivery \/ installation/), { target: { value: "65" } });
+    fireEvent.change(screen.getByRole("slider", { name: /Age of the appliance/ }), { target: { value: "4" } });
+    expect(screen.getByRole("heading", { name: "No comparison yet" })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("slider", { name: /Expected service life/ }), { target: { value: "12" } });
+    expect(screen.queryByRole("heading", { name: "No comparison yet" })).not.toBeInTheDocument();
+    expect(screen.getByText(/Over the next/)).toBeInTheDocument();
   });
 
   it("uses the persisted market currency when the URL does not specify one", async () => {

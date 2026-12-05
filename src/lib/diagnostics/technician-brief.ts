@@ -43,6 +43,9 @@ export function buildTechnicianBrief(
   return [
     "FaultFlow — Technician Brief",
     `Appliance / diagnostic: ${tree.title}`,
+    `Brand: ${tree.brand}${tree.brandAliases?.length ? ` (shared guidance also covers ${tree.brandAliases.join(", ")})` : ""}`,
+    "Model / serial: Not collected in this diagnostic. Bring the rating-plate model number / E-Nr and serial number if available.",
+    `Diagnostic code / symptom: ${tree.errorCode ?? tree.title}`,
     `Suspected fault or outcome: ${node.title} (${certainty})`,
     `Summary: ${node.summary}`,
     "",

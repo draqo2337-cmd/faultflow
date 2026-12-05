@@ -17,6 +17,15 @@ export type CurrencyCode = "USD" | "GBP";
 export type CertaintyLevel = "confirmed_fault" | "possible_cause";
 export type VerificationStatus = "verified" | "needs_review";
 export type ConfidenceLevel = "insufficient_data" | "low" | "moderate" | "high";
+export type DiagnosticDiagramId =
+  | "washer-drain-filter"
+  | "water-inlet-screen"
+  | "dishwasher-sump-filter"
+  | "dryer-airflow-vent"
+  | "fridge-coils-airflow"
+  | "oven-breaker-sensor"
+  | "ac-filter-clearance"
+  | "rating-plate-locations";
 
 export interface SourceReference {
   id: string;
@@ -68,6 +77,8 @@ export interface QuestionNode {
   toolsRequired: string[];
   /** Step-by-step instructions for this check. */
   howToCheck?: string[];
+  /** Optional inline schematic for this physical inspection step. */
+  diagramId?: DiagnosticDiagramId;
   options: QuestionOption[];
   sourceRefIds: string[];
   /**
@@ -88,6 +99,8 @@ export interface ResolutionDiyNode {
   certaintyLevel: CertaintyLevel;
   summary: string;
   steps: string[];
+  /** Optional inline schematic for this repair or retest step. */
+  diagramId?: DiagnosticDiagramId;
   partName?: string;
   toolsRequired: string[];
   estimatedMinutes: number;
@@ -108,6 +121,8 @@ export interface ResolutionProNode {
   certaintyLevel: CertaintyLevel;
   hazardReason: string;
   summary: string;
+  /** Optional inline schematic for safe orientation only; never a repair instruction. */
+  diagramId?: DiagnosticDiagramId;
   whatToTellTechnician: string[];
   estimatedProCost: RegionalCostEstimate;
   sourceRefIds: string[];

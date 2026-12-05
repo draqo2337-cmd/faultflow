@@ -65,6 +65,8 @@ export function QuoteCheckTool() {
   const { market, marketReady, marketVersion } = useMarket();
   const [form, setForm] = useState<QuoteForm>(INITIAL_FORM);
   const [currencyNotice, setCurrencyNotice] = useState("");
+  const [diagnosticContext, setDiagnosticContext] = useState({ brand: "", code: "" });
+  const [sourceCurrency, setSourceCurrency] = useState<RepairCurrency | null>(null);
   const quoteValue = parseQuoteAmount(form.quote);
 
   const benchmark = useMemo(
@@ -80,11 +82,37 @@ export function QuoteCheckTool() {
   );
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const applianceParam = params.get("appliance");
+    const appliance = APPLIANCE_CATEGORIES.includes(applianceParam as CatalogAppliance)
+      ? applianceParam as CatalogAppliance
+      : "";
+    const currencyParam = params.get("currency");
+    const prefilledCurrency = CURRENCIES.some((currency) => currency.value === currencyParam)
+      ? currencyParam as RepairCurrency
+      : null;
+    const brand = params.get("brand")?.trim().slice(0, 80) ?? "";
+    const code = params.get("code")?.trim().slice(0, 100) ?? "";
+    if (!appliance && !brand && !code && !prefilledCurrency) return;
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setForm((previous) => ({ ...previous, ...(appliance ? { appliance } : {}), ...(prefilledCurrency ? { currency: prefilledCurrency } : {}) }));
+      setDiagnosticContext({ brand, code });
+      setSourceCurrency(prefilledCurrency);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
     if (!marketReady) return;
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
-      const currency = MARKET_CURRENCY[market] as RepairCurrency;
+      const currency = marketVersion === 0 && sourceCurrency
+        ? sourceCurrency
+        : MARKET_CURRENCY[market] as RepairCurrency;
       setForm((previous) => previous.currency === currency
         ? previous
         : { ...previous, currency, quote: marketVersion > 0 ? "" : previous.quote });
@@ -93,7 +121,7 @@ export function QuoteCheckTool() {
       }
     });
     return () => { cancelled = true; };
-  }, [market, marketReady, marketVersion]);
+  }, [market, marketReady, marketVersion, sourceCurrency]);
 
   function update<K extends keyof QuoteForm>(key: K, value: QuoteForm[K]): void {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -120,6 +148,12 @@ export function QuoteCheckTool() {
         <p className="mt-2 text-sm leading-6 text-ink-soft">
           Choose the closest match, then enter the written technician quote. The comparison is a guide, not a diagnosis.
         </p>
+        {(diagnosticContext.brand || diagnosticContext.code) && (
+          <p className="mt-3 rounded-lg border border-primary-200 bg-primary-50 p-3 text-xs leading-5 text-primary-900">
+            <strong>Diagnostic context:</strong>{" "}
+            {[diagnosticContext.brand, diagnosticContext.code].filter(Boolean).join(" · ")}. Choose the repair category that matches the written quote; this context does not identify a failed part.
+          </p>
+        )}
         <p className="mt-3 rounded-lg border border-primary-200 bg-primary-50 p-3 text-xs leading-5 text-primary-900">
           Published benchmarks cover {BENCHMARKED_APPLIANCE_FAULT_PAIRS.size} of {APPLIANCE_CATEGORIES.length * REPAIR_FAULTS.length} appliance/fault combinations, across selected markets and currencies. Availability depends on your choices; unsupported combinations show no price rather than an invented or converted estimate.
         </p>

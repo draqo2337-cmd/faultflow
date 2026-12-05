@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, ExternalLink, Info, Mail } from "lucide-react";
 import { applianceCategories } from "@/data/catalog";
 import {
@@ -38,6 +38,29 @@ export function WarrantyRightsTool() {
   const [today, setToday] = useState<Date | null>(null);
   const [emailGenerated, setEmailGenerated] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
+  const [hasDiagnosticContext, setHasDiagnosticContext] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const regionParam = params.get("region");
+    const region = WARRANTY_REGIONS.includes(regionParam as WarrantyRegion)
+      ? regionParam as WarrantyRegion
+      : "";
+    const brand = params.get("brand")?.trim().slice(0, 80) ?? "";
+    const applianceSlug = params.get("appliance");
+    const applianceType = applianceCategories.find((item) => item.slug === applianceSlug)?.label ?? "";
+    const issueSummary = params.get("issue")?.trim().slice(0, 1200) ?? "";
+    const hasContext = Boolean(brand || applianceType || issueSummary);
+    if (!region && !hasContext) return;
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setForm((previous) => ({ ...previous, region, brand, applianceType, issueSummary }));
+      setHasDiagnosticContext(hasContext);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   const assessment = useMemo(
     () => today ? assessWarrantyRights(form, today) : null,
@@ -99,6 +122,11 @@ export function WarrantyRightsTool() {
       <section aria-labelledby="warranty-form-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
         <h2 id="warranty-form-title" className="text-lg font-semibold text-ink">Your purchase and appliance</h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">A few details help create a region-aware starting point. Do not include payment-card numbers or other sensitive details.</p>
+        {hasDiagnosticContext && (
+          <p className="mt-3 rounded-lg border border-primary-200 bg-primary-50 p-3 text-xs leading-5 text-primary-900">
+            Diagnostic context was carried over for convenience. Confirm or edit it, and enter your actual purchase date and warranty paperwork; neither was assumed.
+          </p>
+        )}
 
         <form onSubmit={handleGenerate} className="mt-5 space-y-4">
           <label htmlFor="warranty-region" className="block text-sm font-medium text-ink">

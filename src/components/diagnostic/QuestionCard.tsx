@@ -2,6 +2,7 @@
 
 import { ArrowRight, Clock3, Wrench } from "lucide-react";
 import type { QuestionNode, QuestionOption } from "@/types/diagnostic";
+import { DiagnosticDiagram } from "./diagrams/DiagnosticDiagram";
 
 interface QuestionCardProps {
   node: QuestionNode;
@@ -40,6 +41,8 @@ export function QuestionCard({ node, onSelect }: QuestionCardProps) {
           </ol>
         </section>
       )}
+
+      {node.diagramId && <DiagnosticDiagram id={node.diagramId} />}
 
       <fieldset className="mt-6">
         <legend className="font-semibold text-ink">What did you find?</legend>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { AlertTriangle, CheckCircle2, Clock3, Copy, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
 import type {
   CostEstimateRange,
@@ -9,7 +10,9 @@ import type {
 } from "@/types/diagnostic";
 import { SourceVerificationPanel } from "./SourceVerificationPanel";
 import { VoteFeedbackWidget } from "./VoteFeedbackWidget";
+import { DiagnosticDiagram } from "./diagrams/DiagnosticDiagram";
 import { buildTechnicianBrief, type TechnicianBriefAnswer, type TechnicianBriefSafetyCheck } from "@/lib/diagnostics/technician-brief";
+import { buildProHandoffLinks } from "@/lib/diagnostics/pro-handoff";
 import { getMarketSafetyGuidance } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
 
@@ -21,6 +24,12 @@ interface ResolutionCardProps {
   safetyChecks: readonly TechnicianBriefSafetyCheck[];
   isFinalStep?: boolean;
 }
+
+const BOOKING_QUESTIONS = [
+  "What is the diagnostic or call-out fee, and is it waived if I proceed with the repair?",
+  "Are you proposing an OEM or aftermarket part, and what parts-and-labour warranty applies?",
+  "Is the quote flat-rate or hourly, and does it include parts, labour, travel, tax/VAT, diagnosis and any return visit?",
+] as const;
 
 function formatCostRange(range: CostEstimateRange, currency: CurrencyCode): string {
   const formatted = new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-GB", {
@@ -70,6 +79,34 @@ function CostTable({ node }: { node: ResolutionDiyNode | ResolutionProNode }) {
   );
 }
 
+interface TechnicianBriefSectionProps {
+  nodeId: string;
+  technicianBrief: string;
+  copyStatus: string;
+  manualCopy: boolean;
+  onCopy: () => void;
+}
+
+function TechnicianBriefSection({ nodeId, technicianBrief, copyStatus, manualCopy, onCopy }: TechnicianBriefSectionProps) {
+  return (
+    <section aria-labelledby={`${nodeId}-technician-brief-title`} className="mt-5 rounded-lg border border-line bg-canvas p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h4 id={`${nodeId}-technician-brief-title`} className="font-semibold text-ink">Take this result to a technician</h4>
+        <button type="button" onClick={onCopy} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+          <Copy aria-hidden="true" className="h-4 w-4" /> Copy Technician Brief
+        </button>
+      </div>
+      <p className="mt-2 text-sm leading-6 text-ink-soft">Copies the brand, diagnostic code or symptom, model-number reminder, suspected outcome, your selected answers, and safety checks recorded on this path. It is a handoff summary, not a repair authorization.</p>
+      {copyStatus && <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-soft">{copyStatus}</p>}
+      {manualCopy && (
+        <label className="mt-3 block text-sm font-medium text-ink">Technician brief — select and copy
+          <textarea readOnly value={technicianBrief} rows={12} onFocus={(event) => event.currentTarget.select()} className="mt-1 block w-full rounded-md border border-line bg-canvas-muted p-3 font-mono text-xs leading-5 text-ink" />
+        </label>
+      )}
+    </section>
+  );
+}
+
 export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, isFinalStep = true }: ResolutionCardProps) {
   const { market } = useMarket();
   const [copyStatus, setCopyStatus] = useState("");
@@ -80,6 +117,7 @@ export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, i
     () => buildTechnicianBrief(tree, node, answers, safetyChecks),
     [tree, node, answers, safetyChecks],
   );
+  const handoffLinks = buildProHandoffLinks(tree, market);
 
   async function copyTechnicianBrief(): Promise<void> {
     try {
@@ -110,6 +148,16 @@ export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, i
         : "Automatic copying is unavailable. Select the brief below and copy it manually.");
     }
   }
+
+  const technicianBriefSection = (
+    <TechnicianBriefSection
+      nodeId={node.id}
+      technicianBrief={technicianBrief}
+      copyStatus={copyStatus}
+      manualCopy={manualCopy}
+      onCopy={copyTechnicianBrief}
+    />
+  );
 
   return (
     <article
@@ -145,23 +193,48 @@ export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, i
       </div>
 
       <p className="mt-4 leading-7 text-ink">{node.summary}</p>
+      {node.diagramId && <DiagnosticDiagram id={node.diagramId} />}
 
       {isPro ? (
-        <>
-          <div role="alert" className="mt-5 flex items-start gap-3 rounded-md border border-pro-300 bg-canvas p-4">
-            <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-pro-700" />
-            <div>
-              <h3 className="font-semibold text-pro-900">Why DIY stops here</h3>
-              <p className="mt-1 leading-6 text-ink">{node.hazardReason}</p>
+        <section aria-labelledby={`${node.id}-handoff-title`} className="mt-5 rounded-lg border border-pro-300 bg-canvas p-4 sm:p-5">
+          <h3 id={`${node.id}-handoff-title`} className="text-lg font-semibold text-ink">Pro Handoff</h3>
+          <div role="alert" className="mt-4 flex items-start gap-3 rounded-md border border-pro-300 bg-pro-50 p-4">
+              <AlertTriangle aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-pro-700" />
+              <div>
+                <h4 className="font-semibold text-pro-900">Why a Pro is Needed</h4>
+                <span aria-hidden="true" className="sr-only">Why DIY stops here</span>
+                <p className="mt-1 leading-6 text-ink">{node.hazardReason}</p>
             </div>
           </div>
           <section aria-labelledby={`${node.id}-technician-title`} className="mt-5">
-            <h3 id={`${node.id}-technician-title`} className="font-semibold text-ink">What to tell the technician</h3>
+            <h4 id={`${node.id}-technician-title`} className="font-semibold text-ink">What to tell the technician</h4>
             <ul className="mt-2 list-disc space-y-2 pl-5 leading-6 text-ink-soft">
               {node.whatToTellTechnician.map((item, index) => <li key={`${node.id}-brief-${index}`}>{item}</li>)}
             </ul>
           </section>
-        </>
+          <section aria-labelledby={`${node.id}-booking-questions-title`} className="mt-5 rounded-md border border-line bg-canvas-muted p-4">
+            <h4 id={`${node.id}-booking-questions-title`} className="font-semibold text-ink">3 Questions to Ask Before Booking</h4>
+            <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-6 text-ink-soft">
+              {BOOKING_QUESTIONS.map((question) => <li key={question}>{question}</li>)}
+            </ol>
+          </section>
+          <section aria-labelledby={`${node.id}-next-steps-title`} className="mt-5">
+            <h4 id={`${node.id}-next-steps-title`} className="font-semibold text-ink">Compare your options before approving work</h4>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              <Link href={handoffLinks.quoteCheck} className="flex min-h-14 items-center justify-between gap-2 rounded-md border border-line bg-canvas px-3 py-3 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                Check Fair Price <span aria-hidden="true">→</span>
+              </Link>
+              <Link href={handoffLinks.warrantyRights} className="flex min-h-14 items-center justify-between gap-2 rounded-md border border-line bg-canvas px-3 py-3 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                Check Legal Warranty Rights <span aria-hidden="true">→</span>
+              </Link>
+              <Link href={handoffLinks.fixOrReplace} className="flex min-h-14 items-center justify-between gap-2 rounded-md border border-line bg-canvas px-3 py-3 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                Fix vs. Replace <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="mt-2 text-xs leading-5 text-ink-soft">These links carry the verified brand, appliance and diagnostic context, plus the selected market as a region or currency for the destination tool. They do not assume a failed part, repair price, purchase date, or warranty outcome, so confirm all details before relying on an estimate.</p>
+          </section>
+          {technicianBriefSection}
+        </section>
       ) : (
         <>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
@@ -196,19 +269,7 @@ export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, i
       </p>
       <div className="mt-5"><SourceVerificationPanel tree={tree} node={node} /></div>
       <VoteFeedbackWidget treeId={tree.id} nodeId={node.id} />
-      <section aria-labelledby={`${node.id}-technician-brief-title`} className="mt-5 rounded-lg border border-line bg-canvas p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 id={`${node.id}-technician-brief-title`} className="font-semibold text-ink">Take this result to a technician</h3>
-          <button type="button" onClick={copyTechnicianBrief} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
-            <Copy aria-hidden="true" className="h-4 w-4" /> Copy Technician Brief
-          </button>
-        </div>
-        <p className="mt-2 text-sm leading-6 text-ink-soft">Copies the suspected fault, your selected answers, and the safety checks recorded on this path. It is a handoff summary, not a repair authorization.</p>
-        {copyStatus && <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-soft">{copyStatus}</p>}
-        {manualCopy && <label className="mt-3 block text-sm font-medium text-ink">Technician brief — select and copy
-          <textarea readOnly value={technicianBrief} rows={12} onFocus={(event) => event.currentTarget.select()} className="mt-1 block w-full rounded-md border border-line bg-canvas-muted p-3 font-mono text-xs leading-5 text-ink" />
-        </label>}
-      </section>
+      {!isPro && technicianBriefSection}
       {isFinalStep && <p className="mt-4 text-sm text-ink-soft">End of this diagnostic path.</p>}
       <button
         type="button"

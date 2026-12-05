@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Calculator, Info, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
 import { EnergyWasteEstimator } from "@/components/tools/EnergyWasteEstimator";
+import { applianceCategories } from "@/data/catalog";
 import { MARKET_CURRENCY } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
 import {
@@ -16,6 +17,8 @@ import {
 type Currency = "USD" | "GBP" | "EUR";
 
 const CURRENCIES: Currency[] = ["USD", "GBP", "EUR"];
+type HandoffInputKey = "repairCost" | "replacementCost" | "installationCost" | "ageYears" | "expectedLifeYears" | "monthlyEnergySavings";
+const HANDOFF_REQUIRED_INPUTS: readonly HandoffInputKey[] = ["repairCost", "replacementCost", "installationCost", "ageYears", "expectedLifeYears"];
 
 function formatMoney(value: number, currency: Currency): string {
   const locale = currency === "USD" ? "en-US" : currency === "GBP" ? "en-GB" : "en-IE";
@@ -36,11 +39,11 @@ interface NumberFieldProps {
   id: string;
   label: string;
   hint?: string;
-  value: number;
+  value: number | "";
   min?: number;
   max?: number;
   step?: number;
-  onChange: (value: number) => void;
+  onChange: (value: number | undefined) => void;
 }
 
 function NumberField({ id, label, hint, value, min = 0, max = 100000, step = 1, onChange }: NumberFieldProps) {
@@ -56,8 +59,13 @@ function NumberField({ id, label, hint, value, min = 0, max = 100000, step = 1, 
         step={step}
         value={value}
         onChange={(event) => {
-          const next = Number(event.target.value);
-          onChange(Number.isFinite(next) ? Math.min(max, Math.max(min, next)) : min);
+          const raw = event.target.value;
+          if (raw.trim() === "") {
+            onChange(undefined);
+            return;
+          }
+          const next = Number(raw);
+          onChange(Number.isFinite(next) ? Math.min(max, Math.max(min, next)) : undefined);
         }}
         className="mt-1.5 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-ink"
       />
@@ -100,19 +108,35 @@ const VERDICT_STYLES: Record<
 export function FixOrReplaceCalculator() {
   const searchParams = useSearchParams();
   const { market, marketReady, marketVersion } = useMarket();
-  const sourceBrand = searchParams.get("brand");
-  const sourceCode = searchParams.get("code");
+  const isHandoff = searchParams.get("handoff") === "diagnostic";
+  const sourceBrand = searchParams.get("brand")?.trim().slice(0, 80);
+  const sourceCode = searchParams.get("code")?.trim().slice(0, 100);
+  const sourceApplianceSlug = searchParams.get("appliance")?.trim();
+  const sourceAppliance = applianceCategories.find((item) => item.slug === sourceApplianceSlug)?.label;
   const sourceCurrency = searchParams.get("currency");
   const [currency, setCurrency] = useState<Currency>(
     sourceCurrency === "USD" || sourceCurrency === "GBP" || sourceCurrency === "EUR"
       ? sourceCurrency
       : MARKET_CURRENCY[market],
   );
-  const [input, setInput] = useState<FixOrReplaceInput>(() => ({
-    ...FIX_OR_REPLACE_DEFAULTS,
-    repairCost: readNonnegativeParam(searchParams.get("repair")) ?? FIX_OR_REPLACE_DEFAULTS.repairCost,
-    replacementCost:
-      readNonnegativeParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
+  const [input, setInput] = useState<FixOrReplaceInput>(() => {
+    const defaults: FixOrReplaceInput = {
+      ...FIX_OR_REPLACE_DEFAULTS,
+      repairCost: readNonnegativeParam(searchParams.get("repair")) ?? FIX_OR_REPLACE_DEFAULTS.repairCost,
+      replacementCost:
+        readNonnegativeParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
+    };
+    return isHandoff
+      ? { ...defaults, repairCost: 0, replacementCost: 0, installationCost: 0, ageYears: 0, expectedLifeYears: 6, monthlyEnergySavings: 0 }
+      : defaults;
+  });
+  const [handoffEntered, setHandoffEntered] = useState<Record<HandoffInputKey, boolean>>(() => ({
+    repairCost: !isHandoff,
+    replacementCost: !isHandoff,
+    installationCost: !isHandoff,
+    ageYears: !isHandoff,
+    expectedLifeYears: !isHandoff,
+    monthlyEnergySavings: !isHandoff,
   }));
   const [currencyNotice, setCurrencyNotice] = useState("");
 
@@ -127,26 +151,38 @@ export function FixOrReplaceCalculator() {
         setCurrency(nextCurrency);
         if (marketVersion > 0) {
           setInput((previous) => ({ ...previous, repairCost: 0, replacementCost: 0, installationCost: 0, monthlyEnergySavings: 0 }));
+          if (isHandoff) {
+            setHandoffEntered((previous) => ({ ...previous, repairCost: false, replacementCost: false, installationCost: false, monthlyEnergySavings: false }));
+          }
           setCurrencyNotice(`Market changed to ${market} (${nextCurrency}). Cost amounts were cleared; enter local prices again. No currency conversion was performed.`);
         }
       }
     });
     return () => { cancelled = true; };
-  }, [currency, market, marketReady, marketVersion, sourceCurrency]);
+  }, [currency, isHandoff, market, marketReady, marketVersion, sourceCurrency]);
 
-  const result = useMemo(() => calculateFixOrReplace(input), [input]);
-  const verdict = VERDICT_STYLES[result.verdict];
-  const maxTotal = Math.max(result.repairTotal, result.replaceTotal, 1);
+  const canCalculate = !isHandoff || HANDOFF_REQUIRED_INPUTS.every((key) => handoffEntered[key]);
+  const result = useMemo(() => canCalculate ? calculateFixOrReplace(input) : undefined, [canCalculate, input]);
+  const verdict = result ? VERDICT_STYLES[result.verdict] : undefined;
+  const maxTotal = result ? Math.max(result.repairTotal, result.replaceTotal, 1) : 1;
   const money = (value: number) => formatMoney(value, currency);
 
   function update<K extends keyof FixOrReplaceInput>(key: K, value: FixOrReplaceInput[K]): void {
     setInput((previous) => ({ ...previous, [key]: value }));
   }
 
+  function updateHandoffNumber(key: HandoffInputKey, value: number | undefined): void {
+    setInput((previous) => ({ ...previous, [key]: value ?? 0 }));
+    setHandoffEntered((previous) => ({ ...previous, [key]: value !== undefined }));
+  }
+
   function selectCurrency(nextCurrency: Currency): void {
     if (nextCurrency === currency) return;
     setCurrency(nextCurrency);
     setInput((previous) => ({ ...previous, repairCost: 0, replacementCost: 0, installationCost: 0, monthlyEnergySavings: 0 }));
+    if (isHandoff) {
+      setHandoffEntered((previous) => ({ ...previous, repairCost: false, replacementCost: false, installationCost: false, monthlyEnergySavings: false }));
+    }
     setCurrencyNotice(`Currency changed to ${nextCurrency}. Cost amounts were cleared; enter prices in the selected currency. No currency conversion was performed.`);
   }
 
@@ -157,6 +193,7 @@ export function FixOrReplaceCalculator() {
     } else {
       setInput((previous) => ({ ...previous, monthlyEnergySavings: monthlySavings }));
     }
+    if (isHandoff) setHandoffEntered((previous) => ({ ...previous, monthlyEnergySavings: true }));
     document
       .getElementById("calculator-inputs-title")
       ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -187,10 +224,11 @@ export function FixOrReplaceCalculator() {
           </div>
         </div>
         {currencyNotice && <p role="status" aria-live="polite" className="mt-3 rounded-md border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">{currencyNotice}</p>}
+        {isHandoff && <p role="note" className="mt-3 rounded-md border border-safety-300 bg-safety-50 p-3 text-sm leading-6 text-ink">No example prices, age, or service-life values are prefilled from a diagnosis. Enter your actual local figures; no comparison is shown until the required details are supplied. Energy savings are optional and receive no credit unless entered.</p>}
 
         {sourceBrand && sourceCode && (
           <p role="status" className="mt-4 rounded-lg border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">
-            Comparing options for <strong>{sourceBrand} {sourceCode}</strong>. Enter the actual repair quote and replacement price below; no price has been assumed.
+            Comparing options for <strong>{[sourceBrand, sourceAppliance, sourceCode].filter(Boolean).join(" · ")}</strong>. Enter the actual repair quote and replacement price below; no price has been assumed.
           </p>
         )}
 
@@ -199,28 +237,28 @@ export function FixOrReplaceCalculator() {
             id="repair-cost"
             label={`Repair quote (${currency})`}
             hint="The price you were quoted for this specific fault, parts and labour included."
-            value={input.repairCost}
-            onChange={(value) => update("repairCost", value)}
+            value={isHandoff && !handoffEntered.repairCost ? "" : input.repairCost}
+            onChange={(value) => isHandoff ? updateHandoffNumber("repairCost", value) : update("repairCost", value ?? 0)}
           />
           <NumberField
             id="replacement-cost"
             label={`New appliance price (${currency})`}
             hint="A like-for-like replacement, before delivery and installation."
-            value={input.replacementCost}
-            onChange={(value) => update("replacementCost", value)}
+            value={isHandoff && !handoffEntered.replacementCost ? "" : input.replacementCost}
+            onChange={(value) => isHandoff ? updateHandoffNumber("replacementCost", value) : update("replacementCost", value ?? 0)}
           />
           <NumberField
             id="installation-cost"
             label={`Delivery / installation (${currency})`}
             hint="Connection, levelling, old-machine removal, or disposal."
-            value={input.installationCost ?? 0}
-            onChange={(value) => update("installationCost", value)}
+            value={isHandoff && !handoffEntered.installationCost ? "" : input.installationCost ?? 0}
+            onChange={(value) => isHandoff ? updateHandoffNumber("installationCost", value) : update("installationCost", value ?? 0)}
           />
 
           <div>
             <label htmlFor="age-years" className="flex items-center justify-between text-sm font-medium text-ink">
               <span>Age of the appliance</span>
-              <span className="font-mono text-ink-soft">{input.ageYears} yr</span>
+              <span className="font-mono text-ink-soft">{isHandoff && !handoffEntered.ageYears ? "Not entered" : `${input.ageYears} yr`}</span>
             </label>
             <input
               id="age-years"
@@ -229,7 +267,11 @@ export function FixOrReplaceCalculator() {
               max={25}
               step={1}
               value={input.ageYears}
-              onChange={(event) => update("ageYears", Number(event.target.value))}
+              aria-valuetext={isHandoff && !handoffEntered.ageYears ? "Not entered" : `${input.ageYears} years`}
+              onChange={(event) => {
+                update("ageYears", Number(event.target.value));
+                if (isHandoff) setHandoffEntered((previous) => ({ ...previous, ageYears: true }));
+              }}
               className="mt-2 w-full accent-primary-600"
             />
           </div>
@@ -237,7 +279,7 @@ export function FixOrReplaceCalculator() {
           <div>
             <label htmlFor="expected-life" className="flex items-center justify-between text-sm font-medium text-ink">
               <span>Expected service life</span>
-              <span className="font-mono text-ink-soft">{input.expectedLifeYears} yr</span>
+              <span className="font-mono text-ink-soft">{isHandoff && !handoffEntered.expectedLifeYears ? "Not entered" : `${input.expectedLifeYears} yr`}</span>
             </label>
             <input
               id="expected-life"
@@ -246,7 +288,11 @@ export function FixOrReplaceCalculator() {
               max={25}
               step={1}
               value={input.expectedLifeYears}
-              onChange={(event) => update("expectedLifeYears", Number(event.target.value))}
+              aria-valuetext={isHandoff && !handoffEntered.expectedLifeYears ? "Not entered" : `${input.expectedLifeYears} years`}
+              onChange={(event) => {
+                update("expectedLifeYears", Number(event.target.value));
+                if (isHandoff) setHandoffEntered((previous) => ({ ...previous, expectedLifeYears: true }));
+              }}
               className="mt-2 w-full accent-primary-600"
             />
           </div>
@@ -254,25 +300,34 @@ export function FixOrReplaceCalculator() {
           <NumberField
             id="energy-savings"
             label={`Monthly energy saving from new (${currency})`}
-            hint="Optional. Leave at 0 if you do not want to credit efficiency gains."
-            value={input.monthlyEnergySavings ?? 0}
+            hint={isHandoff ? "Optional. Leave blank to give no energy-saving credit; no savings are assumed." : "Optional. Leave at 0 if you do not want to credit efficiency gains."}
+            value={isHandoff && !handoffEntered.monthlyEnergySavings ? "" : input.monthlyEnergySavings ?? 0}
             step={0.01}
             max={1000}
-            onChange={(value) => update("monthlyEnergySavings", value)}
+            onChange={(value) => isHandoff ? updateHandoffNumber("monthlyEnergySavings", value) : update("monthlyEnergySavings", value ?? 0)}
           />
         </div>
 
-        <button
-          type="button"
-          onClick={() => setInput(FIX_OR_REPLACE_DEFAULTS)}
-          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-4 text-sm font-medium text-ink hover:border-primary-500 hover:bg-primary-50"
-        >
-          <RotateCcw aria-hidden="true" className="h-4 w-4" />
-          Reset example numbers
-        </button>
+        {!isHandoff && (
+          <button
+            type="button"
+            onClick={() => setInput(FIX_OR_REPLACE_DEFAULTS)}
+            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-4 text-sm font-medium text-ink hover:border-primary-500 hover:bg-primary-50"
+          >
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
+            Reset example numbers
+          </button>
+        )}
       </section>
 
       <section aria-labelledby="calculator-result-title" aria-live="polite" className="space-y-5">
+        {!result || !verdict ? (
+          <div className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+            <h2 id="calculator-result-title" className="text-xl font-semibold text-ink">No comparison yet</h2>
+            <p className="mt-3 text-sm leading-6 text-ink-soft">Enter your actual repair quote, like-for-like replacement price, delivery/installation cost, appliance age, and expected service life. These values are not inferred from the diagnostic code.</p>
+          </div>
+        ) : (
+          <>
         <div className={`rounded-xl border-2 p-5 sm:p-6 ${verdict.wrapper}`}>
           <div className="flex items-start gap-3">
             <verdict.Icon aria-hidden="true" className="mt-1 h-7 w-7 shrink-0" />
@@ -358,6 +413,8 @@ export function FixOrReplaceCalculator() {
             never repair gas, refrigerant, or mains-voltage faults yourself.
           </p>
         </div>
+          </>
+        )}
       </section>
       <div className="col-span-full">
         <EnergyWasteEstimator onApply={applyEnergySavings} />
