@@ -5,11 +5,20 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ModelFinderTool, type ModelFinderCode } from "@/components/tools/ModelFinderTool";
 import { errorCodes, getEntryPath } from "@/data/error-codes";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
+
+const MODEL_FINDER_DESCRIPTION = "Find manufacturer-published rating-plate locations, decode cautious model-prefix hints, and open related appliance guides.";
 
 export const metadata: Metadata = {
   title: "Appliance Model Number and Rating-Plate Finder",
-  description: "Find sourced rating-plate locations, decode cautious model-prefix hints, and open related appliance guides.",
+  description: MODEL_FINDER_DESCRIPTION,
   alternates: { canonical: "/tools/model-finder" },
+  ...socialMetadata({
+    path: "/tools/model-finder",
+    title: "Appliance Model Number and Rating-Plate Finder | FaultFlow",
+    description: MODEL_FINDER_DESCRIPTION,
+    imagePath: "/tools/model-finder/opengraph-image",
+  }),
 };
 
 const modelFinderCodes: readonly ModelFinderCode[] = errorCodes.map((entry) => ({

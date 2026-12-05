@@ -18,13 +18,13 @@ import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Free Appliance Tools and Calculators",
-    description:
+  description:
     "Browse FaultFlow's free appliance tools: model-number finder, blink-code counter, warranty email helper, repair quote checker, local appliance passport, and cost calculators.",
   alternates: { canonical: "/tools" },
   ...socialMetadata({
     path: "/tools",
     title: "Free Appliance Tools and Calculators | FaultFlow",
-    description: "Practical, on-device helpers for appliance fault codes, warranty questions, repair quotes, energy estimates, and repair-or-replace decisions.",
+    description: "Practical helpers for finding appliance model numbers, checking fault codes, preparing warranty questions, reviewing repair quotes, and comparing energy or replacement costs.",
     imagePath: "/tools/opengraph-image",
   }),
 };

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ChevronRight, House } from "lucide-react";
-import { MyAppliancesTool } from "@/components/tools/MyAppliancesTool";
-import { applianceCategories, brands } from "@/data/catalog";
+import { MyAppliancesPrefilledForm } from "@/components/tools/MyAppliancesPrefilledForm";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
-import type { CatalogAppliance } from "@/types/catalog";
+
+type Props = { searchParams: Promise<{ brand?: string | string[]; appliance?: string | string[]; model?: string | string[] }> };
 
 export const metadata: Metadata = {
   title: "My Home Appliances Passport",
@@ -20,22 +21,7 @@ export const metadata: Metadata = {
   }),
 };
 
-type QueryValue = string | string[] | undefined;
-type Props = { searchParams: Promise<{ brand?: QueryValue; appliance?: QueryValue; model?: QueryValue }> };
-
-function singleQueryValue(value: QueryValue): string {
-  return typeof value === "string" ? value : "";
-}
-
-export default async function MyAppliancesPage({ searchParams }: Props) {
-  const params = await searchParams;
-  const brandParam = singleQueryValue(params.brand);
-  const applianceParam = singleQueryValue(params.appliance);
-  const brand = brands.find((item) => item.slug === brandParam)?.slug ?? "";
-  const applianceType: CatalogAppliance | "" = applianceCategories.find((item) => item.slug === applianceParam)?.slug ?? "";
-  const modelNumber = singleQueryValue(params.model).trim().slice(0, 120);
-  const prefill = { brand, applianceType, modelNumber };
-
+export default function MyAppliancesPage({ searchParams }: Props) {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
@@ -71,7 +57,9 @@ export default async function MyAppliancesPage({ searchParams }: Props) {
       </header>
 
       <div className="mt-8">
-        <MyAppliancesTool prefill={prefill} />
+        <Suspense fallback={<p role="status" className="rounded-xl border border-line bg-canvas p-5 text-sm text-ink-soft">Loading your locally saved appliance passport…</p>}>
+          <MyAppliancesPrefilledForm searchParams={searchParams} />
+        </Suspense>
       </div>
     </div>
   );

@@ -35,7 +35,13 @@ export interface SearchableTool extends SearchableBase {
   kind: "tool";
 }
 
-export type SearchableItem = SearchableTree | SearchableTool;
+export interface SearchableBrand extends SearchableBase {
+  kind: "brand";
+  brand: string;
+  brandLabel: string;
+}
+
+export type SearchableItem = SearchableTree | SearchableTool | SearchableBrand;
 
 export interface TreeFilter {
   query?: string;

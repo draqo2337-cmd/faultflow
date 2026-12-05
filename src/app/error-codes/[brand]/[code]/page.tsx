@@ -33,7 +33,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand, code } = await params;
   const entry = findErrorCode(brand, code);
-  if (!entry) return { title: "Error code not found" };
+  if (!entry) return { title: "Error code not found", robots: { index: false, follow: false } };
   const label = brandBySlug(entry.brand)?.name ?? entry.brand;
   const description = uniqueDescription(entry, label);
   const title = `${label} ${entry.appliance.replaceAll("-", " ")} ${entry.code}: ${entry.title}`;

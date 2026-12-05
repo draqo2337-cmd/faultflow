@@ -1,4 +1,4 @@
-import { applianceCategories, brands } from "@/data/catalog";
+import { applianceCategories, brands, diagnosticAppliance } from "@/data/catalog";
 import { errorCodes } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
 
@@ -16,11 +16,16 @@ export interface SiteMetrics {
  * linkedSources counts linked citations, not unique URLs or distinct documents.
  */
 export function getSiteMetrics(): SiteMetrics {
+  const categoriesCovered = applianceCategories.filter((category) =>
+    errorCodes.some((entry) => entry.appliance === category.slug)
+      || diagnosticTrees.some((tree) => tree.applianceType === diagnosticAppliance(category.slug)),
+  ).length;
+
   return {
     interactiveTrees: diagnosticTrees.length,
     errorCodeEntries: errorCodes.length,
     brandsListed: brands.length,
-    categoriesCovered: applianceCategories.length,
+    categoriesCovered,
     linkedSources: diagnosticTrees.reduce(
       (total, tree) => total + tree.sources.filter((source) => source.url.length > 0).length,
       0,

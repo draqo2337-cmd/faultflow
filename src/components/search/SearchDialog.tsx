@@ -206,7 +206,11 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
                       <span>
-                        {tree.kind === "tool" ? "Tool · FaultFlow" : `${tree.kind === "error-code" ? "Error code" : "Diagnostic"} · ${tree.brandLabel} · ${tree.applianceLabel}`}
+                        {tree.kind === "tool"
+                          ? "Tool · FaultFlow"
+                          : tree.kind === "brand"
+                            ? `Brand hub · ${tree.brandLabel}`
+                            : `${tree.kind === "error-code" ? "Error code" : "Diagnostic"} · ${tree.brandLabel} · ${tree.applianceLabel}`}
                       </span>
                       {"errorCode" in tree && tree.errorCode && (
                         <span className="rounded-full bg-primary-100 px-2 py-0.5 font-semibold text-primary-800">
@@ -227,9 +231,9 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
           </ul>
         ) : (
           <div className="px-4 py-8 text-center">
-            <p className="text-ink">No tool, diagnostic, or error-code result matches “{query}”.</p>
+            <p className="text-ink">No tool, brand, diagnostic, or error-code result matches “{query}”.</p>
             <p className="mt-2 text-sm text-ink-soft">
-              Try a tool name, model number, brand, symptom, or common code alias. Only sourced codes and diagnostic trees are listed.
+              Try a tool name, model number, brand, symptom, or common code alias. Only published brand hubs, sourced codes, and diagnostic trees are listed.
             </p>
             <ZeroResultPaths />
           </div>

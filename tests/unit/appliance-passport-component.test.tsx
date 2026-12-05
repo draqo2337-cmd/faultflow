@@ -4,7 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MyAppliancesTool } from "@/components/tools/MyAppliancesTool";
-import MyAppliancesPage from "@/app/my-appliances/page";
+import { MyAppliancesPrefilledForm } from "@/components/tools/MyAppliancesPrefilledForm";
 import {
   PASSPORT_STORAGE_KEY,
   serializePassport,
@@ -78,8 +78,8 @@ describe("MyAppliancesTool", () => {
   });
 
   it("validates query-based quick-add fields on the My Appliances route", async () => {
-    const page = await MyAppliancesPage({ searchParams: Promise.resolve({ brand: "miele", appliance: "washing-machine", model: "WCA030" }) });
-    render(page);
+    const form = await MyAppliancesPrefilledForm({ searchParams: Promise.resolve({ brand: "miele", appliance: "washing-machine", model: "WCA030" }) });
+    render(form);
     expect(screen.getByLabelText("Brand")).toHaveValue("miele");
     expect(screen.getByLabelText("Appliance type")).toHaveValue("washing-machine");
     expect(screen.getByLabelText(/model number/i)).toHaveValue("WCA030");
@@ -87,10 +87,10 @@ describe("MyAppliancesTool", () => {
   });
 
   it("rejects invalid and repeated query parameters instead of guessing a prefill", async () => {
-    const page = await MyAppliancesPage({
+    const form = await MyAppliancesPrefilledForm({
       searchParams: Promise.resolve({ brand: ["miele", "bosch"], appliance: "../../invalid", model: ["WCA030", "other"] }),
     });
-    render(page);
+    render(form);
     expect(screen.getByLabelText("Brand")).toHaveValue("");
     expect(screen.getByLabelText("Appliance type")).toHaveValue("");
     expect(screen.getByLabelText(/model number/i)).toHaveValue("");

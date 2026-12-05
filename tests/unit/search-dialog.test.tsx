@@ -74,6 +74,16 @@ describe("SearchDialog", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it("searches brand hubs and opens the canonical brand landing page", async () => {
+    const user = userEvent.setup();
+    render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
+    await user.type(screen.getByRole("combobox"), "Miele");
+    const result = screen.getAllByRole("option").find((option) => option.textContent?.includes("Brand hub · Miele"));
+    expect(result).toBeDefined();
+    await user.click(result!);
+    expect(push).toHaveBeenCalledWith("/diagnose/miele");
+  });
+
   it("navigates result options with arrow keys", async () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
@@ -102,7 +112,7 @@ describe("SearchDialog", () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
     await user.type(screen.getByRole("combobox"), "microwave nonexistent-fault");
-    expect(screen.getByText(/No tool, diagnostic, or error-code result matches/i)).toBeInTheDocument();
+    expect(screen.getByText(/No tool, brand, diagnostic, or error-code result matches/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Count the blinking lights/i })).toHaveAttribute("href", "/tools/blink-counter");
     expect(screen.getByRole("link", { name: "Symptoms" })).toHaveAttribute("href", "/diagnose");
     expect(screen.getByRole("link", { name: "Brands" })).toHaveAttribute("href", "/brands");

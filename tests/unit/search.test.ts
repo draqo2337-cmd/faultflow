@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { globalSearchIndex, searchIndex } from "@/data/search-index";
+import { brands } from "@/data/catalog";
 import { boschWasherE18 } from "@/data/trees/bosch-washer-e18";
 import { filterErrorCodes } from "@/data/error-codes";
 import {
@@ -116,6 +117,18 @@ describe("global tool search index", () => {
     expect(searchTrees(globalSearchIndex, "where is my model number").map((item) => item.href)).toContain(
       "/tools/model-finder",
     );
+  });
+
+  it("indexes every brand hub and ranks the exact brand landing page for a brand query", () => {
+    const brandResults = globalSearchIndex.filter((item) => item.kind === "brand");
+    expect(brandResults).toHaveLength(brands.length);
+    expect(brandResults.map((item) => item.href)).toEqual(
+      brands.map((brand) => `/diagnose/${brand.slug}`),
+    );
+    expect(searchTrees(globalSearchIndex, "Midea")[0]).toMatchObject({
+      kind: "brand",
+      href: "/diagnose/midea",
+    });
   });
 });
 

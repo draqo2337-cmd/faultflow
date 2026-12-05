@@ -1,12 +1,13 @@
 import { APPLIANCE_DISPLAY, BRAND_DISPLAY, diagnosticTrees } from "@/data/trees";
 import {
   toSearchableTree,
+  type SearchableBrand,
   type SearchableItem,
   type SearchableTool,
   type SearchableTree,
 } from "@/lib/search/trees";
 import { errorCodes, getEntryPath } from "@/data/error-codes";
-import { brandBySlug, categoryBySlug, diagnosticAppliance } from "@/data/catalog";
+import { brandBySlug, brands, categoryBySlug, diagnosticAppliance } from "@/data/catalog";
 
 /**
  * Flat, serializable search index for navigation, search, and filtering.
@@ -24,6 +25,23 @@ export const searchIndex: readonly SearchableTree[] = diagnosticTrees.map((tree)
       .flatMap((entry) => [entry.code, ...(entry.aliases ?? [])]),
   ),
 );
+
+const brandSearchIndex: readonly SearchableBrand[] = brands.map((brand) => {
+  const brandCodes = errorCodes.filter((entry) => entry.brand === brand.slug);
+  const brandTrees = diagnosticTrees.filter((tree) =>
+    tree.brand === brand.slug || tree.brandAliases?.includes(brand.slug),
+  );
+  return {
+    kind: "brand",
+    id: `brand-${brand.slug}`,
+    href: `/diagnose/${brand.slug}`,
+    title: `${brand.name} appliance diagnostics`,
+    summary: `Browse ${brandCodes.length} sourced code entries and ${brandTrees.length} interactive diagnostic trees. Coverage depends on model and region.`,
+    symptomKeywords: [brand.name, brand.slug, brand.region, brand.country, "brand diagnostics", "error codes"],
+    brand: brand.slug,
+    brandLabel: brand.name,
+  };
+});
 
 const toolSearchIndex: readonly SearchableTool[] = [
   {
@@ -96,6 +114,7 @@ const toolSearchIndex: readonly SearchableTool[] = [
 export const globalSearchIndex: readonly SearchableItem[] = [
   ...searchIndex,
   ...toolSearchIndex,
+  ...brandSearchIndex,
   ...errorCodes.map((entry): SearchableTree => ({
     kind: "error-code",
     id: entry.id,

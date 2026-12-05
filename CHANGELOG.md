@@ -4,6 +4,41 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-05
+
+The catalog-discovery release adds a cautious model-number finder, stronger
+brand/symptom search, and complete route metadata for the expanded catalog.
+
+### Added
+
+- **Model Finder** (`/tools/model-finder`) with sourced rating-plate locations
+  for the supported washer examples, cautious prefix hints, related catalog
+  links, and a validated non-saving prefill into the local appliance passport.
+- Global search results for all 30 brand hubs, plus symptom synonyms,
+  punctuation/case-tolerant code matching, and guided routes after zero results.
+- A dedicated Model Finder Open Graph image and route-specific canonical,
+  Open Graph, and Twitter metadata for the new tool; expanded the public sitemap
+  to include all tools, all catalog hubs/guides, and public information pages.
+
+### Changed
+
+- Unknown brand and error-code detail routes are marked `noindex`; category
+  coverage metrics now count categories with actual catalog or tree coverage.
+- My Appliances query prefill resolves inside a Suspense boundary, preserving
+  the static page shell without saving any query-provided data automatically.
+- Bumped `package.json`, `package-lock.json`, and `SITE_VERSION` to `0.6.0`;
+  synchronized README release status and verification notes.
+
+### Verification and guardrails
+
+- `npm run validate:trees` — all 30 trees passed; `npm test` — 345 tests passed
+  across 50 files; `npm run lint` and `npm run typecheck` passed.
+- `npm run build` — passed with 710 prerendered route and image outputs.
+- Existing Prisma schema/migrations, SQLite `/data/prod.db` persistence,
+  `railway.json`, security headers, contact/voting APIs, and safety hard-stops
+  are preserved. No codes, manufacturer links, human reviews, or review dates
+  were fabricated.
+
 ## [0.5.0] - 2026-12-05
 
 The audit-remediation release improves content integrity, regional guidance,

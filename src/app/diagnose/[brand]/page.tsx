@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand: slug } = await params;
   const brand = brandBySlug(slug);
-  if (!brand) return { title: "Brand not found" };
+  if (!brand) return { title: "Brand not found", robots: { index: false, follow: false } };
   const codes = errorCodesForBrand(slug);
   const trees = diagnosticTrees.filter((tree) => tree.brand === slug || tree.brandAliases?.includes(slug));
   const title = `${brand.name} appliance error codes and diagnostics`;
