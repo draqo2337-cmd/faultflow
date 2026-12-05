@@ -13,6 +13,7 @@ import {
   getTree,
 } from "@/data/trees";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { hasVerifiedModelCompatibility } from "@/lib/diagnostics/provenance";
 import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
 
 interface TreeParams {
@@ -103,7 +104,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
           "@type": "Article",
           headline: tree.title,
           description: tree.summary,
-          dateModified: tree.lastVerifiedAt,
+          dateModified: tree.lastCheckedAt,
           mainEntityOfPage: absoluteUrl(treePath),
           author: { "@type": "Organization", name: "FaultFlow" },
           publisher: { "@type": "Organization", name: "FaultFlow" },
@@ -161,7 +162,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
         </aside>
       </div>
 
-      <section aria-labelledby="compatible-models" className="mt-10 rounded-xl border border-line p-5 sm:p-6">
+      {hasVerifiedModelCompatibility(tree) && <section aria-labelledby="compatible-models" className="mt-10 rounded-xl border border-line p-5 sm:p-6">
         <h2 id="compatible-models" className="text-xl font-semibold text-ink">Verified model compatibility index</h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">Model-prefix mappings are shown with their review status. A pending entry is not a confirmed compatibility claim.</p>
         <div className="mt-4 overflow-x-auto">
@@ -179,7 +180,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
             </tbody>
           </table>
         </div>
-      </section>
+      </section>}
 
       <section aria-labelledby="diagnostic-faqs" className="mt-10">
         <h2 id="diagnostic-faqs" className="text-2xl font-semibold text-ink">Frequently asked questions</h2>

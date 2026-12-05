@@ -12,10 +12,11 @@ import {
   Wrench,
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { diagnosticTrees } from "@/data/trees";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { REPORT_ISSUE_URL, VERIFICATION_TODO_URL } from "@/lib/site";
+import { REPORT_ISSUE_URL, SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
+import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
+import { getSiteMetrics } from "@/lib/metrics";
 
 export const metadata: Metadata = {
   title: "How FaultFlow works",
@@ -38,12 +39,12 @@ const STEPS = [
   {
     icon: ShieldCheck,
     title: "2. Clear the safety gate",
-    body: "Before any physical check, a mandatory checklist confirms power is off, water is off, and the right precautions are in place. The gate cannot be skipped in the UI or in the engine.",
+    body: "A checklist appears before a step that involves opening or moving the appliance or reaching inside it. Safe observations can come first.",
   },
   {
     icon: BookOpen,
     title: "3. Work one step at a time",
-    body: "Each screen asks a single Yes/No question, explains how to check it, and either narrows the cause or routes you to a DIY fix or a licensed professional.",
+    body: "Each screen asks one clear Yes/No question, explains the check, and points to a safe next step or a qualified professional.",
   },
 ];
 
@@ -51,12 +52,12 @@ const BADGES = [
   {
     label: "Verified sources",
     className: "bg-diy-100 text-diy-800",
-    body: "Every source cited by this step was read against public manufacturer documentation during the build. It confirms the procedure or definition, not every model or price.",
+    body: "The linked public manufacturer document was checked for the cited topic. This does not mean a technician has approved the whole tree or every model.",
   },
   {
     label: "Pending technical review",
     className: "bg-safety-100 text-safety-900",
-    body: "At least one cited source — or the model mapping — still needs human sign-off against the exact model manual. Treat the step as a planning aid, not confirmed manufacturer guidance.",
+    body: "The tree still needs a technician to compare its advice with exact model documentation. Treat it as a planning aid, not confirmed model-specific guidance.",
   },
 ];
 
@@ -68,7 +69,7 @@ const NOT_DONE = [
 ];
 
 export default function HowItWorksPage() {
-  const sourceCount = diagnosticTrees.reduce((total, tree) => total + tree.sources.length, 0);
+  const metrics = getSiteMetrics();
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
@@ -95,6 +96,8 @@ export default function HowItWorksPage() {
         </p>
       </header>
 
+      <SiteMetricsSummary metrics={metrics} className="mt-6" />
+
       <section aria-labelledby="steps-title" className="mt-10">
         <h2 id="steps-title" className="text-2xl font-semibold tracking-tight text-ink">
           From symptom to decision
@@ -115,9 +118,7 @@ export default function HowItWorksPage() {
           What the badges mean
         </h2>
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
-          Every tree currently publishes {sourceCount} cited sources. The badge is derived from the
-          sources a specific step cites — a whole tree is never implied to be verified just because
-          one source is.
+          Across the current tree registry, {metrics.linkedSources} linked source references are available. This counts citation entries, not unique documents; the same source may be cited by more than one tree.
         </p>
         <dl className="mt-5 grid gap-4 md:grid-cols-2">
           {BADGES.map((badge) => (
@@ -140,15 +141,31 @@ export default function HowItWorksPage() {
         </p>
       </section>
 
+      <section aria-labelledby="review-stages-title" className="mt-12">
+        <h2 id="review-stages-title" className="text-2xl font-semibold tracking-tight text-ink">How a tree is reviewed</h2>
+        <ol className="mt-5 grid gap-4 md:grid-cols-3">
+          <li className="rounded-xl border border-line bg-canvas p-5">
+            <h3 className="font-semibold text-ink">1. Draft</h3>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">A draft is structured and safety-checked, but it is not presented as a technician-approved repair procedure.</p>
+          </li>
+          <li className="rounded-xl border border-line bg-canvas p-5">
+            <h3 className="font-semibold text-ink">2. Public-document review</h3>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">Claims are checked against linked public manufacturer documents. The page shows when that check was last made.</p>
+          </li>
+          <li className="rounded-xl border border-line bg-canvas p-5">
+            <h3 className="font-semibold text-ink">3. Human technician verified</h3>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">Only after a technician checks the advice against exact model documentation can a tree be marked verified. The record must include the reviewer&rsquo;s name and review date.</p>
+          </li>
+        </ol>
+      </section>
+
       <section aria-labelledby="safety-title" className="mt-12">
         <h2 id="safety-title" className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink">
           <TriangleAlert aria-hidden="true" className="h-6 w-6 text-safety-700" />
           Safety comes before diagnosis
         </h2>
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
-          A diagnostic tree is only useful if it is safe to follow. Physical checks sit behind a
-          mandatory checklist, and paths that involve live mains circuits, gas, or sealed refrigerant
-          systems always end at a licensed professional with a brief of what you have already tested.
+          A diagnostic tree is only useful if it is safe to follow. A checklist comes before internal or hazardous work. Paths that involve live mains circuits, gas, or sealed refrigerant systems always end at a licensed professional with a brief of what you have already checked.
         </p>
         <div className="mt-4 rounded-xl border border-safety-300 bg-safety-50 p-5 text-sm leading-6 text-ink">
           Unplug appliances before opening panels, let hot water cool, and never probe a circuit while
@@ -236,6 +253,7 @@ export default function HowItWorksPage() {
           </Link>
         </div>
       </section>
+      <p className="mt-6 text-xs text-ink-soft">Methodology page version {SITE_VERSION}.</p>
     </div>
   );
 }

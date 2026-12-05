@@ -43,6 +43,6 @@ describe("DiagnosticFinder", () => {
     expect(easy).toHaveAttribute("aria-pressed", "false");
     await user.click(easy);
     expect(easy).toHaveAttribute("aria-pressed", "true");
-    expect(statusText()).toMatch(/1 of 15/);
+    expect(statusText()).toMatch(/8 of 15/);
   });
 });

@@ -82,11 +82,11 @@ describe("filterTrees", () => {
       "lg-washer-ue",
       "lg-refrigerator-er-if-ice-maker-fan",
     ]);
-    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(13);
+    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(6);
     expect(filterTrees(searchIndex, { appliance: "dishwasher" })).toHaveLength(3);
     expect(
       filterTrees(searchIndex, { brand: "lg", difficulty: "moderate" }),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
   });
 
   it("combines free-text search with facets", () => {

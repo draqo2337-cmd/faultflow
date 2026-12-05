@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { REPORT_ISSUE_URL, SITE_NAME, SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
+import { REPORT_ISSUE_URL, SITE_NAME, VERIFICATION_TODO_URL } from "@/lib/site";
 
 const FOOTER_LINKS = [
   { href: "/diagnose", label: "Browse diagnostics" },
@@ -70,7 +70,6 @@ export async function Footer() {
             &copy; {year} {SITE_NAME}. Community fix rates are shown only after a
             minimum number of verified reports.
           </p>
-          <p className="font-mono">v{SITE_VERSION}</p>
         </div>
       </div>
     </footer>

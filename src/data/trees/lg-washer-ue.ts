@@ -9,8 +9,8 @@ import type { DiagnosticTree } from "@/types/diagnostic";
  * between lowercase uE and uppercase UE; this tree therefore makes no such
  * distinction.
  *
- * UNVERIFIED ITEMS (see VERIFICATION_TODO.md): model-prefix compatibility,
- * suspension part/cost ranges → flagged needs_review.
+ * No model-prefix compatibility index is shown. Internal suspension repair is
+ * not covered by this tree and should be assessed by qualified service.
  */
 export const lgWasherUe: DiagnosticTree = {
   id: "lg-washer-ue",
@@ -30,11 +30,8 @@ export const lgWasherUe: DiagnosticTree = {
   ],
   title: "LG Washer UE/uE — Unbalanced Load",
   summary:
-    "Step-by-step diagnostic for LG front-load washers showing UE/uE (unbalanced load): redistribute the laundry, check levelling and the floor, look for fitted transit bolts, and inspect suspension — ending in a clear DIY-vs-licensed-pro verdict.",
-  compatibleModelPrefixes: [
-    { prefix: "WM", seriesName: "LG front-load washer chassis (model numbers starting WM…)", verificationStatus: "needs_review" },
-    { prefix: "WT", seriesName: "LG top-load washer chassis (model numbers starting WT…) — uE/Ub also documented for top-loaders", verificationStatus: "needs_review" },
-  ],
+    "Guided checks for LG washers showing UE/uE: redistribute the load, check levelling and visible shipping-bolt indicators, then contact a technician if the imbalance continues. The cited public guidance does not support internal suspension replacement instructions.",
+  compatibleModelPrefixes: [],
   difficulty: "easy",
   estimatedTimeMinutes: 20,
   safetyPrerequisites: [
@@ -42,7 +39,7 @@ export const lgWasherUe: DiagnosticTree = {
     "Unplug the washer before any rear or internal access",
     "Moving the machine for rear inspection needs two people",
   ],
-  lastVerifiedAt: "2026-12-03",
+  lastCheckedAt: "2026-12-03",
   verificationStatus: "needs_review",
   sources: [
     {
@@ -84,23 +81,6 @@ export const lgWasherUe: DiagnosticTree = {
       url: "https://www.lg.com/us/support/help-library/lg-washer-how-to-level-an-lg-front-load-washing-machine--1337722869465",
       scope: "repair_guidance",
       verificationStatus: "verified",
-    },
-    {
-      id: "lg-mechanical-review",
-      title: "LG Washer Service Documentation — Suspension and Tub Assembly",
-      publisher: "LG Electronics",
-      documentRef:
-        "Model-specific service-manual procedures for shock absorbers, tub bearings, and spider arms; these procedures were not verified during this build",
-      scope: "diagnostic_procedure",
-      verificationStatus: "needs_review",
-    },
-    {
-      id: "lg-compatible-models",
-      title: "LG Model Number Compatibility Mapping",
-      publisher: "LG Electronics",
-      documentRef: "Model number series mapping for UE/Ub applicability",
-      scope: "compatible_models",
-      verificationStatus: "needs_review",
     },
   ],
   startNodeId: "q-load-redistribute",
@@ -273,8 +253,8 @@ export const lgWasherUe: DiagnosticTree = {
       options: [
         {
           label: "A suspension component is visibly detached or damaged",
-          description: "Replacement is model-specific and requires review of the exact service procedure",
-          nextNodeId: "r-shocks-replace",
+          description: "Do not replace it using this guide; ask a technician to inspect it",
+          nextNodeId: "r-bearing-spider-pro",
         },
         {
           label: "No obvious suspension damage, but the drum or noise is still abnormal",
@@ -282,28 +262,7 @@ export const lgWasherUe: DiagnosticTree = {
           nextNodeId: "r-bearing-spider-pro",
         },
       ],
-      sourceRefIds: ["lg-ue-troubleshooting", "lg-mechanical-review"],
-    },
-    "r-shocks-replace": {
-      id: "r-shocks-replace",
-      type: "resolution_diy",
-      title: "Replace the shock absorbers (in pairs)",
-      certaintyLevel: "possible_cause",
-      summary:
-        "A visibly detached or damaged suspension component is a possible mechanical explanation for persistent UE. Replacement is model-specific: confirm the exact service procedure and part numbers before attempting it, or book a technician.",
-      steps: [
-        "Order parts only after matching the full model number and confirming the service documentation for this exact chassis.",
-        "Keep the washer unplugged and the water off. Use only the access method and fastening steps described by that documentation; do not lay the machine down or remove panels on the basis of this generic guide.",
-        "Fit the confirmed replacement components in the documented orientation and check that all fasteners and connections are secure.",
-        "Restore the machine to its normal upright position, reconnect services, and run a balanced spin test while watching for leaks, movement, or unusual noise.",
-        "If the procedure is not clearly consumer-accessible for your model, stop and use the professional-repair option instead.",
-      ],
-      partName: "Shock absorber kit (paired set, model-matched — verify before ordering)",
-      toolsRequired: ["Gloves", "Flashlight", "Socket set", "Second person for tilting"],
-      estimatedMinutes: 60,
-      estimatedDiyCost: { USD: { min: 40, max: 90 }, GBP: { min: 30, max: 70 } },
-      estimatedProCost: { USD: { min: 180, max: 320 }, GBP: { min: 140, max: 260 } },
-      sourceRefIds: ["lg-ue-troubleshooting", "lg-mechanical-review"],
+      sourceRefIds: ["lg-ue-troubleshooting"],
     },
     "r-bearing-spider-pro": {
       id: "r-bearing-spider-pro",
@@ -317,12 +276,11 @@ export const lgWasherUe: DiagnosticTree = {
       whatToTellTechnician: [
         "Model is an LG front-load washer repeatedly showing UE after the load was rebalanced.",
         "Machine confirmed level with locked feet and no fitted transit bolts.",
-        "Shock absorbers inspected: intact and matched.",
         "Drum feels loose or grinds/rumbles when spun by hand.",
-        "Suspect tub bearing or spider arm — please assess repair vs replacement economics.",
+        "Please inspect the suspension and drum assembly and identify any confirmed fault.",
       ],
       estimatedProCost: { USD: { min: 300, max: 600 }, GBP: { min: 250, max: 500 } },
-      sourceRefIds: ["lg-ue-troubleshooting", "lg-mechanical-review"],
+      sourceRefIds: ["lg-ue-troubleshooting"],
     },
   },
   faqs: [
@@ -334,12 +292,12 @@ export const lgWasherUe: DiagnosticTree = {
     {
       question: "Why does my LG washer shake violently and show UE?",
       answer:
-        "The most common documented causes are piled-up laundry on one side, an unlevelled machine, or fitted transit bolts. Persistent shaking after those are ruled out points to worn shock absorbers or tub bearing wear.",
+        "The public LG articles reviewed here cover load size, redistribution, and levelling. If UE continues after those checks, another cause may be present; this tree does not diagnose internal parts, so ask a qualified technician to inspect the washer.",
     },
     {
-      question: "Can I replace LG washer shock absorbers myself?",
+      question: "What if UE continues after load and levelling checks?",
       answer:
-        "On many models it is a realistic advanced DIY job — but only with the machine unplugged, water off, and a second person to help tilt it, and the replacements must be fitted as a matched pair. If you are unsure, the pro repair cost estimate in this tree is worth comparing.",
+        "The public LG articles reviewed for this tree cover load size, redistribution, and levelling. They do not provide a suspension replacement procedure for the models covered here. Stop user checks and ask a qualified technician to inspect the washer.",
     },
   ],
 };

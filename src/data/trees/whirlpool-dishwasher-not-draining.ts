@@ -10,8 +10,8 @@ import type { DiagnosticTree } from "@/types/diagnostic";
  * procedure, so this tree treats "standing water / not draining" as the
  * primary symptom and never infers a repair from the blink pattern alone.
  *
- * UNVERIFIED ITEMS (see VERIFICATION_TODO.md): model prefixes, high-loop
- * height figures, part/cost ranges → flagged needs_review.
+ * No model-prefix compatibility index is shown. High-loop height figures and
+ * part/cost ranges remain subject to model-specific review.
  */
 export const whirlpoolDishwasherNotDraining: DiagnosticTree = {
   id: "whirlpool-dishwasher-not-draining",
@@ -30,10 +30,7 @@ export const whirlpoolDishwasherNotDraining: DiagnosticTree = {
   title: "Whirlpool Dishwasher — Not Draining / Standing Water",
   summary:
     "Step-by-step diagnostic for a Whirlpool dishwasher with standing water: interpret a blinking Clean light (count the flashes, per Whirlpool), clear the garbage-disposal knockout and air gap, clean the filter and sump, check the drain hose, then decide between a drain-pump DIY replacement and a licensed technician.",
-  compatibleModelPrefixes: [
-    { prefix: "WDF", seriesName: "Whirlpool dishwasher chassis (model numbers starting WDF…)", verificationStatus: "needs_review" },
-    { prefix: "WDT", seriesName: "Whirlpool dishwasher chassis (model numbers starting WDT…)", verificationStatus: "needs_review" },
-  ],
+  compatibleModelPrefixes: [],
   difficulty: "moderate",
   estimatedTimeMinutes: 30,
   safetyPrerequisites: [
@@ -41,7 +38,7 @@ export const whirlpoolDishwasherNotDraining: DiagnosticTree = {
     "Turn off the water supply valve under the sink",
     "Have towels ready — grey water will spill from the sump and hose",
   ],
-  lastVerifiedAt: "2026-12-03",
+  lastCheckedAt: "2026-12-03",
   verificationStatus: "needs_review",
   sources: [
     {
@@ -85,18 +82,11 @@ export const whirlpoolDishwasherNotDraining: DiagnosticTree = {
     },
     {
       id: "wp-install-drain-hose",
-      title: "Whirlpool Dishwasher Installation Instructions — Drain Hose High Loop / Air Gap",
+      title: "Whirlpool Manuals and Literature Lookup (enter model number)",
       publisher: "Whirlpool Corporation",
-      documentRef: "Installation manual: drain hose high-loop / air-gap requirements and connection to garbage disposal",
+      documentRef: "Official portal for retrieving installation instructions by exact model; confirm the model-specific drain-hose requirements",
+      url: "https://www.whirlpool.com/services/manuals.html",
       scope: "repair_guidance",
-      verificationStatus: "needs_review",
-    },
-    {
-      id: "wp-compatible-models",
-      title: "Whirlpool Model Number Compatibility Mapping",
-      publisher: "Whirlpool Corporation",
-      documentRef: "Model number series mapping for drain-fault applicability",
-      scope: "compatible_models",
       verificationStatus: "needs_review",
     },
   ],

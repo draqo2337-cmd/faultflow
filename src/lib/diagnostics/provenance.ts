@@ -28,3 +28,8 @@ export function getNodeVerificationStatus(
 export function getSourceById(tree: DiagnosticTree, sourceId: string) {
   return tree.sources.find((source) => source.id === sourceId);
 }
+
+/** Hide compatibility claims until at least one model entry has real verification. */
+export function hasVerifiedModelCompatibility(tree: DiagnosticTree): boolean {
+  return tree.compatibleModelPrefixes.some((model) => model.verificationStatus === "verified");
+}

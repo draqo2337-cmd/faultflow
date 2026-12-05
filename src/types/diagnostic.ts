@@ -24,7 +24,8 @@ export interface SourceReference {
   publisher: string;
   /** e.g., "Bosch Front-Load Washer User Manual — Error Codes Table" */
   documentRef: string;
-  url?: string;
+  /** Direct public link to the cited manufacturer document or model-manual lookup. */
+  url: string;
   scope: "error_code" | "diagnostic_procedure" | "compatible_models" | "repair_guidance";
   verificationStatus: VerificationStatus;
 }
@@ -135,9 +136,15 @@ export interface DiagnosticTree {
   difficulty: "easy" | "moderate" | "advanced";
   estimatedTimeMinutes: number;
   safetyPrerequisites: string[];
-  /** ISO date string YYYY-MM-DD */
-  lastVerifiedAt: string;
+  /** ISO date string YYYY-MM-DD when the public documentation was last checked. */
+  lastCheckedAt: string;
   verificationStatus: VerificationStatus;
+  /** Present only after a human technician has reviewed the tree against exact model documentation. */
+  humanReview?: {
+    reviewerName: string;
+    /** ISO date string YYYY-MM-DD */
+    reviewedAt: string;
+  };
   sources: SourceReference[];
   startNodeId: string;
   nodes: Record<string, DiagnosticNode>;

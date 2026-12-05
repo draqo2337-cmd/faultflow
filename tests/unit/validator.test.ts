@@ -19,14 +19,15 @@ const fixtureTree: DiagnosticTree = {
   difficulty: "easy",
   estimatedTimeMinutes: 5,
   safetyPrerequisites: ["Unplug the fixture"],
-  lastVerifiedAt: "2026-12-03",
-  verificationStatus: "verified",
+  lastCheckedAt: "2026-12-03",
+  verificationStatus: "needs_review",
   sources: [
     {
       id: "fixture-source",
       title: "Fixture manual",
       publisher: "Fixture publisher",
       documentRef: "Fixture procedure",
+      url: "https://fixture.example/manual",
       scope: "diagnostic_procedure",
       verificationStatus: "verified",
     },
@@ -87,6 +88,24 @@ describe("diagnostic tree graph validation", () => {
     expect(validateRegistry(diagnosticTrees)).toEqual([]);
   });
 
+  it("requires named, dated human review before a tree can be marked verified", () => {
+    const tree = cloneFixture();
+    tree.verificationStatus = "verified";
+    expect(validateTree(tree, { today: "2026-12-05" }).issues.map((issue) => issue.code)).toContain("missing_human_review");
+
+    tree.humanReview = { reviewerName: "Test Technician", reviewedAt: "2026-12-03" };
+    expect(validateTree(tree, { today: "2026-12-05" }).issues).toEqual([]);
+  });
+
+  it("rejects blank, malformed, or future human-review metadata", () => {
+    const tree = cloneFixture();
+    tree.humanReview = { reviewerName: "  ", reviewedAt: "2026-02-30" };
+    expect(validateTree(tree, { today: "2026-12-05" }).issues.map((issue) => issue.code)).toContain("invalid_human_review");
+
+    tree.humanReview = { reviewerName: "Test Technician", reviewedAt: "2026-12-06" };
+    expect(validateTree(tree, { today: "2026-12-05" }).issues.map((issue) => issue.code)).toContain("invalid_human_review");
+  });
+
   it("reports broken links", () => {
     const tree = cloneFixture();
     const question = tree.nodes.question;
@@ -131,15 +150,17 @@ describe("diagnostic tree graph validation", () => {
     expect(issues.map((issue) => issue.code)).not.toContain("missing_safety_gate");
   });
 
-  it("rejects missing source references and malformed dates", () => {
+  it("rejects missing source references, invalid URLs, and malformed check dates", () => {
     const tree = cloneFixture();
     const question = tree.nodes.question;
     if (question.type !== "question") throw new Error("fixture type");
     question.sourceRefIds = ["not-a-source"];
-    tree.lastVerifiedAt = "2026-02-30";
+    tree.lastCheckedAt = "2026-02-30";
+    tree.sources[0].url = "not a URL";
     const codes = validateTree(tree, { today: "2026-12-03" }).issues.map((issue) => issue.code);
     expect(codes).toContain("missing_source");
-    expect(codes).toContain("invalid_last_verified_date");
+    expect(codes).toContain("invalid_last_checked_date");
+    expect(codes).toContain("invalid_source_url");
   });
 
   it("rejects duplicate canonical registry entries", () => {

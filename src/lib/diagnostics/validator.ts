@@ -17,7 +17,9 @@ import type {
  *  - every node key matches its `id`
  *
  * Provenance checks
- *  - lastVerifiedAt is a real YYYY-MM-DD date that is not in the future
+ *  - lastCheckedAt is a real YYYY-MM-DD public-document check date that is not in the future
+ *  - every cited public source has an absolute HTTP(S) URL
+ *  - a tree marked verified includes a named reviewer and review date
  *  - the tree cites at least one source; source ids are unique
  *  - every sourceRefId exists; every question/resolution cites at least one
  *
@@ -29,8 +31,11 @@ import type {
  */
 
 export type TreeValidationCode =
-  | "invalid_last_verified_date"
-  | "future_last_verified_date"
+  | "invalid_last_checked_date"
+  | "future_last_checked_date"
+  | "invalid_human_review"
+  | "missing_human_review"
+  | "invalid_source_url"
   | "no_sources"
   | "duplicate_source_id"
   | "invalid_slug"
@@ -144,13 +149,25 @@ export function validateTree(tree: DiagnosticTree, options: ValidateOptions = {}
   const nodes = tree.nodes;
 
   /* ── Tree-level metadata ─────────────────────────────────────────────── */
-  if (!isValidIsoDate(tree.lastVerifiedAt)) {
+  if (!isValidIsoDate(tree.lastCheckedAt)) {
     push(
-      "invalid_last_verified_date",
-      `lastVerifiedAt must be a real date in YYYY-MM-DD form, got "${tree.lastVerifiedAt}"`,
+      "invalid_last_checked_date",
+      `lastCheckedAt must be a real date in YYYY-MM-DD form, got "${tree.lastCheckedAt}"`,
     );
-  } else if (tree.lastVerifiedAt > (options.today ?? toIsoDate(new Date()))) {
-    push("future_last_verified_date", `lastVerifiedAt "${tree.lastVerifiedAt}" is in the future`);
+  } else if (tree.lastCheckedAt > (options.today ?? toIsoDate(new Date()))) {
+    push("future_last_checked_date", `lastCheckedAt "${tree.lastCheckedAt}" is in the future`);
+  }
+  if (tree.verificationStatus === "verified" && !tree.humanReview) {
+    push("missing_human_review", "a human-technician-verified tree must record reviewer name and review date");
+  }
+  if (tree.humanReview) {
+    if (
+      tree.humanReview.reviewerName.trim().length === 0 ||
+      !isValidIsoDate(tree.humanReview.reviewedAt) ||
+      tree.humanReview.reviewedAt > (options.today ?? toIsoDate(new Date()))
+    ) {
+      push("invalid_human_review", "humanReview must include a reviewer name and a valid, non-future YYYY-MM-DD review date");
+    }
   }
   if (!SLUG_PATTERN.test(tree.slug)) {
     push("invalid_slug", `slug must be lowercase kebab-case, got "${tree.slug}"`);
@@ -170,6 +187,14 @@ export function validateTree(tree: DiagnosticTree, options: ValidateOptions = {}
       push("duplicate_source_id", `source id "${source.id}" is used more than once`);
     }
     sourceIds.add(source.id);
+    try {
+      const url = new URL(source.url);
+      if (url.protocol !== "https:" && url.protocol !== "http:") {
+        push("invalid_source_url", `source "${source.id}" must link to an HTTP(S) URL`);
+      }
+    } catch {
+      push("invalid_source_url", `source "${source.id}" must have a valid absolute HTTP(S) URL`);
+    }
   }
 
   /* ── Start node ──────────────────────────────────────────────────────── */

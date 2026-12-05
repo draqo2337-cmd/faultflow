@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Calculator, Clock3, ShieldCheck, Sparkles, Wrench } from "lucide-react";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
 import { APPLIANCE_DISPLAY, BRAND_DISPLAY, diagnosticTrees } from "@/data/trees";
+import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
+import { getSiteMetrics } from "@/lib/metrics";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
 
 const QUICK_SEARCHES = [
@@ -14,12 +16,12 @@ const STEPS = [
   {
     icon: ShieldCheck,
     title: "Safety gates first",
-    body: "Every physical check is gated behind a mandatory checklist — power off, water off, and the right protective gear — enforced in both the UI and the diagnostic engine.",
+    body: "Before a step that involves opening or moving the machine, a checklist covers power, water, and other hazards. Simple observations can come first.",
   },
   {
     icon: BookOpen,
     title: "Evidence, not guesses",
-    body: "Each step cites its manufacturer source and shows whether it is verified or still pending technical review. Unverified content is labelled, never presented as fact.",
+    body: "Cited documents link to public sources. We say when information was checked and when a technician still needs to confirm it for a specific model.",
   },
   {
     icon: Sparkles,
@@ -29,12 +31,7 @@ const STEPS = [
 ];
 
 export default function Home() {
-  const sourceCount = diagnosticTrees.reduce((total, tree) => total + tree.sources.length, 0);
-  const verifiedSourceCount = diagnosticTrees.reduce(
-    (total, tree) => total + tree.sources.filter((source) => source.verificationStatus === "verified").length,
-    0,
-  );
-  const brandCount = new Set(diagnosticTrees.map((tree) => tree.brand)).size;
+  const metrics = getSiteMetrics();
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-4 sm:px-6">
@@ -43,15 +40,15 @@ export default function Home() {
         <div className="relative max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 text-xs font-semibold text-primary-800">
             <ShieldCheck aria-hidden="true" className="h-4 w-4 text-diy-700" />
-            Source-verified appliance troubleshooting
+            Appliance checks based on public sources
           </p>
           <h1 id="hero-title" className="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
             Diagnose the fault. Decide with confidence.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">
-            Interactive Yes/No troubleshooting for washing machines and dishwashers — with mandatory
-            safety gates, transparent source citations, honest community fix data, and a Fix-vs-Replace
-            calculator.
+            Follow simple Yes/No checks for your appliance. See which steps come from manufacturer
+            documents, where a technician is needed, what owners report, and whether repair or replacement
+            may cost less.
           </p>
 
           <div className="mt-6 max-w-xl">
@@ -91,19 +88,8 @@ export default function Home() {
         </div>
       </section>
 
-      <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: "Diagnostic trees", value: diagnosticTrees.length },
-          { label: "Brands covered", value: brandCount },
-          { label: "Cited sources", value: `${verifiedSourceCount}/${sourceCount}` },
-          { label: "Reports to unlock a fix rate", value: MIN_REPORTS_FOR_STATS },
-        ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border border-line bg-canvas px-4 py-3">
-            <dt className="text-xs leading-5 text-ink-soft">{stat.label}</dt>
-            <dd className="mt-0.5 text-2xl font-semibold tracking-tight text-ink">{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <SiteMetricsSummary metrics={metrics} className="mt-6" />
+      <p className="mt-2 text-xs text-ink-soft">Fix-rate percentages appear only after {MIN_REPORTS_FOR_STATS} real reports.</p>
 
       <section aria-labelledby="seed-trees-title" className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-3">

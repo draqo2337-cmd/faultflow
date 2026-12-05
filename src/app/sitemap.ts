@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const trees: MetadataRoute.Sitemap = diagnosticTrees.map((tree) => ({
     url: absoluteUrl(`/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`),
-    lastModified: new Date(`${tree.lastVerifiedAt}T00:00:00.000Z`),
+    lastModified: new Date(`${tree.lastCheckedAt}T00:00:00.000Z`),
     changeFrequency: "monthly",
     priority: 0.8,
   }));

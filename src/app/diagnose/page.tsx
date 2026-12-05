@@ -7,11 +7,13 @@ import { searchIndex } from "@/data/search-index";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { applianceCategories, brands } from "@/data/catalog";
 import { errorCodes } from "@/data/error-codes";
+import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
+import { getSiteMetrics } from "@/lib/metrics";
 
 export const metadata: Metadata = {
   title: "Browse appliance diagnostics",
   description:
-    "Search and filter source-structured interactive diagnostic trees by appliance brand, type, error code, and symptom.",
+    "Search and filter interactive appliance troubleshooting by brand, type, error code, and symptom.",
   alternates: { canonical: "/diagnose" },
   openGraph: {
     title: "Browse appliance diagnostics | FaultFlow",
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function DiagnoseIndexPage() {
+  const metrics = getSiteMetrics();
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
@@ -45,10 +48,11 @@ export default function DiagnoseIndexPage() {
           Browse appliance diagnostics
         </h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Search interactive diagnostics by error code, brand, or symptom. The catalog directory also covers eight appliance categories and 24 listed global brands.
-          Every physical inspection path starts with a mandatory safety gate.
+          Search step-by-step troubleshooting by error code, brand, or symptom. Listed catalog coverage is not a promise that every model is included. We show a safety checklist before any check that could expose you to internal hazards.
         </p>
       </header>
+
+      <SiteMetricsSummary metrics={metrics} className="mt-6" />
 
       <section aria-labelledby="catalog-categories" className="mt-7">
         <h2 id="catalog-categories" className="text-lg font-semibold text-ink">Browse error codes by appliance</h2>

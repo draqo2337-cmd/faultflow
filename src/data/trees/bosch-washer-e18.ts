@@ -7,8 +7,8 @@ import type { DiagnosticTree } from "@/types/diagnostic";
  * documentation (2026-12-03): "no drainage of water; reasons might be a
  * blocked pump or kinked drain hose".
  *
- * UNVERIFIED ITEMS (see VERIFICATION_TODO.md): model-prefix compatibility,
- * drain-height figures, part/cost ranges → all flagged needs_review.
+ * No model-prefix compatibility index is shown. Drain-height figures and
+ * part/cost ranges remain subject to model-specific review.
  */
 export const boschWasherE18: DiagnosticTree = {
   id: "bosch-washer-e18",
@@ -28,11 +28,7 @@ export const boschWasherE18: DiagnosticTree = {
   title: "Bosch Washer E18 — Not Draining",
   summary:
     "Step-by-step diagnostic for Bosch front-load washers showing E18 (drainage fault): check the drain hose, clean the pump filter/coin trap, inspect the pump impeller, and determine whether the drain pump or an internal electrical fault is to blame.",
-  compatibleModelPrefixes: [
-    { prefix: "WAT28", seriesName: "Serie 6 front-load washers (E-Nr starting WAT28…)", verificationStatus: "needs_review" },
-    { prefix: "WAN28", seriesName: "Serie 4 front-load washers (E-Nr starting WAN28…)", verificationStatus: "needs_review" },
-    { prefix: "WGG", seriesName: "Serie 8 / newer front-load washers (E-Nr starting WGG…)", verificationStatus: "needs_review" },
-  ],
+  compatibleModelPrefixes: [],
   difficulty: "moderate",
   estimatedTimeMinutes: 25,
   safetyPrerequisites: [
@@ -40,7 +36,7 @@ export const boschWasherE18: DiagnosticTree = {
     "Turn off both water supply valves",
     "Have towels and a shallow pan ready — residual water will spill",
   ],
-  lastVerifiedAt: "2026-12-03",
+  lastCheckedAt: "2026-12-03",
   verificationStatus: "needs_review",
   sources: [
     {
@@ -55,10 +51,10 @@ export const boschWasherE18: DiagnosticTree = {
     },
     {
       id: "bosch-owner-manual-error-codes",
-      title: "Bosch Front-Load Washer Owner Manual — Error Codes & Drain Pump Filter Cleaning",
+      title: "Bosch Owner-Manual Lookup (enter E-Nr)",
       publisher: "BSH Home Appliances Group",
-      documentRef:
-        "Owner manual sections: error-code table and the pump-filter / service-flap cleaning procedure",
+      documentRef: "Official portal for retrieving the owner manual by exact E-Nr; confirm model-specific instructions",
+      url: "https://www.bosch-home.com/us/owner-support/owner-manuals",
       scope: "diagnostic_procedure",
       verificationStatus: "needs_review",
     },
@@ -74,18 +70,11 @@ export const boschWasherE18: DiagnosticTree = {
     },
     {
       id: "bosch-install-drain-hose",
-      title: "Bosch Washer Installation Instructions — Drain Hose Routing & Height",
+      title: "Bosch Owner-Manual Lookup (enter E-Nr)",
       publisher: "BSH Home Appliances Group",
-      documentRef: "Installation manual section: drain hose routing, max drain height, standpipe requirements",
+      documentRef: "Official portal for retrieving installation instructions by exact E-Nr; confirm model-specific hose limits",
+      url: "https://www.bosch-home.com/us/owner-support/owner-manuals",
       scope: "repair_guidance",
-      verificationStatus: "needs_review",
-    },
-    {
-      id: "bosch-compatible-models",
-      title: "Bosch Model Number (E-Nr) Compatibility Mapping",
-      publisher: "BSH Home Appliances Group",
-      documentRef: "E-Nr plate location and model-family mapping for E18 applicability",
-      scope: "compatible_models",
       verificationStatus: "needs_review",
     },
   ],

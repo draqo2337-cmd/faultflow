@@ -42,10 +42,14 @@ export function SourceVerificationPanel({ tree, node }: SourceVerificationPanelP
     >
       <div className="flex flex-wrap items-center gap-2">
         <VerificationBadge status={status} />
-        <span className="text-ink-soft">Last verified: {tree.lastVerifiedAt}</span>
+        {tree.humanReview ? (
+          <span className="text-ink-soft">Technician review: {tree.humanReview.reviewerName} · {tree.humanReview.reviewedAt}</span>
+        ) : (
+          <span className="text-ink-soft">Last checked against public docs: {tree.lastCheckedAt}</span>
+        )}
       </div>
       <p className="mt-2 leading-6 text-ink-soft">
-        Technical claims are tied to the cited documents. Items marked pending review must not be treated as confirmed manufacturer guidance.
+        Public-document checks do not replace a technician&rsquo;s review against your exact model. Items awaiting that review are not confirmed model-specific guidance.
       </p>
       <details className="mt-3">
         <summary className="cursor-pointer font-semibold text-primary-700">

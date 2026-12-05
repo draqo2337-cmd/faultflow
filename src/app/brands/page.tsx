@@ -7,6 +7,8 @@ import { brandCounts, errorCodesForBrand } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import type { CatalogRegion } from "@/types/catalog";
+import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
+import { getSiteMetrics } from "@/lib/metrics";
 
 export const metadata: Metadata = {
   title: "Appliance Brand Directory",
@@ -19,13 +21,15 @@ const regions: CatalogRegion[] = ["American", "Chinese", "Korean", "European"];
 
 export default function BrandsPage() {
   const counts = brandCounts();
+  const metrics = getSiteMetrics();
   return <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
     <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Brands", path: "/brands" }])} />
     <header className="max-w-3xl">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">Brand directory</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Appliance brands</h1>
-      <p className="mt-3 leading-7 text-ink-soft">Explore listed brands by region. Counts reflect sourced catalog entries and interactive trees currently available; a directory listing is not a claim that every category or model is covered.</p>
+      <p className="mt-3 leading-7 text-ink-soft">Explore listed brands by region. Counts reflect catalog entries and interactive troubleshooting currently available; a directory listing is not a claim that every category or model is covered.</p>
     </header>
+    <SiteMetricsSummary metrics={metrics} className="mt-6" />
     <div className="mt-8 space-y-9">
       {regions.map((region) => <section key={region} aria-labelledby={`region-${region}`}>
         <h2 id={`region-${region}`} className="text-xl font-semibold text-ink">{region}</h2>
