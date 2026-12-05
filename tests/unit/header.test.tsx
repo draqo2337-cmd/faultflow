@@ -29,13 +29,24 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "How it works" })).not.toHaveAttribute("aria-current");
     expect(screen.getByRole("link", { name: "Brands" })).toHaveAttribute("href", "/brands");
     expect(screen.getByRole("link", { name: "Error codes" })).toHaveAttribute("href", "/error-codes");
+    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("href", "/tools");
+  });
+
+  it("marks Tools active on tool routes and the appliance passport", () => {
+    pathname.value = "/tools/blink-counter";
+    const { rerender } = render(<Header trees={searchIndex} />);
+    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("aria-current", "page");
+
+    pathname.value = "/my-appliances";
+    rerender(<Header trees={searchIndex} />);
+    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("aria-current", "page");
   });
 
   it("opens and closes the search dialog", async () => {
     const user = userEvent.setup();
     render(<Header trees={searchIndex} />);
 
-    await user.click(screen.getByRole("button", { name: "Search diagnostics and error codes" }));
+    await user.click(screen.getByRole("button", { name: "Search tools, diagnostics, and error codes" }));
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
 

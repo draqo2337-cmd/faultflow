@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { JsonLd } from "@/components/seo/JsonLd";
+import sitemap from "@/app/sitemap";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { SITE_VERSION } from "@/lib/site";
 
@@ -44,5 +45,19 @@ describe("version metadata", () => {
       readFileSync(resolve(process.cwd(), "package.json"), "utf8"),
     ) as { version: string };
     expect(SITE_VERSION).toBe(packageJson.version);
+  });
+
+  it("includes all v0.4.0 tool pages in the public sitemap", () => {
+    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+    expect(paths).toEqual(
+      expect.arrayContaining([
+        "/tools",
+        "/tools/blink-counter",
+        "/tools/warranty-rights",
+        "/tools/quote-check",
+        "/my-appliances",
+        "/fix-or-replace",
+      ]),
+    );
   });
 });

@@ -5,10 +5,10 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock3, Search, X } from "lucide-react";
-import { searchTrees, type SearchableTree } from "@/lib/search/trees";
+import { searchTrees, type SearchableItem } from "@/lib/search/trees";
 
 interface SearchDialogProps {
-  trees: readonly SearchableTree[];
+  trees: readonly SearchableItem[];
   open: boolean;
   onClose: () => void;
 }
@@ -16,7 +16,7 @@ interface SearchDialogProps {
 const SUGGESTED_QUERIES = ["E18", "F21", "E15", "Not draining", "Midea"];
 
 /**
- * Site-wide diagnostic search.
+ * Site-wide utility, diagnostic, and error-code search.
  *
  * Implements the ARIA combobox/listbox pattern: the input keeps focus, arrow
  * keys move `aria-activedescendant`, Enter opens the active result, Escape
@@ -55,7 +55,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
   }, []);
 
   const go = useCallback(
-    (tree: SearchableTree) => {
+    (tree: SearchableItem) => {
       onClose();
       router.push(tree.href);
     },
@@ -128,7 +128,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-600" />
           <h2 id={`${dialogId}-title`} className="sr-only">
-            Search diagnostics and error codes
+            Search tools, diagnostics, and error codes
           </h2>
           <input
             ref={inputRef}
@@ -138,14 +138,14 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={results[activeIndex] ? optionId(activeIndex) : undefined}
-            aria-label="Search diagnostics and error codes by symptom, brand, model, or code"
+            aria-label="Search tools, diagnostics, and error codes by symptom, brand, model, or code"
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
               setActiveIndex(0);
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Search symptoms, brands, or error codes…"
+            placeholder="Search tools, symptoms, brands, or error codes…"
             autoComplete="off"
             spellCheck={false}
             className="min-h-[60px] w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-soft"
@@ -188,7 +188,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         </p>
 
         {results.length > 0 ? (
-          <ul id={listId} role="listbox" aria-label="Diagnostic results" className="max-h-[46vh] space-y-1 overflow-y-auto p-2">
+          <ul id={listId} role="listbox" aria-label="Search results" className="max-h-[46vh] space-y-1 overflow-y-auto p-2">
             {results.map((tree, index) => (
               <li key={tree.id}>
                 <button
@@ -205,13 +205,15 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2 text-xs text-ink-soft">
-                  <span>{tree.kind === "error-code" ? "Error code" : "Diagnostic"} · {tree.brandLabel} · {tree.applianceLabel}</span>
-                      {tree.errorCode && (
+                      <span>
+                        {tree.kind === "tool" ? "Tool · FaultFlow" : `${tree.kind === "error-code" ? "Error code" : "Diagnostic"} · ${tree.brandLabel} · ${tree.applianceLabel}`}
+                      </span>
+                      {"errorCode" in tree && tree.errorCode && (
                         <span className="rounded-full bg-primary-100 px-2 py-0.5 font-semibold text-primary-800">
                           {tree.errorCode}
                         </span>
                       )}
-                      {tree.estimatedTimeMinutes > 0 && <span className="inline-flex items-center gap-1">
+                      {"estimatedTimeMinutes" in tree && tree.estimatedTimeMinutes > 0 && <span className="inline-flex items-center gap-1">
                         <Clock3 aria-hidden="true" className="h-3.5 w-3.5" />
                         {tree.estimatedTimeMinutes} min
                       </span>}
@@ -225,9 +227,9 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
           </ul>
         ) : (
           <div className="px-4 py-8 text-center">
-            <p className="text-ink">No diagnostic or error-code result matches “{query}”.</p>
+            <p className="text-ink">No tool, diagnostic, or error-code result matches “{query}”.</p>
             <p className="mt-2 text-sm text-ink-soft">
-              Try a model number, brand, symptom, or common code alias. Only sourced codes and trees are listed.
+              Try a tool name, model number, brand, symptom, or common code alias. Only sourced codes and diagnostic trees are listed.
             </p>
             <Link
               href="/error-codes"

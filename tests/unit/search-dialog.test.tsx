@@ -53,6 +53,19 @@ describe("SearchDialog", () => {
     expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/error-codes\/samsung\//));
   });
 
+  it("searches utility tools and navigates to their route", async () => {
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(<SearchDialog trees={globalSearchIndex} open onClose={onClose} />);
+    await user.type(screen.getByRole("combobox"), "warranty rights");
+    const result = screen.getAllByRole("option").find((option) => option.textContent?.includes("Warranty rights"));
+    expect(result).toBeDefined();
+    expect(result).toHaveTextContent("Tool · FaultFlow");
+    await user.click(result!);
+    expect(push).toHaveBeenCalledWith("/tools/warranty-rights");
+    expect(onClose).toHaveBeenCalled();
+  });
+
   it("navigates result options with arrow keys", async () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
@@ -81,7 +94,7 @@ describe("SearchDialog", () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
     await user.type(screen.getByRole("combobox"), "microwave nonexistent-fault");
-    expect(screen.getByText(/No diagnostic or error-code result matches/i)).toBeInTheDocument();
+    expect(screen.getByText(/No tool, diagnostic, or error-code result matches/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Browse the error-code directory/i })).toHaveAttribute("href", "/error-codes");
   });
 

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, Wrench, X } from "lucide-react";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { OPEN_SEARCH_EVENT } from "@/components/search/SearchTrigger";
-import type { SearchableTree } from "@/lib/search/trees";
+import type { SearchableItem } from "@/lib/search/trees";
 import { SITE_NAME } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -14,19 +14,23 @@ const NAV_ITEMS = [
   { href: "/diagnose", label: "Diagnostics" },
   { href: "/brands", label: "Brands" },
   { href: "/error-codes", label: "Error codes" },
+  { href: "/tools", label: "Tools" },
   { href: "/fix-or-replace", label: "Fix or replace?" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
 function isActive(pathname: string, href: string): boolean {
+  if (href === "/tools") {
+    return pathname === href || pathname.startsWith(`${href}/`) || pathname === "/my-appliances";
+  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 /**
- * Site header. The diagnostic search dialog lives here so every page can open
+ * Site header. The search dialog lives here so every page can open
  * it from the header button, a page-level trigger, or Ctrl/⌘+K.
  */
-export function Header({ trees }: { trees: readonly SearchableTree[] }) {
+export function Header({ trees }: { trees: readonly SearchableItem[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -66,7 +70,7 @@ export function Header({ trees }: { trees: readonly SearchableTree[] }) {
           <span className="text-lg">{SITE_NAME}</span>
         </Link>
 
-        <ul className="ml-2 hidden items-center gap-1 md:flex">
+        <ul className="ml-2 hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -89,7 +93,7 @@ export function Header({ trees }: { trees: readonly SearchableTree[] }) {
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            aria-label="Search diagnostics and error codes"
+            aria-label="Search tools, diagnostics, and error codes"
             aria-haspopup="dialog"
             className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-canvas px-2.5 text-sm text-ink-soft transition-colors hover:border-primary-500 hover:text-ink lg:px-3"
           >
@@ -108,7 +112,7 @@ export function Header({ trees }: { trees: readonly SearchableTree[] }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line bg-canvas text-ink-soft hover:border-primary-500 hover:text-ink md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line bg-canvas text-ink-soft hover:border-primary-500 hover:text-ink lg:hidden"
           >
             {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
           </button>
@@ -116,7 +120,7 @@ export function Header({ trees }: { trees: readonly SearchableTree[] }) {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-nav" className="border-t border-line bg-canvas md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-canvas lg:hidden">
           <ul className="mx-auto w-full max-w-6xl space-y-1 px-4 py-3">
             {NAV_ITEMS.map((item) => {
               const active = isActive(pathname, item.href);

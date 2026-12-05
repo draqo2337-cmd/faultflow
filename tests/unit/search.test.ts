@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchIndex } from "@/data/search-index";
+import { globalSearchIndex, searchIndex } from "@/data/search-index";
 import { boschWasherE18 } from "@/data/trees/bosch-washer-e18";
 import {
   filterTrees,
@@ -50,6 +50,29 @@ describe("searchTrees", () => {
 
   it("returns no results for an unknown symptom", () => {
     expect(searchTrees(searchIndex, "microwave sparking")).toHaveLength(0);
+  });
+});
+
+describe("global tool search index", () => {
+  it("indexes the tools hub, five utilities, estimator deep link, and calculator", () => {
+    const toolRoutes = globalSearchIndex
+      .filter((item) => item.kind === "tool")
+      .map((item) => item.href);
+    expect(toolRoutes).toEqual([
+      "/tools",
+      "/tools/blink-counter",
+      "/tools/warranty-rights",
+      "/tools/quote-check",
+      "/my-appliances",
+      "/fix-or-replace#energy-waste",
+      "/fix-or-replace",
+    ]);
+    expect(searchTrees(globalSearchIndex, "blink counter").map((item) => item.href)).toContain(
+      "/tools/blink-counter",
+    );
+    expect(searchTrees(globalSearchIndex, "energy waste").map((item) => item.href)).toContain(
+      "/fix-or-replace#energy-waste",
+    );
   });
 });
 

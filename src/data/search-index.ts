@@ -1,5 +1,10 @@
 import { APPLIANCE_DISPLAY, BRAND_DISPLAY, diagnosticTrees } from "@/data/trees";
-import { toSearchableTree, type SearchableTree } from "@/lib/search/trees";
+import {
+  toSearchableTree,
+  type SearchableItem,
+  type SearchableTool,
+  type SearchableTree,
+} from "@/lib/search/trees";
 import { errorCodes, getEntryPath } from "@/data/error-codes";
 import { brandBySlug, categoryBySlug, diagnosticAppliance } from "@/data/catalog";
 
@@ -16,9 +21,69 @@ export const searchIndex: readonly SearchableTree[] = diagnosticTrees.map((tree)
   ),
 );
 
+const toolSearchIndex: readonly SearchableTool[] = [
+  {
+    kind: "tool",
+    id: "tools-hub",
+    href: "/tools",
+    title: "Appliance tools directory",
+    summary: "Browse FaultFlow's free appliance utilities, calculators, local passport, and guides.",
+    symptomKeywords: ["tools", "utilities", "homeowner", "appliance helper", "tool directory"],
+  },
+  {
+    kind: "tool",
+    id: "blink-code-counter",
+    href: "/tools/blink-counter",
+    title: "Appliance LED blink-code counter",
+    summary: "Count repeating indicator-light flashes and check for a source-verified match.",
+    symptomKeywords: ["blink", "blinks", "flashes", "led", "light pattern", "blink counter"],
+  },
+  {
+    kind: "tool",
+    id: "warranty-rights",
+    href: "/tools/warranty-rights",
+    title: "Warranty rights and claim email helper",
+    summary: "Review general regional warranty guidance and prepare a polite manufacturer support email.",
+    symptomKeywords: ["warranty", "consumer rights", "right to repair", "claim", "email", "coverage"],
+  },
+  {
+    kind: "tool",
+    id: "repair-quote-check",
+    href: "/tools/quote-check",
+    title: "Appliance repair quote checker",
+    summary: "Compare a repair quote with cited guide ranges and get questions for your technician.",
+    symptomKeywords: ["repair quote", "cost", "technician", "overcharged", "price check", "second opinion"],
+  },
+  {
+    kind: "tool",
+    id: "appliance-passport",
+    href: "/my-appliances",
+    title: "My home appliances passport",
+    summary: "Keep appliance models and purchase dates locally, track maintenance, and export a JSON backup.",
+    symptomKeywords: ["passport", "inventory", "model number", "maintenance", "local storage", "backup"],
+  },
+  {
+    kind: "tool",
+    id: "energy-waste-estimator",
+    href: "/fix-or-replace#energy-waste",
+    title: "Hidden energy waste estimator",
+    summary: "Estimate extra appliance electricity use and cost from a selected condition and local rate.",
+    symptomKeywords: ["energy waste", "electricity", "kwh", "tariff", "power cost", "efficiency"],
+  },
+  {
+    kind: "tool",
+    id: "fix-or-replace-calculator",
+    href: "/fix-or-replace",
+    title: "Fix or replace appliance cost calculator",
+    summary: "Compare estimated repair and replacement costs over five years using transparent assumptions.",
+    symptomKeywords: ["calculator", "replace", "repair cost", "five year", "decision", "replacement"],
+  },
+];
+
 /** Search palette entries remain flat: no diagnostic graphs or full catalog records are sent to the browser. */
-export const globalSearchIndex: readonly SearchableTree[] = [
+export const globalSearchIndex: readonly SearchableItem[] = [
   ...searchIndex,
+  ...toolSearchIndex,
   ...errorCodes.map((entry): SearchableTree => ({
     kind: "error-code",
     id: entry.id,

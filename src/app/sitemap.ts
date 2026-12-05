@@ -14,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/brands"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/error-codes"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 0.9 },
     { url: absoluteUrl("/fix-or-replace"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/tools"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/tools/blink-counter"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/tools/warranty-rights"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/tools/quote-check"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/my-appliances"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/how-it-works"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.6 },
   ];
 

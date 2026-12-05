@@ -9,22 +9,31 @@ import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
  * and scored so an exact error code outranks a keyword or summary hit.
  */
 
-export interface SearchableTree {
-  kind?: "diagnostic" | "error-code";
+interface SearchableBase {
   id: string;
   href: string;
+  title: string;
+  summary: string;
+  symptomKeywords: string[];
+}
+
+export interface SearchableTree extends SearchableBase {
+  kind?: "diagnostic" | "error-code";
   brand: string;
   brandLabel: string;
   applianceType: ApplianceType;
   applianceLabel: string;
-  title: string;
-  summary: string;
   errorCode?: string;
-  symptomKeywords: string[];
   difficulty: DiagnosticTree["difficulty"];
   estimatedTimeMinutes: number;
   verificationStatus: DiagnosticTree["verificationStatus"];
 }
+
+export interface SearchableTool extends SearchableBase {
+  kind: "tool";
+}
+
+export type SearchableItem = SearchableTree | SearchableTool;
 
 export interface TreeFilter {
   query?: string;
@@ -48,8 +57,8 @@ function includesToken(haystack: string, token: string): boolean {
   return normalize(haystack).includes(token);
 }
 
-function scoreToken(tree: SearchableTree, token: string): number {
-  const errorCode = tree.errorCode ? normalize(tree.errorCode) : "";
+function scoreToken(tree: SearchableItem, token: string): number {
+  const errorCode = "errorCode" in tree && tree.errorCode ? normalize(tree.errorCode) : "";
   if (errorCode && errorCode === token) return 60;
   if (errorCode && errorCode.startsWith(token)) return 45;
   if (tree.symptomKeywords.some((keyword) => normalize(keyword) === token)) return 34;
@@ -59,8 +68,11 @@ function scoreToken(tree: SearchableTree, token: string): number {
   if (title.split(" ").includes(token)) return 30;
   if (title.includes(token)) return 22;
 
-  if (normalize(tree.brandLabel) === token || normalize(tree.brand) === token) return 18;
-  if (includesToken(tree.applianceLabel, token)) return 16;
+  if (
+    "brandLabel" in tree &&
+    (normalize(tree.brandLabel) === token || normalize(tree.brand) === token)
+  ) return 18;
+  if ("applianceLabel" in tree && includesToken(tree.applianceLabel, token)) return 16;
   if (normalize(tree.summary).includes(token)) return 8;
   return 0;
 }
@@ -70,15 +82,15 @@ function scoreToken(tree: SearchableTree, token: string): number {
  * "bosch drain" finds the Bosch drainage tree instead of every tree with a
  * drain-related word. An empty query returns the registry unchanged.
  */
-export function searchTrees(
-  trees: readonly SearchableTree[],
+export function searchTrees<T extends SearchableItem>(
+  trees: readonly T[],
   query: string,
-): SearchableTree[] {
+): T[] {
   const normalized = normalize(query);
   if (!normalized) return [...trees];
 
   const tokens = Array.from(new Set(normalized.split(" ").filter(Boolean)));
-  const scored: { tree: SearchableTree; score: number }[] = [];
+  const scored: { tree: T; score: number }[] = [];
 
   for (const tree of trees) {
     let total = 0;
@@ -93,7 +105,7 @@ export function searchTrees(
     }
     if (!matchesEveryToken) continue;
 
-    if (tree.errorCode && normalize(tree.errorCode) === normalized) total += 60;
+    if ("errorCode" in tree && tree.errorCode && normalize(tree.errorCode) === normalized) total += 60;
     if (normalize(tree.title).includes(normalized)) total += 12;
     scored.push({ tree, score: total });
   }

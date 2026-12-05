@@ -13,7 +13,7 @@ export function openSiteSearch(): void {
  * Looks like a search field, behaves like a button: it opens the shared
  * accessible search dialog owned by the header.
  */
-export function SearchTrigger({ label = "Search symptoms, brands, or error codes" }: { label?: string }) {
+export function SearchTrigger({ label = "Search tools, symptoms, brands, or error codes" }: { label?: string }) {
   return (
     <button
       type="button"
