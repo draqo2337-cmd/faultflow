@@ -41,7 +41,8 @@ beforeEach(() => {
 describe("VoteFeedbackWidget", () => {
   it("shows the threshold message while the sample is too small", async () => {
     await renderWidget();
-    expect(screen.getByText(new RegExp(`currently 0 reports`, "i"))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`Be among the first to report.*${MIN_REPORTS_FOR_STATS} verified community reports`, "i"))).toBeInTheDocument();
+    expect(screen.getByText(/valid, deduplicated submissions, not technician-verified repairs/i)).toBeInTheDocument();
     expect(screen.queryByText(/reported fixed/i)).not.toBeInTheDocument();
   });
 
@@ -84,7 +85,7 @@ describe("VoteFeedbackWidget", () => {
     vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(statsPayload({ totalReports: 32, hasSufficientData: true, fixRatePercent: 84, confidenceLevel: "moderate" }))));
     await renderWidget();
     expect(await screen.findByText(/84% reported fixed/)).toBeInTheDocument();
-    expect(screen.getByText(/32 verified reports/i)).toBeInTheDocument();
+    expect(screen.getByText(/32 deduplicated community reports/i)).toBeInTheDocument();
     expect(screen.getByText(/Moderate confidence/i)).toBeInTheDocument();
   });
 

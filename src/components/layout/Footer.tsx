@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { REPORT_ISSUE_URL, SITE_NAME, VERIFICATION_TODO_URL } from "@/lib/site";
+import { SITE_NAME, VERIFICATION_TODO_URL } from "@/lib/site";
 
 const FOOTER_LINKS = [
   { href: "/diagnose", label: "Browse diagnostics" },
   { href: "/fix-or-replace", label: "Fix or replace?" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 /**
@@ -52,23 +56,13 @@ export async function Footer() {
                   Verification checklist <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
                 </a>
               </li>
-              <li>
-                <a
-                  href={REPORT_ISSUE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[32px] items-center gap-1 text-ink-soft hover:text-primary-700"
-                >
-                  Report a content issue <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-                </a>
-              </li>
             </ul>
           </nav>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-ink-soft">
           <p>
             &copy; {year} {SITE_NAME}. Community fix rates are shown only after a
-            minimum number of verified reports.
+            minimum number of deduplicated community reports.
           </p>
         </div>
       </div>

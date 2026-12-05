@@ -9,5 +9,4 @@ export const SITE_VERSION = "0.4.0";
 
 /** Public source repository, used for corrections and content feedback. */
 export const REPOSITORY_URL = "https://github.com/draqo2337-cmd/faultflow";
-export const REPORT_ISSUE_URL = `${REPOSITORY_URL}/issues/new`;
 export const VERIFICATION_TODO_URL = `${REPOSITORY_URL}/blob/master/VERIFICATION_TODO.md`;

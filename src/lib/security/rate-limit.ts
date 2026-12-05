@@ -67,3 +67,6 @@ export function createRateLimiter({
 }
 
 export const voteRateLimiter = createRateLimiter();
+
+/** Best-effort single-process abuse control for the public contact form. */
+export const contactRateLimiter = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });

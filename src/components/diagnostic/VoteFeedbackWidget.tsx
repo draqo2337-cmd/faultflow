@@ -109,11 +109,11 @@ export function VoteFeedbackWidget({ treeId, nodeId }: VoteFeedbackWidgetProps) 
         {loading && <span className="inline-flex items-center gap-2 text-ink-soft"><LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />Loading community reports…</span>}
         {!loading && loadError && <span className="text-ink-soft">Community reports are temporarily unavailable. You can still share your result.</span>}
         {!loading && stats && !stats.hasSufficientData && (
-          <span className="text-ink-soft">Community fix rate unlocks after {MIN_REPORTS_FOR_STATS} verified reports (currently {stats.totalReports} reports). Share whether this worked to help the next owner.</span>
+          <span className="text-ink-soft">Be among the first to report — percentages unlock at {MIN_REPORTS_FOR_STATS} verified community reports (currently {stats.totalReports}). “Verified” means valid, deduplicated submissions, not technician-verified repairs.</span>
         )}
         {!loading && stats?.hasSufficientData && (
           <span className="text-ink">
-            <strong>{stats.fixRatePercent}% reported fixed</strong> · {stats.totalReports} verified reports · {CONFIDENCE_LABELS[stats.confidenceLevel as Exclude<ConfidenceLevel, "insufficient_data">]}.
+            <strong>{stats.fixRatePercent}% reported fixed</strong> · {stats.totalReports} deduplicated community reports · {CONFIDENCE_LABELS[stats.confidenceLevel as Exclude<ConfidenceLevel, "insufficient_data">]}.
           </span>
         )}
         {!loading && stats?.needsEditorialReview && <span className="mt-2 block text-safety-900">This resolution is under editorial review.</span>}

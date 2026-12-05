@@ -4,6 +4,7 @@ import { ConsentProvider, PrivacyAnalytics } from "@/lib/privacy/consent-context
 import { MarketProvider } from "@/lib/market/market-context";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PrivacyNotice } from "@/components/layout/PrivacyNotice";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { globalSearchIndex } from "@/data/search-index";
 import { getSiteUrl } from "@/lib/env";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Skip to main content
             </a>
             <Header trees={globalSearchIndex} />
+            <PrivacyNotice />
             <main id="main-content" className="flex-1">
               {children}
             </main>

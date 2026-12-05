@@ -14,7 +14,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { REPORT_ISSUE_URL, SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
+import { SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
 
@@ -181,9 +181,10 @@ export default function HowItWorksPage() {
         </h2>
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
           At the end of a diagnostic path you can report whether the fix worked and what it cost.
-          Percentages stay hidden until {MIN_REPORTS_FOR_STATS} real reports exist, because a handful of
-          results is noise. Above that threshold the UI also shows a confidence band and flags any
-          resolution where more than half of owners still report the fault.
+          Be among the first to report — percentages unlock at {MIN_REPORTS_FOR_STATS} verified
+          community reports. “Verified” means valid, deduplicated submissions; it does not mean human
+          technician verification. Above the threshold the UI also shows a confidence band and flags
+          any resolution where more than half of owners still report the fault.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
@@ -205,10 +206,12 @@ export default function HowItWorksPage() {
           Privacy by default
         </h2>
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
-          FaultFlow needs no account. Votes are deduplicated with a salted, one-way hash and an
-          anonymous browser cookie; raw IP addresses are never stored. Advertising stays disabled, and
-          no analytics script loads unless the operator configures a privacy-first provider. Consent
-          preferences live in your browser only.
+          FaultFlow needs no account. Votes use a first-party browser cookie and salted, one-way hashes
+          to discourage duplicate submissions; raw IP addresses are not written to the vote tables.
+          Browser preferences stay on your device. Advertising is disabled by default, and analytics
+          only loads if the operator configures a privacy-first provider. See the{" "}
+          <Link href="/privacy-policy" className="font-semibold text-primary-700 underline underline-offset-2">privacy policy</Link>{" "}
+          for the details.
         </p>
       </section>
 
@@ -235,15 +238,13 @@ export default function HowItWorksPage() {
           your machine, tell us — a correction is more valuable than a quiet workaround.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href={REPORT_ISSUE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-action px-5 font-semibold text-white hover:bg-action-hover"
           >
             Report a content issue
-            <ExternalLink aria-hidden="true" className="h-4 w-4" />
-          </a>
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
           <Link
             href="/diagnose"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-line bg-canvas px-5 font-semibold text-ink hover:border-primary-500 hover:bg-primary-50"

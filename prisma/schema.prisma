@@ -40,3 +40,18 @@ model ResolutionAggregate {
   @@unique([treeId, nodeId])
   @@index([needsEditorialReview])
 }
+
+model ContactSubmission {
+  id             String   @id @default(cuid())
+  category       String
+  name           String?
+  email          String?
+  applianceBrand String?
+  modelOrCode    String?
+  pageUrl        String?
+  message        String
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([category, createdAt])
+}
