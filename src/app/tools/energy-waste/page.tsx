@@ -4,16 +4,18 @@ import { ChevronRight, Zap } from "lucide-react";
 import { EnergyWasteEstimator } from "@/components/tools/EnergyWasteEstimator";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Appliance Energy Waste Estimator",
   description: "Estimate illustrative extra electricity use and cost for common appliance conditions using your own annual kWh and local tariff.",
   alternates: { canonical: "/tools/energy-waste" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/tools/energy-waste",
     title: "Appliance Energy Waste Estimator | FaultFlow",
     description: "Explore sourced appliance-energy scenarios with regional rate references and editable local electricity costs.",
-    url: "/tools/energy-waste",
-  },
+    imagePath: "/tools/energy-waste/opengraph-image",
+  }),
 };
 
 export default function EnergyWastePage() {

@@ -6,6 +6,7 @@ import { CATEGORY_LABELS, applianceCategories, brands, diagnosticAppliance } fro
 import { brandCounts, errorCodesForBrand } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
 
@@ -13,7 +14,12 @@ export const metadata: Metadata = {
   title: "Appliance Brand Directory",
   description: "Browse appliance brands by the markets represented in linked support sources, see sourced code coverage, and open interactive diagnostics.",
   alternates: { canonical: "/brands" },
-  openGraph: { title: "Appliance Brand Directory | FaultFlow", url: "/brands", description: "Browse brands and their documented appliance troubleshooting coverage." },
+  ...socialMetadata({
+    path: "/brands",
+    title: "Appliance Brand Directory | FaultFlow",
+    description: "Browse brands and their documented appliance troubleshooting coverage.",
+    imagePath: "/brands/opengraph-image",
+  }),
 };
 
 const markets = ["US", "UK & EU", "Global"] as const;

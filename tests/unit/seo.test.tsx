@@ -4,7 +4,7 @@ import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { JsonLd } from "@/components/seo/JsonLd";
 import sitemap from "@/app/sitemap";
-import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd, howToJsonLd } from "@/lib/seo";
 import { SITE_VERSION } from "@/lib/site";
 
 describe("SEO helpers", () => {
@@ -29,6 +29,23 @@ describe("SEO helpers", () => {
   it("builds FAQPage JSON-LD", () => {
     const data = faqPageJsonLd([{ question: "What is E18?", answer: "A drainage fault." }]);
     expect(data.mainEntity[0].acceptedAnswer.text).toBe("A drainage fault.");
+  });
+
+  it("builds HowTo JSON-LD from the exact visible ordered safe-check text", () => {
+    const data = howToJsonLd({
+      name: "Safe quick checks for Bosch washer E18",
+      description: "A drainage fault.",
+      path: "/error-codes/bosch/e18",
+      steps: ["Check the filter." , "Confirm the drain hose is not kinked."],
+    });
+    expect(data).toMatchObject({
+      "@type": "HowTo",
+      mainEntityOfPage: absoluteUrl("/error-codes/bosch/e18"),
+      step: [
+        { "@type": "HowToStep", text: "Check the filter." },
+        { "@type": "HowToStep", text: "Confirm the drain hose is not kinked." },
+      ],
+    });
   });
 
   it("escapes markup inside JSON-LD", () => {

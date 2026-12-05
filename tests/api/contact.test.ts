@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/contact/route";
 import { db } from "@/lib/db";
 import { contactRateLimiter } from "@/lib/security/rate-limit";
@@ -29,7 +29,10 @@ async function resetSubmissions(): Promise<void> {
 }
 
 beforeEach(resetSubmissions);
-afterEach(resetSubmissions);
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await resetSubmissions();
+});
 
 describe("POST /api/contact", () => {
   it("validates, normalizes, and persists a content issue without storing network identifiers", async () => {
@@ -79,5 +82,17 @@ describe("POST /api/contact", () => {
     expect(limited.status).toBe(429);
     expect(limited.headers.get("retry-after")).toBeTruthy();
     expect(await db.contactSubmission.count()).toBe(5);
+  });
+
+  it("returns a sanitized no-store failure when submission persistence is unavailable", async () => {
+    vi.spyOn(db.contactSubmission, "create").mockRejectedValueOnce(
+      new Error("private database path must not escape"),
+    );
+    const response = await POST(request(validPayload));
+    expect(response.status).toBe(500);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const body = await response.json();
+    expect(body).toEqual({ code: "INTERNAL_ERROR", error: "Your message could not be saved. Please try again later." });
+    expect(JSON.stringify(body)).not.toContain("private database path");
   });
 });

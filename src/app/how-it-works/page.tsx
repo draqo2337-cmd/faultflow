@@ -17,17 +17,19 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 import { SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "How FaultFlow works",
   description:
     "The methodology behind FaultFlow: safety gates, source verification, honest community statistics, privacy by default, and what is still pending human review.",
   alternates: { canonical: "/how-it-works" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/how-it-works",
     title: "How FaultFlow works | FaultFlow",
     description: "Safety gates, source verification, and honest community statistics — explained.",
-    url: "/how-it-works",
-  },
+    imagePath: "/how-it-works/opengraph-image",
+  }),
 };
 
 const STEPS = [

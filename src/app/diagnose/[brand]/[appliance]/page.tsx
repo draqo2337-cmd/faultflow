@@ -10,6 +10,7 @@ import {
   listBrandApplianceCombos,
 } from "@/data/trees";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 import type { ApplianceType } from "@/types/diagnostic";
 
 interface HubParams {
@@ -44,11 +45,12 @@ export async function generateMetadata({ params }: HubPageProps): Promise<Metada
     title: `${brandName} ${applianceName} diagnostics`,
     description: `Interactive, source-structured ${brandName} ${applianceName.toLowerCase()} troubleshooting trees with safety gates and clear DIY versus professional repair boundaries.`,
     alternates: { canonical },
-    openGraph: {
+    ...socialMetadata({
+      path: canonical,
       title: `${brandName} ${applianceName} diagnostics | FaultFlow`,
       description: `Step-by-step ${brandName} ${applianceName.toLowerCase()} fault diagnosis.`,
-      url: canonical,
-    },
+      imagePath: `${canonical}/opengraph-image`,
+    }),
   };
 }
 

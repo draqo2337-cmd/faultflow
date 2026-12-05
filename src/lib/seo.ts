@@ -37,6 +37,27 @@ export function faqPageJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
+export function howToJsonLd({
+  name,
+  description,
+  path,
+  steps,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  steps: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    mainEntityOfPage: absoluteUrl(path),
+    step: steps.map((text) => ({ "@type": "HowToStep", text })),
+  };
+}
+
 export function webSiteJsonLd() {
   return {
     "@context": "https://schema.org",

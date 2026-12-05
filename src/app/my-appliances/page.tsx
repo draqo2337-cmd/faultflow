@@ -4,16 +4,18 @@ import { ChevronRight, House } from "lucide-react";
 import { MyAppliancesTool } from "@/components/tools/MyAppliancesTool";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "My Home Appliances Passport",
   description: "Keep appliance model details, purchase dates and general maintenance reminders in a private, local-only home inventory.",
   alternates: { canonical: "/my-appliances" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/my-appliances",
     title: "My Home Appliances Passport | FaultFlow",
     description: "A private appliance inventory with model details, local JSON backups and maintenance reminders.",
-    url: "/my-appliances",
-  },
+    imagePath: "/my-appliances/opengraph-image",
+  }),
 };
 
 export default function MyAppliancesPage() {

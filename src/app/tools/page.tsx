@@ -13,18 +13,19 @@ import {
 } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Free Appliance Tools and Calculators",
   description:
     "Browse FaultFlow's free appliance tools: blink-code counter, warranty email helper, repair quote checker, local appliance passport, and cost calculators.",
   alternates: { canonical: "/tools" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/tools",
     title: "Free Appliance Tools and Calculators | FaultFlow",
-    description:
-      "Practical, on-device helpers for appliance fault codes, warranty questions, repair quotes, energy estimates, and repair-or-replace decisions.",
-    url: "/tools",
-  },
+    description: "Practical, on-device helpers for appliance fault codes, warranty questions, repair quotes, energy estimates, and repair-or-replace decisions.",
+    imagePath: "/tools/opengraph-image",
+  }),
 };
 
 interface ToolCard {

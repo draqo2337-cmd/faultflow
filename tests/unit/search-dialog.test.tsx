@@ -33,6 +33,7 @@ describe("SearchDialog", () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={onClose} />);
     const combobox = screen.getByRole("combobox");
+    expect(combobox).not.toHaveClass("outline-none");
     await user.type(combobox, "e18");
     const options = screen.getAllByRole("option");
     const diagnostic = options.find((option) => option.textContent?.includes("Bosch Washer E18"));
@@ -102,7 +103,10 @@ describe("SearchDialog", () => {
     const onClose = vi.fn();
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={onClose} />);
-    await user.click(screen.getByRole("button", { name: "Close search" }));
+    const closeButton = screen.getByRole("button", { name: "Close search" });
+    expect(closeButton).toHaveClass("h-11", "w-11");
+    expect(closeButton).not.toHaveClass("outline-none");
+    await user.click(closeButton);
     expect(onClose).toHaveBeenCalled();
   });
 });

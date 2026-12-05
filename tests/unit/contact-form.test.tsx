@@ -45,4 +45,15 @@ describe("ContactForm", () => {
     await user.click(screen.getByRole("button", { name: "Send message" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/Too many messages/i);
   });
+
+  it("announces a connection failure instead of leaving the form in a sending state", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("network unavailable"); }));
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    await user.selectOptions(screen.getByLabelText("What is this about?"), "general_feedback");
+    await user.type(screen.getByLabelText("Message"), "A detailed note that is long enough to pass the form validation.");
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not reach the server/i);
+    expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
+  });
 });

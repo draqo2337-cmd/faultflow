@@ -4,17 +4,19 @@ import { ChevronRight, Lightbulb } from "lucide-react";
 import { BlinkCounter } from "@/components/tools/BlinkCounter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Appliance LED Blink-Code Counter",
   description:
     "Count a repeating appliance indicator-light pattern and check it against FaultFlow’s source-verified blink-code references.",
   alternates: { canonical: "/tools/blink-counter" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/tools/blink-counter",
     title: "Appliance LED Blink-Code Counter | FaultFlow",
     description: "Count an appliance LED pattern and look for a source-verified fault-code match.",
-    url: "/tools/blink-counter",
-  },
+    imagePath: "/tools/blink-counter/opengraph-image",
+  }),
 };
 
 export default function BlinkCounterPage() {

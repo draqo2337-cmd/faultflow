@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Route handlers are server code: run in Node so getServerEnv()'s browser
 // guard does not fire, and so Prisma talks to SQLite without a DOM shim.
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "@/lib/db";
 import { voteRateLimiter } from "@/lib/security/rate-limit";
 import { GET, POST } from "@/app/api/votes/route";
@@ -53,6 +53,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   await resetTables();
 });
 
@@ -77,6 +78,18 @@ describe("GET /api/votes", () => {
     expect((await GET(statsRequest("bad id!", NODE_ID))).status).toBe(400);
     expect((await GET(statsRequest("unknown-tree", NODE_ID))).status).toBe(404);
     expect((await GET(statsRequest(TREE_ID, "sg-power-water"))).status).toBe(400);
+  });
+
+  it("returns a sanitized no-store failure when the statistics database is unavailable", async () => {
+    vi.spyOn(db.resolutionAggregate, "findUnique").mockRejectedValueOnce(
+      new Error("private sqlite path must not escape"),
+    );
+    const response = await GET(statsRequest(TREE_ID, NODE_ID));
+    expect(response.status).toBe(500);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const body = await response.json();
+    expect(body).toEqual({ code: "INTERNAL_ERROR", error: "Vote statistics are temporarily unavailable." });
+    expect(JSON.stringify(body)).not.toContain("private sqlite path");
   });
 });
 

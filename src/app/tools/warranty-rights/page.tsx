@@ -4,17 +4,19 @@ import { ChevronRight, Scale } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WarrantyRightsTool } from "@/components/tools/WarrantyRightsTool";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Warranty Rights and Claim Email Helper",
   description:
     "Review general warranty and consumer-rights guidance for the US, UK, EU, and Asia/Other, then draft a polite appliance support email.",
   alternates: { canonical: "/tools/warranty-rights" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/tools/warranty-rights",
     title: "Warranty Rights and Claim Email Helper | FaultFlow",
     description: "A regional starting point for appliance warranty questions and a copy-ready claim email.",
-    url: "/tools/warranty-rights",
-  },
+    imagePath: "/tools/warranty-rights/opengraph-image",
+  }),
 };
 
 export default function WarrantyRightsPage() {

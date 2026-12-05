@@ -5,12 +5,18 @@ import { ErrorCodeNoScriptFallback } from "@/components/catalog/ErrorCodeNoScrip
 import { JsonLd } from "@/components/seo/JsonLd";
 import { errorCodes } from "@/data/error-codes";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Appliance Error Code Lookup",
   description: "Search source-cited appliance error codes by code, brand, model scope, symptom, severity, and appliance category.",
   alternates: { canonical: "/error-codes" },
-  openGraph: { title: "Appliance Error Code Lookup | FaultFlow", url: "/error-codes", description: "Search sourced appliance fault codes across brands and categories." },
+  ...socialMetadata({
+    path: "/error-codes",
+    title: "Appliance Error Code Lookup | FaultFlow",
+    description: "Search sourced appliance fault codes across brands and categories.",
+    imagePath: "/error-codes/opengraph-image",
+  }),
 };
 
 type Props = { searchParams: Promise<{ q?: string; appliance?: string; brand?: string; region?: string; severity?: string; tree?: string; sort?: string }> };

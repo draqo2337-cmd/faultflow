@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How FaultFlow handles vote deduplication, browser storage, optional analytics, contact messages, and privacy requests.",
   alternates: { canonical: "/privacy-policy" },
+  ...socialMetadata({
+    path: "/privacy-policy",
+    title: "Privacy Policy | FaultFlow",
+    description: "How FaultFlow handles vote deduplication, browser storage, optional analytics, contact messages, and privacy requests.",
+  }),
 };
 
 export default function PrivacyPolicyPage() {

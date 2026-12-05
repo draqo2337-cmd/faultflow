@@ -39,7 +39,9 @@ describe("catalog routes", () => {
   it("filters the directory by source-listed alias and shows the dedicated code guide", async () => {
     const user = userEvent.setup();
     render(<ErrorCodeBrowser entries={errorCodes} />);
-    await user.type(screen.getByLabelText("Search codes, brands, models, symptoms"), "E61-04");
+    const search = screen.getByLabelText("Search codes, brands, models, symptoms");
+    expect(search).not.toHaveClass("outline-none");
+    await user.type(search, "E61-04");
     expect(screen.getByText(/1 sourced entry matching/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open code guide" })).toHaveAttribute("href", "/error-codes/siemens/e09");
     expect(filterErrorCodes({ query: "E61-04" })).toHaveLength(1);
@@ -86,5 +88,23 @@ describe("catalog routes", () => {
     render(page);
     expect(screen.getByRole("heading", { name: /4C — Not filling/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Manufacturer source" })).toBeInTheDocument();
+  });
+
+  it("links code guides to their brand hub and same-brand appliance codes with matching HowTo data", async () => {
+    const entry = errorCodes.find((candidate) => candidate.brand === "samsung" && candidate.appliance === "washing-machine");
+    expect(entry).toBeDefined();
+    const page = await ErrorCodePage({ params: Promise.resolve({ brand: entry!.brand, code: entry!.slug }) });
+    const { container } = render(page);
+
+    expect(screen.getByRole("link", { name: "Samsung diagnostics" })).toHaveAttribute("href", "/diagnose/samsung");
+    expect(screen.getByRole("heading", { name: /More Samsung.*codes/ })).toBeInTheDocument();
+    expect(container.querySelector(`a[href^="/error-codes/${entry!.brand}/"]`)).toBeInTheDocument();
+
+    const structuredData = [...container.querySelectorAll('script[type="application/ld+json"]')]
+      .map((script) => JSON.parse(script.textContent ?? "{}") as { "@type"?: string; step?: { text: string }[]; dateModified?: string });
+    const howTo = structuredData.find((item) => item["@type"] === "HowTo");
+    const article = structuredData.find((item) => item["@type"] === "Article");
+    expect(howTo?.step?.map((step) => step.text)).toEqual(entry!.safeQuickChecks);
+    expect(article).not.toHaveProperty("dateModified");
   });
 });

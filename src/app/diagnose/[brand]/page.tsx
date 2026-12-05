@@ -7,6 +7,7 @@ import { brandBySlug, categoryBySlug } from "@/data/catalog";
 import { errorCodesForBrand, getEntryPath } from "@/data/error-codes";
 import { diagnosticTrees, BRAND_DISPLAY, APPLIANCE_DISPLAY } from "@/data/trees";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 type Props = { params: Promise<{ brand: string }> };
 
@@ -23,7 +24,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trees = diagnosticTrees.filter((tree) => tree.brand === slug);
   const title = `${brand.name} appliance error codes and diagnostics`;
   const description = `Browse ${codes.length} sourced ${brand.name} fault-code entries and ${trees.length} interactive diagnostic trees. Model and region scope varies by source.`;
-  return { title, description, alternates: { canonical: `/diagnose/${slug}` }, openGraph: { title: `${title} | FaultFlow`, description, url: `/diagnose/${slug}` } };
+  return {
+    title,
+    description,
+    alternates: { canonical: `/diagnose/${slug}` },
+    ...socialMetadata({
+      path: `/diagnose/${slug}`,
+      title: `${title} | FaultFlow`,
+      description,
+      imagePath: `/diagnose/${slug}/opengraph-image`,
+    }),
+  };
 }
 
 export default async function BrandHubPage({ params }: Props) {

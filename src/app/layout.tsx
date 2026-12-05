@@ -31,13 +31,6 @@ export const metadata: Metadata = {
     template: "%s | FaultFlow",
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "appliance repair",
-    "washing machine fault",
-    "dishwasher not draining",
-    "error code diagnosis",
-    "DIY appliance troubleshooting",
-  ],
   authors: [{ name: "FaultFlow" }],
   category: "home improvement",
   alternates: { canonical: "/" },

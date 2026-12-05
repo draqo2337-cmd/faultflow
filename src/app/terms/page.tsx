@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Terms for using FaultFlow’s appliance information, diagnostic guides, estimates, and community reports.",
   alternates: { canonical: "/terms" },
+  ...socialMetadata({
+    path: "/terms",
+    title: "Terms of Use | FaultFlow",
+    description: "Terms for using FaultFlow’s appliance information, diagnostic guides, estimates, and community reports.",
+  }),
 };
 
 export default function TermsPage() {

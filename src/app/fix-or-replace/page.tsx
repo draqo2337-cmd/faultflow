@@ -6,17 +6,19 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { FixOrReplaceCalculator } from "@/components/tools/FixOrReplaceCalculator";
 import { FixOrReplaceNoScriptFallback } from "@/components/tools/FixOrReplaceNoScriptFallback";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Fix or replace? Appliance cost calculator",
   description:
     "Compare repair and replacement costs for washers, dishwashers, fridges, dryers, ovens, microwaves, air conditioners, and small appliances using your own prices.",
   alternates: { canonical: "/fix-or-replace" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/fix-or-replace",
     title: "Fix or replace? Appliance cost calculator | FaultFlow",
     description: "Compare your repair quote and replacement price for eight appliance categories, with assumptions and safety notes shown alongside the result.",
-    url: "/fix-or-replace",
-  },
+    imagePath: "/fix-or-replace/opengraph-image",
+  }),
 };
 
 const RULES_OF_THUMB = [

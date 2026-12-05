@@ -9,17 +9,19 @@ import { applianceCategories, brands } from "@/data/catalog";
 import { errorCodes } from "@/data/error-codes";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Browse appliance diagnostics",
   description:
     "Search and filter interactive appliance troubleshooting by brand, type, error code, and symptom.",
   alternates: { canonical: "/diagnose" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/diagnose",
     title: "Browse appliance diagnostics | FaultFlow",
     description: "Search and filter interactive diagnostic trees by brand, appliance, error code, and symptom.",
-    url: "/diagnose",
-  },
+    imagePath: "/diagnose/opengraph-image",
+  }),
 };
 
 export default function DiagnoseIndexPage() {

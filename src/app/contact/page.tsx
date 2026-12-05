@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Contact FaultFlow",
   description: "Report a content issue, request an appliance model or error code, or send general feedback to FaultFlow.",
   alternates: { canonical: "/contact" },
+  ...socialMetadata({
+    path: "/contact",
+    title: "Contact FaultFlow | FaultFlow",
+    description: "Report a content issue, request an appliance model or error code, or send general feedback to FaultFlow.",
+  }),
 };
 
 export default function ContactPage() {

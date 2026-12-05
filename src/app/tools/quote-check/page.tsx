@@ -4,18 +4,20 @@ import { ChevronRight, CircleDollarSign } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { QuoteCheckTool } from "@/components/tools/QuoteCheckTool";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Appliance Repair Quote Checker",
   description:
     "Compare an appliance repair quote with sourced, region-specific guide ranges and prepare questions for your technician.",
   alternates: { canonical: "/tools/quote-check" },
-  openGraph: {
+  ...socialMetadata({
+    path: "/tools/quote-check",
     title: "Appliance Repair Quote Checker | FaultFlow",
     description:
       "Review sourced repair-cost guides, scope notes, and three questions to ask before approving appliance work.",
-    url: "/tools/quote-check",
-  },
+    imagePath: "/tools/quote-check/opengraph-image",
+  }),
 };
 
 export default function QuoteCheckPage() {

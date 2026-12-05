@@ -148,13 +148,13 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             placeholder="Search tools, symptoms, brands, or error codes…"
             autoComplete="off"
             spellCheck={false}
-            className="min-h-[60px] w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-soft"
+            className="min-h-[60px] w-full bg-transparent text-base text-ink placeholder:text-ink-soft"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted hover:text-ink"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted hover:text-ink"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>

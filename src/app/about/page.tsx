@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "About FaultFlow",
   description: "Learn what FaultFlow offers, how its appliance guidance is sourced, and what it cannot replace.",
   alternates: { canonical: "/about" },
+  ...socialMetadata({
+    path: "/about",
+    title: "About FaultFlow | FaultFlow",
+    description: "Learn what FaultFlow offers, how its appliance guidance is sourced, and what it cannot replace.",
+  }),
 };
 
 export default function AboutPage() {

@@ -13,6 +13,7 @@ import {
   getTree,
 } from "@/data/trees";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { socialMetadata } from "@/lib/seo/social";
 import { hasVerifiedModelCompatibility } from "@/lib/diagnostics/provenance";
 import type { ApplianceType } from "@/types/diagnostic";
 
@@ -50,19 +51,14 @@ export async function generateMetadata({ params }: TreePageProps): Promise<Metad
   return {
     title: tree.title,
     description: tree.summary,
-    keywords: [...tree.symptomKeywords, tree.errorCode].filter((value): value is string => Boolean(value)),
     alternates: { canonical },
-    openGraph: {
+    ...socialMetadata({
+      path: canonical,
       title: `${tree.title} | FaultFlow`,
       description: tree.summary,
-      url: canonical,
+      imagePath: `${canonical}/opengraph-image`,
       type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${tree.title} | FaultFlow`,
-      description: tree.summary,
-    },
+    }),
   };
 }
 

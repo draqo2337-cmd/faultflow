@@ -90,7 +90,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
           <span className="sr-only">Search codes, brands, models, symptoms</span>
           <span className="flex min-h-11 items-center gap-2 rounded-md border border-line px-3">
             <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-ink-soft" />
-            <input value={query} onChange={(e) => update(setQuery, e.target.value)} placeholder="Code, brand, model, symptom…" className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none" />
+            <input value={query} onChange={(e) => update(setQuery, e.target.value)} placeholder="Code, brand, model, symptom…" className="min-w-0 flex-1 bg-transparent text-sm text-ink" />
           </span>
         </label>
         <label className="text-xs font-medium text-ink-soft">Brand
