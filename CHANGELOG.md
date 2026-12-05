@@ -4,6 +4,53 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-05
+
+The homeowner utilities release adds five focused, zero-backend-cost tools and a
+single hub to make them easy to find, while preserving the catalog, diagnostic,
+voting, calculator, SQLite, and Railway behavior from earlier releases.
+
+### Added
+
+- **Tools hub** (`/tools`) with cards for all five new tools and the existing
+  fix-or-replace calculator.
+- **Appliance LED blink-code counter** (`/tools/blink-counter`) for counting
+  repeating indicator patterns and checking only curated, source-verified matches.
+- **Warranty rights and claim-email helper** (`/tools/warranty-rights`) with
+  regional general guidance, copy-ready correspondence, and a non-legal-advice
+  disclaimer.
+- **Repair quote reality check** (`/tools/quote-check`) with region/provider-scoped
+  guide ranges, explicit unsupported-benchmark states, technician questions, and
+  a non-alarmist estimate disclaimer.
+- **My home appliances passport** (`/my-appliances`), stored locally in the
+  browser, with maintenance reminders and JSON import/export backups.
+- **Hidden Energy Waste estimator** on `/fix-or-replace#energy-waste`, including
+  editable usage and electricity rate, scenario-based kWh/cost estimates, and a
+  handoff into the existing calculator.
+- Search, navigation, sitemap, route, and hub tests for the v0.4.0 tools.
+
+### Changed
+
+- Added a **Tools** link to the main navigation; the responsive menu remains
+  available through tablet widths to avoid squeezing the expanded navigation.
+- Expanded Ctrl+K results to include the tools hub, each new tool, the estimator
+  deep link, and the existing fix-or-replace calculator.
+- Bumped the package and shared site version to `0.4.0`; updated README feature,
+  route, and verification documentation.
+
+### Guardrails and verification
+
+- New tools use static data and client-side calculations; no paid API or new
+  backend was introduced. Existing Prisma/SQLite, `/api/votes`, and
+  `railway.json` configuration are preserved.
+- Warranty guidance initializes its current-date snapshot only after the first
+  form interaction, keeping static prerender deterministic; a server-render
+  regression test covers the neutral initial state.
+- Final verification on 2026-12-05: `npm run validate:trees` — all 15 trees
+  passed; `npm test` — 201 tests passed across 28 files; `npm run lint` — passed;
+  `npm run typecheck` — passed; `npm run build` — passed and generated all 440
+  prerendered pages. `git diff --check` — passed.
+
 ## [0.3.0] - 2026-12-05
 
 The catalog expansion release adds a source-cited global code directory and 12

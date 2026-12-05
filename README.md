@@ -4,7 +4,7 @@ Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with m
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma + SQLite · Zod · Vitest + Testing Library**.
 
-> **Project status:** v0.3.0. FaultFlow now includes eight appliance categories, 24 code-bearing brands across four regions, 339 source-cited error-code entries, dedicated brand/code pages, and 15 interactive diagnostic trees. Exact model applicability is only claimed where cited sources name model identifiers; other records state their source scope and uncertainty. Existing search, voting, calculator, dark mode, and SEO features remain in place. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No votes or fix-rate statistics are fabricated.** See `CHANGELOG.md` for release notes.
+> **Project status:** v0.4.0. FaultFlow includes eight appliance categories, 24 code-bearing brands across four regions, 339 source-cited error-code entries, dedicated brand/code pages, and 15 interactive diagnostic trees. It now also provides five free homeowner tools: a blink-code counter, warranty-rights/email helper, repair-quote checker, local appliance passport, and hidden energy-waste estimator. The tools hub, navigation, Ctrl+K search, and sitemap surface the new routes. Tools use static/client-side data; the passport stores records only in browser `localStorage`. Exact model applicability is only claimed where cited sources name model identifiers; other records state their source scope and uncertainty. Existing voting, calculator, dark mode, and SEO features remain in place. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No votes or fix-rate statistics are fabricated.** See `CHANGELOG.md` for release notes.
 
 ## Implemented so far
 
@@ -14,9 +14,10 @@ Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) ·
 - **Catalog search and SEO:** Ctrl+K indexes all code entries, their cited aliases, and model names. Brand hubs and individual code guides are included in the sitemap with canonical metadata and structured data.
 - **12 additional safety-gated diagnostic trees** bring the registry to 15. Each tree remains validated against the existing graph and safety-gate rules.
 - **Interactive engine:** one focused step per screen with a visible "Step N of about M" progress line, clickable breadcrumb backtracking, reset/start-over, ARIA-live announcements, focus moved to each new step heading, and safety gates enforced in both the UI and the handler.
-- **Site-wide search:** a command-palette style dialog (header button or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) with fuzzy scoring over titles, brands, error codes and symptoms; ARIA combobox/listbox semantics, keyboard navigation, a focus trap, suggestions, and an empty state that links to issue reporting.
+- **Site-wide search:** a command-palette style dialog (header button or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) with fuzzy scoring over tools, titles, brands, error codes and symptoms; ARIA combobox/listbox semantics, keyboard navigation, a focus trap, suggestions, and an empty state that links to issue reporting.
 - **Diagnostics finder** on `/diagnose`: instant text filtering plus brand, appliance and difficulty chips with live result counts and `aria-pressed` states.
-- **Fix-vs-Replace calculator** (`/fix-or-replace`): five-year cost comparison from a repair quote, replacement price, installation, age, expected life and optional energy savings, with a verdict, bar comparison, assumptions and a "how the estimate works" disclosure. Tree pages deep-link it with the lowest pro cost prefilled.
+- **Fix-vs-Replace calculator** (`/fix-or-replace`): five-year cost comparison from a repair quote, replacement price, installation, age, expected life and optional energy savings, with a verdict, bar comparison, assumptions and a "how the estimate works" disclosure. The page also contains the **Hidden Energy Waste** estimator, which shows the basis and uncertainty behind extra-kWh and cost scenarios and can apply an estimate to the comparison. Tree pages deep-link the calculator with the lowest pro cost prefilled.
+- **Free homeowner tools** (`/tools`): blink-code counter (`/tools/blink-counter`), regional warranty guidance and claim-email helper (`/tools/warranty-rights`), source-scoped repair-quote checker (`/tools/quote-check`), and an appliance passport (`/my-appliances`) with local maintenance reminders and JSON import/export. All tool pages are indexed in Ctrl+K and the sitemap; the estimator has a direct `/fix-or-replace#energy-waste` link.
 - **Dark mode:** light/dark/system theme with a pre-paint inline script (no flash), persisted in `localStorage`, exposed through an accessible menu (`menuitemradio`) in the header.
 - **How it works** (`/how-it-works`): methodology, badge meanings, safety policy, confidence thresholds (15/30/100 reports), privacy, limitations and corrections.
 - **Print-friendly trees:** a print stylesheet plus a "Print guide" button that forces light tokens for paper.
@@ -70,7 +71,7 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.3.0 release suite passes **126/126 tests** across 18 files.
+Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.4.0 release suite passes **201 tests across 28 files**.
 
 ## Project layout
 
@@ -79,10 +80,11 @@ prisma/            schema + migrations (SQLite dev; switch provider for PostgreS
 scripts/           validate-trees.ts CLI
 src/
   app/             routes: /, /diagnose (index, brand hub, [slug] tree), /brands,
-                   /error-codes (directory and brand/code guides), /fix-or-replace,
-                   /how-it-works, /api/votes, sitemap, robots, manifest, OG image
+                   /error-codes (directory and brand/code guides), /tools (hub and utilities),
+                   /my-appliances, /fix-or-replace, /how-it-works, /api/votes,
+                   sitemap, robots, manifest, OG image
   components/      diagnostic engine + cards, catalog browser, search dialog/trigger/finder, theme toggle,
-                   header/footer, fix-vs-replace calculator, JSON-LD, print button
+                   header/footer, homeowner tools and fix-vs-replace calculator, JSON-LD, print button
   data/trees/      15 safety-gated trees + registry (typed, source-cited)
   data/error-codes/ eight category JSON catalogs + typed search/filter index
   data/            brand/category directory metadata and command-palette index
