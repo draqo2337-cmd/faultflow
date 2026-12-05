@@ -35,21 +35,23 @@ const INITIAL_FORM: WarrantyFormInput = {
 
 export function WarrantyRightsTool() {
   const [form, setForm] = useState<WarrantyFormInput>(INITIAL_FORM);
+  const [today, setToday] = useState<Date | null>(null);
   const [emailGenerated, setEmailGenerated] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
 
   const assessment = useMemo(
-    () => assessWarrantyRights(form),
-    [form],
+    () => today ? assessWarrantyRights(form, today) : null,
+    [form, today],
   );
   const complete = Boolean(
-    form.region && form.purchaseDate && form.brand.trim() && form.applianceType &&
+    today && form.region && form.purchaseDate && form.brand.trim() && form.applianceType &&
     form.issueSummary.trim() && (form.region !== "UK" || form.ukNation) &&
     assessment?.status !== "invalid-date",
   );
   const email = useMemo(() => generateWarrantyClaimEmail(form), [form]);
 
   function update<K extends keyof WarrantyFormInput>(key: K, value: WarrantyFormInput[K]): void {
+    setToday((current) => current ?? new Date());
     setForm((previous) => ({ ...previous, [key]: value }));
     setEmailGenerated(false);
     setCopyStatus("");

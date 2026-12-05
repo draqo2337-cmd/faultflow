@@ -110,7 +110,7 @@ function invalidDateAssessment(region: WarrantyRegion): WarrantyAssessment {
 
 export function assessWarrantyRights(
   input: Pick<WarrantyFormInput, "region" | "purchaseDate" | "warrantyEndDate" | "ukNation" | "country">,
-  today = new Date(),
+  today: Date,
 ): WarrantyAssessment | null {
   const { region } = input;
   if (!region) return null;

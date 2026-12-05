@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WarrantyRightsTool } from "@/components/tools/WarrantyRightsTool";
@@ -6,6 +7,11 @@ import { WarrantyRightsTool } from "@/components/tools/WarrantyRightsTool";
 afterEach(() => vi.restoreAllMocks());
 
 describe("WarrantyRightsTool", () => {
+  it("renders a neutral server-side shell before the client initializes its date", () => {
+    const markup = renderToString(<WarrantyRightsTool />);
+    expect(markup).toContain("Choose a region and enter a purchase date");
+  });
+
   it("starts with a useful empty state and a disabled generator", () => {
     render(<WarrantyRightsTool />);
     expect(screen.getByText(/choose a region and enter a purchase date/i)).toBeInTheDocument();
