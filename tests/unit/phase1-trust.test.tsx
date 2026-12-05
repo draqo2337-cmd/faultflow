@@ -18,7 +18,7 @@ describe("Phase 1 trust and content integrity", () => {
     expect(metrics).toEqual({
       interactiveTrees: 15,
       errorCodeEntries: errorCodes.length,
-      brandsListed: 24,
+      brandsListed: 30,
       categoriesCovered: 8,
       linkedSources: 27,
     });
@@ -30,7 +30,7 @@ describe("Phase 1 trust and content integrity", () => {
     render(<SiteMetricsSummary metrics={metrics} />);
     expect(screen.getByText("Interactive trees").nextElementSibling).toHaveTextContent("15");
     expect(screen.getByText("Error-code entries").nextElementSibling).toHaveTextContent(String(errorCodes.length));
-    expect(screen.getByText("Brands listed").nextElementSibling).toHaveTextContent("24");
+    expect(screen.getByText("Brands listed").nextElementSibling).toHaveTextContent("30");
     expect(screen.getByText("Categories covered").nextElementSibling).toHaveTextContent("8");
     expect(screen.getByText("Linked source references").nextElementSibling).toHaveTextContent(String(metrics.linkedSources));
   });

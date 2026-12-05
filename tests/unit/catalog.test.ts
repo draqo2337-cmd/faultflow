@@ -9,12 +9,35 @@ const allowedAppliances = new Set<string>(applianceCategories.map((item) => item
 const allowedRegions = new Set<string>(["American", "Chinese", "Korean", "European"] satisfies CatalogRegion[]);
 const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfies ErrorSeverity[]);
 
- describe("v0.3.0 catalog integrity", () => {
-  it("has at least 250 sourced entries across eight categories and 20 listed brands", () => {
-    expect(errorCodes.length).toBeGreaterThanOrEqual(250);
+describe("v0.6.0 catalog integrity", () => {
+  it("has at least 440 sourced entries across eight categories and 30 listed brands", () => {
+    expect(errorCodes.length).toBeGreaterThanOrEqual(440);
     expect(applianceCategories).toHaveLength(8);
-    expect(brands.length).toBeGreaterThanOrEqual(20);
+    expect(brands).toHaveLength(30);
     expect(new Set(errorCodes.map((entry) => entry.appliance)).size).toBe(8);
+  });
+
+  it("adds six UK/EU brands with official-source-backed hubs and category coverage", () => {
+    const expected: Record<string, string[]> = {
+      aeg: ["aeg.co.uk", "aeg.de"],
+      zanussi: ["zanussi.co.uk"],
+      hotpoint: ["hotpoint.co.uk"],
+      hoover: ["hoover.co.uk"],
+      smeg: ["smeguk.com"],
+      grundig: ["grundig.co.uk", "grundig.com"],
+    };
+
+    for (const [slug, domains] of Object.entries(expected)) {
+      const brand = brandBySlug(slug);
+      const entries = errorCodes.filter((entry) => entry.brand === slug);
+      expect(brand?.marketCoverage, slug).toBe("UK & EU");
+      expect(entries.length, `${slug} has sourced code entries`).toBeGreaterThan(0);
+      expect(new Set(entries.map((entry) => entry.appliance)).size, `${slug} has appliance-category coverage`).toBeGreaterThan(0);
+      expect(entries.every((entry) => {
+        const hostname = new URL(entry.source.url).hostname;
+        return domains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`));
+      }), `${slug} sources use the verified manufacturer domains`).toBe(true);
+    }
   });
 
   it("uses unique entry IDs and brand-scoped code-page slugs", () => {
@@ -38,6 +61,7 @@ const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfi
       expect(allowedRegions.has(entry.region), entry.id).toBe(true);
       expect(allowedSeverities.has(entry.severity), entry.id).toBe(true);
       expect(entry.source.url, entry.id).toMatch(/^https:\/\//);
+      expect(entry.modelScopeConfidence, entry.id).toBe(entry.modelSeriesVerified ? "model_series_cited" : "brand_wide_general");
       expect(entry.source.title.trim(), entry.id).not.toBe("");
       expect(entry.likelyCauses.length, entry.id).toBeGreaterThan(0);
       expect(entry.safeQuickChecks.length, entry.id).toBeGreaterThan(0);
@@ -73,7 +97,19 @@ const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfi
   it("uses one canonical label map and market groups separate from country of origin", () => {
     for (const category of applianceCategories) expect(category.label).toBe(CATEGORY_LABELS[category.slug]);
     expect(new Set(brands.map((brand) => brand.marketCoverage))).toEqual(new Set(["US", "UK & EU", "Global"]));
-    expect(brands).toHaveLength(24);
+    expect(brands).toHaveLength(30);
+  });
+
+  it("canonicalizes manufacturer-grouped Smeg codes without duplicate code pages", () => {
+    const smegWasherEntries = errorCodes.filter((entry) => entry.brand === "smeg" && entry.appliance === "washing-machine");
+    const groupedWaterFlow = findErrorCode("smeg", "e05");
+    const groupedLoad = findErrorCode("smeg", "e17");
+
+    expect(smegWasherEntries).toHaveLength(2);
+    expect(groupedWaterFlow?.aliases).toEqual(["E06", "E12"]);
+    expect(groupedLoad?.aliases).toEqual(["E18"]);
+    expect(filterErrorCodes({ query: "E06" }).some((entry) => entry.id === groupedWaterFlow?.id)).toBe(true);
+    expect(filterErrorCodes({ query: "E18" }).some((entry) => entry.id === groupedLoad?.id)).toBe(true);
   });
 
   it("aggregates actual code coverage by brand without fabricating directory counts", () => {

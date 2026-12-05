@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, ShieldCheck, Wrench } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ModelScopeBadge } from "@/components/catalog/ModelScopeBadge";
 import { brandBySlug, categoryBySlug } from "@/data/catalog";
 import { errorCodes, findErrorCode } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
@@ -92,7 +93,7 @@ export default async function ErrorCodePage({ params }: Props) {
       <p className="mt-4 text-lg leading-8 text-ink-soft">{entry.plainEnglishMeaning}</p>
     </header>
 
-    <section className="mt-7 rounded-xl border border-line bg-canvas p-5" aria-labelledby="model-scope"><h2 id="model-scope" className="text-lg font-semibold text-ink">Model applicability</h2>
+    <section className="mt-7 rounded-xl border border-line bg-canvas p-5" aria-labelledby="model-scope"><div className="flex flex-wrap items-center gap-3"><h2 id="model-scope" className="text-lg font-semibold text-ink">Model applicability</h2><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
       {entry.modelSeriesVerified && entry.models.length ? <><p className="mt-2 text-sm text-ink-soft">Model series explicitly named by the cited source:</p><ul className="mt-2 flex flex-wrap gap-2">{entry.models.map((model) => <li key={model} className="rounded-full bg-canvas-muted px-3 py-1 font-mono text-sm text-ink">{model}</li>)}</ul></> : <p className="mt-2 text-sm leading-6 text-ink-soft">The source does not identify exact affected model series. Its documented scope is: <strong className="font-medium text-ink">{entry.modelScopeNote}</strong> Confirm the fault meaning against the exact model manual before using these checks.</p>}
     </section>
 

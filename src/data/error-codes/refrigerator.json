@@ -29,7 +29,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide defines 21E as a freezer fan error caused by absent rotational feedback; it names a frozen fan, door-left-open/gasket-gap conditions, and possible fan motor failure, and directs checking door closure/gasket and defrosting or service. The article does not list supported model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-refrigerator-22e-22c",
@@ -59,7 +60,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide groups 22E and 22C as a fridge fan error, notes that leaving the door open too long can cause it, and recommends unplugging with doors open for a few hours followed by service if it returns. Model series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-refrigerator-83e",
@@ -89,7 +91,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide defines 83E as Compressor Abnormal Current Detection Error and says abnormal compressor current may follow a power surge or other electrical anomaly; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-refrigerator-85e",
@@ -119,7 +122,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide defines 85E as Compressor Under Voltage Error and says a brownout may have occurred; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-refrigerator-86e",
@@ -149,7 +153,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide defines 86E as Compressor Over Voltage Error and says a power surge may have occurred; it specifies a 60-second power reset and service if the code returns. Model series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-refrigerator-88-88",
@@ -179,7 +184,8 @@
       "publisher": "Samsung US Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10007315/",
       "evidenceNote": "The official guide lists 88 88 as a communication fault and states that power disruption during boot-up can cause it; the article also recommends a 60-second power reset for this grouped voltage/power-error section and service if the code returns. Model series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-refrigerator-er-e-ff",
@@ -210,7 +216,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-refrigerator-troubleshooting-an-e-ff-or-e-rf-error-code--20153150964030",
       "evidenceNote": "LG says ER(E) FF means the freezer fan motor does not operate normally and may occur when ice/frost locks the fan; it gives the reset and defrost steps, recommends service for repeat codes, and warns to seek service if stored food is a concern. The page says it was created for all models but does not name series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-refrigerator-er-if",
@@ -241,7 +248,8 @@
       "publisher": "LG Canada Support",
       "url": "https://www.lg.com/ca_en/support/product-support/troubleshoot/help-library/cs-CT20098080-1351258076981/",
       "evidenceNote": "The official article says ER IF indicates an icemaker fan motor abnormality, usually frost accumulation stopping the fan; it directs a four-hour power-off defrost, checking for blocked internal vents, and repair support if needed. It does not enumerate model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-refrigerator-h-or-hi",
@@ -272,7 +280,8 @@
       "publisher": "Frigidaire Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1917064-refrigerator-error-code-h-or-hi-high-temperature",
       "evidenceNote": "The official refrigerator page identifies H/HI as a high-temperature condition and names an extended-open door and door-seal/closure issues among likely causes; it directs checking closure and seal. Frigidaire's alarm guide says the alert remains active until temperature returns to normal. Neither page enumerates a model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-refrigerator-pf",
@@ -303,7 +312,8 @@
       "publisher": "Frigidaire Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1853035-what-do-the-alarms-or-error-messages-mean-on-my-french-door-refrigerator-",
       "evidenceNote": "The official article lists PF as Power Failure, directs acknowledging it after power returns, and warns a long outage may also trigger High Temp. Frigidaire's general refrigerator code guide explicitly defines PF as power outage or power surge and describes model-dependent alert/reset methods. The articles do not enumerate model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "miele-refrigerator-f383",
@@ -336,7 +346,8 @@
       "publisher": "Miele USA Support",
       "url": "https://www.mieleusa.com/support/customer-assistance/refrigeration-1317/all/fault_f383-154717868683",
       "evidenceNote": "Miele defines F383 as an ice-maker water-inlet fault and lists kinked hose, dirty filter, misseated container, stuck float, software fault, and magnet fault, with consumer checks and service direction. The support page is for refrigeration but does not name model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "amana-refrigerator-f",
@@ -365,7 +376,8 @@
       "publisher": "Amana Product Help",
       "url": "https://producthelp.amana.com/Refrigeration/Full-Size_Refrigerators/Side_By_Side_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Flashing_%22F%22_-_Error_Code_-_Side_by_Side_Refrigerator",
       "evidenceNote": "Explicitly calls a flashing F an error code and gives a one-minute power reset, cooling-function check, and service threshold. The page path identifies the side-by-side refrigerator family, but names no specific model series; exact model applicability is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "amana-refrigerator-po",
@@ -378,10 +390,10 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
     "title": "Power outage indicator and elevated freezer temperature",
-    "plainEnglishMeaning": "PO means refrigerator power was interrupted and the freezer temperature rose to 18\u00b0F (-8\u00b0C) or higher. The display sounds an alert and waits for the user to acknowledge the outage.",
+    "plainEnglishMeaning": "PO means refrigerator power was interrupted and the freezer temperature rose to 18°F (-8°C) or higher. The display sounds an alert and waits for the user to acknowledge the outage.",
     "severity": "diy",
     "likelyCauses": [
-      "The refrigerator's power supply was off long enough for the freezer temperature to reach 18\u00b0F (-8\u00b0C) or higher."
+      "The refrigerator's power supply was off long enough for the freezer temperature to reach 18°F (-8°C) or higher."
     ],
     "safeQuickChecks": [
       "Acknowledge the outage by pressing MEASURED FILL under Confirm; the PO indicator then clears and the display returns to Home."
@@ -392,8 +404,9 @@
       "title": "PO Error Code - Refrigerator",
       "publisher": "Amana Product Help",
       "url": "https://producthelp.amana.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Blinking_Lights/PO_Error_Code_-_Refrigerator",
-      "evidenceNote": "Defines PO as Power Outage, gives the 18\u00b0F (-8\u00b0C) freezer-temperature threshold, alert behavior, and acknowledgment via MEASURED FILL under Confirm. The page path identifies a French-door bottom-freezer family, but names no model series; exact model applicability is uncertain."
-    }
+      "evidenceNote": "Defines PO as Power Outage, gives the 18°F (-8°C) freezer-temperature threshold, alert behavior, and acknowledgment via MEASURED FILL under Confirm. The page path identifies a French-door bottom-freezer family, but names no model series; exact model applicability is uncertain."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "daewoo-refrigerator-f1",
@@ -431,7 +444,8 @@
     },
     "aliases": [
       "F 1"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "daewoo-refrigerator-r1",
@@ -469,7 +483,8 @@
     },
     "aliases": [
       "R 1"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "daewoo-refrigerator-d1",
@@ -492,7 +507,7 @@
     "likelyCauses": [
       "Short circuit in the D-sensor circuit",
       "Disconnected D-sensor wiring",
-      "The manual also lists D-sensor temperature above \u22125 \u00b0C while the compressor is off as a detection condition."
+      "The manual also lists D-sensor temperature above −5 °C while the compressor is off as a detection condition."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note any abnormal frost or cooling behavior.",
@@ -508,7 +523,8 @@
     },
     "aliases": [
       "D 1"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "daewoo-refrigerator-d0",
@@ -545,7 +561,8 @@
     },
     "aliases": [
       "D 0"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "daewoo-refrigerator-f3",
@@ -563,10 +580,10 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
     "title": "Defrost malfunction",
-    "plainEnglishMeaning": "The defrost cycle reached its 90-minute time limit without ending through the D-sensor at 13 \u00b0C.",
+    "plainEnglishMeaning": "The defrost cycle reached its 90-minute time limit without ending through the D-sensor at 13 °C.",
     "severity": "pro_only",
     "likelyCauses": [
-      "The D-sensor did not end the heater-on defrost cycle at 13 \u00b0C, so defrost ended by the 90-minute time limit."
+      "The D-sensor did not end the heater-on defrost cycle at 13 °C, so defrost ended by the 90-minute time limit."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note visible frost or cooling changes.",
@@ -578,11 +595,12 @@
       "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
       "publisher": "DAEWOO ELECTRONICS CO., LTD.",
       "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
-      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table identifies F3 as defrost malfunction and states that it occurs when D-sensor does not stop defrost at 13 \u00b0C, instead stopping at the 90-minute period. The table formats the code as 'F 3'; the display sequence prints 'F3'."
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table identifies F3 as defrost malfunction and states that it occurs when D-sensor does not stop defrost at 13 °C, instead stopping at the 90-minute period. The table formats the code as 'F 3'; the display sequence prints 'F3'."
     },
     "aliases": [
       "F 3"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "daewoo-refrigerator-c1",
@@ -600,10 +618,10 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
     "title": "Compressor cycle malfunction",
-    "plainEnglishMeaning": "The manual classifies this as a cycle/compressor malfunction when the D-sensor remains above \u22125 \u00b0C despite three hours of continuous compressor operation.",
+    "plainEnglishMeaning": "The manual classifies this as a cycle/compressor malfunction when the D-sensor remains above −5 °C despite three hours of continuous compressor operation.",
     "severity": "pro_only",
     "likelyCauses": [
-      "The D-sensor temperature remains above \u22125 \u00b0C although the compressor has run continuously for three hours; the manual labels this a cycle/compressor malfunction."
+      "The D-sensor temperature remains above −5 °C although the compressor has run continuously for three hours; the manual labels this a cycle/compressor malfunction."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note whether the refrigerator is failing to cool.",
@@ -615,11 +633,12 @@
       "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
       "publisher": "DAEWOO ELECTRONICS CO., LTD.",
       "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
-      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the C1 display code. The diagnosis text says the D-sensor is above \u22125 \u00b0C although the compressor has run continuously for three hours, and labels C1 'Cycle malfunction / Compressor malfunction'. The table formats the code as 'C 1'; the display sequence prints 'C1'."
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the C1 display code. The diagnosis text says the D-sensor is above −5 °C although the compressor has run continuously for three hours, and labels C1 'Cycle malfunction / Compressor malfunction'. The table formats the code as 'C 1'; the display sequence prints 'C1'."
     },
     "aliases": [
       "C 1"
-    ]
+    ],
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "kitchenaid-refrigerator-po",
@@ -632,10 +651,10 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
     "title": "Refrigerator power-outage indicator",
-    "plainEnglishMeaning": "The refrigerator lost power and the freezer temperature reached 18\u00b0F (-8\u00b0C) or higher; PO appears and an alert sounds until the outage is acknowledged.",
+    "plainEnglishMeaning": "The refrigerator lost power and the freezer temperature reached 18°F (-8°C) or higher; PO appears and an alert sounds until the outage is acknowledged.",
     "severity": "caution",
     "likelyCauses": [
-      "A power interruption to the refrigerator, with the freezer warming to at least 18\u00b0F (-8\u00b0C)."
+      "A power interruption to the refrigerator, with the freezer warming to at least 18°F (-8°C)."
     ],
     "safeQuickChecks": [
       "Acknowledge the power outage by pressing MEASURED FILL under Confirm, as the display directs.",
@@ -649,6 +668,404 @@
       "publisher": "KitchenAid Product Help",
       "url": "https://producthelp.kitchenaid.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/PO_Error_Code_-_Refrigerator",
       "evidenceNote": "Article explicitly defines PO as Power Outage and specifies the freezer threshold, alert behavior, and MEASURED FILL acknowledgment. Source path scopes the article to French Door Bottom Freezer Refrigerator, but names no model series; models is empty, so exact model applicability is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E01",
+    "aliases": [
+      "E02",
+      "E03",
+      "E06",
+      "E07"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG Germany support article applies to a fridge-freezer combination but names no model series; treat the mapping as limited to the documented product family and confirm against the product manual.",
+    "title": "Refrigerator sensor fault",
+    "plainEnglishMeaning": "AEG's German support page groups these display codes as a sensor malfunction in a fridge-freezer combination and directs the customer to service.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Sensor malfunction; the AEG page does not specify which sensor or root cause"
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and appliance identification details for AEG service.",
+      "Check food temperature independently and move perishable food to safe cold storage if cooling is inadequate."
+    ],
+    "safetyNote": "The manufacturer directs customers to service. Do not open the refrigeration system or appliance panels; arrange AEG service, especially if food is not staying cold.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Die Kühl-/Gefrier-Kombination zeigt ... E01, E02, E03, E06 oder E07 an",
+      "publisher": "AEG Support Germany",
+      "url": "https://support.aeg.de/support-articles/article/die-kuhl-gefrier-kombination-zeigt-auf-dem-display-einen-der-folgenden-fehlercodes-e01-e02-e03-e06-oder-e07-an",
+      "evidenceNote": "The opened AEG Germany page lists E01, E02, E03, E06, and E07 for a fridge-freezer combination, says these codes indicate a sensor malfunction, and directs customers to contact service."
+    },
+    "slug": "e01",
+    "id": "aeg-refrigerator-e01"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E01",
+    "aliases": [
+      "E02",
+      "E03",
+      "E06",
+      "E07"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The support article applies to a fridge-freezer but cites no model series; exact code scope may differ by model.",
+    "title": "Sensor warning",
+    "plainEnglishMeaning": "The refrigerator/freezer has reported a sensor warning; the manufacturer does not specify individual sensor identities for these codes in this article.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A sensor warning detected by the appliance; the official article does not identify the failed sensor or cause."
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and check that the appliance has power and is operating normally.",
+      "Contact an authorized service center as the manufacturer recommends."
+    ],
+    "safetyNote": "SERVICE REQUIRED: the manufacturer directs users to an authorized service center. Do not remove panels or attempt sensor, electrical, or refrigerant-system repairs.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fridge freezer shows code E01, E02, E03, E06, E07 on the display",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/fridge-freezer-shows-code-e01-e02-e03-e06-e07-on-the-display",
+      "evidenceNote": "The opened article lists E01, E02, E03, E06, and E07, identifies them as sensor warnings, and recommends an authorized service center; it does not name a particular sensor."
+    },
+    "slug": "e01",
+    "id": "zanussi-refrigerator-e01"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK fridge error-code page gives general Hotpoint guidance and names no model series. Verify the display and recommended action in the specific fridge/freezer manual.",
+    "title": "Freezer high-temperature alarm",
+    "plainEnglishMeaning": "Hotpoint identifies E9 as a freezer high-temperature alarm; it says the freezer door may have been left open, allowing food to defrost.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The freezer door may have been left open, according to Hotpoint."
+    ],
+    "safeQuickChecks": [
+      "Check that the freezer door is fully closed. If food has warmed or defrosted, follow official food-safety advice before consuming or refreezing it."
+    ],
+    "safetyNote": "If the temperature remains high or cooling does not recover, protect perishable food and contact Hotpoint service. Do not dismantle the appliance or access electrical or sealed refrigeration components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fridge Error Codes",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/fridge-repair/error-codes",
+      "evidenceNote": "The opened official page lists E9 as ‘Freezer high temperature alarm,’ says the freezer door may have been left open and food may have defrosted, and advises checking whether the door is closed properly."
+    },
+    "slug": "e9",
+    "id": "hotpoint-refrigerator-e9"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK fridge error-code page gives general Hotpoint guidance and names no model series. Verify the display and recommended action in the specific fridge manual.",
+    "title": "Refrigerator-sensor fault",
+    "plainEnglishMeaning": "Hotpoint identifies E1 as a refrigerator sensor fault.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Refrigerator sensor fault; the official page does not specify an underlying cause or component-level diagnosis."
+    ],
+    "safeQuickChecks": [
+      "Note the code and check whether food is staying safely cold; do not remove panels or probe sensors."
+    ],
+    "safetyNote": "Contact Hotpoint service for diagnosis. Do not open the appliance or work on internal wiring or sealed refrigeration components; move food to safe cold storage if the fridge is not maintaining temperature.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fridge Error Codes",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/fridge-repair/error-codes",
+      "evidenceNote": "The opened official page explicitly lists E1 as ‘Refrigerator sensor fault’ and recommends booking an engineer; it does not document models or an underlying sensor cause."
+    },
+    "slug": "e1",
+    "id": "hotpoint-refrigerator-e1"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "F114",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general cooling-and-freezing support article; it names no model series. Confirm the code against the exact refrigeration-appliance manual.",
+    "title": "Freezer evaporator sensor fault",
+    "plainEnglishMeaning": "The refrigeration appliance reports a fault with its freezer-section evaporator sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The freezer-section evaporator sensor is faulty."
+    ],
+    "safeQuickChecks": [
+      "No user repair is documented; book a Miele repair appointment as directed."
+    ],
+    "safetyNote": "Strict stop/service warning: this is a technical sensor fault that Miele says cannot be remedied by the user. Do not remove panels or access sensors, wiring, or refrigerant components; contact Miele service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F114 - Cooling & Freezing",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/cooling_and_freezing-1237/all/fault_f114-154717870987",
+      "evidenceNote": "The opened article states that F114 is a faulty freezer-section evaporator sensor, calls it a technical fault the user cannot remedy, and recommends booking repair."
+    },
+    "slug": "f114",
+    "id": "miele-refrigerator-f114"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "F384",
+    "aliases": [
+      "F385"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general cooling-and-freezing support article; it names no model series. Confirm the code and reset options against the exact appliance manual.",
+    "title": "Refrigeration appliance software crash",
+    "plainEnglishMeaning": "Miele explicitly groups F384 and F385 as a refrigeration-appliance software crash.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The refrigeration appliance software has crashed."
+    ],
+    "safeQuickChecks": [
+      "If the plug or isolator is safely accessible and dry, disconnect mains power for two minutes, reconnect, and switch the appliance on as Miele directs.",
+      "If operable, Miele says the appliance can be reset to factory settings in the Settings menu; contact service if the fault persists."
+    ],
+    "safetyNote": "Only perform a power reset at a safely accessible, dry connection; do not pull out an integrated appliance or remove covers. If the code persists or cooling is lost, contact Miele service and protect perishable food.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F384/F385 appears in the refrigeration appliance display",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/cooling_and_freezing-1237/all/fault_f384f385-104665531787",
+      "evidenceNote": "The opened Miele UK article explicitly prints the paired code F384/F385, states that the refrigeration-appliance software has crashed, instructs a two-minute mains disconnect/reconnect, and advises service if the fault persists."
+    },
+    "slug": "f384",
+    "id": "miele-refrigerator-f384"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E02",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Bosch US refrigeration code page does not name model series; confirm code scope using the exact refrigerator E-Nr and manual.",
+    "title": "Icemaker or ice-water control fault",
+    "plainEnglishMeaning": "The icemaker is faulty or the ice-water system controls have a communication issue.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Icemaker fault",
+      "Communication issue in the ice-water system controls"
+    ],
+    "safeQuickChecks": [
+      "Record the displayed code and refrigerator E-Nr for Bosch service.",
+      "A single power reset at the breaker may be tried only if safe and allowed by the model manual; if the error remains, arrange Bosch support."
+    ],
+    "safetyNote": "Strict stop/service warning after the external power-reset guidance: do not open control panels, handle wiring, or work on internal water or electrical parts. Contact Bosch service if unresolved.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Refrigeration Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blta5943bc7593ad10d/owner-support/error-codes/refrigeration",
+      "evidenceNote": "The opened Bosch refrigeration page identifies E02 as an icemaker fault or an ice-water system controls communication issue and recommends a 30-second breaker reset followed by service if unresolved."
+    },
+    "slug": "e02",
+    "id": "bosch-refrigerator-e02"
+  },
+  {
+    "brand": "indesit",
+    "region": "European",
+    "appliance": "refrigerator",
+    "code": "E9",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK fridge error-code page names no models; this is a category-level entry and should be checked against the product’s model-specific documentation.",
+    "title": "Freezer high-temperature alarm",
+    "plainEnglishMeaning": "The manufacturer says the freezer door may have been left open, causing the food in the freezer to defrost.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Freezer door may have been left open, resulting in food in the freezer defrosting"
+    ],
+    "safeQuickChecks": [
+      "Check that the freezer door is closed properly."
+    ],
+    "safetyNote": "If the door is properly closed and the alarm persists, contact Indesit service. Follow food-safety guidance for food that may have thawed; do not dismantle the appliance or handle its refrigerant system.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fridge Error Codes",
+      "publisher": "Indesit Service (official UK support)",
+      "url": "https://indesitservice.co.uk/fridge-repair/error-codes",
+      "evidenceNote": "The opened page lists E9 as ‘Freezer high temperature alarm,’ notes that the door may have been left open and food defrosted, and explicitly advises checking that the door is closed properly."
+    },
+    "slug": "e9",
+    "id": "indesit-refrigerator-e9"
+  },
+  {
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "DI SP",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official refrigerator guides name no model series for this display; consult the appliance's owner's manual for model-specific details.",
+    "title": "Ice jam in dispenser chute",
+    "plainEnglishMeaning": "Ice is jammed in the dispenser chute; the alarm occurs when a cube remains stuck for an extended period. The official guide gives DI SP and DISP as alternate spellings.",
+    "severity": "diy",
+    "likelyCauses": [
+      "An ice cube is stuck in the dispenser chute."
+    ],
+    "safeQuickChecks": [
+      "Look into the chute for a visible blockage and remove accessible jammed ice. If needed, follow the guide's external ice-bin steps: remove the bin, thaw and empty it, clean and dry it, then replace it correctly."
+    ],
+    "safetyNote": "Do not use sharp tools or reach into moving dispenser parts. If the blockage is inaccessible or the dispenser appears damaged, stop and arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Refrigerator Error Codes and Alarms Guide",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1847088-refrigerators-error-codes-and-alarms",
+      "evidenceNote": "The opened Frigidaire guide documents DI SP (or DISP) as an ice jam in the chute and recommends checking for jammed cubes; it also describes removing, thawing, cleaning, drying, and correctly replacing the ice bin."
+    },
+    "slug": "di-sp",
+    "id": "frigidaire-refrigerator-di-sp"
+  },
+  {
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "SY CF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The French-door refrigerator article says it applies to refrigerators, including French Door, Side by Side, and Top Freezer types, but cites no specific model series; the code's exact fault is not specified there.",
+    "title": "Service-required refrigerator error display (specific fault not stated)",
+    "plainEnglishMeaning": "Frigidaire lists SY CF among refrigerator error codes that could indicate authorized service is required. The opened support article does not specify the code's underlying component or exact fault.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The cited Frigidaire article does not identify the underlying fault; it only lists SY CF among codes that may require authorized service."
+    ],
+    "safeQuickChecks": [
+      "Record the exact display and contact Frigidaire or an authorized service provider; do not attempt internal diagnosis."
+    ],
+    "safetyNote": "Stop troubleshooting beyond recording the display. Do not remove covers or access internal electrical components; arrange authorized service as Frigidaire advises.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do the alarms or error messages mean on my French-Door refrigerator?",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1853035-what-do-the-alarms-or-error-messages-mean-on-my-french-door-refrigerator-",
+      "evidenceNote": "The opened Frigidaire article lists SY CF among error codes that could indicate authorized service is required; it provides no more specific meaning for SY CF."
+    },
+    "slug": "sy-cf",
+    "id": "frigidaire-refrigerator-sy-cf"
+  },
+  {
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "SY CE",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The French-door refrigerator article says it applies to refrigerators, including French Door, Side by Side, and Top Freezer types, but cites no specific model series; the code's exact fault is not specified there.",
+    "title": "Service-required refrigerator error display (specific fault not stated)",
+    "plainEnglishMeaning": "Frigidaire lists SY CE among refrigerator error codes that could indicate authorized service is required. The opened support article does not specify the code's underlying component or exact fault.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The cited Frigidaire article does not identify the underlying fault; it only lists SY CE among codes that may require authorized service."
+    ],
+    "safeQuickChecks": [
+      "Record the exact display and contact Frigidaire or an authorized service provider; do not attempt internal diagnosis."
+    ],
+    "safetyNote": "Stop troubleshooting beyond recording the display. Do not remove covers or access internal electrical components; arrange authorized service as Frigidaire advises.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do the alarms or error messages mean on my French-Door refrigerator?",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1853035-what-do-the-alarms-or-error-messages-mean-on-my-french-door-refrigerator-",
+      "evidenceNote": "The opened Frigidaire article lists SY CE among error codes that could indicate authorized service is required; it provides no more specific meaning for SY CE."
+    },
+    "slug": "sy-ce",
+    "id": "frigidaire-refrigerator-sy-ce"
+  },
+  {
+    "brand": "frigidaire",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "SY EF",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The French-door refrigerator article says it applies to refrigerators, including French Door, Side by Side, and Top Freezer types, but cites no specific model series; the code's exact fault is not specified there.",
+    "title": "Service-required refrigerator error display (specific fault not stated)",
+    "plainEnglishMeaning": "Frigidaire lists SY EF among refrigerator error codes that could indicate authorized service is required. The opened support article does not specify the code's underlying component or exact fault.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The cited Frigidaire article does not identify the underlying fault; it only lists SY EF among codes that may require authorized service."
+    ],
+    "safeQuickChecks": [
+      "Record the exact display and contact Frigidaire or an authorized service provider; do not attempt internal diagnosis."
+    ],
+    "safetyNote": "Stop troubleshooting beyond recording the display. Do not remove covers or access internal electrical components; arrange authorized service as Frigidaire advises.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "What do the alarms or error messages mean on my French-Door refrigerator?",
+      "publisher": "Frigidaire",
+      "url": "https://owner.frigidaire.com/support-articles/article/1853035-what-do-the-alarms-or-error-messages-mean-on-my-french-door-refrigerator-",
+      "evidenceNote": "The opened Frigidaire article lists SY EF among error codes that could indicate authorized service is required; it provides no more specific meaning for SY EF."
+    },
+    "slug": "sy-ef",
+    "id": "frigidaire-refrigerator-sy-ef"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "refrigerator",
+    "code": "PO",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The source is specifically a Maytag side-by-side refrigerator control article and names no model series; use the model-specific manual to verify the indicator and acknowledgement controls.",
+    "title": "Power outage alert",
+    "plainEnglishMeaning": "The refrigerator indicates that power was interrupted and the freezer temperature reached 18°F (-8°C) or higher; the alert remains until acknowledged.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The refrigerator's power supply was interrupted, with the freezer warming to the documented threshold."
+    ],
+    "safeQuickChecks": [
+      "Acknowledge the alert by pressing MEASURED FILL under 'Confirm' as Maytag describes, then verify the refrigerator is powered and cooling."
+    ],
+    "safetyNote": "Because the message indicates freezer warming, check food condition and temperatures using food-safety guidance; discard questionable food. If cooling does not resume, protect perishables and arrange service. Do not access internal electrical or sealed refrigeration components.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "PO Error Code - Side by Side Refrigerator",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Refrigeration/Full-size_Refrigerators/Side_By_Side_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/PO_Error_Code_-_Side_by_Side_Refrigerator",
+      "evidenceNote": "The opened Maytag support article defines PO as a power-outage indicator when freezer temperature rose to 18°F (-8°C) or higher, and documents acknowledging it with MEASURED FILL under Confirm."
+    },
+    "slug": "po",
+    "id": "maytag-refrigerator-po"
   }
 ]

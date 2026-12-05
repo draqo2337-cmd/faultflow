@@ -52,7 +52,7 @@ export default async function BrandHubPage({ params }: Props) {
     <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Brands", path: "/brands" }, { name: brand.name, path: `/diagnose/${slug}` }])} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: `${brand.name} appliance error codes and diagnostics`, url: absoluteUrl(`/diagnose/${slug}`), numberOfItems: codes.length + trees.length, about: { "@type": "Brand", name: brand.name } }} />
     <header className="max-w-3xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">{brand.region} · {brand.country}</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">{brand.region} · {brand.country} · Support-source market: {brand.marketCoverage}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{brand.name} appliance diagnostics</h1>
       <p className="mt-3 leading-7 text-ink-soft">Browse {codes.length} sourced code entries and {trees.length} interactive diagnostic {trees.length === 1 ? "tree" : "trees"}. Applicability depends on the cited source, exact model, and region.</p>
     </header>

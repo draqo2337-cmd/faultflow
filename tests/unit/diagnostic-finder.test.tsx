@@ -23,7 +23,7 @@ describe("DiagnosticFinder", () => {
     expect(screen.getByRole("button", { name: "AUX" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Microwave" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Small appliance" })).toBeInTheDocument();
-    expect(brands).toHaveLength(24);
+    expect(brands).toHaveLength(30);
     expect(applianceCategories).toHaveLength(8);
 
     await user.click(screen.getByRole("button", { name: "AUX" }));

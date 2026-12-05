@@ -32,7 +32,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 lists E-1 as an undervoltage fault and directs checking startup voltage against the rated range, then contacting customer service if circuit faults are not found. The manual also says to check the wall socket and household fuse when its basic operating checks fail."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-2",
@@ -67,7 +68,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 lists E-2 as an overvoltage fault and directs checking startup voltage against the rated range, then contacting customer service if circuit faults are not found."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-4",
@@ -103,7 +105,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 identifies E-4 as overheating and gives the unplug/cool-for-at-least-30-minutes, listen-for-fan, conditional 30-second cup-of-water test, and contact-service-if-recurrent steps."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-5",
@@ -138,7 +141,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 identifies E-5 as magnetron malfunction and directs checking manufacture date/service life and contacting customer service if the limit is exceeded. The manual's safety section reserves repairs involving protective covers and microwave radiation to trained service personnel."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-7",
@@ -173,7 +177,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 identifies E-7 as a high-voltage resonance fault and specifies a 10-second power disconnect/reconnect, a conditional 30-second cup-of-water test, and customer service if the code recurs."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-8",
@@ -191,7 +196,7 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
     "title": "Surge protection fault",
-    "plainEnglishMeaning": "The microwave reports a surge-protection fault (the manual labels it \u201cSUR\u201d).",
+    "plainEnglishMeaning": "The microwave reports a surge-protection fault (the manual labels it “SUR”).",
     "severity": "caution",
     "likelyCauses": [
       "Surge-protection fault reported by the control",
@@ -208,7 +213,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 labels E-8 as SUR (surge protection fault), suggests moving the oven to another outlet and warming a cup of water for 30 seconds, and says to contact customer service if the error recurs."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-a",
@@ -243,7 +249,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 identifies E-A as an auxiliary power-supply fault, directs confirming startup voltage is within the rated range, and says to contact customer service if the code recurs."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "hisense-microwave-e-c",
@@ -278,7 +285,8 @@
       "publisher": "Hisense New Zealand",
       "url": "https://hisense.co.nz/wp-content/uploads/2025/02/1.-HMAS3411BMV-HMAS3411DSV-User-Manual.pdf",
       "evidenceNote": "The cover names all four models. Page 26 identifies E-C as a high-voltage output fault and instructs clearing the error, trying a 30-second cup-of-water test, and contacting customer service if it recurs."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er35",
@@ -308,7 +316,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table lists Er35 as Magnetron Failure and gives the cup-of-water test and customer-service escalation. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er36",
@@ -338,7 +347,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table lists Er36 as Power Surge Detected and gives the unplug/reconnect sequence, follow-up cup-of-water test, and customer-service escalation. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er37",
@@ -368,7 +378,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table lists Er37 as High Voltage Detected and recommends a different outlet, a cup-of-water test, and customer-service escalation if it recurs. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er38",
@@ -398,7 +409,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er39",
@@ -428,7 +440,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er40",
@@ -458,7 +471,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er60",
@@ -488,7 +502,8 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "galanz-microwave-er61",
@@ -518,6 +533,338 @@
       "publisher": "Galanz Americas Limited Company",
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "F240",
+    "aliases": [
+      "F439"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG article applies to microwave combi-ovens and does not name a model series; do not assume it covers every standalone microwave model.",
+    "title": "Touch-field/display response fault",
+    "plainEnglishMeaning": "The touch fields on the microwave-combi display are not working properly.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Dirt on the display touch fields"
+    ],
+    "safeQuickChecks": [
+      "Clean the external display surface and ensure the touch fields are free of dirt."
+    ],
+    "safetyNote": "Only clean the external surface with the appliance off and a suitable soft cloth. Never remove covers or access microwave internals, which can retain lethal high voltage even when unplugged.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave combi-oven displays error code",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/microwave-combi-oven-displays-error-code",
+      "evidenceNote": "The opened AEG page lists F240 and F439 together and states that the display touch fields do not work properly; it recommends cleaning the external display surface."
+    },
+    "slug": "f240",
+    "id": "aeg-microwave-f240"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "F131",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG support article applies to microwave combi-ovens and does not cite model series; code applicability to standalone microwaves is not established.",
+    "title": "Magnetron-sensor overtemperature",
+    "plainEnglishMeaning": "The microwave-combi reports that the magnetron sensor temperature is too high.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Magnetron-sensor temperature above the expected range; the article does not identify an underlying cause"
+    ],
+    "safeQuickChecks": [
+      "Turn the appliance off and allow it to cool; only retry as described by AEG if there is no damage, smoke, or abnormal smell."
+    ],
+    "safetyNote": "Strict stop and service if F131 recurs or there is smoke, burning smell, or damage. Never open a microwave or access magnetron/high-voltage components; this work is for authorised technicians only.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave combi-oven displays error code",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/microwave-combi-oven-displays-error-code",
+      "evidenceNote": "The opened AEG page specifically defines F131 as the magnetron sensor temperature being too high and recommends switching off and allowing the appliance to cool before turning it on again."
+    },
+    "slug": "f131",
+    "id": "aeg-microwave-f131"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "F908",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG support article applies to microwave combi-ovens and does not identify model series; standalone microwave applicability is not established.",
+    "title": "Oven system/control-panel communication fault",
+    "plainEnglishMeaning": "The microwave-combi oven system cannot connect with its control panel.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Communication failure between the oven system and control panel; the page does not specify a component-level cause"
+    ],
+    "safeQuickChecks": [
+      "If there is no sign of damage, switch the appliance off and on once as AEG advises; if the code returns, stop using it."
+    ],
+    "safetyNote": "A persistent fault requires authorised service. Do not open the microwave, access wiring, or attempt control-panel or high-voltage repairs.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave combi-oven displays error code",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/microwave-combi-oven-displays-error-code",
+      "evidenceNote": "The opened AEG page lists F908 and defines it as the oven system being unable to connect with the control panel; it recommends turning the oven off and on."
+    },
+    "slug": "f908",
+    "id": "aeg-microwave-f908"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "F601",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official article applies to microwave-combi ovens but names no model series; consult the exact model manual for applicable functions.",
+    "title": "Wi-Fi signal problem",
+    "plainEnglishMeaning": "The microwave-combi oven reports a problem with the Wi-Fi signal.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Wi-Fi/network connection problem."
+    ],
+    "safeQuickChecks": [
+      "Check that the home network and router are operating and the appliance is within network range.",
+      "Follow the model manual's wireless-connection instructions; if the code persists, contact support."
+    ],
+    "safetyNote": "Never open a microwave or combi-oven enclosure: hazardous high voltage can remain even when unplugged. Keep checks to the external network connection and use authorized service for appliance faults.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave combi-oven displays error code",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/microwave-combi-oven-displays-error-code",
+      "evidenceNote": "The opened support table specifically states F601 means a Wi-Fi signal problem and advises checking the network connection."
+    },
+    "slug": "f601",
+    "id": "zanussi-microwave-f601"
+  },
+  {
+    "brand": "grundig",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "E-3",
+    "models": [
+      "GMI12311B"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "The cited Grundig UK user manual identifies model GMI12311B and lists E-3 in its troubleshooting section; this candidate is scoped to that explicitly named model, not all Grundig microwaves.",
+    "title": "E-3 — Microwave door will not open",
+    "plainEnglishMeaning": "The microwave displays E-3 and does not function; the manual associates this with the oven door not opening, for example due to an obstruction in front of the door or low voltage.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An obstruction in front of the door.",
+      "Low voltage (the manual also says ‘etc.’ and does not specify further causes)."
+    ],
+    "safeQuickChecks": [
+      "Check for and remove any external obstruction in front of the door; do not force or pry the door.",
+      "The manual instructs unplugging the oven and plugging it back in after 10 seconds; do this only at an accessible plug, without opening the appliance."
+    ],
+    "safetyNote": "Microwave ovens contain hazardous high-voltage components. Do not open the cabinet, defeat the door interlock, or attempt internal repair; stop using it and contact authorized service if E-3 remains or returns.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave Oven User Manual GMI12311B",
+      "publisher": "Grundig UK",
+      "url": "https://www.grundig.co.uk/products/download?filename=GMI12311.pdf",
+      "evidenceNote": "The opened official manual identifies GMI12311B and its troubleshooting table states ‘Oven displays E-3 error and does not function’; its associated reason is that the oven door does not open (e.g. obstruction in front of door, low voltage, etc.), and it instructs unplugging and reconnecting after 10 seconds."
+    },
+    "slug": "e-3",
+    "id": "grundig-microwave-e-3"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "F267",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general microwave-oven support article; it names no model series. Confirm the code against the exact microwave manual.",
+    "title": "Temperature limiter fault",
+    "plainEnglishMeaning": "Miele identifies F267 on a microwave oven as a technical fault with the temperature limiter that the user cannot remedy.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The temperature limiter has a fault."
+    ],
+    "safeQuickChecks": [
+      "Stop using the microwave and arrange Miele service; no user repair is documented."
+    ],
+    "safetyNote": "Strict stop/service warning: do not use the microwave until serviced and never remove its cover or access high-voltage components; hazardous charge can remain even when unplugged.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F267 is shown on the display. - Microwave Oven",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/microwave_oven-1233/all/fault_f267-150318538763",
+      "evidenceNote": "The opened Miele microwave-oven article identifies F267 as a technical temperature-limiter fault that the user cannot remedy and recommends booking a repair appointment."
+    },
+    "slug": "f267",
+    "id": "miele-microwave-f267"
+  },
+  {
+    "brand": "beko",
+    "region": "European",
+    "appliance": "microwave",
+    "code": "E-3",
+    "models": [
+      "BMGB 25332 BG"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "The official Beko manual explicitly names model BMGB 25332 BG; this entry is scoped to that cited model, not generalized to all Beko microwaves.",
+    "title": "Microwave door will not open",
+    "plainEnglishMeaning": "The microwave displays E-3 and does not function; the manual identifies a door that does not open as the problem, with an obstruction in front of the door or low voltage among possible causes. The manual's suggested response is to unplug and reconnect after 10 seconds.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "An obstruction in front of the oven door",
+      "Low voltage (the manual also notes other possible causes without specifying them)"
+    ],
+    "safeQuickChecks": [
+      "Check for and remove any visible obstruction in front of the closed door; do not force the door or tamper with its safety locks.",
+      "If safe to do so, unplug the unit and reconnect it after 10 seconds as the manual directs. If E-3 or the door problem persists, stop using the microwave and contact authorized service."
+    ],
+    "safetyNote": "Do not attempt to open the microwave cabinet, defeat its door interlocks, or perform internal repairs. Microwave high-voltage components can present a lethal shock hazard; if the external checks do not resolve the fault, stop use and contact authorized service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Microwave Oven — User Manual (BMGB 25332 BG)",
+      "publisher": "Beko",
+      "url": "https://www.beko.com/content/dam/belgium-be-aem/belgium-be-aemProductCatalog/product-documents/8899893200-BMGB-25332-BG/en-US-8899893200-MDM2-USER-MANUAL-FILE-en-US.pdf",
+      "evidenceNote": "Opened the official Beko Belgium-hosted manual. Its cover identifies BMGB 25332 BG; the Troubleshooting table states that E-3 appears when the oven does not function, attributes the problem to a door that does not open (including an obstruction in front or low voltage), and directs unplugging and reconnecting after 10 seconds."
+    },
+    "slug": "e-3",
+    "id": "beko-microwave-e-3"
+  },
+  {
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "microwave",
+    "code": "F1E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The KitchenAid page is for over-the-range microwaves and cites no model series; this evidence does not establish applicability to every microwave type.",
+    "title": "Relay-control or associated-wiring fault",
+    "plainEnglishMeaning": "The microwave could not execute a function; a relay-control-board or associated-wiring problem may be present.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Relay Control Board or associated wiring, as identified by KitchenAid."
+    ],
+    "safeQuickChecks": [
+      "If safe and accessible, switch off the microwave's identified breaker for one minute, restore power, and monitor for recurrence."
+    ],
+    "safetyNote": "Strict stop: never open a microwave or touch its high-voltage components, even when unplugged. If the code returns, stop use and arrange qualified microwave service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F1E1 - Error Code - Over-the-Range Microwave",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Microwaves/Over-the-Range_Microwave/Error_Code/Starts_with_F/Starts_with_F1/F1E1_-_Error_Code_-_Over-the-Range_Microwave",
+      "evidenceNote": "The opened KitchenAid over-the-range microwave page says the function could not execute and identifies the Relay Control Board or associated wiring as possible faults; it recommends a one-minute power reset and service if needed."
+    },
+    "slug": "f1e1-microwave",
+    "id": "kitchenaid-microwave-f1e1-microwave"
+  },
+  {
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "microwave",
+    "code": "F2E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official code page is specifically for over-the-range microwaves and names no model series; applicability may vary among models.",
+    "title": "User-interface, keypad, or wiring fault",
+    "plainEnglishMeaning": "The over-the-range microwave may have a user-interface/keypad or associated-wiring problem.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "User Interface/Keypad or associated wiring, per KitchenAid."
+    ],
+    "safeQuickChecks": [
+      "If safe and accessible, switch off the microwave's identified breaker for one minute, restore power, and monitor for recurrence."
+    ],
+    "safetyNote": "Strict stop: do not open the microwave, inspect internal wiring, or approach high-voltage components. If the fault recurs, stop use and schedule qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F2E1 - Error Code - Over-the-Range Microwave",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Microwaves/Over-the-Range_Microwave/Error_Code/Starts_with_F/Starts_with_F2/F2E1_-_Error_Code_-_Over-the-Range_Microwave",
+      "evidenceNote": "The opened KitchenAid over-the-range microwave page documents a possible User Interface/Keypad or associated-wiring issue for F2E1 and recommends a one-minute reset and service if it persists."
+    },
+    "slug": "f2e1-microwave",
+    "id": "kitchenaid-microwave-f2e1-microwave"
+  },
+  {
+    "brand": "kitchenaid",
+    "region": "American",
+    "appliance": "microwave",
+    "code": "F6 E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "KitchenAid's page is for built-in microwaves and names no model series; applicability to other microwave configurations is not established.",
+    "title": "Temperature-sensor or appliance-manager fault",
+    "plainEnglishMeaning": "The built-in microwave may have a problem with its main oven-temperature sensor, oven appliance manager, or associated wiring.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Main Oven Temperature Sensor, Oven Appliance Manager, or associated wiring, as identified by KitchenAid."
+    ],
+    "safeQuickChecks": [
+      "If safe and accessible, switch off the microwave's identified breaker for one minute, restore power, and monitor for recurrence."
+    ],
+    "safetyNote": "Strict stop: never open the microwave or attempt internal wiring, sensor, or control-board repair; high-voltage components can remain hazardous after disconnection. If the error returns, stop use and arrange qualified service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F6 E1 - Built-In Microwave",
+      "publisher": "KitchenAid Product Help",
+      "url": "https://producthelp.kitchenaid.com/Cooking/Microwaves/Built-In_Microwave/Built-In/Error_Code/Starts_with_F6/F6_E1_-_Built-In_Microwave",
+      "evidenceNote": "The opened KitchenAid built-in microwave support article lists possible Main Oven Temperature Sensor, Oven Appliance Manager, or wiring issues and recommends a one-minute breaker reset and monitoring."
+    },
+    "slug": "f6-e1-microwave",
+    "id": "kitchenaid-microwave-f6-e1-microwave"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "microwave",
+    "code": "F1E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official article is specifically for Maytag over-the-range microwaves and identifies no model series; confirm code behavior with the exact model manual.",
+    "title": "Relay control board or associated wiring fault",
+    "plainEnglishMeaning": "The microwave could not execute a function; Maytag says the relay control board or associated wiring may be involved.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A problem with the relay control board or associated wiring, as stated by Maytag."
+    ],
+    "safeQuickChecks": [
+      "No repair checks are recommended. If the microwave is safely accessible, a household-breaker power reset may be attempted once as Maytag describes; otherwise arrange service."
+    ],
+    "safetyNote": "Stop using the microwave and arrange qualified service if the code returns. Never remove the cover or attempt internal work: dangerous high voltage may remain even when unplugged.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F1E1 - Error Code - Over-the-Range Microwave",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Cooking/Microwaves/Over-the-Range_Microwave/Error_Code/Starts_with_F/Starts_with_F1/F1E1_-_Error_Code_-_Over-the-Range_Microwave",
+      "evidenceNote": "The opened Maytag over-the-range microwave article documents F1E1, says the oven could not execute the function and identifies the relay control board or associated wiring as possible problems; it recommends power reset and qualified service if needed."
+    },
+    "slug": "f1e1-microwave",
+    "id": "maytag-microwave-f1e1-microwave"
   }
 ]

@@ -41,13 +41,19 @@ export const brands: readonly BrandInfo[] = [
   { slug: "samsung", name: "Samsung", region: "Korean", country: "South Korea", marketCoverage: "Global" },
   { slug: "lg", name: "LG", region: "Korean", country: "South Korea", marketCoverage: "Global" },
   { slug: "daewoo", name: "Daewoo", region: "Korean", country: "South Korea", marketCoverage: "Global" },
-  { slug: "bosch", name: "Bosch", region: "European", country: "Germany", marketCoverage: "US" },
+  { slug: "aeg", name: "AEG", region: "European", country: "Germany", marketCoverage: "UK & EU" },
   { slug: "beko", name: "Beko", region: "European", country: "Türkiye", marketCoverage: "UK & EU" },
+  { slug: "bosch", name: "Bosch", region: "European", country: "Germany", marketCoverage: "US" },
   { slug: "electrolux", name: "Electrolux", region: "European", country: "Sweden", marketCoverage: "Global" },
-  { slug: "miele", name: "Miele", region: "European", country: "Germany", marketCoverage: "Global" },
-  { slug: "siemens", name: "Siemens", region: "European", country: "Germany", marketCoverage: "UK & EU" },
+  { slug: "grundig", name: "Grundig", region: "European", country: "Germany", marketCoverage: "UK & EU" },
+  { slug: "hoover", name: "Hoover", region: "European", country: "United Kingdom", marketCoverage: "UK & EU" },
+  { slug: "hotpoint", name: "Hotpoint", region: "European", country: "United Kingdom", marketCoverage: "UK & EU" },
   { slug: "indesit", name: "Indesit", region: "European", country: "Italy", marketCoverage: "UK & EU" },
+  { slug: "miele", name: "Miele", region: "European", country: "Germany", marketCoverage: "Global" },
+  { slug: "smeg", name: "Smeg", region: "European", country: "Italy", marketCoverage: "UK & EU" },
+  { slug: "siemens", name: "Siemens", region: "European", country: "Germany", marketCoverage: "UK & EU" },
   { slug: "candy", name: "Candy", region: "European", country: "Italy", marketCoverage: "UK & EU" },
+  { slug: "zanussi", name: "Zanussi", region: "European", country: "Italy", marketCoverage: "UK & EU" },
 ];
 
 export const categoryBySlug = (slug: string): ApplianceCategoryInfo | undefined =>

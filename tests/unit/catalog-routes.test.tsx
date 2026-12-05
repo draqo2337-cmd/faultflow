@@ -21,13 +21,25 @@ describe("catalog routes", () => {
 
   it("statically enumerates every directory brand and renders its sourced hub", async () => {
     const params = await brandParams();
-    expect(params.length).toBeGreaterThanOrEqual(20);
+    expect(params).toHaveLength(30);
     expect(params).toContainEqual({ brand: "samsung" });
+    for (const brand of ["aeg", "zanussi", "hotpoint", "hoover", "smeg", "grundig"]) {
+      expect(params).toContainEqual({ brand });
+    }
     const page = await BrandHubPage({ params: Promise.resolve({ brand: "samsung" }) });
     render(page);
     expect(screen.getByRole("heading", { name: "Samsung appliance diagnostics" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Sourced error codes" })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /Code guide/ }).length).toBeGreaterThan(0);
+  });
+
+  it("renders the new EU/UK hub with source-market context and listed categories", async () => {
+    const page = await BrandHubPage({ params: Promise.resolve({ brand: "hoover" }) });
+    render(page);
+
+    expect(screen.getByRole("heading", { name: "Hoover appliance diagnostics" })).toBeInTheDocument();
+    expect(screen.getByText(/Support-source market: UK & EU/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Washing machines/ })).toHaveAttribute("href", "/error-codes?brand=hoover&appliance=washing-machine");
   });
 
   it("defines the canonical error-code directory route and query-aware shell", () => {
@@ -106,5 +118,18 @@ describe("catalog routes", () => {
     const article = structuredData.find((item) => item["@type"] === "Article");
     expect(howTo?.step?.map((step) => step.text)).toEqual(entry!.safeQuickChecks);
     expect(article).not.toHaveProperty("dateModified");
+  });
+
+  it("shows explicit confidence badges for general and model-series-cited code scopes", async () => {
+    const generalPage = await ErrorCodePage({ params: Promise.resolve({ brand: "aeg", code: "e10" }) });
+    const general = render(generalPage);
+    expect(screen.getByText("General brand guidance")).toBeInTheDocument();
+    expect(screen.getByLabelText(/does not name exact affected model series/i)).toBeInTheDocument();
+    general.unmount();
+
+    const citedPage = await ErrorCodePage({ params: Promise.resolve({ brand: "hoover", code: "e02" }) });
+    render(citedPage);
+    expect(screen.getByText("Model series cited")).toBeInTheDocument();
+    expect(screen.getByLabelText(/names one or more affected model series/i)).toBeInTheDocument();
   });
 });

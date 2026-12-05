@@ -39,7 +39,8 @@
       "1-4c",
       "nf",
       "4e"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-4c2",
@@ -68,8 +69,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 4C2 under \u201cHot/cold error,\u201d explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    }
+      "evidenceNote": "The guide lists 4C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-4e2",
@@ -98,8 +100,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 4E2 under \u201cHot/cold error,\u201d explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    }
+      "evidenceNote": "The guide lists 4E2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-ce",
@@ -128,8 +131,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists CE under \u201cHot/cold error,\u201d explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    }
+      "evidenceNote": "The guide lists CE under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-14c2",
@@ -158,8 +162,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 14C2 under \u201cHot/cold error,\u201d explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    }
+      "evidenceNote": "The guide lists 14C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-nf1",
@@ -188,8 +193,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists nF1 under \u201cHot/cold error,\u201d explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    }
+      "evidenceNote": "The guide lists nF1 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-nd",
@@ -220,8 +226,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists nd under \u201cNo drain error\u201d and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK\u2019s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    }
+      "evidenceNote": "The U.S. guide lists nd under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-5e",
@@ -260,7 +267,8 @@
     "legacySlugs": [
       "5e--washing-machine",
       "5c--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-se",
@@ -291,8 +299,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists SE under \u201cNo drain error\u201d and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK\u2019s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    }
+      "evidenceNote": "The U.S. guide lists SE under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-sc",
@@ -323,8 +332,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists SC under \u201cNo drain error\u201d and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK\u2019s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    }
+      "evidenceNote": "The U.S. guide lists SC under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1-5c",
@@ -355,8 +365,9 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists 1 5C under \u201cNo drain error\u201d and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK\u2019s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    }
+      "evidenceNote": "The U.S. guide lists 1 5C under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-e2",
@@ -386,7 +397,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide explicitly includes E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-be2",
@@ -416,7 +428,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide explicitly includes bE2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-6e2",
@@ -446,7 +459,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide explicitly includes 6E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-9c1",
@@ -480,7 +494,8 @@
     },
     "legacySlugs": [
       "9c1--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-9c2",
@@ -514,7 +529,8 @@
     },
     "legacySlugs": [
       "9c2--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-pf",
@@ -545,7 +561,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists PF in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-2e",
@@ -576,7 +593,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 2E in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-9e1",
@@ -610,7 +628,8 @@
     },
     "legacySlugs": [
       "9e1--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-9e2",
@@ -644,7 +663,8 @@
     },
     "legacySlugs": [
       "9e2--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-uc",
@@ -675,7 +695,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists UC in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-19c1",
@@ -706,7 +727,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 19C1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-19c2",
@@ -737,7 +759,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 19C2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-ds",
@@ -768,7 +791,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists dS in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-d5",
@@ -799,7 +823,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists d5 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-fl",
@@ -830,7 +855,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists FL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-lo",
@@ -861,7 +887,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists LO in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-l0",
@@ -892,7 +919,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists L0 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-de",
@@ -926,7 +954,8 @@
     },
     "legacySlugs": [
       "de--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-de1",
@@ -957,7 +986,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists dE1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-de2",
@@ -988,7 +1018,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists dE2 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-dc1",
@@ -1019,7 +1050,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists dC1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-dl",
@@ -1050,7 +1082,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists dL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1-dc",
@@ -1081,7 +1114,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 1 dC in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-dc",
@@ -1114,7 +1148,8 @@
     },
     "legacySlugs": [
       "dc--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1e",
@@ -1146,7 +1181,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 1E in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-le",
@@ -1178,7 +1214,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists LE in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1c",
@@ -1210,7 +1247,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-lc",
@@ -1242,7 +1280,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-lc1",
@@ -1274,7 +1313,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists LC1 in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1-1c",
@@ -1306,7 +1346,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 1 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-washing-machine-1-lc",
@@ -1338,7 +1379,8 @@
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
       "evidenceNote": "The guide lists 1 LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-ie",
@@ -1373,7 +1415,8 @@
     },
     "legacySlugs": [
       "ie--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-ue-variant-1",
@@ -1406,7 +1449,8 @@
     },
     "legacySlugs": [
       "ue--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-ue-variant-2",
@@ -1439,7 +1483,8 @@
     },
     "legacySlugs": [
       "ue--washing-machine--48"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-oe",
@@ -1473,7 +1518,8 @@
     },
     "legacySlugs": [
       "oe--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-le",
@@ -1503,7 +1549,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The guide states LE means the motor is overloaded and locked and instructs allowing the appliance to cool for 30 minutes."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-ff",
@@ -1533,7 +1580,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The guide defines FF as frozen and gives checks for inlet/drain hoses and drain filter/pump."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-pf",
@@ -1563,7 +1611,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The guide identifies PF as power failure/interruption and recommends restarting the wash cycle."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-de",
@@ -1594,7 +1643,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The guide describes front-load dE as a door unable to lock and top-load dE as a lid not properly closed."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-de1",
@@ -1624,7 +1674,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The SideKick section explicitly differentiates dE1: dE1 drawer open/not closed; dE2 drawer closed but not locked."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-de2",
@@ -1654,7 +1705,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The SideKick section explicitly differentiates dE2: dE1 drawer open/not closed; dE2 drawer closed but not locked."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "lg-washing-machine-de3",
@@ -1684,7 +1736,8 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-washer-error-code-list--20150140270078",
       "evidenceNote": "The SideKick section identifies dE3 when the lid is not properly latched and directs clearing obstructions and closing the lid."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-washing-machine-f21",
@@ -1722,7 +1775,8 @@
     ],
     "legacySlugs": [
       "f02"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-washing-machine-f20",
@@ -1760,7 +1814,8 @@
     ],
     "legacySlugs": [
       "fh"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "maytag-washing-machine-f5-e2",
@@ -1791,7 +1846,8 @@
       "publisher": "Maytag Product Help",
       "url": "https://producthelp.maytag.com/Laundry/Washers/Front_Load_Washers/Error_Codes/%22F%22_Error_Codes/F5_E2_-_Error_Code",
       "evidenceNote": "The front-load article states F5 E2 means the door is not locking properly and recommends closing fully, checking trapped laundry/load size and cycling power."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-e1",
@@ -1823,7 +1879,8 @@
       "publisher": "Frigidaire Owner Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1829698-top-loading-washer-displaying-error-code-e1-long-fill-time",
       "evidenceNote": "The article applies to top-loading washers, states E1 means absent/slow water entry and lists tap, pressure, hose and filter-screen checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-e2",
@@ -1854,7 +1911,8 @@
       "publisher": "Frigidaire Owner Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1829699-laundry-top-loading-washer-displaying-error-code-e2-water-takes-too-long-to-drain-",
       "evidenceNote": "The article applies to top-load washers and states E2 means slow/no drain; checks include standpipe height, closed lid and straight/unclogged drain hose."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-e3",
@@ -1885,7 +1943,8 @@
       "publisher": "Frigidaire Owner Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1829706-laundry-top-loading-washer-displaying-error-code-e3-washer-lid-open-or-lid-lock-failed-",
       "evidenceNote": "The article applies to top-load washers and defines E3 as lid open or lock failure; it lists lid closure, level and service for suspected lock/control failure."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-e4",
@@ -1915,7 +1974,8 @@
       "publisher": "Frigidaire Owner Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1830117-laundry-top-loading-washer-displaying-error-code-e4-washer-is-out-of-balance-",
       "evidenceNote": "The article applies to top-load washers and defines E4 as spin imbalance; it advises checking level, shipping support and redistribution after automatic attempts."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-cl",
@@ -1945,7 +2005,8 @@
       "publisher": "Frigidaire Owner Support",
       "url": "https://owner.frigidaire.com/support-articles/article/1831069-laundry-top-loading-washer-displaying-error-code-cl-lid-opened-more-than-20-seconds-with-control-lock-activated-",
       "evidenceNote": "The article applies to top-load washers and defines CL as the lid being open over 20 seconds with Control Lock active; it advises powering off and disabling Control Lock."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "frigidaire-washing-machine-f2",
@@ -1978,7 +2039,8 @@
     },
     "legacySlugs": [
       "f2--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "haier-washing-machine-e2",
@@ -2009,7 +2071,8 @@
       "publisher": "Haier AE Support",
       "url": "https://www.haier.com/ae/service-support/self-service/20150215_83241.shtml",
       "evidenceNote": "The Haier AE page is explicitly under Washing Machine troubleshooting and states E2 is a lock error; its instruction is to shut the door properly."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "haier-washing-machine-e1",
@@ -2039,7 +2102,8 @@
       "publisher": "GE Appliances Support for Haier",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34889",
       "evidenceNote": "The official U.S. Haier combo table defines E1 as failure to drain within four minutes and says to clear the pump; nearby Err2 troubleshooting specifies accessible filter/hose checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "haier-washing-machine-err1",
@@ -2069,7 +2133,8 @@
       "publisher": "GE Appliances Support for Haier",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34889",
       "evidenceNote": "The error-code table defines Err1 as door not closed and advises verifying full closure/latch engagement."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "haier-washing-machine-err2",
@@ -2099,7 +2164,8 @@
       "publisher": "GE Appliances Support for Haier",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34889",
       "evidenceNote": "The table defines Err2 as not draining and names the lower-accessible pump filter and drain-hose installation checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "haier-washing-machine-err5",
@@ -2130,7 +2196,8 @@
       "publisher": "GE Appliances Support for Haier",
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=34889",
       "evidenceNote": "The table defines Err5 as failure to sense full fill and instructs checking both lines, kinks and open valves; it warns not to use flood-safe hoses."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "midea-washing-machine-e10",
@@ -2158,11 +2225,12 @@
     "safetyNote": "Turn off water before hose/filter work; do not open the washer cabinet. The manual directs service if the problem persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User Manual & Installation Instructions \u2014 MLH52S7AGS",
+      "title": "User Manual & Installation Instructions — MLH52S7AGS",
       "publisher": "Midea",
       "url": "https://www.midea.com/content/dam/midea-aem/us/laundry/front-load-washers/5-2-cu-ft-capacity-front-load-washer-graphite-silver-mlh52s7ags/3.-5.2-Washer-User-manual.pdf",
       "evidenceNote": "The model-specific error table defines E10 as a water-injection problem while washing and lists low pressure, straightening hoses and blocked inlet filter."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "midea-washing-machine-e30",
@@ -2188,11 +2256,12 @@
     "safetyNote": "Do not force the door or bypass the interlock; stop and call service if closure is correct but the code persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User Manual & Installation Instructions \u2014 MLH52S7AGS",
+      "title": "User Manual & Installation Instructions — MLH52S7AGS",
       "publisher": "Midea",
       "url": "https://www.midea.com/content/dam/midea-aem/us/laundry/front-load-washers/5-2-cu-ft-capacity-front-load-washer-graphite-silver-mlh52s7ags/3.-5.2-Washer-User-manual.pdf",
       "evidenceNote": "The model-specific error table defines E30 only as door not closed properly and advises restarting after closure and checking for trapped clothes."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "midea-washing-machine-e21",
@@ -2218,11 +2287,12 @@
     "safetyNote": "Unplug before opening the user-accessible drain filter and contain residual water; do not dismantle the pump.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User Manual & Installation Instructions \u2014 MLH52S7AGS",
+      "title": "User Manual & Installation Instructions — MLH52S7AGS",
       "publisher": "Midea",
       "url": "https://www.midea.com/content/dam/midea-aem/us/laundry/front-load-washers/5-2-cu-ft-capacity-front-load-washer-graphite-silver-mlh52s7ags/3.-5.2-Washer-User-manual.pdf",
       "evidenceNote": "The model-specific table defines E21 as overtime water draining and directs checking the drain hose and cleaning the drain filter."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "midea-washing-machine-e12",
@@ -2248,11 +2318,12 @@
     "safetyNote": "If water is reaching electrical parts, do not touch the appliance; isolate power only if safe. Do not investigate valves or level sensors; use authorized service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User Manual & Installation Instructions \u2014 MLH52S7AGS",
+      "title": "User Manual & Installation Instructions — MLH52S7AGS",
       "publisher": "Midea",
       "url": "https://www.midea.com/content/dam/midea-aem/us/laundry/front-load-washers/5-2-cu-ft-capacity-front-load-washer-graphite-silver-mlh52s7ags/3.-5.2-Washer-User-manual.pdf",
       "evidenceNote": "The model-specific error table identifies E12 as water overflow and provides only a restart instruction; internal overflow causes are service-level possibilities, not user diagnosis."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e10",
@@ -2284,7 +2355,8 @@
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
       "evidenceNote": "The article explicitly groups E10 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e11",
@@ -2316,7 +2388,8 @@
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
       "evidenceNote": "The article explicitly groups E11 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-c1",
@@ -2348,7 +2421,8 @@
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
       "evidenceNote": "The article explicitly groups C1 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e20",
@@ -2376,11 +2450,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists E20 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e21",
@@ -2408,11 +2483,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists E21 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e22",
@@ -2440,11 +2516,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists E22 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e23",
@@ -2472,11 +2549,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists E23 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e24",
@@ -2504,11 +2582,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists E24 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-c2",
@@ -2536,11 +2615,12 @@
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Washing Machine Not Draining Water \u2013 Error Code E20 or E21",
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
       "evidenceNote": "The article explicitly lists C2 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e40",
@@ -2571,7 +2651,8 @@
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e40",
       "evidenceNote": "The article defines E40 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-washing-machine-e41",
@@ -2602,7 +2683,8 @@
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e40",
       "evidenceNote": "The article defines E41 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-do",
@@ -2628,11 +2710,12 @@
     "safetyNote": "Do not reach into a moving drum or defeat the door lock. If the code persists, unplug only as directed by the manual and contact service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual's display-code table states Er, do means the control senses the door open during a running cycle and instructs unplugging to clear it."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-dl-variant-1",
@@ -2658,14 +2741,15 @@
     "safetyNote": "Do not reach into a moving drum or bypass the lock; internal door-lock repair is for authorized service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual states Er, dL means the door unlocked during a running cycle and says unplug to clear the code."
     },
     "legacySlugs": [
       "er-dl--washing-machine"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-dr",
@@ -2691,11 +2775,12 @@
     "safetyNote": "Unplug before maintenance and drain residual water carefully; stop if water is hot or access requires removing a sealed panel.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual states Er, dr means water remains at cycle end and lists hose/receptacle installation and pump trap checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-fl",
@@ -2722,11 +2807,12 @@
     "safetyNote": "Turn off water before disconnecting hoses and check for leaks after reassembly; do not access internal valves.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, FL as failure to reach fill level after 30 minutes and lists taps, hoses and screens as consumer checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-nf",
@@ -2753,11 +2839,12 @@
     "safetyNote": "Close water taps before removing hoses. Do not repair internal sensors or valves; persistent codes require service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, nF as improper fill/no sensed water-level change within five minutes and lists taps, hose and screen checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-of",
@@ -2783,11 +2870,12 @@
     "safetyNote": "Do not reach into an overflowing or energized washer. If water is leaking near electrical equipment, isolate power only if safe and obtain service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual identifies Er, OF as overflow level, notes automatic pumping with door closed/locked and directs service if it does not clear."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-ps",
@@ -2813,11 +2901,12 @@
     "safetyNote": "The manual directs unplugging and service; do not inspect pressure tubing, sensors or control boards.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, PS as trouble sensing water-fill level and directs unplugging and calling for service."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-du",
@@ -2844,11 +2933,12 @@
     "safetyNote": "Never force or bypass a locked door. If it remains locked or water is present, call service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, dU as door will not unlock; it instructs unplugging for three minutes and service if the code returns."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-dl-variant-2",
@@ -2874,14 +2964,15 @@
     "safetyNote": "Do not bypass the interlock or reach inside a moving drum; persistent lock failure is for service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual states Er, dl means the door did not lock and suggests closing the door fully; persistent code requires service."
     },
     "legacySlugs": [
       "er-dl--washing-machine--96"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-ub",
@@ -2907,11 +2998,12 @@
     "safetyNote": "Do not open or reach into the washer while the drum is moving; allow motion to stop first.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, ub as an unbalanced load and advises proper load size and redistribution."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-pf",
@@ -2937,11 +3029,12 @@
     "safetyNote": "Do not reset repeatedly tripping breakers or work on wiring; use an electrician if supply faults recur.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual states PF appears after a power failure during Delay Start and says to clear it with Power/Cancel."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "speed-queen-washing-machine-er-sl",
@@ -2968,11 +3061,12 @@
     "safetyNote": "Do not open the door while the machine is moving or full of water; call service if suds overflow or the code returns.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "User's Guide for Frontload Washers \u2014 AFNE9BSS Platinum",
+      "title": "User's Guide for Frontload Washers — AFNE9BSS Platinum",
       "publisher": "Speed Queen / Alliance Laundry Systems",
       "url": "https://speedqueen.com/au/wp-content/uploads/sites/21/2019/05/AFNE9BSS-PLATINUM-USER-GUIDE-AFNE9BSP303AN01.pdf",
       "evidenceNote": "The manual defines Er, SL as an oversudsing condition and recommends HE detergent and proper dosage/load size."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "amana-washing-machine-f8e1-variant-washing-machine",
@@ -2985,7 +3079,7 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
     "title": "Incoming water flow not detected correctly",
-    "plainEnglishMeaning": "The washer is not detecting the expected amount of incoming water. It may lock the lid and run a drain routine for about 8\u201310 minutes before accepting input again.",
+    "plainEnglishMeaning": "The washer is not detecting the expected amount of incoming water. It may lock the lid and run a drain routine for about 8–10 minutes before accepting input again.",
     "severity": "diy",
     "likelyCauses": [
       "Hot or cold water valve is not fully open or both inlet hoses are not connected.",
@@ -3009,7 +3103,8 @@
     },
     "aliases": [
       "F8 E1"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "amana-washing-machine-f5e2",
@@ -3041,7 +3136,8 @@
     },
     "aliases": [
       "F5 E2"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "amana-washing-machine-f3e2",
@@ -3075,7 +3171,8 @@
     },
     "aliases": [
       "F3 E2"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "beko-washing-machine-e03",
@@ -3093,12 +3190,12 @@
     "plainEnglishMeaning": "The washer-dryer associates E03 with failure or slow draining.",
     "severity": "diy",
     "likelyCauses": [
-      "The drain hose is installed too high; the manual specifies a height of 65\u2013100 cm above the floor.",
+      "The drain hose is installed too high; the manual specifies a height of 65–100 cm above the floor.",
       "The pump filter is blocked.",
       "The drain hose is kinked, twisted, bent, blocked, or frozen."
     ],
     "safeQuickChecks": [
-      "Check that the external drain hose is not kinked, twisted, or bent, and that its top is 65\u2013100 cm above the floor. If a blocked pump filter is suspected, follow the model manual's maintenance instructions or arrange service."
+      "Check that the external drain hose is not kinked, twisted, or bent, and that its top is 65–100 cm above the floor. If a blocked pump filter is suspected, follow the model manual's maintenance instructions or arrange service."
     ],
     "safetyNote": "Beko warns that hot suds discharged after high-temperature washing can scald; do not reach into hot suds. Switch off the appliance before external checks and do not open internal components.",
     "linkedTreeSlug": null,
@@ -3107,7 +3204,8 @@
       "publisher": "Beko Italy",
       "url": "https://www.beko.com/content/dam/italy-it-aem/italy-it-aemProductCatalog/product-documents/8784843200-BMDSC7545B/en-US-8784843200-MDM2-USER-MANUAL-FILE-en-US.pdf",
       "evidenceNote": "The troubleshooting table explicitly associates E03 with a drain problem and lists drain-hose height, a blocked pump filter, and a kinked, blocked, or frozen drain hose among possible causes. The manual names washer-dryer model BMDSC7545B; the entry is categorized as washing-machine because the documented fault concerns wash-cycle draining, and evidence is limited to this model."
-    }
+    },
+    "modelScopeConfidence": "model_series_cited"
   },
   {
     "id": "siemens-washing-machine-e17",
@@ -3134,14 +3232,15 @@
     "safetyNote": "Do not open the washer or dismantle an AquaStop assembly. Isolate water and electricity before any hose/filter work; use an installer or Siemens service if unsure or if a leak occurs.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "C\u00f3digos de error y s\u00edmbolos de lavadoras",
+      "title": "Códigos de error y símbolos de lavadoras",
       "publisher": "Siemens Home Appliances Spain",
       "url": "https://www.siemens-home.bsh-group.com/es/servicio-oficial/asistencia-y-consejos/resolucion-de-problemas/lavadoras/codigos-de-error-y-simbolos",
       "evidenceNote": "Siemens' Spanish washer-code list explicitly gives E17 / F17 as water-supply time exceeded, describes impaired supply, and recommends checking tap flow, filters and the AquaStop hose. The page is a generic list of common codes and does not name model series; applicability must be confirmed against the appliance's E-Nr/manual."
     },
     "aliases": [
       "F17"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "siemens-washing-machine-e18-variant-washing-machine",
@@ -3167,14 +3266,15 @@
     "safetyNote": "Residual wash water can be hot and may spill when the filter is opened. Switch off and unplug the washer, let hot water cool, and use the model manual; do not open internal parts or proceed if the filter is inaccessible or stuck.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "C\u00f3digos de error y s\u00edmbolos de lavadoras",
+      "title": "Códigos de error y símbolos de lavadoras",
       "publisher": "Siemens Home Appliances Spain",
       "url": "https://www.siemens-home.bsh-group.com/es/servicio-oficial/asistencia-y-consejos/resolucion-de-problemas/lavadoras/codigos-de-error-y-simbolos",
       "evidenceNote": "Siemens' Spanish washer-code list explicitly identifies E18 / F18 and says the filter may be blocked or the drain hose kinked, bent or obstructed; it links to its filter-cleaning guidance. The generic page does not name model series and says the list contains common codes, so exact applicability and the procedure require the appliance's E-Nr/manual."
     },
     "aliases": [
       "F18"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "siemens-washing-machine-e23-variant-washing-machine",
@@ -3199,11 +3299,12 @@
     "safetyNote": "A leak near an electrically powered appliance can create an electric-shock hazard. Close the water supply, avoid standing water and exposed electrical connections, and have the appliance inspected by qualified service personnel.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "C\u00f3digos de error y s\u00edmbolos de lavadoras",
+      "title": "Códigos de error y símbolos de lavadoras",
       "publisher": "Siemens Home Appliances Spain",
       "url": "https://www.siemens-home.bsh-group.com/es/servicio-oficial/asistencia-y-consejos/resolucion-de-problemas/lavadoras/codigos-de-error-y-simbolos",
       "evidenceNote": "The Siemens Spain list explicitly states that E23 means the washer is leaking or there is water in the base and instructs users who suspect a leak to close the supply tap immediately. No model series or more specific failed component is identified; confirm applicability using the appliance's E-Nr/manual."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "siemens-washing-machine-e29",
@@ -3230,11 +3331,12 @@
     "safetyNote": "Do not dismantle the AquaStop or open the washer. Isolate water and electricity before any user-serviceable hose/filter check; stop and seek service if there is a leak.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "C\u00f3digos de error y s\u00edmbolos de lavadoras",
+      "title": "Códigos de error y símbolos de lavadoras",
       "publisher": "Siemens Home Appliances Spain",
       "url": "https://www.siemens-home.bsh-group.com/es/servicio-oficial/asistencia-y-consejos/resolucion-de-problemas/lavadoras/codigos-de-error-y-simbolos",
       "evidenceNote": "Siemens explicitly lists E29 as a water-inlet problem and recommends checking supply flow, the filters and AquaStop hose. The code-list page names no model series and cautions users to contact Siemens if the code is not listed; applicability should be checked in the model-specific manual."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "tcl-washing-machine-e1-variant-washing-machine",
@@ -3266,7 +3368,8 @@
       "publisher": "TCL",
       "url": "https://www.tcl.com/global/en/blog/playbooks/tcl-washing-machine-error-codes",
       "evidenceNote": "The TCL article explicitly identifies E1 as slow filling and lists the tap, water pressure, and blocked inlet hose as checks. The article names no applicable model series; models are therefore left empty. The article also links products P210FLW and C210WDG, but does not establish that the error table is limited to those models."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "tcl-washing-machine-e2-variant-washing-machine",
@@ -3295,7 +3398,8 @@
       "publisher": "TCL",
       "url": "https://www.tcl.com/global/en/blog/playbooks/tcl-washing-machine-error-codes",
       "evidenceNote": "The TCL article explicitly identifies E2 as a drainage issue, says the drain pump may be clogged, and recommends a technician if necessary. The article names no applicable model series; models are therefore left empty. The article links product examples but does not define them as the scope of its code table."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "tcl-washing-machine-e3",
@@ -3327,7 +3431,8 @@
       "publisher": "TCL",
       "url": "https://www.tcl.com/global/en/blog/playbooks/tcl-washing-machine-error-codes",
       "evidenceNote": "The TCL article explicitly identifies E3 as a door-lock fault and names improper closure and trapped clothing as checks; it recommends a technician if the problem persists. No applicable model series is specified, so models are left empty."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "tcl-washing-machine-e4-variant-washing-machine",
@@ -3356,7 +3461,8 @@
       "publisher": "TCL",
       "url": "https://www.tcl.com/global/en/blog/playbooks/tcl-washing-machine-error-codes",
       "evidenceNote": "The TCL article explicitly identifies E4 as overflow, instructs that the water drain automatically to an appropriate level, and says to contact a technician if the code continues. No applicable model series is specified, so models are left empty."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "tcl-washing-machine-e5",
@@ -3384,7 +3490,8 @@
       "publisher": "TCL",
       "url": "https://www.tcl.com/global/en/blog/playbooks/tcl-washing-machine-error-codes",
       "evidenceNote": "The TCL article explicitly identifies E5 as an electrical motor fault and directs users to contact a technician. No applicable model series is specified, so models are left empty."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-washing-machine-e02-variant-washing-machine",
@@ -3414,11 +3521,12 @@
     "safetyNote": "Switch off and unplug the washer before touching hoses or cleaning an inlet filter. Close the tap first; stop and seek service if a hose is damaged or the code persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Lavadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavadoras",
       "evidenceNote": "The official code entry names E02, describes water intake/door closure, and lists tap, inlet hose/filter, pressure, hose placement, and door checks. The page names no applicable model series, so model scope is uncertain and models is left empty."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-washing-machine-e03-variant-washing-machine",
@@ -3445,11 +3553,12 @@
     "safetyNote": "Turn off and unplug the washer before filter maintenance. Water may spill when the filter is opened; do not open it if the appliance contains hot water or you cannot safely contain the water.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Lavadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavadoras",
       "evidenceNote": "The official code entry explicitly identifies E03 as a drain-circuit fault and directs users to check the pump filter, wall drain, and drain hose. No model series is named; applicability to specific series is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-washing-machine-e06",
@@ -3473,11 +3582,12 @@
     "safetyNote": "Do not reach into a moving drum. Pause the appliance and wait for the drum to stop and the door interlock to release before handling laundry.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Lavadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavadoras",
       "evidenceNote": "The official code entry explicitly maps E06 to an incorrect laundry load and recommends rearranging an unbalanced load. No model series is specified; model scope is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-washing-machine-e08",
@@ -3506,10 +3616,1097 @@
     "safetyNote": "Do not open the appliance or attempt motor/sensor repairs. Stop using it and contact an authorized technician if it spins abnormally fast, remains locked, or the code returns.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Lavadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavadoras",
       "evidenceNote": "The official listing repeats E08 with different explanations: motor locked/cold conditions and, separately, speed-sensor fault or motor lock with load checks. It supplies no named model series to resolve the discrepancy; series applicability is materially uncertain, so interpretations are preserved together rather than assigned to invented models."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E10",
+    "aliases": [
+      "E11",
+      "C1"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG support article applies generally to AEG washing machines, top loaders, and washer-dryers and does not identify a model series; AEG cautions that code variants differ by model.",
+    "title": "Water-flow fault",
+    "plainEnglishMeaning": "The washer detects a water-flow problem, commonly trouble filling or, in some cases, draining.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Low or interrupted water supply",
+      "Blocked or kinked inlet hose or filters",
+      "Drainage restriction or incorrectly positioned drain hose"
+    ],
+    "safeQuickChecks": [
+      "Confirm the water tap is fully open and check whether other household taps have normal flow.",
+      "Visually check accessible inlet and drain hoses for kinks; do not disconnect a hose unless following the model manual with water safely isolated."
+    ],
+    "safetyNote": "Stop and arrange authorised service if the code persists, water leaks, or a valve, pump, or sensor fault is suspected; do not open the appliance or access internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "How to Fix Washing Machine Error E10, E11 or C1 – Water Inlet & Drainage Issues",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
+      "evidenceNote": "The opened AEG article states E10, E11, and C1 all indicate a water-flow problem, including failure/slow filling or a drainage issue. It documents low/no supply, hose/filter restrictions, and drainage installation/blockage checks."
+    },
+    "slug": "e10",
+    "id": "aeg-washing-machine-e10"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E20",
+    "aliases": [
+      "E21",
+      "C2"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG support article applies to front loaders, top loaders, and washer-dryers and does not cite model series; check the appliance manual because code variants may differ.",
+    "title": "Drainage fault",
+    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked drain filter or pump area",
+      "Kinked or restricted drain hose",
+      "Blocked household sink trap or drain",
+      "Excess detergent foam"
+    ],
+    "safeQuickChecks": [
+      "Check that the visible drain hose is not kinked and that the household sink/drain clears normally.",
+      "Clean the user-accessible pump filter only as directed by the appliance manual, with the appliance switched off and unplugged; be prepared for residual water."
+    ],
+    "safetyNote": "Switch off and unplug before any user-manual filter maintenance. If water is leaking, the pump appears damaged, or the fault remains after external checks, stop use and book authorised service; do not open the cabinet.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
+      "evidenceNote": "The opened AEG article lists E20, E21, and C2 in its drainage guidance, says E20 means the washer cannot drain within the expected time, and documents hose position, filter/pump cleaning, household drain blockage, kinks, and excess foam as relevant checks or causes."
+    },
+    "slug": "e20",
+    "id": "aeg-washing-machine-e20"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E10",
+    "aliases": [
+      "E11",
+      "C1"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official Zanussi article applies to washing machines, top loaders, and washer-dryers but names no model series; it warns codes may vary by model.",
+    "title": "Water flow or supply problem",
+    "plainEnglishMeaning": "The washer is having trouble filling with water or detecting adequate water flow; the related C1/E11 codes are documented with the same water-flow problem.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Tap closed or low water pressure.",
+      "Kinked or restricted inlet hose or blocked inlet filter.",
+      "Drainage restriction or excess detergent foam interfering with water-level detection."
+    ],
+    "safeQuickChecks": [
+      "Confirm the household water supply works and the washer's tap is open.",
+      "Visually check accessible hoses for kinks or damage without moving a heavy appliance.",
+      "If the code persists, stop and arrange service rather than opening the appliance."
+    ],
+    "safetyNote": "Do not disconnect hoses or open the cabinet unless competent and following the exact model manual; stop use and contact authorized service if the code persists or there is leakage.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error E10, E11 or C1? How to Fix Water Supply & Drain Issues",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
+      "evidenceNote": "Opened article explicitly identifies E10, E11, and C1 with water-flow/filling trouble and documents low supply pressure, restricted hoses/filters, drainage issues, and detergent foam as causes."
+    },
+    "slug": "e10",
+    "id": "zanussi-washing-machine-e10"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E20",
+    "aliases": [
+      "E21",
+      "E22",
+      "E23",
+      "E24",
+      "C2"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official article covers front- and top-loading washers and washer-dryers without citing model series; code applicability can vary by model.",
+    "title": "Drainage problem",
+    "plainEnglishMeaning": "The washer is not draining water correctly or is taking too long to drain; the article groups the listed E20-series codes and C2 with this drainage problem.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked pump/fluff filter or restricted drain hose.",
+      "Kinked hose or incorrect drain-hose position/height.",
+      "Blocked household drain or excess detergent foam."
+    ],
+    "safeQuickChecks": [
+      "Check that the visible drain hose is not kinked and that the sink or household drain is flowing.",
+      "Check the model manual for the correct drain-hose position.",
+      "If water remains in the drum or the code returns, stop the cycle and arrange service."
+    ],
+    "safetyNote": "Disconnect power before any maintenance allowed by the model manual; do not reach into the pump or remove panels. If water is leaking or the filter cannot be accessed safely, use authorized service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
+      "evidenceNote": "Opened article lists E20, E21, E22, E23, E24, and C2 and documents blocked filter, hose position/restriction, household drain, and foam as drainage causes."
+    },
+    "slug": "e20",
+    "id": "zanussi-washing-machine-e20"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E40",
+    "aliases": [
+      "E41"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened Zanussi UK support article covers front- and top-loading washers and washer-dryers and names no model series.",
+    "title": "Door or lid not closed or detected as locked",
+    "plainEnglishMeaning": "The washer does not detect a securely closed/locked door or lid, preventing the cycle from starting.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Door or lid not fully closed.",
+      "Laundry trapped between the door seal and glass.",
+      "Overloading or a faulty door-lock mechanism."
+    ],
+    "safeQuickChecks": [
+      "Close the door firmly and check for laundry trapped at the seal.",
+      "Remove excess laundry and retry once.",
+      "If the door appears shut but the error remains, contact authorized service."
+    ],
+    "safetyNote": "Do not bypass the door interlock or dismantle the latch; it is a safety device. Persistent errors require professional diagnosis.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error Code E40, E41 (4 Beeps / 4 Flashes): Causes & Fixes",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/washing-machine-displays-error-code-e40",
+      "evidenceNote": "The article explicitly says E40/E41 indicate the door or lid is not properly closed or detected and documents trapped laundry, overloading, and lock failure as possible causes."
+    },
+    "slug": "e40",
+    "id": "zanussi-washing-machine-e40"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F05",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK error-code page gives general Hotpoint washing-machine guidance and does not identify model series. Exact applicability and filter access can vary; confirm against the appliance’s own manual.",
+    "title": "Waste-pipe blockage or pump issue",
+    "plainEnglishMeaning": "Hotpoint associates F05 with a blocked waste route or pump problem; the door may not open or water may remain in the drum.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked pump filter, where fitted; blocked waste-water hose or under-sink plumbing; or pump failure, as listed by Hotpoint."
+    ],
+    "safeQuickChecks": [
+      "Use the model’s handbook to determine whether a user-accessible pump filter is fitted; check the external waste hose and accessible under-sink plumbing for blockage. Stop if water is leaking; do not force the door."
+    ],
+    "safetyNote": "If the fault remains, stop the cycle and contact Hotpoint service. Do not remove appliance panels or access internal pump wiring; follow the appliance handbook before any user-level filter check.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error Codes Troubleshooting Guide",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/washing-machine-repair/error-codes",
+      "evidenceNote": "The opened official page lists F05 as ‘Waste pipe blockage or pump issue,’ reports water remaining in the drum/door not opening, and advises checking the pump filter if applicable and the waste hose/under-sink plumbing; it says pump failure may need further assistance."
+    },
+    "slug": "f05",
+    "id": "hotpoint-washing-machine-f05"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F06",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK error-code page gives general Hotpoint washing-machine guidance and names no model series; the page separately notes a recall affecting certain, unspecified here, Hotpoint and Indesit washing machines. Verify applicability using the appliance model and official recall checker.",
+    "title": "Door-lock fault",
+    "plainEnglishMeaning": "Hotpoint identifies F06 as a door-lock fault; the door may not open or close, or the machine may not start when the door is closed.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Door-lock fault; Hotpoint’s page does not identify a specific failed component beyond the lock diagnosis."
+    ],
+    "safeQuickChecks": [
+      "Check for a visible obstruction at the door lock without forcing or dismantling it."
+    ],
+    "safetyNote": "Do not bypass or dismantle the door interlock. If clearing a visible obstruction does not resolve the issue, stop using the machine and contact Hotpoint service; check the manufacturer’s safety notice if the appliance may be within an affected recall group.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error Codes Troubleshooting Guide",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/washing-machine-repair/error-codes",
+      "evidenceNote": "The opened official page lists F06 as ‘Door lock fault,’ describes a door that cannot open or close or a machine that will not start, suggests checking for obstructions, and links to a safety notice about a door-lock recall for certain machines."
+    },
+    "slug": "f06",
+    "id": "hotpoint-washing-machine-f06"
+  },
+  {
+    "brand": "hoover",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E02",
+    "aliases": [
+      "E2"
+    ],
+    "models": [
+      "AWDPD4138LH",
+      "H3D 4852DE/1-80"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "The official article’s applies-to list names these washer-dryer models (and other listed models); this is model-specific UK guidance, not proof that the code has identical meaning on every Hoover model.",
+    "title": "Water supply or filling problem",
+    "plainEnglishMeaning": "Hoover says E02/E2 indicates a water-supply problem: pressure may be very low or no water may be flowing into the machine.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The water supply is off or water pressure/flow is low.",
+      "The visible inlet hose is twisted or kinked.",
+      "A supply-tap valve may be seized or broken."
+    ],
+    "safeQuickChecks": [
+      "Check that the water supply tap is open.",
+      "Look for a visible kink in the inlet hose; do not force a stiff or seized tap.",
+      "If water flow is uncertain, stop and ask a plumber or appliance service technician rather than disconnecting hoses if unsure."
+    ],
+    "safetyNote": "Keep checks external and stop if there is a leak. Disconnect mains power before examining the appliance; do not open panels or touch internal electrical parts. Arrange service if supply checks do not resolve the code.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error message E02",
+      "publisher": "Hoover Advice Centre (UK)",
+      "url": "https://service.hoover.co.uk/advice-centre/error-message-e02-appears-in-the-display-on-the-washing-machine/",
+      "evidenceNote": "The opened official page is titled Error message E02 and states that error code E2 indicates a water-supply problem, possibly low pressure or no incoming flow. It recommends checking the supply is on and the hose is not twisted or kinked, warns against forcing a seized tap, and lists applicable washer-dryer and washing-machine models."
+    },
+    "slug": "e02",
+    "id": "hoover-washing-machine-e02"
+  },
+  {
+    "brand": "hoover",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E03",
+    "aliases": [
+      "E3"
+    ],
+    "models": [
+      "DST10146P-80",
+      "HNL642"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "These named models appear in the official article’s applicable-model list. The fault guidance is model-specific and should not be generalized to every Hoover washer without its manual.",
+    "title": "Water not draining",
+    "plainEnglishMeaning": "Hoover states that E03/E3 warns that the washing machine is not draining water; on the cited models, a blockage at the drain pump may be involved.",
+    "severity": "caution",
+    "likelyCauses": [
+      "A blockage in the drain pump/filter area."
+    ],
+    "safeQuickChecks": [
+      "Check the owner’s manual for the model-specific, user-accessible pump-filter procedure; only clear it if it can be done safely.",
+      "Before any examination, disconnect the appliance from mains power and prepare for residual water; stop if the filter is stuck, leaking, or inaccessible."
+    ],
+    "safetyNote": "Do not remove panels or reach into internal wiring or moving parts. Hoover explicitly instructs users to disconnect mains power before examining the appliance. Contact Hoover service if safe filter checks do not clear the fault.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "The machine is unable to drain the water away (Error message E03)",
+      "publisher": "Hoover Advice Centre (UK)",
+      "url": "https://service.hoover.co.uk/advice-centre/error-message-e03-appears-in-the-display-of-the-washing-machine/70-the-machine-cant-drain-the-water-away/",
+      "evidenceNote": "The opened Hoover UK subsection says error code E3 warns that the machine is not draining, recommends removing blockages from the accessible front drain pump, directs users to disconnect mains before examining the appliance, and names applicable washer and washer-dryer models. The parent official page is titled Error message E03, documenting the E03/E3 spelling used for this advice."
+    },
+    "slug": "e03",
+    "id": "hoover-washing-machine-e03"
+  },
+  {
+    "brand": "hoover",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E20",
+    "models": [
+      "HDB 284-80",
+      "HNL642"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "Hoover’s page describes the blockage as occurring on some models and lists applicable models; this limited scope should not be treated as brand-wide.",
+    "title": "Possible drain-pump blockage",
+    "plainEnglishMeaning": "Hoover says that, on some washer-dryer models, an obstruction or blockage in the drain pump may cause E20 to appear; it advises service if the problem persists after a check.",
+    "severity": "caution",
+    "likelyCauses": [
+      "On some models, an obstruction or blockage in the drain pump."
+    ],
+    "safeQuickChecks": [
+      "Use the model’s manual to determine whether the pump filter is intended for user cleaning; check only an accessible filter and do not force it.",
+      "Disconnect mains power before any examination and stop if water is leaking or the filter cannot be safely accessed.",
+      "If the code remains after a safe check, contact Hoover service."
+    ],
+    "safetyNote": "This is not evidence of a universal E20 definition across all Hoover models. Do not open appliance panels or attempt internal electrical repairs; isolate mains power before examining the appliance and use service support if uncertain.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error message E20",
+      "publisher": "Hoover Advice Centre (UK)",
+      "url": "https://service.hoover.co.uk/advice-centre/error-code-e20/",
+      "evidenceNote": "The opened official page states that on some models an obstruction or blockage in the drain pump may cause E20, advises contacting Hoover if the error persists after a check, and lists applicable washer-dryer models."
+    },
+    "slug": "e20",
+    "id": "hoover-washing-machine-e20"
+  },
+  {
+    "brand": "smeg",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E05",
+    "aliases": [
+      "E06",
+      "E12"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK support article covers Smeg washing machines and washer-dryers generally and lists no model series; code meanings may vary by model, so confirm against the appliance manual or Smeg service.",
+    "title": "Water supply or filter check (E05)",
+    "plainEnglishMeaning": "Smeg groups E05 with codes for which it recommends checking the water-supply hose for blockage or kinks and checking filters for blockage. The article does not specify a distinct underlying fault for E05.",
+    "severity": "diy",
+    "likelyCauses": [
+      "A blocked or kinked water-supply hose.",
+      "Blocked or unclean water filters."
+    ],
+    "safeQuickChecks": [
+      "Visually check the accessible water-supply hose for kinks or obstruction.",
+      "Check only user-accessible filters as directed in the appliance manual; if the issue remains, contact Smeg service."
+    ],
+    "safetyNote": "Do not dismantle the washer or access internal parts. Stop and contact Smeg-approved service if the external checks do not resolve the code or if water is leaking.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "I have an error code on my washing machine or washer dryer – what does it mean?",
+      "publisher": "Smeg UK Support (official)",
+      "url": "https://help.smeguk.com/app/answers/detail/a_id/136/~/i-have-an-error-code-on-my-washing-machine-or-washer-dryer-%E2%80%93-what-does-it-mean%3F",
+      "evidenceNote": "The opened Smeg UK support article explicitly groups E05 / E06 / E12 and directs users first to check that the water-supply hose is not blocked or kinked, then to check that filters are clean and unblocked; unresolved issues should go to an engineer."
+    },
+    "slug": "e05",
+    "id": "smeg-washing-machine-e05"
+  },
+  {
+    "brand": "smeg",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E17",
+    "aliases": [
+      "E18"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK support article covers Smeg washing machines and washer-dryers generally and lists no model series; code meanings may vary by model, so confirm against the appliance manual or Smeg service.",
+    "title": "Possible overloaded load (E17)",
+    "plainEnglishMeaning": "Smeg advises checking whether the washer is overloaded and trying to remove half the load; its article does not specify a more detailed technical diagnosis for E17.",
+    "severity": "diy",
+    "likelyCauses": [
+      "An overloaded wash load."
+    ],
+    "safeQuickChecks": [
+      "Remove about half the load and check whether the code clears, as Smeg recommends.",
+      "For a washer-dryer, check the manual's separate wash and dry load capacities."
+    ],
+    "safetyNote": "If the code remains after the load check, stop and contact Smeg-approved service. Do not open the appliance or attempt internal repair.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "I have an error code on my washing machine or washer dryer – what does it mean?",
+      "publisher": "Smeg UK Support (official)",
+      "url": "https://help.smeguk.com/app/answers/detail/a_id/136/~/i-have-an-error-code-on-my-washing-machine-or-washer-dryer-%E2%80%93-what-does-it-mean%3F",
+      "evidenceNote": "The opened Smeg UK support article groups E17 / E18 and says to check for an overloaded machine, try removing half the load, and remember that washer-dryer wash and dry capacities may differ; if unresolved, contact an engineer."
+    },
+    "slug": "e17",
+    "id": "smeg-washing-machine-e17"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F10",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general washing-machine support article; it names no model series. Confirm the code and any procedures against the exact appliance manual.",
+    "title": "Water inlet blocked or restricted",
+    "plainEnglishMeaning": "The washer/washer-dryer is not receiving enough water; Miele lists a closed stopcock, soiled inlet filter, kinked inlet hose, or low water pressure as possible causes.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Stopcock is not open.",
+      "Inlet filter is soiled.",
+      "Water inlet hose is kinked.",
+      "Water pressure in the supply pipe is too low."
+    ],
+    "safeQuickChecks": [
+      "Check that the accessible water stopcock is fully open.",
+      "Inspect the visible inlet hose for kinks or loops; do not pull or disconnect it.",
+      "If supply pressure appears low, contact the facility manager or a plumber."
+    ],
+    "safetyNote": "Stop the programme before checking the supply. Do not disconnect a pressurised hose; if a connection leaks or the hose is damaged, turn off the water supply and contact Miele service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F10 - Miele Washing Machine",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/all/fault_f10-93198268811",
+      "evidenceNote": "The opened Miele UK article identifies F10 as a blocked or restricted water inlet and documents the stopcock, inlet filter, kinked hose, and low-pressure causes, with user checks for the stopcock and hose."
+    },
+    "slug": "f10",
+    "id": "miele-washing-machine-f10"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F35",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general washing-machine support article; it names no model series. Confirm the code and any procedures against the exact appliance manual.",
+    "title": "Door or drum cannot be unlocked",
+    "plainEnglishMeaning": "Miele describes F35/door release as a technical fault: the door lock is jammed or the door (or top-loader drum) could not be unlocked.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Miele identifies a technical fault involving the door lock or unlocking mechanism."
+    ],
+    "safeQuickChecks": [
+      "If the plug or wall switch is safely accessible and dry, disconnect power, wait at least two minutes, reconnect, and retry once as Miele directs.",
+      "If the code remains, arrange Miele service; do not force the door."
+    ],
+    "safetyNote": "Do not force the door or use the emergency release when hot suds or water may remain; Miele warns of scalding, leakage, and injury risks. If the fault persists, stop and contact Miele Customer Service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F35 or door release - Washing Machine",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/all/fault_f35_or_door_release-164084655883",
+      "evidenceNote": "The opened article says F35/door release or a jammed door lock means a technical fault and that the door or top-loader drum could not be unlocked. It recommends a power disconnect/reconnect and contacting service if the fault persists, and warns of hot suds and water hazards."
+    },
+    "slug": "f35",
+    "id": "miele-washing-machine-f35"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F138",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general washing-machine/washer-dryer support article; it names no model series. Confirm the code against the exact appliance manual.",
+    "title": "Water detected in the floor tray; Waterproof system activated",
+    "plainEnglishMeaning": "Miele says the Waterproof system has activated because water was detected from a leak inside the washer/washer-dryer.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Water has leaked inside the washing machine or washer-dryer, activating the Waterproof system."
+    ],
+    "safeQuickChecks": [
+      "Without touching the appliance or any water, look for visible water around the unit.",
+      "Stop using the appliance and contact Miele Customer Service to remove the water and fix the leak."
+    ],
+    "safetyNote": "Strict stop/service warning: do not operate the appliance or attempt to locate or repair an internal leak. If water is near the appliance or socket, do not touch the plug or wet area; have service handle it and isolate power only from a safe, dry location.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F138 is shown on the display of the washing machine/washer-dryer",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/all/fault_f138-93194421131",
+      "evidenceNote": "The opened Miele article says F138 means water is in the floor tray and the Waterproof system has activated due to an internal leak; it directs customers to contact Miele to remove water and fix the leak."
+    },
+    "slug": "f138",
+    "id": "miele-washing-machine-f138"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E30",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies the article to washing machines and washer-dryers without naming a model series; exact code behavior may vary by model.",
+    "title": "Water-level sensing or leak-detection problem",
+    "plainEnglishMeaning": "The washer has detected an issue measuring or monitoring water level; Electrolux also associates this code page with leakage symptoms.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Water leaking from the visible inlet hose connection.",
+      "Laundry caught between door and seal or a leaking door seal.",
+      "Excess foam or blockage in the pressure-sensing system."
+    ],
+    "safeQuickChecks": [
+      "If there is no active leak, inspect visible inlet-hose connections and the door seal for signs of leakage or trapped clothing.",
+      "Check external water supply and drainage connections for visible damage or blockage.",
+      "If water is leaking, stop the cycle and close the water tap; arrange service if the code persists."
+    ],
+    "safetyNote": "Water near an electrical appliance is hazardous. Do not tip the washer or open panels; if leaking, isolate power only at a dry, safely accessible switch and contact an authorised technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing machine displays error message E30, C3 or emits 3 beeps",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e30",
+      "evidenceNote": "The opened Electrolux page lists E30, C3, leakage symptoms and says the code reflects water-level measurement/monitoring; it mentions foam, pressure-system blockage and leaking hose/door seal as possible causes."
+    },
+    "slug": "e30",
+    "id": "electrolux-washing-machine-e30"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E50",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies this information to washing machines and washer-dryers, with no model series cited.",
+    "title": "Motor or motor-control fault",
+    "plainEnglishMeaning": "The washer has detected a motor-related failure; a heavy load can sometimes affect motor performance.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Fault related to the motor or motor-control system.",
+      "In some cases, an excessive laundry load can affect motor performance."
+    ],
+    "safeQuickChecks": [
+      "Record the code and whether the drum rotates; do not remove panels or attempt to inspect the motor.",
+      "If the appliance has no leak or other immediate hazard, follow the manufacturer's single reset guidance only if safe; if the code returns, stop use and request service."
+    ],
+    "safetyNote": "Strict stop/service warning: Electrolux says not to use the device until the problem is fixed and to disconnect it; do not reconnect until safe and do not access internal mains wiring or motor components. Arrange authorised service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing machine displays error message E50",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-message-e50",
+      "evidenceNote": "The opened article says E50 indicates motor failure/motor-control trouble, mentions excessive load as a possible factor, and directs users to service if reset does not resolve the error; it explicitly warns against use until fixed."
+    },
+    "slug": "e50",
+    "id": "electrolux-washing-machine-e50"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E60",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies this to front-loaders, top-loaders and washer-dryers, without model-series identifiers.",
+    "title": "Water-heating problem",
+    "plainEnglishMeaning": "The washer has detected a problem with heating wash water; codes beginning E6 generally refer to a heating problem.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Problem with water heating.",
+      "A faulty heating element is identified by Electrolux as a common cause."
+    ],
+    "safeQuickChecks": [
+      "Record the complete code and stop the programme; no internal component checks are user-safe.",
+      "If the fault remains after a safe reset as described by the manual, arrange an authorised service visit."
+    ],
+    "safetyNote": "Strict stop/service warning: Electrolux advises not using the product until fully fixed and unplugging it; do not access the heater, internal wiring, or mains components. Have an authorised technician diagnose it.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing machine displays error message E60",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-message-e60",
+      "evidenceNote": "The opened Electrolux article states E60 or codes beginning E6 indicate a heating problem, identifies water heating/heating element as causes, and says to reset once and contact an authorised service centre if the code returns."
+    },
+    "slug": "e60",
+    "id": "electrolux-washing-machine-e60"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "EF0",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies this to washing machines and washer-dryers but names no model series; it explicitly notes multiple possible triggers.",
+    "title": "Leakage risk, excess foam, or load imbalance",
+    "plainEnglishMeaning": "EF0 can be triggered by a detected leakage risk, excessive detergent foam, or an unbalanced load; it does not necessarily mean a confirmed leak.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Water leakage or water reaching the appliance base.",
+      "Excess detergent causing over-foaming.",
+      "Laundry caught at the door seal or an unbalanced load.",
+      "A dirty dispenser drawer or leaking hose connection."
+    ],
+    "safeQuickChecks": [
+      "Reduce detergent use and allow visible excess foam to subside before retrying, if there is no leak.",
+      "Redistribute a small/unbalanced load and inspect the visible door seal and hose connections for leakage.",
+      "Clean the user-accessible detergent drawer as instructed by the manual."
+    ],
+    "safetyNote": "If water is leaking or the code returns, stop use, shut off the water supply and arrange service; do not tip the machine or open panels, and avoid handling a wet plug.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing machine displays error message EF0, EFo, EF3 or emits 15 beeps / 15 flashes",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-warning-code-ef0",
+      "evidenceNote": "The opened article states EF0 or similar can result from leakage, over-foaming or load imbalance and documents detergent, drawer, trapped laundry, visible hose/seal and accessible filter checks; it recommends service if the problem recurs."
+    },
+    "slug": "ef0",
+    "id": "electrolux-washing-machine-ef0"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "EH0",
+    "aliases": [
+      "EHO"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies the article to washing machines, washer-dryers and tumble dryers, but no model series is named.",
+    "title": "Power-supply problem",
+    "plainEnglishMeaning": "The washer has detected a power-supply issue; Electrolux describes EH0 as power supply and EH1/EH2/EH3 as frequency/voltage variants.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Unstable supply or voltage fluctuation.",
+      "A household socket/wiring supply issue.",
+      "An unsuitable electrical connection, including extension-lead use."
+    ],
+    "safeQuickChecks": [
+      "Check the appliance outlet only by plugging a different product into the same socket if the area and socket are dry and safe.",
+      "A single reset may be attempted using the manufacturer's instructions; do not use an extension lead.",
+      "If another product also fails or the code returns, contact an electrician or authorised service."
+    ],
+    "safetyNote": "Strict electrical safety warning: never inspect or repair wiring, socket internals, or appliance mains components yourself; do not use an extension lead. Stop use and seek a qualified electrician/service if the supply appears faulty.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing machine displays error message EHO / EH0",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-message-eho-eh0",
+      "evidenceNote": "The opened page explicitly names EHO/EH0, identifies EH0 as a power-supply problem and EH1/EH2/EH3 as frequency/voltage-range issues, and warns against extension cables while recommending an electrician for wiring problems."
+    },
+    "slug": "eh0",
+    "id": "electrolux-washing-machine-eh0"
+  },
+  {
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E05",
+    "aliases": [
+      "E00-05",
+      "F05",
+      "F00-05"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK article names Siemens washing machines generally and gives no model series. Applicability may vary by E-Nr; check the appliance-specific manual if the code differs or the guidance does not match.",
+    "title": "Door-opening mechanism problem",
+    "plainEnglishMeaning": "Siemens identifies this as a problem with the door-opening mechanism. Its troubleshooting article also lists a door that is not properly locked, blocked inlet filters, low water pressure, or a pinched/kinked supply or waste hose among the conditions to check.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Laundry trapped between the door and housing or the door not properly closed/locked.",
+      "Blocked filters in the water connection, low water pressure, or a pinched/kinked hose, as listed in Siemens' article for this code."
+    ],
+    "safeQuickChecks": [
+      "Check that no laundry is trapped at the door and close the door securely.",
+      "Check visible supply and waste hoses for kinks; do not dismantle the appliance.",
+      "If water flow at the tap appears low, contact a plumber as Siemens advises."
+    ],
+    "safetyNote": "Do not remove panels or attempt to repair the door mechanism or electrical parts. If the door will not lock or the code persists after the external checks, stop the programme and arrange Siemens service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens washing machine error E05 / E00-05 / F05 / F00-05",
+      "publisher": "Siemens Home Appliances (BSH)",
+      "url": "https://www.siemens-home.bsh-group.com/uk/customer-service/support/washing-machines/36343999883",
+      "evidenceNote": "The opened Siemens article explicitly equates E05/E00-05/F05/F00-05 and defines the indication as a door-opening-mechanism problem. It lists a door not properly locked, blocked inlet filters, low water pressure, and a pinched/kinked hose, and gives external checks including checking for trapped laundry and hose kinks."
+    },
+    "slug": "e05",
+    "id": "siemens-washing-machine-e05"
+  },
+  {
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E43",
+    "aliases": [
+      "E00-43",
+      "F43",
+      "F00-43"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK article names Siemens washing machines generally and gives no model series. Applicability may vary by E-Nr; check the appliance-specific manual if the code differs or the guidance does not match.",
+    "title": "Drive-circuit fault; drum or motor blocked",
+    "plainEnglishMeaning": "Siemens says this code indicates an issue caused by the drive circuit; its article lists a drum blocked by laundry or a blocked motor and advises checking the load of clothes.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "The drum is blocked by laundry or the motor is blocked, as listed by Siemens."
+    ],
+    "safeQuickChecks": [
+      "Check the laundry load and reduce it if it exceeds the appliance's recommended maximum; do not force the drum."
+    ],
+    "safetyNote": "Do not open the appliance or attempt drive-motor or electrical repairs. If the drum remains blocked or the code returns after checking the load, stop using the washer and contact Siemens service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Siemens washing machine error E43 / E00-43 / F43 / F00-43",
+      "publisher": "Siemens Home Appliances (BSH)",
+      "url": "https://www.siemens-home.bsh-group.com/uk/customer-service/support/washing-machines/36346208907",
+      "evidenceNote": "The opened Siemens UK article explicitly equates E43/E00-43/F43/F00-43, identifies the drive circuit as the issue, lists a drum blocked by laundry or a blocked motor, and advises checking the clothing load."
+    },
+    "slug": "e43",
+    "id": "siemens-washing-machine-e43"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E16",
+    "aliases": [
+      "E34",
+      "F16",
+      "F34"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Bosch's opened US support table groups these codes under this meaning but does not identify model series; confirm applicability against the appliance E-Nr and its manual.",
+    "title": "Door not locked properly",
+    "plainEnglishMeaning": "The washer door has not locked correctly; a full load or an item caught between the door and housing can prevent it from closing.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Door not fully closed",
+      "Laundry load obstructing the door",
+      "An item caught between the door and housing"
+    ],
+    "safeQuickChecks": [
+      "Open and close the door firmly and check that it latches.",
+      "Check only the visible door opening for trapped laundry or objects; reduce an overfull load.",
+      "Restart the programme once after the door is securely closed."
+    ],
+    "safetyNote": "Keep hands clear of the latch while the washer is operating. Do not remove panels or attempt electrical or lock repairs; if the error persists, stop use and contact Bosch service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Washer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt341dacb48f00c362/owner-support/error-codes/washers",
+      "evidenceNote": "The opened Bosch washer table lists E16, E34, F16, and F34 together and says the door is not locked properly; it recommends closing the door, checking for obstruction, and restarting."
+    },
+    "slug": "e16",
+    "id": "bosch-washing-machine-e16"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E17",
+    "aliases": [
+      "F17",
+      "F29"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Bosch US support table gives general guidance without citing model series; code displays and remedies may vary by E-Nr.",
+    "title": "Water supply restricted or pressure too low",
+    "plainEnglishMeaning": "The water connection filters or AquaStop hose may be blocked, or incoming water pressure may be too low.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked filters in the water connection or AquaStop hose",
+      "Insufficient water pressure"
+    ],
+    "safeQuickChecks": [
+      "Confirm the supply tap is fully open.",
+      "Check the visible inlet hose for kinks or pinching.",
+      "If water pressure seems low, contact a plumber; do not disconnect a pressurised hose unless following the model manual."
+    ],
+    "safetyNote": "The Bosch page warns that AquaStop contains an electric valve. Do not immerse it or handle damaged hoses; stop and seek service if there is a leak or the code persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Washer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt341dacb48f00c362/owner-support/error-codes/washers",
+      "evidenceNote": "The opened table groups E17, F17, and F29 and documents blocked water-connection/AquaStop filters or low water pressure, with tap, hose, filter, and pressure checks."
+    },
+    "slug": "e17",
+    "id": "bosch-washing-machine-e17"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E18",
+    "aliases": [
+      "F18"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Bosch US support table lists the general code meaning but names no model series; check the appliance E-Nr-specific manual.",
+    "title": "Drainage hose blocked or kinked",
+    "plainEnglishMeaning": "The washer's drainage hose is blocked or kinked, restricting discharge.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked drainage hose or siphon connection",
+      "Kinked drainage hose"
+    ],
+    "safeQuickChecks": [
+      "Check the externally visible drainage hose for kinks or crushing.",
+      "Check that the household drain connection is not visibly obstructed.",
+      "If water remains in the machine or is hot, stop the programme and wait for it to cool; follow only the model manual or arrange service."
+    ],
+    "safetyNote": "Bosch warns that drained water may be very hot and describes internal pump access in its instructions. This record's checks are external only; do not open a service flap or touch the pump if untrained, and call service for persistent blockage or leakage.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Washer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt341dacb48f00c362/owner-support/error-codes/washers",
+      "evidenceNote": "The opened official table labels E18 or F18 as a blocked or kinked drainage hose and warns that water during drain/pump checks may be hot."
+    },
+    "slug": "e18",
+    "id": "bosch-washing-machine-e18"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E33",
+    "aliases": [
+      "F33"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Bosch's opened support pages do not specify model series for this advice; use the appliance E-Nr manual if instructions differ.",
+    "title": "Excess detergent foam detected",
+    "plainEnglishMeaning": "The washer has detected excessive foam, commonly associated with too much or old detergent, especially for lightly soiled laundry.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Detergent dosage too high",
+      "Old detergent",
+      "Using a full detergent dose for lightly soiled laundry"
+    ],
+    "safeQuickChecks": [
+      "Use less detergent next time, following the detergent packaging and washer manual.",
+      "Check whether the load is lightly soiled and adjust the detergent amount accordingly."
+    ],
+    "safetyNote": "Do not add unapproved substances or open the washer. Stop use and contact Bosch if the code continues after correcting detergent use or if there is leakage.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Washer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt341dacb48f00c362/owner-support/error-codes/washers",
+      "evidenceNote": "The opened US table groups E33/F33, attributing foam to too much or old detergent and advising reduced detergent; Bosch's UK E33 page independently documents excess foam and reducing detergent dosage."
+    },
+    "slug": "e33",
+    "id": "bosch-washing-machine-e33"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E80",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Bosch's opened support table lists E80 without model-series qualifications; verify the code against the appliance E-Nr and manual.",
+    "title": "Drive circuit fault",
+    "plainEnglishMeaning": "The washer has a fault in its drive circuit; Bosch states that this fault can only be eliminated by an authorized technician.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Drive-circuit fault; the official source does not specify an underlying component cause"
+    ],
+    "safeQuickChecks": [
+      "Record the exact code and appliance E-Nr for Bosch service.",
+      "Stop the cycle and arrange authorized service; do not attempt resets or repairs beyond the model manual."
+    ],
+    "safetyNote": "Strict stop/service warning: do not open the washer or work on its drive circuit, wiring, or internal electrical components. Bosch directs this fault to an authorized technician.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Washer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt341dacb48f00c362/owner-support/error-codes/washers",
+      "evidenceNote": "The opened table says E80 indicates a drive-circuit fault and that only an authorized technician can eliminate it."
+    },
+    "slug": "e80",
+    "id": "bosch-washing-machine-e80"
+  },
+  {
+    "brand": "indesit",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F01",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK support page lists this under washing-machine digital error codes but names no models; applicability to any particular model should be checked in its model-specific manual.",
+    "title": "Electronic circuit board fault",
+    "plainEnglishMeaning": "The washer may not operate, and some or all functions may be unavailable. The manufacturer recommends a power reset; if the issue remains, it advises booking an engineer.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Electronic circuit board fault"
+    ],
+    "safeQuickChecks": [
+      "Following the manufacturer’s guidance, disconnect the appliance from mains power for at least 2 minutes, reconnect it, wait 30 seconds, and try starting it again."
+    ],
+    "safetyNote": "If the code persists, stop troubleshooting and arrange service. Do not open the appliance or access internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error Codes",
+      "publisher": "Indesit Service (official UK support)",
+      "url": "https://indesitservice.co.uk/washing-machine-repair/error-codes",
+      "evidenceNote": "The opened page labels F01 ‘Electronic circuit board fault,’ describes some or all functions as not selectable, and gives the 2-minute disconnect/reconnect and 30-second wait advice."
+    },
+    "slug": "f01",
+    "id": "indesit-washing-machine-f01"
+  },
+  {
+    "brand": "indesit",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F05",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK support page lists this under washing-machine digital error codes but names no models; it qualifies the pump-filter check as model dependent.",
+    "title": "Waste-pipe blockage or pump issue",
+    "plainEnglishMeaning": "The washer may retain water in the drum and the door may not open; the manufacturer identifies a waste-pipe blockage or pump issue.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Waste pipe blockage",
+      "Pump issue"
+    ],
+    "safeQuickChecks": [
+      "Check the pump filter for blockage only if the model has an accessible filter and its handbook gives the procedure.",
+      "Check the waste-water hose and under-sink plumbing for blockages."
+    ],
+    "safetyNote": "Before any user-level filter check, follow the model handbook and isolate the appliance as directed there; do not remove covers or reach internal components. If checks do not resolve the code, arrange service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Washing Machine Error Codes",
+      "publisher": "Indesit Service (official UK support)",
+      "url": "https://indesitservice.co.uk/washing-machine-repair/error-codes",
+      "evidenceNote": "The opened page documents F05 as ‘Waste pipe blockage or pump issue,’ describes water remaining in the drum/door not opening, and advises checking the pump filter if applicable, waste-water hose, and under-sink plumbing."
+    },
+    "slug": "f05",
+    "id": "indesit-washing-machine-f05"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "washing-machine",
+    "code": "F8 E1",
+    "aliases": [
+      "LF",
+      "LO FL"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Maytag's washer support article documents these display variants for washer troubleshooting but says to use the model-specific manual; no model series is named, and code behavior may vary by model.",
+    "title": "Low or insufficient incoming water",
+    "plainEnglishMeaning": "The washer is not detecting the correct amount of incoming water.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Hot or cold supply valves are not fully open or both supplies are not connected.",
+      "Inlet hoses are kinked, clogged, or connected to the wrong temperature valve.",
+      "Inlet screens are obstructed by mineral buildup or debris.",
+      "Drain hose installation can cause improper draining or siphoning."
+    ],
+    "safeQuickChecks": [
+      "Confirm both household water valves are fully open and both hoses are connected.",
+      "Visually check accessible hoses for kinks or obvious damage.",
+      "Check that the drain hose is not sealed into the drainpipe and is routed according to the washer's installation instructions."
+    ],
+    "safetyNote": "If checking connections, turn off the water first. Do not open the washer cabinet or attempt internal repairs; stop and arrange service if the code persists or water is leaking.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F8 E1 or LF or LO FL Error Code in Display",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Laundry/Washers/Product_Info/Washer_Product_Assistance/F8_E1_or_LF_or_LO_FL_Error_Code_in_Display",
+      "evidenceNote": "The opened Maytag support article states that F8 E1 or Lo FL means the washer is not detecting the correct incoming-water amount; its title and instructions also document LF/LO FL forms and list water supply, hoses, inlet screens, and drain-hose installation checks."
+    },
+    "slug": "f8-e1",
+    "id": "maytag-washing-machine-f8-e1"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "washing-machine",
+    "code": "F9 E1",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The source is a Maytag front-load washer support article; it notes that the pump filter applies only to some models and directs users to the owner's manual. No model series is named.",
+    "title": "Long drain time",
+    "plainEnglishMeaning": "The washer is unable to drain correctly; Maytag describes this as longer-than-expected drain time.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Drain hose installed too far into the standpipe or incorrectly sealed, causing siphoning.",
+      "A clogged drain-pump filter on some models.",
+      "Blocked drain holes in the door seal/bellow."
+    ],
+    "safeQuickChecks": [
+      "Check the visible drain hose for kinks and confirm it is not pushed too far into or sealed to the standpipe; follow the model's installation instructions.",
+      "Check for visible debris in the door-seal drain holes and clean only accessible surfaces as described in the owner's manual."
+    ],
+    "safetyNote": "If water remains in the washer or the code returns, stop the cycle and arrange service. Do not reach into standing water around electrical connections or open the appliance to access the pump.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F9 E1 - Front Load Washer",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Laundry/Washers/Front_Load_Washers/Error_Codes/%22F%22_Error_Codes/F9_E1_-_Front_Load_Washer",
+      "evidenceNote": "The opened Maytag article names F9E1 as a long-drain-time error, says the washer cannot drain correctly, and identifies drain-hose installation, a clogged pump filter on some models, and clogged door-seal drain holes as checks/causes."
+    },
+    "slug": "f9-e1",
+    "id": "maytag-washing-machine-f9-e1"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "washing-machine",
+    "code": "F0E5",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Maytag support article specifically describes a top-load washer, but names no model series; consult the particular model's manual because available codes and actions can vary.",
+    "title": "Off-balance or oversized load",
+    "plainEnglishMeaning": "The load is unbalanced or too large for the washer to handle correctly.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Laundry is unevenly distributed in the drum or basket.",
+      "The load is too large."
+    ],
+    "safeQuickChecks": [
+      "Pause or cancel the cycle as directed by the washer controls, redistribute the laundry, and remove items if overloaded.",
+      "Restart the cycle after balancing the load; use the cycle recommended by the owner's manual for bulky items."
+    ],
+    "safetyNote": "Keep hands clear of a moving basket and do not force the lid or door. If the code repeats with a balanced, suitable load, stop and contact service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F0E5 - Error Code",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Laundry/Washers/Top_Load_Washer/Error_Codes_or_Flashing_Lights/%22F%22_Codes/F0E5_-_Error_Code",
+      "evidenceNote": "The opened Maytag article explicitly identifies F0E5 as an off-balanced load and says the load is unbalanced or too large; its user steps are to rearrange clothing or reduce load size before restarting."
+    },
+    "slug": "f0e5",
+    "id": "maytag-washing-machine-f0e5"
   }
 ]

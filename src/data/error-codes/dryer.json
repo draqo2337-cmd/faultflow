@@ -34,7 +34,8 @@
     "legacySlugs": [
       "9c1--dryer",
       "9e1--dryer"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-9c2",
@@ -71,7 +72,8 @@
     "legacySlugs": [
       "9c2--dryer",
       "9e2--dryer"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-dc",
@@ -110,7 +112,8 @@
     "legacySlugs": [
       "dc--dryer",
       "de--dryer"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-df",
@@ -140,7 +143,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "Samsung defines dF as an incorrect door switch and describes loose/damaged wiring or switch replacement; it recommends a service centre for replacement."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-nc",
@@ -170,7 +174,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "The table groups NC/NC1 as Check filter and calls it a lint-filter problem, directing users to inspect the filter assembly; model series are not stated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-nc1",
@@ -200,7 +205,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "Samsung lists NC1 alongside NC for a lint-filter problem and advises checking the filter assembly; no series are named."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-5c",
@@ -239,7 +245,8 @@
     "legacySlugs": [
       "5c--dryer",
       "5e--dryer"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-tc",
@@ -277,7 +284,8 @@
     ],
     "legacySlugs": [
       "te"
-    ]
+    ],
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-tc5",
@@ -309,7 +317,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "Samsung groups tC5/tE5 as a compressor-temperature sensor problem and lists restart, lint-screen and vent checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-te5",
@@ -341,7 +350,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "The UK page lists tE5 alongside tC5 as a compressor-temperature sensor problem and gives identical checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-ts",
@@ -373,7 +383,8 @@
       "publisher": "Samsung US",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10001006/",
       "evidenceNote": "Samsung groups tS with temperature errors, says they concern temperature or its sensors, and identifies clogged lint screen/vent as the most common cause; no model series are listed."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-t5",
@@ -405,7 +416,8 @@
       "publisher": "Samsung US",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10001006/",
       "evidenceNote": "The article explicitly includes t5 in the temperature-error group and lists lint/vent obstruction as the common heat-trapping cause; exact series are not stated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-hc",
@@ -437,7 +449,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "The table groups HC/HE as compressor overheating/high-temperature heating check and advises breaker, licensed-professional wiring, and lint-filter checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "samsung-dryer-he",
@@ -469,7 +482,8 @@
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
       "evidenceNote": "Samsung's UK table lists HC/HE as compressor overheating/high-temperature heating check; it does not name model series and cautions that codes may vary by model."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-af",
@@ -501,7 +515,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/AF_or_%22Check_Vent%22/AF_or_%22Check_Vent%22_-_Dryer",
       "evidenceNote": "Whirlpool defines AF as restricted airflow and lists clogged lint screen/vent, crushed or kinked vent, and excessive turns; article is not scoped to model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-f4-e3",
@@ -533,7 +548,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E3_-_Error_Code_-_Dryer",
       "evidenceNote": "Whirlpool explicitly defines F4 E3 as restricted airflow and gives lint-screen, crushed/kinked vent and vent-route checks; no model series are specified."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-f4-e4",
@@ -565,7 +581,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E4_-_Error_Code_-_Dryer",
       "evidenceNote": "Whirlpool defines F4 E4 as low/no line voltage and describes tripped breakers, 240-volt supply and cord installation checks, directing electrical checks to a qualified electrician."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-l2",
@@ -597,7 +614,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Other_Error_Codes/L2_-_Error_Code_-_Dryer",
       "evidenceNote": "Whirlpool defines L2 as low/no line voltage and explains breakers, 240-volt supply and power-cord installation; model series are not listed."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-f4-e1",
@@ -628,7 +646,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E1_-_Error_Code_-_Dryer",
       "evidenceNote": "The official code page labels F4 E1 Heater System and states that the heater or heater relays may be at fault; it gives a power cycle and service guidance."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-f3-e2",
@@ -660,7 +679,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F3_E2_-_Error_Code_-_Dryer",
       "evidenceNote": "Whirlpool states F3E2 follows five loads without moisture-sensor data and identifies an unlevel dryer and very small loads as causes; it provides leveling/load checks."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "whirlpool-dryer-f7-e1",
@@ -692,7 +712,8 @@
       "publisher": "Whirlpool Product Help",
       "url": "https://producthelp.whirlpool.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F7_E1_-_Error_Code_-_Dryer",
       "evidenceNote": "Whirlpool names F7 E1 as a motor-system code and lists motor, control or associated wiring as possible faults; reset/monitoring steps are supplied."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-dryer-ef1",
@@ -724,7 +745,8 @@
       "publisher": "Electrolux Owner Support",
       "url": "https://owner.electrolux.com/support-articles/article/1820071-laundry-dryer-error-code-guide",
       "evidenceNote": "The official U.S. guide defines EF1 as ventilation blockage and specifies lint filter, exhaust tube, vent-exit checks and installer follow-up; model series are not given."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "electrolux-dryer-e-42",
@@ -754,7 +776,8 @@
       "publisher": "Electrolux Owner Support",
       "url": "https://owner.electrolux.com/support-articles/article/1820071-laundry-dryer-error-code-guide",
       "evidenceNote": "Electrolux lists E 42 as Door Open and says to ensure the door is not blocked and is fully closed; exact series are not specified."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "bosch-dryer-e03",
@@ -785,7 +808,8 @@
       "publisher": "Bosch Home Appliances US",
       "url": "https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes",
       "evidenceNote": "Bosch defines E03 as a blocked or kinked condensation drainage hose and links further instructions; series are not enumerated."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "bosch-dryer-e63",
@@ -816,7 +840,8 @@
       "publisher": "Bosch Home Appliances US",
       "url": "https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes",
       "evidenceNote": "Bosch lists E63 as a heating-element failure and advises professional support if visible checks do not resolve it; the public page does not identify series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "miele-dryer-f50",
@@ -848,7 +873,8 @@
       "publisher": "Miele USA",
       "url": "https://www.mieleusa.com/support/customer-assistance/tumble_dryer-1322/all/fault_f50-91860607627",
       "evidenceNote": "Miele's F50 article explicitly gives three context-dependent explanations: drum too full, software fault after adding laundry, and technical fault; it does not list model series."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-dryer-e03-variant-dryer",
@@ -876,11 +902,12 @@
     "safetyNote": "Switch off and unplug the dryer before cleaning or checking user-accessible filters. Do not reach into the pump or dismantle the appliance; seek service if the code persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Secadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
       "evidenceNote": "Candy's official dryer code listing identifies E03 as a water-drain circuit problem and names a pump obstruction, full water container, kinked/blocked drain hose, and blocked household drain. No model series is stated; applicability is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-dryer-e07",
@@ -904,11 +931,12 @@
     "safetyNote": "Switch off and unplug the dryer before cleaning. Let hot components cool and do not remove covers or reach into internal ventilation parts.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Secadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
       "evidenceNote": "The official dryer code entry explicitly maps E07 to a lint-obstructed filter preventing correct ventilation and recommends cleaning the filter. It identifies no model series; model scope is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
   },
   {
     "id": "candy-dryer-e14",
@@ -934,10 +962,526 @@
     "safetyNote": "Do not use the dryer in an unsuitable environment or attempt internal repairs. If it remains in a cold location or E14 persists after acclimatization, consult the manual or authorized service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Secadoras: ayuda y consejos \u2013 C\u00f3digos de error",
-      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
+      "title": "Secadoras: ayuda y consejos – Códigos de error",
+      "publisher": "Candy España (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/secadora",
       "evidenceNote": "The official dryer code entry names E14, attributes it to installation ambient temperature being too low, and advises checking the environment or waiting an hour after moving from a cold place. No model series is identified; applicability is uncertain."
-    }
+    },
+    "modelScopeConfidence": "brand_wide_general"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E50",
+    "aliases": [
+      "E5E"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The opened AEG article applies to condenser and heat-pump dryers and does not name model series; it notes that fault variants can vary by appliance.",
+    "title": "Motor or overload fault",
+    "plainEnglishMeaning": "The dryer detects a motor/drive problem or a temporary motor overload, sometimes associated with an excessive laundry load.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Excessive load",
+      "Laundry trapped in the drum",
+      "Motor or drive-system fault if the error persists"
+    ],
+    "safeQuickChecks": [
+      "Reduce the load to the capacity recommended for the selected programme and check that laundry is not trapped in the door/drum area.",
+      "If the manual permits, reset the appliance by disconnecting power briefly and retry once."
+    ],
+    "safetyNote": "Stop using the dryer and contact authorised service if E50 returns, the drum does not turn, or unusual drive noises occur; do not open the cabinet or touch internal electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble Dryer displays error code E50 - Causes and Solutions",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/tumble-dryer-displays-error-message-e50",
+      "evidenceNote": "The opened AEG page lists E50 or E5E, associates the issue with overload or the motor system, applies to condenser and heat-pump dryers, and documents reducing an excessive load and seeking service if the code persists."
+    },
+    "slug": "e50",
+    "id": "aeg-dryer-e50"
+  },
+  {
+    "brand": "aeg",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E60",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The AEG support page applies to vented, condenser, and heat-pump dryers without naming model series; follow the exact manual for the model's maintenance steps.",
+    "title": "Heating-source fault",
+    "plainEnglishMeaning": "The dryer reports a heating-source problem and may not heat or dry the laundry properly.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Restricted ventilation or installation in an inadequately ventilated space",
+      "Dirty fluff filter, condenser, or door seal",
+      "Failed heat source if the appliance remains cold"
+    ],
+    "safeQuickChecks": [
+      "Ensure the dryer has the ventilation clearance described in its manual.",
+      "Clean the user-accessible fluff filter and condenser as directed by the manual; if it remains cold, stop and call for service."
+    ],
+    "safetyNote": "Heating components involve hazardous electrical parts. Do not open, test, or repair the heater; strict stop and authorised service are required if the dryer remains cold or E60 persists.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble dryer displays error message E60 and does not heat up",
+      "publisher": "AEG Support UK",
+      "url": "https://support.aeg.co.uk/support-articles/article/tumble-dryer-displays-error-message-e60",
+      "evidenceNote": "The opened AEG page explicitly identifies E60 as a heating-source problem and lists inadequate ventilation and dirty filters/condenser as checks; if still not heating, it says the heat source may be broken and recommends an authorised service centre."
+    },
+    "slug": "e60",
+    "id": "aeg-dryer-e60"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E50",
+    "aliases": [
+      "E5E"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official page applies to condenser and heat-pump dryers but names no model series; code behavior may vary by model.",
+    "title": "Motor or drive-system issue / overload",
+    "plainEnglishMeaning": "The dryer has detected a motor-related problem or temporary motor overload; an excessively large laundry load may trigger the code.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Excessive laundry load.",
+      "Items trapped in the drum.",
+      "Persistent motor or drive-system fault."
+    ],
+    "safeQuickChecks": [
+      "Remove some laundry so the load is within the selected programme's recommended capacity.",
+      "Check that no item is visibly trapped in the drum, close the door, and retry once.",
+      "If E50 returns or the drum will not rotate, stop use and book service."
+    ],
+    "safetyNote": "Do not open the dryer cabinet or touch the motor/drive components; repeated E50 or abnormal noise requires professional repair.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble Dryer displays error code E50 - Causes and Solutions",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/tumble-dryer-displays-error-message-e50",
+      "evidenceNote": "The opened article explicitly displays E50/E5E, describes motor/drive trouble or overload, and documents load size, trapped laundry, and persistent motor faults."
+    },
+    "slug": "e50",
+    "id": "zanussi-dryer-e50"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "CD",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The article is stated for tumble dryers generally and does not cite a model series.",
+    "title": "Door-latch problem",
+    "plainEnglishMeaning": "The dryer reports a problem with its door latch; if the door is properly closed and CD remains, the manufacturer recommends an authorized service center.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Door not fully closed.",
+      "Door-latch fault if the door is properly closed."
+    ],
+    "safeQuickChecks": [
+      "Check that the door is fully closed and no clothing is caught at its edge.",
+      "If CD remains with the door closed, stop and contact an authorized service center."
+    ],
+    "safetyNote": "Do not bypass or dismantle the door latch; it is a safety interlock. Persistent CD requires an authorized engineer.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble dryer displays error message CD",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/tumble-dryer-displays-error-message-cd",
+      "evidenceNote": "The opened official support article identifies CD as a door-latch problem and instructs users to contact an authorized center if the door is closed but the code remains."
+    },
+    "slug": "cd",
+    "id": "zanussi-dryer-cd"
+  },
+  {
+    "brand": "zanussi",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "EH0",
+    "aliases": [
+      "EHO"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official article applies to condenser and heat-pump dryers but does not cite model series.",
+    "title": "Power-supply problem",
+    "plainEnglishMeaning": "The dryer detects a possible power-supply issue, such as low/high voltage or unstable supply.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Low or high voltage, or unstable power supply.",
+      "A household socket or wiring problem."
+    ],
+    "safeQuickChecks": [
+      "Check the socket with another small appliance only if safe to do so.",
+      "Try a single power reset by unplugging for 30 seconds or using the safety switch.",
+      "If the socket or wiring appears faulty, contact an electrician; do not use an extension lead."
+    ],
+    "safetyNote": "Do not inspect or repair mains wiring yourself. Stop using the dryer and contact an electrician if the supply or socket seems faulty; persistent appliance errors require service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble dryer displays error message EHO, EH0",
+      "publisher": "Zanussi UK Support",
+      "url": "https://support.zanussi.co.uk/support-articles/article/tumble-dryer-displays-error-message-eho-eh0",
+      "evidenceNote": "The opened source explicitly equates EHO and EH0, describes power supply/voltage issues, and recommends checking a socket, resetting, and contacting an electrician for wiring problems."
+    },
+    "slug": "eh0",
+    "id": "zanussi-dryer-eh0"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "F08",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK tumble-dryer error-code page is general Hotpoint guidance and names no model series. It includes some generic wash-cycle wording, so use the code only where confirmed by the specific dryer’s manual.",
+    "title": "Heater fault",
+    "plainEnglishMeaning": "Hotpoint’s tumble-dryer code list identifies F08 as a heater fault; the listed symptom is a programme pausing partway through.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A heater fault is indicated; the page does not specify the underlying failed part or cause."
+    ],
+    "safeQuickChecks": [
+      "Note when the code appears and whether the programme stops; do not remove covers or attempt heater tests."
+    ],
+    "safetyNote": "Stop using the dryer and arrange Hotpoint-authorised service. This is an internal heating/electrical fault: do not open the appliance, access mains wiring, or attempt repair yourself.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble Dryer Error Codes",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/tumble-dryer-repair/error-codes",
+      "evidenceNote": "The opened official tumble-dryer page includes F08 in its dryer code list, names it ‘Heater fault,’ and reports a programme pausing partway through. Some adjacent symptom wording refers to washing machines; the evidence here is limited to the page’s explicit dryer code label and listed symptom."
+    },
+    "slug": "f08",
+    "id": "hotpoint-dryer-f08"
+  },
+  {
+    "brand": "hotpoint",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "F02",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The official UK tumble-dryer error-code page is general Hotpoint guidance and names no model series. It contains generic wash-cycle wording for this entry, so confirm applicability using the specific dryer’s manual.",
+    "title": "Motor-circuit fault",
+    "plainEnglishMeaning": "Hotpoint’s tumble-dryer code list identifies F02 as a motor-circuit fault and associates it with intermittent or absent drum rotation.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A motor-circuit fault is indicated; the page does not identify a specific underlying failed component."
+    ],
+    "safeQuickChecks": [
+      "Observe and note whether the drum rotates; do not remove covers or attempt motor or wiring tests."
+    ],
+    "safetyNote": "Stop using the dryer and contact Hotpoint-authorised service. Do not open the appliance or access internal motor, mains wiring, or other electrical parts.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble Dryer Error Codes",
+      "publisher": "Hotpoint UK",
+      "url": "https://www.hotpoint.co.uk/service/tumble-dryer-repair/error-codes",
+      "evidenceNote": "The opened official tumble-dryer page lists F02 as ‘Motor circuit fault’ and describes intermittent or no drum rotation. The symptom sentence says ‘wash cycle’ despite the page being for tumble dryers, so no model-specific scope is inferred."
+    },
+    "slug": "f02",
+    "id": "hotpoint-dryer-f02"
+  },
+  {
+    "brand": "hoover",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E03",
+    "models": [
+      "HHD780X",
+      "VHC180"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "Both models are explicitly listed as applicable tumble dryers on the official E03 water-container advice page; scope is limited to the listed models and should not be generalized to all Hoover dryers.",
+    "title": "Water container needs emptying",
+    "plainEnglishMeaning": "Hoover’s tumble-dryer troubleshooting page instructs users to check and empty the water container for this E03 advice path; container location varies by model.",
+    "severity": "caution",
+    "likelyCauses": [
+      "The water container may need emptying."
+    ],
+    "safeQuickChecks": [
+      "Check whether the water container is full and empty it using the model’s normal user procedure.",
+      "Check the manual for the container location, which Hoover says may be in the door or behind the lower cover.",
+      "Stop and contact service if the container or cover is jammed, damaged, or leaking."
+    ],
+    "safetyNote": "Hoover instructs users to disconnect mains power before examining the appliance. Limit checks to the user-accessible container; do not remove panels or attempt internal repairs.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Empty the water tank (Error message E03)",
+      "publisher": "Hoover Advice Centre (UK)",
+      "url": "https://service.hoover.co.uk/advice-centre/error-message-e03-appears-in-the-display-of-the-washing-machine/empty-the-water-tank/",
+      "evidenceNote": "The opened official subsection says to check that the water container is empty, notes that its location varies by model, instructs users to disconnect mains before examining the appliance, and lists specific tumble-dryer models. It is nested under Hoover’s official Error message E03 page; the dryer models and the water-container instruction distinguish this dryer advice from the washing-machine E03 drain fault."
+    },
+    "slug": "e03-dryer",
+    "id": "hoover-dryer-e03-dryer"
+  },
+  {
+    "brand": "hoover",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E7",
+    "models": [
+      "ATD C10TKEBX-80",
+      "DX C10DCEB-80"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "Hoover’s official article explicitly lists these dryer models for E7 troubleshooting; this model-specific advice does not establish a brand-wide code interpretation.",
+    "title": "Possible lint-filter or condenser blockage",
+    "plainEnglishMeaning": "Hoover says E7 may indicate that the filter and condenser have become blocked; the page directs users to clean fluff from the door filter.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Fluff or debris may have blocked the filter and/or condenser."
+    ],
+    "safeQuickChecks": [
+      "Switch off and disconnect mains power before examining the dryer.",
+      "Clean fluff from the accessible door filter as described in the model manual.",
+      "If the condenser requires removal, or the fault persists, stop and consult the manual or arrange Hoover service."
+    ],
+    "safetyNote": "Do not access internal wiring or components. Keep checks to the user-accessible lint filter unless the model’s manual explicitly identifies condenser cleaning as a user task; isolate mains power first and use service support if unsure.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error code 7 or 11 in the display",
+      "publisher": "Hoover Advice Centre (UK)",
+      "url": "https://service.hoover.co.uk/advice-centre/error-code-7-in-the-display/",
+      "evidenceNote": "The opened official page states that E7 may appear when the filter and condenser are blocked, instructs users to clean fluff from the door filter, warns to disconnect mains before examination, and lists applicable tumble-dryer models."
+    },
+    "slug": "e7",
+    "id": "hoover-dryer-e7"
+  },
+  {
+    "brand": "miele",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "F66",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK general tumble-dryer support article; it names no model series. Filter arrangement and steps may differ; check the exact appliance manual.",
+    "title": "Fluff filters or plinth filter insufficiently cleaned",
+    "plainEnglishMeaning": "Miele says F66 is often displayed when the fluff filters or plinth filter have not been cleaned or were cleaned inadequately.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Fluff filters are dirty or insufficiently cleaned.",
+      "Plinth filter is dirty or insufficiently cleaned."
+    ],
+    "safeQuickChecks": [
+      "Clean the fluff filters after each drying programme.",
+      "Clean the plinth filter when the filter light or display prompt appears, following the appliance manual."
+    ],
+    "safetyNote": "Clean only the user-accessible filters, with the dryer stopped and cool; do not remove covers or reach into moving or hot parts. Contact Miele if F66 remains after filter care.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Fault F66 is shown on the tumble dryer display",
+      "publisher": "Miele Great Britain",
+      "url": "https://www.miele.co.uk/support/customer-assistance/tumble_dryer-1242/all/fault_f66-91861736203",
+      "evidenceNote": "The opened Miele article says F66 commonly results from uncleaned or inadequately cleaned fluff/plinth filters and recommends cleaning fluff filters after every programme and the plinth filter when prompted."
+    },
+    "slug": "f66",
+    "id": "miele-dryer-f66"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E50",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies the article to condenser and heat-pump dryers and cites no specific model series; code behavior can vary by model.",
+    "title": "Motor-related issue or overloaded drum",
+    "plainEnglishMeaning": "The dryer E50 code typically indicates a motor-related issue, although an overloaded drum may trigger it temporarily.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Excessive laundry load placing extra strain on the motor.",
+      "Motor or drive-system fault if the code recurs or the drum does not rotate."
+    ],
+    "safeQuickChecks": [
+      "Remove some laundry if the drum is overloaded and check that no item is visibly trapped in the door opening.",
+      "If appropriate, try one power reset following the manual; if the code persists or returns, stop and book service."
+    ],
+    "safetyNote": "Do not open the dryer or access motor/drive wiring. If the code returns, the drum will not rotate, or abnormal noises occur, stop use and contact authorised service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble Dryer displays error code E50 - Causes and Solutions",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/tumble-dryer-displays-error-message-e50",
+      "evidenceNote": "The opened article identifies E50 as typically motor-related or an overloaded drum, gives external loading/reset checks, and advises service for a recurring fault."
+    },
+    "slug": "e50-dryer",
+    "id": "electrolux-dryer-e50-dryer"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E70",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies this code to dryers without naming model series.",
+    "title": "Temperature-sensor problem",
+    "plainEnglishMeaning": "The dryer has detected a problem with its temperature sensor.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Temperature-sensor fault; the Electrolux article does not specify a component-level cause."
+    ],
+    "safeQuickChecks": [
+      "Record the code and, if safe, perform only the control reset described by Electrolux; if the error persists, arrange an approved service visit."
+    ],
+    "safetyNote": "Strict stop/service warning: Electrolux says not to use the product until the problem is fixed and not to reconnect it until certain it is safe. Do not inspect sensors or internal mains wiring.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble dryer displays error code E70",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/tumble-dryer-displays-error-code-e70",
+      "evidenceNote": "The opened Electrolux page says E70 indicates a temperature-sensor problem, recommends a two-hour power reset, and calls for service and no use until the fault is resolved if it persists."
+    },
+    "slug": "e70",
+    "id": "electrolux-dryer-e70"
+  },
+  {
+    "brand": "electrolux",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E9E",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Electrolux UK support applies this error page to tumble dryers without naming model series.",
+    "title": "Electrical-noise or humid user-interface-board condition",
+    "plainEnglishMeaning": "The dryer may be experiencing electrical noise or moisture/humidity at the user-interface board, with inadequate ventilation also listed among the recommended checks.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Electrical noise.",
+      "Humidity or water on the user-interface board.",
+      "Insufficient ventilation or overheating in a small, closed room, as discussed in the support article."
+    ],
+    "safeQuickChecks": [
+      "Check the appliance has adequate room ventilation and that the lint filter/heat-exchanger area is clean, following the manual.",
+      "Check for competing appliances on the same supply only from a safe, dry location; do not inspect wiring or the control panel."
+    ],
+    "safetyNote": "Strict stop/service warning: because the documented causes include possible moisture on an electronic board, stop using the dryer if the code persists or there is visible moisture/electrical concern; do not open it or access internal wiring and request authorised service.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Tumble dryer displays error code E9E",
+      "publisher": "Electrolux UK Support",
+      "url": "https://support.electrolux.co.uk/support-articles/article/tumble-dryer-displays-error-code-e9e",
+      "evidenceNote": "The opened Electrolux page gives E9E-specific checks for supply, ventilation and cleaning the lint-filter/heat-exchanger area, and lists electrical noise and humidity/water on the user-interface board as causes."
+    },
+    "slug": "e9e",
+    "id": "electrolux-dryer-e9e"
+  },
+  {
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "dryer",
+    "code": "E01",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Bosch US dryer page does not cite model series; verify the error against the appliance E-Nr manual. The page also assigns E02 a separate relay fault elsewhere, so E02 is deliberately not grouped as an alias.",
+    "title": "Lint filter blocked",
+    "plainEnglishMeaning": "The dryer lint filter is blocked and needs cleaning.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Lint or fluff obstructing the lint filter"
+    ],
+    "safeQuickChecks": [
+      "Clean the user-accessible lint filter after each drying cycle, as Bosch recommends.",
+      "If needed, rinse the lint filter with warm water and let it dry fully before reinstalling, following the manual."
+    ],
+    "safetyNote": "Clean only the user-accessible filter. Do not remove dryer panels or touch heating/electrical components; stop using the dryer if overheating, burning smells, or repeat errors occur.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Bosch Dryer Error Codes",
+      "publisher": "Bosch Home Appliances (US official support)",
+      "url": "https://www.bosch-home.com/us/en/c/spotlight/blt56ded3b491bda225/owner-support/dryers/error-codes",
+      "evidenceNote": "The opened official page lists E01 or E02 with a blocked lint-filter meaning and recommends cleaning the filter; it separately lists E02 as a main-control-board relay fault, so only E01 is included and no alias is claimed."
+    },
+    "slug": "e01",
+    "id": "bosch-dryer-e01"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F4 E3",
+    "aliases": [
+      "AF"
+    ],
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The Maytag dryer support index documents AF, F4E3 and F4 E3 as equivalent restricted-airflow displays for Maytag dryers; no model series is named, so verify the model manual.",
+    "title": "Restricted airflow",
+    "plainEnglishMeaning": "Airflow through the dryer or vent is restricted, commonly because the lint screen or vent is clogged, crushed, kinked, or has too many turns.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Lint buildup on the lint screen or in the vent.",
+      "A crushed or kinked vent run.",
+      "Excessive vent length or turns."
+    ],
+    "safeQuickChecks": [
+      "Clean the user-removable lint screen.",
+      "Visually inspect accessible portions of the vent for crushing or kinks and check the exterior exhaust hood for visible lint/debris.",
+      "If the code or long drying persists, arrange cleaning/inspection of the full vent run by a qualified venting specialist."
+    ],
+    "safetyNote": "Restricted dryer exhaust can present a fire hazard. Stop using the dryer if airflow is severely blocked or the vent is hot/damaged; do not disassemble the dryer or probe its internal ducting.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "Error Codes in Dryers",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Laundry/Dryers/Product_Info/Dryer_Product_Assistance/Error_Codes_in_Dryers",
+      "evidenceNote": "The opened Maytag index explicitly groups 'AF or F4E3' and also says F4 E3 may appear for the same restricted-airflow issue, documenting the aliases and lint/vent causes."
+    },
+    "slug": "f4-e3",
+    "id": "maytag-dryer-f4-e3"
+  },
+  {
+    "brand": "maytag",
+    "region": "American",
+    "appliance": "dryer",
+    "code": "F4 E4",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Maytag's dryer error article identifies this code for dryers and discusses electric-dryer supply requirements without naming a model series; consult the specific manual.",
+    "title": "Low or no line voltage",
+    "plainEnglishMeaning": "The dryer detects low or absent line voltage, which may prevent the heater from operating.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "A problem with the home's power supply.",
+      "A tripped circuit breaker or supply problem affecting the electric dryer's required voltage."
+    ],
+    "safeQuickChecks": [
+      "Observe whether a dryer breaker has tripped; reset it only if safe and consistent with the home's electrical instructions.",
+      "If the code remains, have a qualified electrician or appliance technician check the supply."
+    ],
+    "safetyNote": "Do not remove the dryer cover, inspect or tighten terminal screws, or touch power wiring. A persistent voltage fault is for a qualified electrician/technician; stop using the dryer if there are signs of heat damage, arcing, or burning odor.",
+    "linkedTreeSlug": null,
+    "source": {
+      "title": "F4 E4 - Error Code - Dryer",
+      "publisher": "Maytag",
+      "url": "https://producthelp.maytag.com/Laundry/Dryers/Dryer/Error_Codes/Starts_with_F/F4_E4_-_Error_Code_-_Dryer",
+      "evidenceNote": "The opened Maytag article identifies F4 E4 as a low-or-no-line-voltage diagnostic code that may prevent the heater from turning on and documents home-power/circuit-breaker checks; its installation discussion also refers to qualified electricians and power-cord installation."
+    },
+    "slug": "f4-e4",
+    "id": "maytag-dryer-f4-e4"
   }
 ]

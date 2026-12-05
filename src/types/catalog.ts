@@ -13,6 +13,7 @@ export type CatalogAppliance = (typeof APPLIANCE_CATEGORIES)[number];
 export type CatalogRegion = "American" | "Chinese" | "Korean" | "European";
 export type CatalogMarket = "US" | "UK & EU" | "Global";
 export type ErrorSeverity = "diy" | "caution" | "pro_only";
+export type ModelScopeConfidence = "model_series_cited" | "brand_wide_general";
 
 export interface ApplianceCategoryInfo {
   slug: CatalogAppliance;
@@ -43,6 +44,8 @@ export interface ErrorCodeEntry {
   models: string[];
   /** True only when the cited source names actual affected model identifiers/series. */
   modelSeriesVerified: boolean;
+  /** Explicit confidence badge reflecting whether the source names model series. */
+  modelScopeConfidence: ModelScopeConfidence;
   /** Transparent source-scoped applicability text, not a substitute for model-specific verification. */
   modelScopeNote: string;
   title: string;
