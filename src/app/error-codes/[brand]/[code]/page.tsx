@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, ShieldCheck, Wrench } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { brandBySlug, categoryBySlug } from "@/data/catalog";
@@ -12,7 +12,9 @@ import type { ErrorCodeEntry } from "@/types/catalog";
 type Props = { params: Promise<{ brand: string; code: string }> };
 
 export async function generateStaticParams() {
-  return errorCodes.map((entry) => ({ brand: entry.brand, code: entry.slug }));
+  const params = errorCodes.flatMap((entry) => [entry.slug, ...(entry.legacySlugs ?? [])]
+    .map((code) => ({ brand: entry.brand, code })));
+  return [...new Map(params.map((param) => [`${param.brand}/${param.code}`, param])).values()];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -40,6 +42,7 @@ export default async function ErrorCodePage({ params }: Props) {
   const { brand: brandSlug, code: codeSlug } = await params;
   const entry = findErrorCode(brandSlug, codeSlug);
   if (!entry) notFound();
+  if (codeSlug !== entry.slug) redirect(`/error-codes/${entry.brand}/${entry.slug}`);
   const brand = brandBySlug(entry.brand);
   const label = brand?.name ?? entry.brand;
   const applianceLabel = categoryBySlug(entry.appliance)?.label ?? entry.appliance;

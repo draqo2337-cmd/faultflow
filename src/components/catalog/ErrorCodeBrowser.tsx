@@ -13,15 +13,19 @@ interface Props {
   initialBrand?: string;
   initialRegion?: string;
   initialSeverity?: string;
+  initialHasTree?: string;
+  initialSort?: string;
 }
 const PAGE_SIZE = 25;
 
-export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance = "all", initialBrand = "all", initialRegion = "all", initialSeverity = "all" }: Props) {
+export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance = "all", initialBrand = "all", initialRegion = "all", initialSeverity = "all", initialHasTree = "all", initialSort = "relevance" }: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [brand, setBrand] = useState(initialBrand);
   const [appliance, setAppliance] = useState(initialAppliance);
   const [region, setRegion] = useState(initialRegion);
   const [severity, setSeverity] = useState(initialSeverity);
+  const [hasTree, setHasTree] = useState(["all", "yes", "no"].includes(initialHasTree) ? initialHasTree : "all");
+  const [sort, setSort] = useState(["relevance", "code", "brand"].includes(initialSort) ? initialSort : "relevance");
   const [page, setPage] = useState(1);
 
   const matches = useMemo(() => {
@@ -31,6 +35,8 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
       if (appliance !== "all" && entry.appliance !== appliance) return false;
       if (region !== "all" && entry.region !== region) return false;
       if (severity !== "all" && entry.severity !== severity) return false;
+      if (hasTree === "yes" && !entry.linkedTreeSlug) return false;
+      if (hasTree === "no" && entry.linkedTreeSlug) return false;
       if (!q) return true;
       const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
       const searchable = [entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, brandName, entry.brand,
@@ -38,11 +44,40 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
         entry.modelScopeNote].join(" ").toLocaleLowerCase();
       return q.replace(/[\/]+/g, " ").split(/\s+/).filter(Boolean).every((token) => searchable.includes(token));
     });
-  }, [entries, query, brand, appliance, region, severity]);
+  }, [entries, query, brand, appliance, region, severity, hasTree]);
 
-  const pageCount = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+  const sortedMatches = useMemo(() => {
+    const result = [...matches];
+    if (sort === "code") {
+      return result.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: "base" })
+        || a.brand.localeCompare(b.brand));
+    }
+    if (sort === "brand") {
+      return result.sort((a, b) => (brandBySlug(a.brand)?.name ?? a.brand).localeCompare(brandBySlug(b.brand)?.name ?? b.brand)
+        || a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: "base" }));
+    }
+    const normalize = (value: string) => value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const normalizedQuery = normalize(query);
+    if (!normalizedQuery) return result;
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+    const rank = (entry: ErrorCodeEntry) => {
+      const codeValues = [entry.code, ...(entry.aliases ?? [])].map(normalize);
+      if (codeValues.includes(normalizedQuery)) return 10000;
+      if (codeValues.some((code) => code.startsWith(normalizedQuery))) return 5000;
+      const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
+      const title = normalize(entry.title);
+      const meaning = normalize([entry.plainEnglishMeaning, ...entry.likelyCauses, ...entry.safeQuickChecks].join(" "));
+      return tokens.reduce((score, token) => score + (codeValues.some((code) => code.includes(token)) ? 100
+        : title.includes(token) ? 40
+          : normalize(brandName).includes(token) ? 20
+            : meaning.includes(token) ? 10 : 0), 0);
+    };
+    return result.sort((a, b) => rank(b) - rank(a));
+  }, [matches, sort, query]);
+
+  const pageCount = Math.max(1, Math.ceil(sortedMatches.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
-  const visible = matches.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const visible = sortedMatches.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   function update(setter: (value: string) => void, value: string) {
     setter(value);
     setPage(1);
@@ -50,7 +85,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
 
   return (
     <section aria-label="Error-code catalog">
-      <div className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className="sm:col-span-2 lg:col-span-1">
           <span className="sr-only">Search codes, brands, models, symptoms</span>
           <span className="flex min-h-11 items-center gap-2 rounded-md border border-line px-3">
@@ -78,11 +113,21 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
             <option value="all">All severities</option><option value="diy">DIY checks</option><option value="caution">Caution</option><option value="pro_only">Professional only</option>
           </select>
         </label>
+        <label className="text-xs font-medium text-ink-soft">Interactive tree
+          <select value={hasTree} onChange={(e) => update(setHasTree, e.target.value)} className="mt-1 block min-h-11 w-full rounded-md border border-line bg-canvas px-2 text-sm text-ink">
+            <option value="all">Any availability</option><option value="yes">Tree available</option><option value="no">No tree linked</option>
+          </select>
+        </label>
+        <label className="text-xs font-medium text-ink-soft">Sort by
+          <select value={sort} onChange={(e) => update(setSort, e.target.value)} className="mt-1 block min-h-11 w-full rounded-md border border-line bg-canvas px-2 text-sm text-ink">
+            <option value="relevance">Most relevant</option><option value="code">Code A–Z</option><option value="brand">Brand A–Z</option>
+          </select>
+        </label>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-soft" aria-live="polite">
-        <p>{matches.length} sourced {matches.length === 1 ? "entry" : "entries"}{query ? ` matching “${query}”` : ""}</p>
-        {matches.length > PAGE_SIZE && <p>Page {safePage} of {pageCount}</p>}
+        <p>{sortedMatches.length} sourced {sortedMatches.length === 1 ? "entry" : "entries"}{query ? ` matching “${query}”` : ""}</p>
+        {sortedMatches.length > PAGE_SIZE && <p>Page {safePage} of {pageCount}</p>}
       </div>
 
       {visible.length ? <ul className="mt-3 grid gap-3 lg:grid-cols-2">

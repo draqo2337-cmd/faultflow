@@ -1,20 +1,22 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import BrandsPage from "@/app/brands/page";
 import BrandHubPage, { generateStaticParams as brandParams } from "@/app/diagnose/[brand]/page";
 import ErrorCodesPage, { metadata as errorCodesMetadata } from "@/app/error-codes/page";
-import ErrorCodePage, { generateStaticParams as codeParams } from "@/app/error-codes/[brand]/[code]/page";
+import ErrorCodePage, { generateMetadata as codeMetadata, generateStaticParams as codeParams } from "@/app/error-codes/[brand]/[code]/page";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
-import { errorCodes, filterErrorCodes } from "@/data/error-codes";
+import { errorCodes, filterErrorCodes, findErrorCode } from "@/data/error-codes";
 
 describe("catalog routes", () => {
-  it("renders a regional brand directory with working hub paths", () => {
+  it("renders a market-grouped brand directory with working hub paths", () => {
     render(<BrandsPage />);
     expect(screen.getByRole("heading", { name: "Appliance brands" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Samsung/ })).toHaveAttribute("href", "/diagnose/samsung");
-    expect(screen.getByRole("heading", { name: "American" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "European" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "US" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "UK & EU" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Global" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Whirlpool/ })).toHaveTextContent("Listed categories: Washing machine, Dishwasher, Clothes dryer");
   });
 
   it("statically enumerates every directory brand and renders its sourced hub", async () => {
@@ -43,10 +45,43 @@ describe("catalog routes", () => {
     expect(filterErrorCodes({ query: "E61-04" })).toHaveLength(1);
   });
 
-  it("statically enumerates unique dedicated pages for every source-cited code entry", async () => {
+  it("filters by tree availability and sorts code entries by code", async () => {
+    const user = userEvent.setup();
+    const treeEntry = errorCodes.find((entry) => entry.linkedTreeSlug);
+    const noTreeEntry = errorCodes.find((entry) => !entry.linkedTreeSlug);
+    expect(treeEntry).toBeDefined();
+    expect(noTreeEntry).toBeDefined();
+    render(<ErrorCodeBrowser entries={[noTreeEntry!, treeEntry!]} />);
+    await user.selectOptions(screen.getByLabelText("Interactive tree"), "yes");
+    expect(screen.getByText(/1 sourced entry/i)).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Interactive tree"), "no");
+    expect(screen.getByText(/1 sourced entry/i)).toBeInTheDocument();
+
+    const fourC = errorCodes.find((entry) => entry.brand === "samsung" && entry.slug === "4c");
+    const f20 = errorCodes.find((entry) => entry.brand === "whirlpool" && entry.slug === "f20");
+    const sortedView = render(<ErrorCodeBrowser entries={[f20!, fourC!]} initialSort="code" />);
+    expect(sortedView.getAllByRole("article")[0]?.textContent).toContain("4C");
+    await user.selectOptions(within(sortedView.container).getByLabelText("Sort by"), "brand");
+    expect(sortedView.getAllByRole("article")[0]?.textContent).toContain("Samsung");
+  });
+
+  it("paginates the catalog and announces the current page", async () => {
+    const user = userEvent.setup();
+    render(<ErrorCodeBrowser entries={errorCodes} />);
+    expect(screen.getByText(/Page 1 of/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    expect(screen.getByText(/Page 2 of/)).toBeInTheDocument();
+  });
+
+  it("statically enumerates unique canonical pages and legacy redirects for source-cited codes", async () => {
     const params = await codeParams();
-    expect(params).toHaveLength(errorCodes.length);
     expect(new Set(params.map(({ brand, code }) => `${brand}/${code}`)).size).toBe(params.length);
+    expect(params.filter(({ brand, code }) => findErrorCode(brand, code)?.slug === code)).toHaveLength(errorCodes.length);
+    expect(params).toContainEqual({ brand: "samsung", code: "4e" });
+    expect(await codeMetadata({ params: Promise.resolve({ brand: "samsung", code: "4e" }) })).toEqual(
+      expect.objectContaining({ alternates: expect.objectContaining({ canonical: "/error-codes/samsung/4c" }) }),
+    );
+    await expect(ErrorCodePage({ params: Promise.resolve({ brand: "samsung", code: "4e" }) })).rejects.toThrow(/NEXT_REDIRECT/);
     const page = await ErrorCodePage({ params: Promise.resolve({ brand: "samsung", code: "4c" }) });
     render(page);
     expect(screen.getByRole("heading", { name: /4C — Not filling/i })).toBeInTheDocument();

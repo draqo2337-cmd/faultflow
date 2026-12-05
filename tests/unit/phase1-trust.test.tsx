@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { diagnosticTrees } from "@/data/trees";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
+import { errorCodes } from "@/data/error-codes";
 import { getSiteMetrics } from "@/lib/metrics";
 import { hasVerifiedModelCompatibility } from "@/lib/diagnostics/provenance";
 
@@ -16,7 +17,7 @@ describe("Phase 1 trust and content integrity", () => {
     const metrics = getSiteMetrics();
     expect(metrics).toEqual({
       interactiveTrees: 15,
-      errorCodeEntries: 339,
+      errorCodeEntries: errorCodes.length,
       brandsListed: 24,
       categoriesCovered: 8,
       linkedSources: 27,
@@ -28,7 +29,7 @@ describe("Phase 1 trust and content integrity", () => {
 
     render(<SiteMetricsSummary metrics={metrics} />);
     expect(screen.getByText("Interactive trees").nextElementSibling).toHaveTextContent("15");
-    expect(screen.getByText("Error-code entries").nextElementSibling).toHaveTextContent("339");
+    expect(screen.getByText("Error-code entries").nextElementSibling).toHaveTextContent(String(errorCodes.length));
     expect(screen.getByText("Brands listed").nextElementSibling).toHaveTextContent("24");
     expect(screen.getByText("Categories covered").nextElementSibling).toHaveTextContent("8");
     expect(screen.getByText("Linked source references").nextElementSibling).toHaveTextContent(String(metrics.linkedSources));

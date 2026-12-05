@@ -3,7 +3,8 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, FilterX, Search, ShieldCheck } from "lucide-react";
-import { filterTrees, listFacets, type SearchableTree } from "@/lib/search/trees";
+import { applianceCategories, brands, diagnosticAppliance } from "@/data/catalog";
+import { filterTrees, type SearchableTree } from "@/lib/search/trees";
 
 const DIFFICULTIES = [
   { value: "easy", label: "Easy" },
@@ -48,7 +49,10 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
   const [appliance, setAppliance] = useState("all");
   const [difficulty, setDifficulty] = useState("all");
 
-  const facets = useMemo(() => listFacets(trees), [trees]);
+  const facets = useMemo(() => ({
+    brands: brands.map((item) => ({ value: item.slug, label: item.name })),
+    appliances: applianceCategories.map((item) => ({ value: diagnosticAppliance(item.slug), label: item.label })),
+  }), []);
   const results = useMemo(
     () => filterTrees(trees, { query, brand, appliance, difficulty }),
     [trees, query, brand, appliance, difficulty],

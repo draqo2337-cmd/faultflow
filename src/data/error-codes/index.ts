@@ -49,7 +49,10 @@ export function filterErrorCodes(filters: ErrorCodeFilters = {}): ErrorCodeEntry
 }
 
 export function findErrorCode(brand: string, slug: string): ErrorCodeEntry | undefined {
-  return errorCodes.find((entry) => entry.brand === brand.toLowerCase() && entry.slug === slug.toLowerCase());
+  const normalizedBrand = brand.toLowerCase();
+  const normalizedSlug = slug.toLowerCase();
+  return errorCodes.find((entry) => entry.brand === normalizedBrand && entry.slug === normalizedSlug)
+    ?? errorCodes.find((entry) => entry.brand === normalizedBrand && entry.legacySlugs?.includes(normalizedSlug));
 }
 
 export function errorCodesForBrand(brand: string): ErrorCodeEntry[] {

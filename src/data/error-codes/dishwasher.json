@@ -144,15 +144,15 @@
     ],
     "safeQuickChecks": [
       "Confirm the water supply shut-off valve is open and visually check the accessible supply line.",
-      "Check the model manual for its requirements; Samsung's general US guidance gives 20–120 psi and 120–149°F for the hot-water supply."
+      "Check the model manual for its requirements; Samsung's general US guidance gives 20\u2013120 psi and 120\u2013149\u00b0F for the hot-water supply."
     ],
-    "safetyNote": "Samsung warns that supply water must not exceed 149°F to avoid severe burns. Do not disconnect plumbing; call a plumber or service technician if pressure or temperature cannot be safely checked at the appliance.",
+    "safetyNote": "Samsung warns that supply water must not exceed 149\u00b0F to avoid severe burns. Do not disconnect plumbing; call a plumber or service technician if pressure or temperature cannot be safely checked at the appliance.",
     "linkedTreeSlug": null,
     "source": {
       "title": "Samsung dishwasher is displaying an error code",
       "publisher": "Samsung",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10004499/",
-      "evidenceNote": "The code guide groups 4C and 4E as a water supply error and says pressure or temperature may be insufficient. Its linked official water-supply page gives the general 20–120 psi and 120–149°F ranges. The code guide does not enumerate model series; consult the model manual."
+      "evidenceNote": "The code guide groups 4C and 4E as a water supply error and says pressure or temperature may be insufficient. Its linked official water-supply page gives the general 20\u2013120 psi and 120\u2013149\u00b0F ranges. The code guide does not enumerate model series; consult the model manual."
     }
   },
   {
@@ -189,7 +189,7 @@
   },
   {
     "id": "lg-dishwasher-ie",
-    "slug": "ie--dishwasher",
+    "slug": "ie-dishwasher",
     "brand": "lg",
     "region": "Korean",
     "appliance": "dishwasher",
@@ -217,11 +217,14 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
       "evidenceNote": "The official guide says IE appears when a specified amount of water is not supplied and lists water outage, bent/pressed hose, and closed inlet valve; it provides the consumer checks. LG cautions that codes differ by model and says the guide was created for all models without identifying series."
-    }
+    },
+    "legacySlugs": [
+      "ie--dishwasher"
+    ]
   },
   {
     "id": "lg-dishwasher-oe",
-    "slug": "oe--dishwasher",
+    "slug": "oe-dishwasher",
     "brand": "lg",
     "region": "Korean",
     "appliance": "dishwasher",
@@ -248,7 +251,10 @@
       "publisher": "LG USA Support",
       "url": "https://www.lg.com/us/support/help-library/lg-dishwasher-guide-to-error-codes--20154464775480",
       "evidenceNote": "The official guide defines OE as the tub not fully draining and identifies filter residue and a pressed/bent outlet hose, with cleaning and hose-check steps and a 30-minute hot-tub warning. It cautions that codes vary by model; series are not listed."
-    }
+    },
+    "legacySlugs": [
+      "oe--dishwasher"
+    ]
   },
   {
     "id": "frigidaire-dishwasher-i20",
@@ -354,9 +360,9 @@
     "code": "F11",
     "models": [],
     "modelSeriesVerified": false,
-    "modelScopeNote": "Miele G 1xxx–G 6xxx dishwashers, as explicitly stated in the support article",
+    "modelScopeNote": "Miele G 1xxx\u2013G 6xxx dishwashers, as explicitly stated in the support article",
     "title": "Drain fault / water remains in wash cabinet",
-    "plainEnglishMeaning": "For the stated G 1xxx–G 6xxx scope, F11 is displayed when water remains in the wash cabinet; Miele identifies an incorrectly positioned non-return valve or a blocked drain pump with backflow as causes.",
+    "plainEnglishMeaning": "For the stated G 1xxx\u2013G 6xxx scope, F11 is displayed when water remains in the wash cabinet; Miele identifies an incorrectly positioned non-return valve or a blocked drain pump with backflow as causes.",
     "severity": "caution",
     "likelyCauses": [
       "The non-return valve is incorrectly positioned",
@@ -370,10 +376,10 @@
     "safetyNote": "Miele explicitly warns of injury from hard-to-see glass splinters in the drain pump and instructs users to switch off and unplug before cleaning. Contact Miele Service if F11 persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Fault F11 (G 1xxx–G 6xxx)",
+      "title": "Fault F11 (G 1xxx\u2013G 6xxx)",
       "publisher": "Miele USA",
       "url": "https://www.mieleusa.com/support/customer-assistance/dishwashing-1316/all/fault_f11_g_1xxxg_6xxx-92911423883",
-      "evidenceNote": "The official page explicitly scopes F11 to G 1xxx–G 6xxx dishwashers with water in the wash cabinet, details the valve-position and blocked-pump causes, gives cleaning instructions, and warns of glass-splinter injury."
+      "evidenceNote": "The official page explicitly scopes F11 to G 1xxx\u2013G 6xxx dishwashers with water in the wash cabinet, details the valve-position and blocked-pump causes, gives cleaning instructions, and warns of glass-splinter injury."
     }
   },
   {
@@ -457,7 +463,7 @@
     "plainEnglishMeaning": "The dishwasher reports a blocked filter associated with its water supply.",
     "severity": "diy",
     "likelyCauses": [
-      "A blocked filter; the manual also lists an unspecified alternative cause as “Other.”"
+      "A blocked filter; the manual also lists an unspecified alternative cause as \u201cOther.\u201d"
     ],
     "safeQuickChecks": [
       "Switch off the dishwasher's electricity and water supply before disconnecting the water-inlet hose. Check and clean its filter as described in the manual, then reconnect the hose and restore the supplies. If the error continues, close the dishwasher and contact authorized service."
@@ -654,7 +660,7 @@
     "safetyNote": "Heating-system and internal electrical repairs must be left to qualified service personnel. Do not remove panels or probe the appliance while connected to power.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "title": "Siemens Geschirrsp\u00fcler Fehlercodes | Siemens Hausger\u00e4te DE",
       "publisher": "Siemens Home Appliances Germany",
       "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
       "evidenceNote": "The Siemens Germany dishwasher list explicitly groups E09, 6104 and E61-04 and identifies a heating-system fault. Siemens' related Ireland list independently directs users with the heating fault to service. The generic German page says codes appear on digital-display models and may not apply to every dishwasher; no model series is named, so verify by E-Nr/manual."
@@ -687,7 +693,7 @@
     "safetyNote": "Do not open the dishwasher or attempt to reset or bypass its water-protection system. If water is leaking, close the tap and contact qualified service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "title": "Siemens Geschirrsp\u00fcler Fehlercodes | Siemens Hausger\u00e4te DE",
       "publisher": "Siemens Home Appliances Germany",
       "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
       "evidenceNote": "The Siemens Germany list groups E14, E3000 and E30-00, states that water protection activated because a filling-system or water-inlet fault was detected, and recommends checking inlet flow and hose routing. It states that codes appear only on digital-display models and may not apply to every appliance; no model series is named."
@@ -720,7 +726,7 @@
     "safetyNote": "Do not open or tilt the dishwasher to drain the base tray. Water near electrical components can be hazardous; keep the appliance off and use qualified service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "title": "Siemens Geschirrsp\u00fcler Fehlercodes | Siemens Hausger\u00e4te DE",
       "publisher": "Siemens Home Appliances Germany",
       "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
       "evidenceNote": "The Siemens Germany list explicitly groups E15, E3100 and E31-00, states that water is in the floor tray, and instructs users to close the tap and call Siemens service. Its general caveat says the codes apply to digital-display dishwashers and may not fit every model; no series is named."
@@ -755,7 +761,7 @@
     "safetyNote": "Close the water tap before disconnecting any hose. The AquaStop contains an electric valve and must not be immersed in water; stop if the connection leaks and contact service.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "title": "Siemens Geschirrsp\u00fcler Fehlercodes | Siemens Hausger\u00e4te DE",
       "publisher": "Siemens Home Appliances Germany",
       "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
       "evidenceNote": "The Siemens Germany list groups E18, E3200 and E32-00 and names a water-inlet fault; it lists a kinked hose, closed/blocked/scaled tap and blocked inlet filter as possible causes. Its water-inlet guidance warns not to immerse the electric-valve AquaStop device. The code list is generic and may not apply to every digital-display model; no series is named."
@@ -788,7 +794,7 @@
     "safetyNote": "Switch the dishwasher off before handling filters and follow the E-Nr-specific manual. Do not reach into the pump or remove internal covers while clearing a filter blockage.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Siemens Geschirrspüler Fehlercodes | Siemens Hausgeräte DE",
+      "title": "Siemens Geschirrsp\u00fcler Fehlercodes | Siemens Hausger\u00e4te DE",
       "publisher": "Siemens Home Appliances Germany",
       "url": "https://www.siemens-home.bsh-group.com/de/kundendienst/hilfe/probleme/spuelmaschine",
       "evidenceNote": "The Siemens Germany page explicitly groups E22, E9240 and E92-40, identifies a dirty or clogged filter system, and advises checking the filter system. It notes that codes appear only on digital-display appliances and the list may not apply to every model; no series is named."
@@ -854,8 +860,8 @@
     "safetyNote": "Switch off and unplug the dishwasher before handling hoses or filters, and close the water tap before disconnecting any hose. Contact service if a hose is damaged or the fault persists.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
-      "publisher": "Candy España (official manufacturer support)",
+      "title": "Lavavajillas: ayuda y consejos \u2013 C\u00f3digos de error",
+      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
       "evidenceNote": "The official code entry explicitly identifies E02 as a water-inlet/fill failure and documents checks for the tap, inlet hose, filter, pressure, supply, and hose positioning. It names no applicable dishwasher model series; model scope is uncertain."
     }
@@ -884,8 +890,8 @@
     "safetyNote": "Switch off and unplug the dishwasher before filter maintenance. Beware of residual hot water and sharp debris; do not dismantle the pump or appliance.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
-      "publisher": "Candy España (official manufacturer support)",
+      "title": "Lavavajillas: ayuda y consejos \u2013 C\u00f3digos de error",
+      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
       "evidenceNote": "The official code entry explicitly identifies E03 as a drain-circuit fault and lists the tub filter, wall drain, and drain hose checks. The page does not name model series, so applicability is uncertain."
     }
@@ -913,8 +919,8 @@
     "safetyNote": "If water is leaking, switch off power at the breaker only if it is safe to do so, avoid standing water near electrical equipment, and close the water supply. Arrange qualified service; do not open panels.",
     "linkedTreeSlug": null,
     "source": {
-      "title": "Lavavajillas: ayuda y consejos – Códigos de error",
-      "publisher": "Candy España (official manufacturer support)",
+      "title": "Lavavajillas: ayuda y consejos \u2013 C\u00f3digos de error",
+      "publisher": "Candy Espa\u00f1a (official manufacturer support)",
       "url": "https://www.candy-home.com/es_ES/pages/asistencia/lavavajillas/",
       "evidenceNote": "The official E04 entry identifies a water-leak problem and instructs users to check for water on the floor, cautioning that opening the door during a cycle can cause splashing. No specific model series or leak cause is named; scope is uncertain."
     }

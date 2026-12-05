@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Appliance Error Code Lookup | FaultFlow", url: "/error-codes", description: "Search sourced appliance fault codes across brands and categories." },
 };
 
-type Props = { searchParams: Promise<{ q?: string; appliance?: string; brand?: string; region?: string; severity?: string }> };
+type Props = { searchParams: Promise<{ q?: string; appliance?: string; brand?: string; region?: string; severity?: string; tree?: string; sort?: string }> };
 
 export default function ErrorCodesPage({ searchParams }: Props) {
   return <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -35,5 +35,5 @@ export default function ErrorCodesPage({ searchParams }: Props) {
 
 async function ErrorCodeResults({ searchParams }: Props) {
   const params = await searchParams;
-  return <ErrorCodeBrowser entries={errorCodes} initialQuery={params.q ?? ""} initialAppliance={params.appliance ?? "all"} initialBrand={params.brand ?? "all"} initialRegion={params.region ?? "all"} initialSeverity={params.severity ?? "all"} />;
+  return <ErrorCodeBrowser entries={errorCodes} initialQuery={params.q ?? ""} initialAppliance={params.appliance ?? "all"} initialBrand={params.brand ?? "all"} initialRegion={params.region ?? "all"} initialSeverity={params.severity ?? "all"} initialHasTree={params.tree ?? "all"} initialSort={params.sort ?? "relevance"} />;
 }

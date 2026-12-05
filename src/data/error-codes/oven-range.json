@@ -384,7 +384,7 @@
   },
   {
     "id": "frigidaire-oven-range-f1",
-    "slug": "f1--oven-range",
+    "slug": "f1-oven-range",
     "brand": "frigidaire",
     "region": "American",
     "appliance": "oven-range",
@@ -408,8 +408,11 @@
       "title": "Ranges Error Code F1 - Shorted Key Pad",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846381-ranges-error-code-f1-shorted-key-pad",
-      "evidenceNote": "This separate Frigidaire article explicitly applies to electric ranges, defines F1 as “Shorted Key Pad,” and allows a power disconnect for up to 30 seconds; persistent issues are referred for service."
-    }
+      "evidenceNote": "This separate Frigidaire article explicitly applies to electric ranges, defines F1 as \u201cShorted Key Pad,\u201d and allows a power disconnect for up to 30 seconds; persistent issues are referred for service."
+    },
+    "legacySlugs": [
+      "f1--oven-range"
+    ]
   },
   {
     "id": "frigidaire-oven-range-f10",
@@ -437,7 +440,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "Frigidaire lists F10 as “Thermal Runaway” for electric ranges; no cause or code-specific reset is given on this guide."
+      "evidenceNote": "Frigidaire lists F10 as \u201cThermal Runaway\u201d for electric ranges; no cause or code-specific reset is given on this guide."
     }
   },
   {
@@ -451,7 +454,7 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
     "title": "Micro identification",
-    "plainEnglishMeaning": "The code is labeled “Micro Identification”; the guide does not expand the phrase.",
+    "plainEnglishMeaning": "The code is labeled \u201cMicro Identification\u201d; the guide does not expand the phrase.",
     "severity": "pro_only",
     "likelyCauses": [
       "Micro-identification fault as named by Frigidaire; further cause is unspecified."
@@ -466,7 +469,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "The guide names F12 “Micro Identification” under electric-range codes but supplies no further explanation or owner repair steps."
+      "evidenceNote": "The guide names F12 \u201cMicro Identification\u201d under electric-range codes but supplies no further explanation or owner repair steps."
     }
   },
   {
@@ -480,7 +483,7 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "Frigidaire electric ranges; the guide does not name individual model series.",
     "title": "E prompt failure",
-    "plainEnglishMeaning": "The code is labeled “E Prompt Failure.”",
+    "plainEnglishMeaning": "The code is labeled \u201cE Prompt Failure.\u201d",
     "severity": "pro_only",
     "likelyCauses": [
       "E-prompt failure as named by Frigidaire; further cause is unspecified."
@@ -495,7 +498,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "The guide names F13 “E Prompt Failure” under electric-range codes but supplies no further explanation or owner repair steps."
+      "evidenceNote": "The guide names F13 \u201cE Prompt Failure\u201d under electric-range codes but supplies no further explanation or owner repair steps."
     }
   },
   {
@@ -524,7 +527,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "Frigidaire groups F3, F20, and F26 together under “Communication Error”; no model series or component-level diagnosis is provided."
+      "evidenceNote": "Frigidaire groups F3, F20, and F26 together under \u201cCommunication Error\u201d; no model series or component-level diagnosis is provided."
     }
   },
   {
@@ -553,7 +556,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "The guide lists F30 as “Open Probe”; it provides no repair steps or series scope."
+      "evidenceNote": "The guide lists F30 as \u201cOpen Probe\u201d; it provides no repair steps or series scope."
     }
   },
   {
@@ -582,7 +585,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "The guide lists F31 as “Shorted Probe”; it provides no repair steps or series scope."
+      "evidenceNote": "The guide lists F31 as \u201cShorted Probe\u201d; it provides no repair steps or series scope."
     }
   },
   {
@@ -611,7 +614,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "Frigidaire groups F40 and F41 as “Cooktop Lock Out”; the guide covers electric ranges but does not enumerate model series."
+      "evidenceNote": "Frigidaire groups F40 and F41 as \u201cCooktop Lock Out\u201d; the guide covers electric ranges but does not enumerate model series."
     }
   },
   {
@@ -640,7 +643,7 @@
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",
       "url": "https://owner.frigidaire.com/support-articles/article/1846380-ranges-error-code-guide",
-      "evidenceNote": "Frigidaire groups F90–F94 as “Door Lock Issue”; no component-level diagnosis or model series is named."
+      "evidenceNote": "Frigidaire groups F90\u2013F94 as \u201cDoor Lock Issue\u201d; no component-level diagnosis or model series is named."
     }
   },
   {
@@ -692,7 +695,7 @@
     ],
     "safeQuickChecks": [
       "Power-reset the range as described by Samsung.",
-      "For NSI6D*9100, NSI6D*9300, or NSI6D*9500, follow Samsung’s documented SmartThings/firmware-update steps; otherwise request service if the code returns."
+      "For NSI6D*9100, NSI6D*9300, or NSI6D*9500, follow Samsung\u2019s documented SmartThings/firmware-update steps; otherwise request service if the code returns."
     ],
     "safetyNote": "Do not open the oven or access internal electronics. Use only the listed external checks or power reset; if the code persists, stop using the oven and request Samsung service.",
     "linkedTreeSlug": null,
@@ -700,7 +703,7 @@
       "title": "Samsung range or wall oven error codes",
       "publisher": "Samsung",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10003529/",
-      "evidenceNote": "US guide defines C-F0 as an electronics communication error and names NSI6D*9100/9300/9500 induction models for a specific firmware-update path. This code’s cause/remedy is model-specific."
+      "evidenceNote": "US guide defines C-F0 as an electronics communication error and names NSI6D*9100/9300/9500 induction models for a specific firmware-update path. This code\u2019s cause/remedy is model-specific."
     }
   },
   {
@@ -718,7 +721,7 @@
     "severity": "diy",
     "likelyCauses": [
       "A control button remains pressed/held for a period of time, the specific condition Samsung states.",
-      "Water or residue around buttons is a check Samsung recommends ruling out; it is not stated as the code’s definitive cause."
+      "Water or residue around buttons is a check Samsung recommends ruling out; it is not stated as the code\u2019s definitive cause."
     ],
     "safeQuickChecks": [
       "Clean the buttons with a damp cloth and ensure no water remains on or around them.",
@@ -760,7 +763,7 @@
       "title": "Check out the information codes on my oven",
       "publisher": "Samsung",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-out-the-information-codes-on-my-oven/",
-      "evidenceNote": "The UK guide groups dC/dE as “Divider check needed” and specifies the two mode/divider mismatch conditions and restart steps."
+      "evidenceNote": "The UK guide groups dC/dE as \u201cDivider check needed\u201d and specifies the two mode/divider mismatch conditions and restart steps."
     }
   },
   {

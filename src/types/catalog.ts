@@ -11,6 +11,7 @@ export const APPLIANCE_CATEGORIES = [
 
 export type CatalogAppliance = (typeof APPLIANCE_CATEGORIES)[number];
 export type CatalogRegion = "American" | "Chinese" | "Korean" | "European";
+export type CatalogMarket = "US" | "UK & EU" | "Global";
 export type ErrorSeverity = "diy" | "caution" | "pro_only";
 
 export interface ApplianceCategoryInfo {
@@ -24,11 +25,15 @@ export interface BrandInfo {
   name: string;
   region: CatalogRegion;
   country: string;
+  /** Market grouping reflects the regional scope of cited catalog support sources, not complete product availability. */
+  marketCoverage: CatalogMarket;
 }
 
 export interface ErrorCodeEntry {
   id: string;
   slug: string;
+  /** Previously published slugs redirected to this canonical code page. */
+  legacySlugs?: string[];
   brand: string;
   region: CatalogRegion;
   appliance: CatalogAppliance;

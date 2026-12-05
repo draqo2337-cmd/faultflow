@@ -378,10 +378,10 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
     "title": "Power outage indicator and elevated freezer temperature",
-    "plainEnglishMeaning": "PO means refrigerator power was interrupted and the freezer temperature rose to 18°F (-8°C) or higher. The display sounds an alert and waits for the user to acknowledge the outage.",
+    "plainEnglishMeaning": "PO means refrigerator power was interrupted and the freezer temperature rose to 18\u00b0F (-8\u00b0C) or higher. The display sounds an alert and waits for the user to acknowledge the outage.",
     "severity": "diy",
     "likelyCauses": [
-      "The refrigerator's power supply was off long enough for the freezer temperature to reach 18°F (-8°C) or higher."
+      "The refrigerator's power supply was off long enough for the freezer temperature to reach 18\u00b0F (-8\u00b0C) or higher."
     ],
     "safeQuickChecks": [
       "Acknowledge the outage by pressing MEASURED FILL under Confirm; the PO indicator then clears and the display returns to Home."
@@ -392,7 +392,7 @@
       "title": "PO Error Code - Refrigerator",
       "publisher": "Amana Product Help",
       "url": "https://producthelp.amana.com/Refrigeration/Full-Size_Refrigerators/French_Door_Bottom_Freezer_Refrigerator/Control_Concerns/Error_Codes%2C_Blinking%2C_Flashing_Lights/Blinking_Lights/PO_Error_Code_-_Refrigerator",
-      "evidenceNote": "Defines PO as Power Outage, gives the 18°F (-8°C) freezer-temperature threshold, alert behavior, and acknowledgment via MEASURED FILL under Confirm. The page path identifies a French-door bottom-freezer family, but names no model series; exact model applicability is uncertain."
+      "evidenceNote": "Defines PO as Power Outage, gives the 18\u00b0F (-8\u00b0C) freezer-temperature threshold, alert behavior, and acknowledgment via MEASURED FILL under Confirm. The page path identifies a French-door bottom-freezer family, but names no model series; exact model applicability is uncertain."
     }
   },
   {
@@ -492,7 +492,7 @@
     "likelyCauses": [
       "Short circuit in the D-sensor circuit",
       "Disconnected D-sensor wiring",
-      "The manual also lists D-sensor temperature above −5 °C while the compressor is off as a detection condition."
+      "The manual also lists D-sensor temperature above \u22125 \u00b0C while the compressor is off as a detection condition."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note any abnormal frost or cooling behavior.",
@@ -563,10 +563,10 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
     "title": "Defrost malfunction",
-    "plainEnglishMeaning": "The defrost cycle reached its 90-minute time limit without ending through the D-sensor at 13 °C.",
+    "plainEnglishMeaning": "The defrost cycle reached its 90-minute time limit without ending through the D-sensor at 13 \u00b0C.",
     "severity": "pro_only",
     "likelyCauses": [
-      "The D-sensor did not end the heater-on defrost cycle at 13 °C, so defrost ended by the 90-minute time limit."
+      "The D-sensor did not end the heater-on defrost cycle at 13 \u00b0C, so defrost ended by the 90-minute time limit."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note visible frost or cooling changes.",
@@ -578,7 +578,7 @@
       "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
       "publisher": "DAEWOO ELECTRONICS CO., LTD.",
       "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
-      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table identifies F3 as defrost malfunction and states that it occurs when D-sensor does not stop defrost at 13 °C, instead stopping at the 90-minute period. The table formats the code as 'F 3'; the display sequence prints 'F3'."
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models. The Self-diagnosis table identifies F3 as defrost malfunction and states that it occurs when D-sensor does not stop defrost at 13 \u00b0C, instead stopping at the 90-minute period. The table formats the code as 'F 3'; the display sequence prints 'F3'."
     },
     "aliases": [
       "F 3"
@@ -600,10 +600,10 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "Cited source names these model identifiers/series: FR-510M, FR-540M, FR-510P, FR-540P; applicability beyond these models is not established.",
     "title": "Compressor cycle malfunction",
-    "plainEnglishMeaning": "The manual classifies this as a cycle/compressor malfunction when the D-sensor remains above −5 °C despite three hours of continuous compressor operation.",
+    "plainEnglishMeaning": "The manual classifies this as a cycle/compressor malfunction when the D-sensor remains above \u22125 \u00b0C despite three hours of continuous compressor operation.",
     "severity": "pro_only",
     "likelyCauses": [
-      "The D-sensor temperature remains above −5 °C although the compressor has run continuously for three hours; the manual labels this a cycle/compressor malfunction."
+      "The D-sensor temperature remains above \u22125 \u00b0C although the compressor has run continuously for three hours; the manual labels this a cycle/compressor malfunction."
     ],
     "safeQuickChecks": [
       "Record the displayed code and note whether the refrigerator is failing to cool.",
@@ -615,7 +615,7 @@
       "title": "Refrigerator Service Manual: FR-510M, FR-540M, FR-510P, FR-540P",
       "publisher": "DAEWOO ELECTRONICS CO., LTD.",
       "url": "https://www.recambiosyaccesoriosonline.es/despieces/daewoo/fr510p/Daewoo_FR510P_Manualservicio.pdf",
-      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the C1 display code. The diagnosis text says the D-sensor is above −5 °C although the compressor has run continuously for three hours, and labels C1 'Cycle malfunction / Compressor malfunction'. The table formats the code as 'C 1'; the display sequence prints 'C1'."
+      "evidenceNote": "Manufacturer service manual; section 11, Electronic Function, lists all four models and the C1 display code. The diagnosis text says the D-sensor is above \u22125 \u00b0C although the compressor has run continuously for three hours, and labels C1 'Cycle malfunction / Compressor malfunction'. The table formats the code as 'C 1'; the display sequence prints 'C1'."
     },
     "aliases": [
       "C 1"
@@ -632,10 +632,10 @@
     "modelSeriesVerified": false,
     "modelScopeNote": "The cited source does not identify exact affected model series; confirm the code meaning against the appliance's specific model manual.",
     "title": "Refrigerator power-outage indicator",
-    "plainEnglishMeaning": "The refrigerator lost power and the freezer temperature reached 18°F (-8°C) or higher; PO appears and an alert sounds until the outage is acknowledged.",
+    "plainEnglishMeaning": "The refrigerator lost power and the freezer temperature reached 18\u00b0F (-8\u00b0C) or higher; PO appears and an alert sounds until the outage is acknowledged.",
     "severity": "caution",
     "likelyCauses": [
-      "A power interruption to the refrigerator, with the freezer warming to at least 18°F (-8°C)."
+      "A power interruption to the refrigerator, with the freezer warming to at least 18\u00b0F (-8\u00b0C)."
     ],
     "safeQuickChecks": [
       "Acknowledge the power outage by pressing MEASURED FILL under Confirm, as the display directs.",

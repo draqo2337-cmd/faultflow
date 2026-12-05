@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { DiagnosticFinder } from "@/components/search/DiagnosticFinder";
+import { applianceCategories, brands } from "@/data/catalog";
 import { searchIndex } from "@/data/search-index";
 
 function statusText(): string {
@@ -13,6 +14,20 @@ describe("DiagnosticFinder", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
     expect(statusText()).toMatch(/15 of 15/);
     expect(screen.getByRole("heading", { name: /Bosch Washer E18/i })).toBeInTheDocument();
+  });
+
+  it("offers every listed brand and appliance category, including zero-result filters", async () => {
+    const user = userEvent.setup();
+    render(<DiagnosticFinder trees={searchIndex} />);
+    expect(screen.getByRole("button", { name: "Candy" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "AUX" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Microwave" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Small appliance" })).toBeInTheDocument();
+    expect(brands).toHaveLength(24);
+    expect(applianceCategories).toHaveLength(8);
+
+    await user.click(screen.getByRole("button", { name: "AUX" }));
+    expect(statusText()).toMatch(/0 of 15/);
   });
 
   it("filters by free-text error code", async () => {

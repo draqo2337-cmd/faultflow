@@ -191,7 +191,7 @@
     "modelSeriesVerified": true,
     "modelScopeNote": "HMAS3411BMV; HMAS3411WMV; HMAS3411SSV; HMAS3411DSV",
     "title": "Surge protection fault",
-    "plainEnglishMeaning": "The microwave reports a surge-protection fault (the manual labels it “SUR”).",
+    "plainEnglishMeaning": "The microwave reports a surge-protection fault (the manual labels it \u201cSUR\u201d).",
     "severity": "caution",
     "likelyCauses": [
       "Surge-protection fault reported by the control",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
-import { brandCounts, errorCodes, filterErrorCodes, getEntryPath } from "@/data/error-codes";
+import { CATEGORY_LABELS, applianceCategories, brandBySlug, brands } from "@/data/catalog";
+import { brandCounts, errorCodes, filterErrorCodes, findErrorCode, getEntryPath } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
 import { validateAllTrees } from "@/lib/diagnostics/validator";
 import type { CatalogAppliance, CatalogRegion, ErrorSeverity } from "@/types/catalog";
@@ -21,12 +21,13 @@ const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfi
     expect(new Set(errorCodes.map((entry) => entry.id)).size).toBe(errorCodes.length);
     expect(new Set(errorCodes.map((entry) => `${entry.brand}/${entry.slug}`)).size).toBe(errorCodes.length);
     for (const entry of errorCodes) {
-      expect(entry.slug, entry.id).toMatch(/^[a-z0-9-]+$/);
+      expect(entry.slug, entry.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
       if (entry.aliases) {
         expect(entry.aliases.length, entry.id).toBeGreaterThan(0);
         expect(new Set(entry.aliases).size, entry.id).toBe(entry.aliases.length);
         expect(entry.aliases.every((alias) => alias.trim().length > 0), entry.id).toBe(true);
       }
+      if (entry.legacySlugs) expect(entry.legacySlugs, entry.id).not.toContain(entry.slug);
     }
   });
 
@@ -54,6 +55,27 @@ const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfi
     expect(getEntryPath(errorCodes[0]!)).toMatch(/^\/error-codes\/[a-z0-9-]+\/[a-z0-9-]+$/);
   });
 
+  it("resolves source-supported alternate codes and historical URLs to one canonical entry", () => {
+    const samsung = findErrorCode("samsung", "4e");
+    expect(samsung?.id).toBe("samsung-washing-machine-4c");
+    expect(samsung?.aliases).toEqual(expect.arrayContaining(["1 4C", "nF", "4E"]));
+    expect(findErrorCode("samsung", "1-4c")?.id).toBe(samsung?.id);
+    expect(findErrorCode("samsung", "5c--washing-machine")?.id).toBe("samsung-washing-machine-5e");
+    expect(findErrorCode("lg", "ue--washing-machine--48")?.slug).toBe("ue-lowercase");
+  });
+
+  it("assigns each canonical and legacy route to exactly one brand-scoped entry", () => {
+    const paths = errorCodes.flatMap((entry) => [entry.slug, ...(entry.legacySlugs ?? [])]
+      .map((slug) => `${entry.brand}/${slug}`));
+    expect(new Set(paths).size).toBe(paths.length);
+  });
+
+  it("uses one canonical label map and market groups separate from country of origin", () => {
+    for (const category of applianceCategories) expect(category.label).toBe(CATEGORY_LABELS[category.slug]);
+    expect(new Set(brands.map((brand) => brand.marketCoverage))).toEqual(new Set(["US", "UK & EU", "Global"]));
+    expect(brands).toHaveLength(24);
+  });
+
   it("aggregates actual code coverage by brand without fabricating directory counts", () => {
     const counts = brandCounts();
     expect(counts.samsung?.codes).toBeGreaterThan(0);
@@ -78,5 +100,12 @@ const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfi
   it("registers and validates all 15 interactive trees", () => {
     expect(diagnosticTrees).toHaveLength(15);
     expect(validateAllTrees(diagnosticTrees).every((result) => result.ok)).toBe(true);
+  });
+
+  it("links catalog entries only to trees that exist in the published registry", () => {
+    const treeKeys = new Set(diagnosticTrees.flatMap((tree) => [tree.id, tree.slug]));
+    for (const entry of errorCodes) {
+      if (entry.linkedTreeSlug) expect(treeKeys.has(entry.linkedTreeSlug), entry.id).toBe(true);
+    }
   });
 });
