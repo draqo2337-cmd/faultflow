@@ -10,22 +10,23 @@ import {
   type FixOrReplaceResult,
 } from "@/lib/diagnostics/fix-vs-replace";
 
-type Currency = "USD" | "GBP";
+type Currency = "USD" | "GBP" | "EUR";
 
-const CURRENCIES: Currency[] = ["USD", "GBP"];
+const CURRENCIES: Currency[] = ["USD", "GBP", "EUR"];
 
 function formatMoney(value: number, currency: Currency): string {
-  return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-GB", {
+  const locale = currency === "USD" ? "en-US" : currency === "GBP" ? "en-GB" : "en-IE";
+  return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(value);
 }
 
-function readPositiveParam(value: string | null): number | undefined {
+function readNonnegativeParam(value: string | null): number | undefined {
   if (!value) return undefined;
   const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;
 }
 
 interface NumberFieldProps {
@@ -97,14 +98,15 @@ export function FixOrReplaceCalculator() {
   const searchParams = useSearchParams();
   const sourceBrand = searchParams.get("brand");
   const sourceCode = searchParams.get("code");
+  const sourceCurrency = searchParams.get("currency");
   const [currency, setCurrency] = useState<Currency>(
-    searchParams.get("currency") === "GBP" ? "GBP" : "USD",
+    sourceCurrency === "GBP" || sourceCurrency === "EUR" ? sourceCurrency : "USD",
   );
   const [input, setInput] = useState<FixOrReplaceInput>(() => ({
     ...FIX_OR_REPLACE_DEFAULTS,
-    repairCost: readPositiveParam(searchParams.get("repair")) ?? FIX_OR_REPLACE_DEFAULTS.repairCost,
+    repairCost: readNonnegativeParam(searchParams.get("repair")) ?? FIX_OR_REPLACE_DEFAULTS.repairCost,
     replacementCost:
-      readPositiveParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
+      readNonnegativeParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
   }));
 
   const result = useMemo(() => calculateFixOrReplace(input), [input]);

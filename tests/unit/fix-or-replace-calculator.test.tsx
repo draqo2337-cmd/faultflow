@@ -29,6 +29,15 @@ describe("FixOrReplaceCalculator", () => {
     expect(screen.getByRole("heading", { name: /Too close to call/i })).toBeInTheDocument();
   });
 
+  it("preserves a zero repair quote and EUR from the quote-check link", () => {
+    searchParams.set("repair", "0");
+    searchParams.set("currency", "EUR");
+    render(<FixOrReplaceCalculator />);
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(0);
+    expect(screen.getByRole("button", { name: "EUR" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByText(/€/).length).toBeGreaterThan(0);
+  });
+
   it("switches currency and formats the comparison in that currency", async () => {
     const user = userEvent.setup();
     render(<FixOrReplaceCalculator />);
