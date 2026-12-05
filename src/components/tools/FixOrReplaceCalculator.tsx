@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Calculator, Info, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
+import { EnergyWasteEstimator } from "@/components/tools/EnergyWasteEstimator";
 import {
   calculateFixOrReplace,
   FIX_OR_REPLACE_DEFAULTS,
@@ -118,6 +119,15 @@ export function FixOrReplaceCalculator() {
     setInput((previous) => ({ ...previous, [key]: value }));
   }
 
+  function applyEnergySavings(monthlySavings: number, nextCurrency: Currency): void {
+    setCurrency(nextCurrency);
+    setInput((previous) => ({ ...previous, monthlyEnergySavings: monthlySavings }));
+    document
+      .getElementById("calculator-inputs-title")
+      ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    document.getElementById("energy-savings")?.focus();
+  }
+
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
       <section aria-labelledby="calculator-inputs-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
@@ -210,6 +220,7 @@ export function FixOrReplaceCalculator() {
             label={`Monthly energy saving from new (${currency})`}
             hint="Optional. Leave at 0 if you do not want to credit efficiency gains."
             value={input.monthlyEnergySavings ?? 0}
+            step={0.01}
             max={1000}
             onChange={(value) => update("monthlyEnergySavings", value)}
           />
@@ -312,6 +323,9 @@ export function FixOrReplaceCalculator() {
           </p>
         </div>
       </section>
+      <div className="col-span-full">
+        <EnergyWasteEstimator onApply={applyEnergySavings} />
+      </div>
     </div>
   );
 }

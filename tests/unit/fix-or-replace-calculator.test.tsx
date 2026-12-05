@@ -78,4 +78,26 @@ describe("FixOrReplaceCalculator", () => {
     expect(screen.getByText(/How the estimate works/i)).toBeInTheDocument();
     expect(screen.getByText(/price promise or financial advice/i)).toBeInTheDocument();
   });
+
+  it("estimates hidden energy waste and applies its monthly saving in the selected currency", async () => {
+    const user = userEvent.setup();
+    render(<FixOrReplaceCalculator />);
+
+    expect(document.getElementById("energy-waste")).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText("Appliance type"), "air-conditioner");
+    await user.selectOptions(screen.getByLabelText("Rate preset"), "UK");
+
+    expect(screen.getByLabelText(/Annual appliance use \(kWh\/year\)/)).toHaveValue(2000);
+    expect(screen.getByLabelText(/Local rate \(GBP\/kWh\)/)).toHaveValue(0.26);
+    expect(screen.getByText("200 kWh")).toBeInTheDocument();
+    expect(screen.getByText("£52.00")).toBeInTheDocument();
+    expect(screen.getByText("£260.00")).toBeInTheDocument();
+
+    screen.getByRole("button", { name: /Apply Energy Savings/i }).focus();
+    await user.keyboard("{Enter}");
+
+    expect(screen.getByRole("button", { name: "GBP" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText(/Monthly energy saving from new \(GBP\)/)).toHaveValue(4.33);
+    expect(screen.getByRole("status")).toHaveTextContent("Applied £4.33 per month");
+  });
 });
