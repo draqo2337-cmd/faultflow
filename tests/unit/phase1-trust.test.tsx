@@ -16,11 +16,11 @@ describe("Phase 1 trust and content integrity", () => {
   it("uses one exact metric set and renders the same values in the shared summary", () => {
     const metrics = getSiteMetrics();
     expect(metrics).toEqual({
-      interactiveTrees: 15,
+      interactiveTrees: 23,
       errorCodeEntries: errorCodes.length,
       brandsListed: 30,
       categoriesCovered: 8,
-      linkedSources: 27,
+      linkedSources: 49,
     });
     expect(metrics.linkedSources).toBe(diagnosticTrees.reduce(
         (count, tree) => count + tree.sources.filter((source) => source.url.length > 0).length,
@@ -28,7 +28,7 @@ describe("Phase 1 trust and content integrity", () => {
       ));
 
     render(<SiteMetricsSummary metrics={metrics} />);
-    expect(screen.getByText("Interactive trees").nextElementSibling).toHaveTextContent("15");
+    expect(screen.getByText("Interactive trees").nextElementSibling).toHaveTextContent("23");
     expect(screen.getByText("Error-code entries").nextElementSibling).toHaveTextContent(String(errorCodes.length));
     expect(screen.getByText("Brands listed").nextElementSibling).toHaveTextContent("30");
     expect(screen.getByText("Categories covered").nextElementSibling).toHaveTextContent("8");
@@ -48,7 +48,7 @@ describe("Phase 1 trust and content integrity", () => {
     expect(hasVerifiedModelCompatibility(reviewed)).toBe(true);
   });
 
-  it("gives the 15 trees varied, non-default difficulty and time estimates", () => {
+  it("gives the 23 trees varied, non-default difficulty and time estimates", () => {
     const durations = new Set(diagnosticTrees.map((tree) => tree.estimatedTimeMinutes));
     const difficulties = new Set(diagnosticTrees.map((tree) => tree.difficulty));
     expect(durations.size).toBeGreaterThan(3);

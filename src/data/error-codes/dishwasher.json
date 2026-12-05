@@ -18,12 +18,12 @@
       "Garbage-disposal dishwasher inlet knockout plug not removed after a new disposal installation"
     ],
     "safeQuickChecks": [
-      "Check the drain hose for kinks or damage and check that the siphon connection is sealed.",
-      "Check the pump cover beneath the filter for looseness, using the owner's manual to locate it.",
-      "If connected to a newly installed disposal, verify its dishwasher inlet knockout plug was removed."
+      "Inspect only the externally visible drain hose for kinks or damage.",
+      "Use the exact model owner manual before any filter or pump-cover access; do not reach into the pump.",
+      "If newly installed, ask the installer to verify the sink-drain connection and any knockout-plug requirement."
     ],
-    "safetyNote": "Use the model's owner's manual for any filter or pump-cover access. Stop and contact Bosch support if the listed checks do not resolve the fault; do not dismantle internal components.",
-    "linkedTreeSlug": null,
+    "safetyNote": "Use the exact model manual for any user-authorized filter or pump-cover access. Isolate 230V mains before authorized maintenance and stop if water, sharp glass, or electrical hazards are present; do not dismantle the appliance.",
+    "linkedTreeSlug": "bosch-siemens-dishwasher-e24-e25-drainage",
     "source": {
       "title": "Bosch Dishwasher Error Code E24: How to Fix & Reset",
       "publisher": "Bosch",
@@ -441,18 +441,18 @@
     ],
     "modelSeriesVerified": true,
     "modelScopeNote": "Cited source names these model identifiers/series: BDIN37550WP; applicability beyond these models is not established.",
-    "title": "Chassis water or supply warning",
-    "plainEnglishMeaning": "The dishwasher reports a chassis water-filling fault or a water-supply outage.",
+    "title": "Overflow / chassis-water warning",
+    "plainEnglishMeaning": "Beko documentation is model-specific: one cited manual describes excess water or a leak, while another identifies a chassis water-filling fault. Stop use and confirm the exact model.",
     "severity": "caution",
     "likelyCauses": [
       "Water detected in the chassis, described by Beko as a chassis water-filling fault.",
       "A water outage or interruption to the water supply."
     ],
     "safeQuickChecks": [
-      "Check whether water is available at the supply. If the error persists, switch off the electricity, close the water valve, and contact authorized service."
+      "Stop use. Close the water valve and isolate electricity only if the controls are dry and safely accessible; otherwise do not approach wet electrical equipment and contact authorized service."
     ],
-    "safetyNote": "If the error persists, isolate the dishwasher's electricity and close its water valve as directed by Beko; do not open the appliance or attempt internal repairs.",
-    "linkedTreeSlug": null,
+    "safetyNote": "Strict Pro Hard-Stop for a continuing E01 overflow/chassis-water state: do not restart, move, tip, open the base, bypass a sensor, or attempt a generic hose/filter repair. Isolate water/power only from a dry, safely accessible point and contact authorized Beko service.",
+    "linkedTreeSlug": "beko-dishwasher-e01-overflow",
     "source": {
       "title": "Dishwasher User Manual BDIN37550WP",
       "publisher": "Beko Czechia",
@@ -1127,7 +1127,7 @@
       "If the code remains after these checks, arrange authorized service."
     ],
     "safetyNote": "Switch off and unplug before manual-directed filter cleaning; do not remove panels or handle internal pump/wiring. Seek service if the appliance leaks or the code recurs.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "electrolux-zanussi-dishwasher-i20-i30-triage",
     "source": {
       "title": "Dishwasher displays error code i20, beeps twice, not draining",
       "publisher": "Zanussi UK Support",
@@ -1155,12 +1155,10 @@
       "Spray-arm obstruction or loading that directs water against the door seal."
     ],
     "safeQuickChecks": [
-      "Close the water tap and stop using the dishwasher.",
-      "From outside, check that baskets/items do not obstruct spray-arm rotation and look for visible door-gasket damage.",
-      "Arrange authorized service, especially if the code returns or water is visible."
+      "Stop using the dishwasher and close the water tap if safely accessible. Isolate 230V mains only from a dry, safely accessible point; do not restart, move, tip, or open the appliance. Arrange authorized service."
     ],
-    "safetyNote": "STRICT STOP/SERVICE: close the water tap, disconnect power if safe, and do not tilt, open, or dismantle the dishwasher; suspected internal leakage requires an authorized technician.",
-    "linkedTreeSlug": null,
+    "safetyNote": "Strict Pro Hard-Stop: i30 may indicate an internal leak and anti-flood activation. Keep the dishwasher out of use; do not restart, move, tip, open the base, bypass protection, or touch wet electrical parts. Isolate power/water only if safely accessible and arrange authorized service.",
+    "linkedTreeSlug": "electrolux-zanussi-dishwasher-i20-i30-triage",
     "source": {
       "title": "Dishwasher displays error code i30",
       "publisher": "Zanussi UK Support",
@@ -1348,7 +1346,7 @@
       "If recently installed or moved, have the installer verify the sink-drain blanking plug and hose installation."
     ],
     "safetyNote": "Do not dismantle the pump or access internal wiring. Stop and request service if the code remains after external checks, or if there is leakage or an electrical concern.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "electrolux-zanussi-dishwasher-i20-i30-triage",
     "source": {
       "title": "Dishwasher displays error code i20, beeps twice, not draining",
       "publisher": "Electrolux UK Support",
@@ -1377,12 +1375,10 @@
       "Dirty or damaged door gasket."
     ],
     "safeQuickChecks": [
-      "Close the dishwasher water tap and look for obvious external leakage.",
-      "Check that the load does not obstruct spray-arm rotation; clean accessible filters and inspect the visible door gasket.",
-      "If the code returns, do not resume use; request an authorised technician."
+      "Stop using the dishwasher and close the water tap if safely accessible. Isolate 230V mains only from a dry, safely accessible point; do not restart, move, tip, or open the appliance. Arrange authorized service."
     ],
-    "safetyNote": "Strict stop/service warning: close the water tap, stop using the dishwasher and arrange authorised service for a recurring i30 or suspected internal leak. Do not tilt, open, or repair the appliance or touch electrical connections around water.",
-    "linkedTreeSlug": null,
+    "safetyNote": "Strict Pro Hard-Stop: i30 may indicate an internal leak and anti-flood activation. Keep the dishwasher out of use; do not restart, move, tip, open the base, bypass protection, or touch wet electrical parts. Isolate power/water only if safely accessible and arrange authorized service.",
+    "linkedTreeSlug": "electrolux-zanussi-dishwasher-i20-i30-triage",
     "source": {
       "title": "Dishwasher displays error code i30",
       "publisher": "Electrolux UK Support",
@@ -1815,5 +1811,127 @@
     },
     "slug": "f9e1",
     "id": "maytag-dishwasher-f9e1"
+  },
+  {
+    "id": "siemens-dishwasher-e24",
+    "slug": "e24",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E24",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The cited Siemens-hosted manual defines E24 as a blocked or kinked waste-water hose; the exact model scope is not identified in the inspected text.",
+    "title": "Waste-water hose blocked or kinked",
+    "plainEnglishMeaning": "The cited Siemens manual associates E24 with a blocked or kinked waste-water hose. Confirm the meaning and limits in the exact model manual.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked waste-water hose",
+      "Kinked or crushed waste-water hose"
+    ],
+    "safeQuickChecks": [
+      "Inspect only an externally visible hose section for an obvious kink or crushing; do not move the dishwasher or disconnect plumbing.",
+      "Use the exact model manual for hose routing and any user maintenance."
+    ],
+    "safetyNote": "Do not move an integrated appliance, open the base, reach into a pump, or handle internal wiring. Isolate 230V mains before any maintenance authorized by the exact model manual; stop if there is leakage or glass is visible.",
+    "linkedTreeSlug": "bosch-siemens-dishwasher-e24-e25-drainage",
+    "source": {
+      "title": "Instructions for use, document 9000 292 338 (8712 1)",
+      "publisher": "Siemens-Electrogeräte GmbH",
+      "url": "https://media3.bsh-group.com/Documents/9000292338_C.pdf",
+      "evidenceNote": "Manufacturer-hosted Siemens manual defines E24 as blocked/kinked waste-water hose; exact model applicability is not established in the inspected text."
+    }
+  },
+  {
+    "id": "siemens-dishwasher-e25",
+    "slug": "e25",
+    "brand": "siemens",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E25",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The cited Siemens-hosted manual defines E25 as a blocked waste-water pump or pump cover not locked in place; verify exact model instructions.",
+    "title": "Waste-water pump or pump-cover obstruction",
+    "plainEnglishMeaning": "The cited Siemens manual associates E25 with a blocked waste-water pump or pump cover not locked in position. The code does not authorize generic pump access.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked waste-water pump",
+      "Pump cover not locked in place"
+    ],
+    "safeQuickChecks": [
+      "Check the exact model manual before any filter or pump-cover access; do not reach into the pump or remove an unfamiliar cover.",
+      "Isolate 230V mains before a user procedure only if the exact manual authorizes it and safe isolation is accessible."
+    ],
+    "safetyNote": "Pump-cover access varies by model and broken glass may be present. Do not reach into pump components, open the base, or work on wiring; contact Siemens service if the exact manual does not authorize the procedure or E25 persists.",
+    "linkedTreeSlug": "bosch-siemens-dishwasher-e24-e25-drainage",
+    "source": {
+      "title": "Instructions for use, document 9000 292 338 (8712 1)",
+      "publisher": "Siemens-Elektrogeräte GmbH",
+      "url": "https://media3.bsh-group.com/Documents/9000292338_C.pdf",
+      "evidenceNote": "Manufacturer-hosted Siemens manual defines E25 as blocked pump or pump cover not locked; exact model applicability is not established in the inspected text."
+    }
+  },
+  {
+    "id": "bosch-dishwasher-e25",
+    "slug": "e25",
+    "brand": "bosch",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "E25",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "The cited Bosch-hosted manual defines E25 as a blocked waste-water pump or a pump cover not locked in place; verify the exact model manual.",
+    "title": "Waste-water pump or pump-cover obstruction",
+    "plainEnglishMeaning": "The cited Bosch manual associates E25 with a blocked waste-water pump or pump cover not locked in position. The code does not authorize generic pump access.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Blocked waste-water pump",
+      "Pump cover not locked in place"
+    ],
+    "safeQuickChecks": [
+      "Check the exact model manual before any filter or pump-cover access; do not reach into the pump or remove an unfamiliar cover.",
+      "Isolate 230V mains before a user procedure only if the exact manual authorizes it and safe isolation is accessible."
+    ],
+    "safetyNote": "Pump-cover access varies by model and broken glass may be present. Do not reach into pump components, open the base, or work on wiring; contact Bosch service if the exact manual does not authorize the procedure or E25 persists.",
+    "linkedTreeSlug": "bosch-siemens-dishwasher-e24-e25-drainage",
+    "source": {
+      "title": "Dishwasher Instructions for use, document 9000417831_A",
+      "publisher": "Robert Bosch Hausgeräte GmbH",
+      "url": "https://media3.bosch-home.com/Documents/9000417831_A.pdf",
+      "evidenceNote": "Manufacturer-hosted Bosch manual defines E25 as blocked pump or pump cover not locked; exact model applicability is not established in the inspected text."
+    }
+  },
+  {
+    "id": "miele-dishwasher-f70",
+    "slug": "f70",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "dishwasher",
+    "code": "F70",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK's general F70 dishwasher page identifies Waterproof system activation but does not identify the underlying cause or affected model series.",
+    "title": "Waterproof system activated",
+    "plainEnglishMeaning": "Miele identifies F70 as activation of the dishwasher Waterproof system. The code alone does not prove where a leak is or authorize DIY leak repair.",
+    "severity": "pro_only",
+    "likelyCauses": [
+      "Waterproof safety system activated; cause not established by the cited code page"
+    ],
+    "safeQuickChecks": [
+      "Stop use, close the water stopcock if safely accessible, and disconnect 230V mains only from a dry, safely accessible point; contact Miele service."
+    ],
+    "safetyNote": "Strict Pro Hard-Stop: do not restart, tip, open the base, bypass protection, or touch wet electrical equipment. Isolate water/power only from dry, safely accessible controls; otherwise do not approach and arrange authorized service.",
+    "linkedTreeSlug": "miele-dishwasher-f70-waterproof",
+    "source": {
+      "title": "The dishwasher display shows fault F70 (Waterproof system)",
+      "publisher": "Miele UK",
+      "url": "https://www.miele.co.uk/support/customer-assistance/dishwashing-1236/all/fault_f70_waterproof_system-92659753867",
+      "evidenceNote": "Official Miele UK page states F70 is Waterproof system activation and directs users to close the stopcock, switch off/disconnect safely, and contact service."
+    }
   }
 ]

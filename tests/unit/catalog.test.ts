@@ -133,8 +133,8 @@ describe("v0.6.0 catalog integrity", () => {
     expect(performance.now() - started).toBeLessThan(1500);
   });
 
-  it("registers and validates all 15 interactive trees", () => {
-    expect(diagnosticTrees).toHaveLength(15);
+  it("registers and validates all 23 interactive trees", () => {
+    expect(diagnosticTrees).toHaveLength(23);
     expect(validateAllTrees(diagnosticTrees).every((result) => result.ok)).toBe(true);
   });
 

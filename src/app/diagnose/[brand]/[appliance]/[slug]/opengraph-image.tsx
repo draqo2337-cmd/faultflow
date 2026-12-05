@@ -1,7 +1,17 @@
-import { BRAND_DISPLAY, getTree } from "@/data/trees";
+import { BRAND_DISPLAY, diagnosticTrees, getTree } from "@/data/trees";
 import { makeSocialImage, SOCIAL_IMAGE_SIZE } from "@/lib/seo/open-graph-image";
 
 type Props = { params: Promise<{ brand: string; appliance: string; slug: string }> };
+
+export async function generateStaticParams() {
+  return diagnosticTrees.flatMap((tree) =>
+    [tree.brand, ...(tree.brandAliases ?? [])].map((brand) => ({
+      brand,
+      appliance: tree.applianceType,
+      slug: tree.slug,
+    })),
+  );
+}
 
 export const alt = "FaultFlow interactive appliance diagnostic guide";
 export const size = SOCIAL_IMAGE_SIZE;

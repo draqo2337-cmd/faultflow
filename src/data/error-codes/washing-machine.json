@@ -2448,7 +2448,7 @@
       "Check that the sink trap or household drain is not blocked"
     ],
     "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "electrolux-aeg-washer-e20-drainage",
     "source": {
       "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
@@ -3686,7 +3686,7 @@
       "Clean the user-accessible pump filter only as directed by the appliance manual, with the appliance switched off and unplugged; be prepared for residual water."
     ],
     "safetyNote": "Switch off and unplug before any user-manual filter maintenance. If water is leaking, the pump appears damaged, or the fault remains after external checks, stop use and book authorised service; do not open the cabinet.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "electrolux-aeg-washer-e20-drainage",
     "source": {
       "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "AEG Support UK",
@@ -3828,7 +3828,7 @@
       "Use the model’s handbook to determine whether a user-accessible pump filter is fitted; check the external waste hose and accessible under-sink plumbing for blockage. Stop if water is leaking; do not force the door."
     ],
     "safetyNote": "If the fault remains, stop the cycle and contact Hotpoint service. Do not remove appliance panels or access internal pump wiring; follow the appliance handbook before any user-level filter check.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "hotpoint-indesit-washer-f05-drainage",
     "source": {
       "title": "Washing Machine Error Codes Troubleshooting Guide",
       "publisher": "Hotpoint UK",
@@ -4598,7 +4598,7 @@
       "Check the waste-water hose and under-sink plumbing for blockages."
     ],
     "safetyNote": "Before any user-level filter check, follow the model handbook and isolate the appliance as directed there; do not remove covers or reach internal components. If checks do not resolve the code, arrange service.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "hotpoint-indesit-washer-f05-drainage",
     "source": {
       "title": "Washing Machine Error Codes",
       "publisher": "Indesit Service (official UK support)",
@@ -4708,5 +4708,71 @@
     },
     "slug": "f0e5",
     "id": "maytag-washing-machine-f0e5"
+  },
+  {
+    "id": "miele-washing-machine-f11",
+    "slug": "f11-washing-machine",
+    "brand": "miele",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "F11",
+    "models": [],
+    "modelSeriesVerified": false,
+    "modelScopeConfidence": "brand_wide_general",
+    "modelScopeNote": "Miele UK's general washer F11 page does not name model series. Check the exact model manual before any filter access.",
+    "title": "Water drainage fault",
+    "plainEnglishMeaning": "Miele UK identifies F11 as a restricted drain; the cited page lists a kinked hose, excessive drain height, or a blocked filter/pump as possible causes.",
+    "severity": "caution",
+    "likelyCauses": [
+      "Kinked or damaged drain hose",
+      "Drain hose delivery head above the cited 1 m maximum",
+      "Blocked drain filter or pump"
+    ],
+    "safeQuickChecks": [
+      "Inspect only the visible external hose for a kink or crushing and compare hose height with the exact model manual; Miele’s cited general F11 page states a maximum delivery head of 1 m.",
+      "Clean a filter only if the exact model manual authorizes user access; disconnect mains and allow water to cool first."
+    ],
+    "safetyNote": "Before any manual-authorized filter maintenance, disconnect from 230V mains at a dry, safely accessible point and allow hot water to cool. Do not open the cabinet, force a locked door, or work on internal pump/wiring. Stop for leaks or persistent F11 and contact Miele service.",
+    "linkedTreeSlug": "miele-washer-f11-drainage",
+    "source": {
+      "title": "Fault F11 is shown on the washing machine display. The drain is restricted",
+      "publisher": "Miele UK",
+      "url": "https://www.miele.co.uk/support/customer-assistance/washing_machine-1243/all/fault_f11-93199759115",
+      "evidenceNote": "Official UK washer support page: F11 restricted drain; hose routing/height, blocked filter or pump, precautions, and service escalation."
+    }
+  },
+  {
+    "id": "beko-washing-machine-e18",
+    "slug": "e18",
+    "brand": "beko",
+    "region": "European",
+    "appliance": "washing-machine",
+    "code": "E18",
+    "models": [
+      "B5W5841AW",
+      "BMW89DB"
+    ],
+    "modelSeriesVerified": true,
+    "modelScopeConfidence": "model_series_cited",
+    "modelScopeNote": "E18 is verified only for Beko models B5W5841AW and BMW89DB in the cited manuals; do not assume a brand-wide mapping or apply it to H7.",
+    "title": "Spin cycle not initiated due to load imbalance",
+    "plainEnglishMeaning": "The two cited Beko washer manuals define E18 as a spin cycle not initiated due to load imbalance and advise redistributing the laundry. This does not support the requested inlet/drain interpretation.",
+    "severity": "diy",
+    "likelyCauses": [
+      "Laundry load is uneven or bunched to one side",
+      "Load size or a bulky item causes an imbalance"
+    ],
+    "safeQuickChecks": [
+      "Confirm the model is B5W5841AW or BMW89DB and the displayed code is exactly E18.",
+      "After the washer stops and the door unlocks normally, redistribute an uneven load and retry spin once as the exact manual allows."
+    ],
+    "safetyNote": "E18 meaning is limited to the named Beko models; H7 was not verified in official Beko washer documentation. Never force a locked door or reach into a moving drum. Do not apply inlet/drain repairs or internal electrical work based on an unsupported code mapping.",
+    "linkedTreeSlug": "beko-washer-e18-h7-model-check",
+    "source": {
+      "title": "Washing Machine User Manuals: B5W5841AW and BMW89DB",
+      "publisher": "Beko",
+      "url": "https://storage.beko.co.uk/bekoupload/manuals/B5W5841A.pdf",
+      "evidenceNote": "Official Beko-hosted manual for B5W5841AW defines E18 as a spin cycle not initiated due to imbalance; a separately inspected Beko EU BMW89DB manual independently gives the same definition."
+    }
   }
 ]

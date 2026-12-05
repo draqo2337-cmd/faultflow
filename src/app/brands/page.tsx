@@ -41,7 +41,7 @@ export default function BrandsPage() {
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {brands.filter((brand) => brand.marketCoverage === market).map((brand) => {
             const total = counts[brand.slug] ?? { codes: 0, verifiedModelSeries: 0 };
-            const trees = diagnosticTrees.filter((tree) => tree.brand === brand.slug);
+            const trees = diagnosticTrees.filter((tree) => tree.brand === brand.slug || tree.brandAliases?.includes(brand.slug));
             const codes = errorCodesForBrand(brand.slug);
             const categories = applianceCategories
               .filter((category) => codes.some((entry) => entry.appliance === category.slug)

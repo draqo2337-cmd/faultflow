@@ -123,6 +123,8 @@ export interface DiagnosticTree {
   id: string;
   slug: string;
   brand: string;
+  /** Other brand routes whose cited code guidance is represented by this shared tree. */
+  brandAliases?: string[];
   applianceType: ApplianceType;
   errorCode?: string;
   symptomKeywords: string[];

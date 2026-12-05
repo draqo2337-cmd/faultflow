@@ -3,6 +3,7 @@ import { boschWasherE18 } from "./bosch-washer-e18";
 import { lgWasherUe } from "./lg-washer-ue";
 import { whirlpoolDishwasherNotDraining } from "./whirlpool-dishwasher-not-draining";
 import { expandedDiagnosticTrees } from "./expanded";
+import { phase2EuDiagnosticTrees } from "./phase2-eu";
 
 /**
  * Canonical tree registry — the single source of truth for all published
@@ -15,6 +16,7 @@ export const diagnosticTrees: readonly DiagnosticTree[] = [
   lgWasherUe,
   whirlpoolDishwasherNotDraining,
   ...expandedDiagnosticTrees,
+  ...phase2EuDiagnosticTrees,
 ];
 
 export const BRAND_DISPLAY: Record<string, string> = {
@@ -28,6 +30,14 @@ export const BRAND_DISPLAY: Record<string, string> = {
   hisense: "Hisense",
   ge: "GE Appliances",
   gree: "GREE",
+  miele: "Miele",
+  beko: "Beko",
+  electrolux: "Electrolux",
+  aeg: "AEG",
+  hotpoint: "Hotpoint",
+  indesit: "Indesit",
+  siemens: "Siemens",
+  zanussi: "Zanussi",
 };
 
 export const APPLIANCE_DISPLAY: Record<ApplianceType, string> = {
@@ -45,12 +55,12 @@ export function registryKey(brand: string, appliance: string, slug: string): str
   return `${brand.toLowerCase()}/${appliance.toLowerCase()}/${slug.toLowerCase()}`;
 }
 
-const registry = new Map<string, DiagnosticTree>(
-  diagnosticTrees.map((tree) => [
-    registryKey(tree.brand, tree.applianceType, tree.slug),
-    tree,
-  ]),
-);
+const registry = new Map<string, DiagnosticTree>();
+for (const tree of diagnosticTrees) {
+  for (const brand of [tree.brand, ...(tree.brandAliases ?? [])]) {
+    registry.set(registryKey(brand, tree.applianceType, tree.slug), tree);
+  }
+}
 
 export function getTree(brand: string, appliance: string, slug: string): DiagnosticTree | undefined {
   return registry.get(registryKey(brand, appliance, slug));
@@ -67,7 +77,9 @@ export function getTreesForBrandAppliance(
   const b = brand.toLowerCase();
   const a = appliance.toLowerCase();
   return diagnosticTrees.filter(
-    (tree) => tree.brand.toLowerCase() === b && tree.applianceType.toLowerCase() === a,
+    (tree) =>
+      (tree.brand.toLowerCase() === b || tree.brandAliases?.some((alias) => alias.toLowerCase() === b)) &&
+      tree.applianceType.toLowerCase() === a,
   );
 }
 
@@ -80,10 +92,12 @@ export function listBrandApplianceCombos(): BrandApplianceCombo[] {
   const seen = new Set<string>();
   const combos: BrandApplianceCombo[] = [];
   for (const tree of diagnosticTrees) {
-    const key = `${tree.brand}|${tree.applianceType}`;
-    if (!seen.has(key)) {
-      seen.add(key);
-      combos.push({ brand: tree.brand, appliance: tree.applianceType });
+    for (const brand of [tree.brand, ...(tree.brandAliases ?? [])]) {
+      const key = `${brand}|${tree.applianceType}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        combos.push({ brand, appliance: tree.applianceType });
+      }
     }
   }
   return combos;

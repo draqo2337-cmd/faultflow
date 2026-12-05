@@ -6,6 +6,8 @@ import { DiagnosticEngine } from "@/components/diagnostic/DiagnosticEngine";
 import { PrintButton } from "@/components/diagnostic/PrintButton";
 import { SourceVerificationPanel } from "@/components/diagnostic/SourceVerificationPanel";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { brandBySlug } from "@/data/catalog";
+import { errorCodes, getEntryPath } from "@/data/error-codes";
 import {
   APPLIANCE_DISPLAY,
   BRAND_DISPLAY,
@@ -36,11 +38,13 @@ function applianceLabel(appliance: string): string {
 }
 
 export async function generateStaticParams(): Promise<TreeParams[]> {
-  return diagnosticTrees.map((tree) => ({
-    brand: tree.brand,
-    appliance: tree.applianceType,
-    slug: tree.slug,
-  }));
+  return diagnosticTrees.flatMap((tree) =>
+    [tree.brand, ...(tree.brandAliases ?? [])].map((brand) => ({
+      brand,
+      appliance: tree.applianceType,
+      slug: tree.slug,
+    })),
+  );
 }
 
 export async function generateMetadata({ params }: TreePageProps): Promise<Metadata> {
@@ -68,6 +72,9 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
   if (!tree) notFound();
   const brandName = BRAND_DISPLAY[tree.brand] ?? tree.brand;
   const applianceName = applianceLabel(tree.applianceType);
+  const relatedCodeEntries = errorCodes
+    .filter((entry) => entry.linkedTreeSlug === tree.id || entry.linkedTreeSlug === tree.slug)
+    .sort((left, right) => left.brand.localeCompare(right.brand) || left.code.localeCompare(right.code));
   const hubPath = `/diagnose/${tree.brand}/${tree.applianceType}`;
   const treePath = `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`;
   const calculatorHref = `/fix-or-replace?brand=${encodeURIComponent(brandName)}&code=${encodeURIComponent(tree.errorCode ?? tree.title)}`;
@@ -145,6 +152,17 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
           </section>
         </aside>
       </div>
+
+      {relatedCodeEntries.length > 0 && <section aria-labelledby="related-error-codes" className="mt-8 rounded-xl border border-line bg-canvas p-5">
+        <h2 id="related-error-codes" className="text-lg font-semibold text-ink">Related error-code guides</h2>
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {relatedCodeEntries.map((entry) => <li key={entry.id}>
+            <Link href={getEntryPath(entry)} className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-2 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-canvas-muted">
+              {brandBySlug(entry.brand)?.name ?? entry.brand} {entry.code} guide
+            </Link>
+          </li>)}
+        </ul>
+      </section>}
 
       {hasVerifiedModelCompatibility(tree) && <section aria-labelledby="compatible-models" className="mt-10 rounded-xl border border-line p-5 sm:p-6">
         <h2 id="compatible-models" className="text-xl font-semibold text-ink">Verified model compatibility index</h2>

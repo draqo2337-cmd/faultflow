@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const brand = brandBySlug(slug);
   if (!brand) return { title: "Brand not found" };
   const codes = errorCodesForBrand(slug);
-  const trees = diagnosticTrees.filter((tree) => tree.brand === slug);
+  const trees = diagnosticTrees.filter((tree) => tree.brand === slug || tree.brandAliases?.includes(slug));
   const title = `${brand.name} appliance error codes and diagnostics`;
   const description = `Browse ${codes.length} sourced ${brand.name} fault-code entries and ${trees.length} interactive diagnostic trees. Model and region scope varies by source.`;
   return {
@@ -42,7 +42,7 @@ export default async function BrandHubPage({ params }: Props) {
   const brand = brandBySlug(slug);
   if (!brand) notFound();
   const codes = errorCodesForBrand(slug);
-  const trees = diagnosticTrees.filter((tree) => tree.brand === slug);
+  const trees = diagnosticTrees.filter((tree) => tree.brand === slug || tree.brandAliases?.includes(slug));
   const categoryCounts = new Map<string, number>();
   for (const entry of codes) categoryCounts.set(entry.appliance, (categoryCounts.get(entry.appliance) ?? 0) + 1);
   const series = [...new Set(codes.flatMap((entry) => entry.modelSeriesVerified ? entry.models : []))];

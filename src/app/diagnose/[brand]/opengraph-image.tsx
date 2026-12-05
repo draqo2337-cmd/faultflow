@@ -14,7 +14,7 @@ export default async function OpenGraphImage({ params }: Props) {
   const brand = brandBySlug(slug);
   const brandName = brand?.name ?? slug;
   const codes = errorCodesForBrand(slug);
-  const treeCount = diagnosticTrees.filter((tree) => tree.brand === slug).length;
+  const treeCount = diagnosticTrees.filter((tree) => tree.brand === slug || tree.brandAliases?.includes(slug)).length;
   return makeSocialImage({
     eyebrow: `${brand?.region ?? "Brand"} diagnostics`,
     title: `${brandName} appliance diagnostics`,

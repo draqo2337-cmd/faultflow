@@ -90,7 +90,7 @@ export default async function BrandApplianceHubPage({ params }: HubPageProps) {
         {trees.map((tree) => (
           <li key={tree.id}>
             <Link
-              href={`/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`}
+              href={`/diagnose/${brand}/${tree.applianceType}/${tree.slug}`}
               className="block rounded-xl border border-line bg-canvas p-5 transition-colors hover:border-primary-500 hover:bg-primary-50 sm:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
