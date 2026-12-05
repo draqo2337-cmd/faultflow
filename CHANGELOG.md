@@ -4,6 +4,46 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-05
+
+The audit-remediation release improves content integrity, regional guidance,
+catalog usability, error-code discovery, and resilient, accessible page behavior.
+
+### Added
+
+- A shared site-metrics source and clearer evidence/review language; source-aware
+  model-scope notes, tree estimates, and safer homeowner-first checks.
+- US/UK/EU market preferences, expanded quote-check coverage, a standalone energy
+  estimator, and practical parts/tools plus copyable technician briefs.
+- Accessible About, Contact, Privacy Policy, and Terms pages with a local-data
+  notice and a validated, rate-limited contact form.
+- Per-route Open Graph/Twitter metadata and generated social images for catalogs,
+  diagnostic hubs/trees, tools, and individual error-code pages.
+- Production security headers and branded route/global recovery boundaries.
+
+### Changed
+
+- Consolidated source-supported code aliases, normalized labels/paths, and added
+  complete catalog sorting and interactive-tree filters while preserving legacy URLs.
+- Added unique code-page descriptions, canonicals, brand/sibling links, and HowTo
+  data that matches visible safe checks; no unsupported modification date is claimed.
+- Removed obsolete keywords metadata; restored visible focus rings in search and
+  increased the search-dialog close target to 44×44 CSS pixels.
+- Added sanitized failure coverage for vote statistics, contact persistence, and
+  client-side network errors; existing `/api/votes` behavior remains unchanged.
+- Bumped `package.json`, `package-lock.json`, and `SITE_VERSION` to `0.5.0` and
+  synchronized the README and release notes.
+
+### Verification and guardrails
+
+- `npm run validate:trees` — all 15 trees passed; `npm test` — 257 tests passed
+  across 40 files; `npm run lint` and `npm run typecheck` passed.
+- `npm run build` — passed and generated 482 static-page outputs, including the
+  new social-image routes.
+- Existing Railway configuration and Prisma/SQLite persistence at
+  `/data/prod.db` are preserved. No human sign-offs, review dates, or community
+  vote counts were fabricated.
+
 ## [0.4.0] - 2026-12-05
 
 The homeowner utilities release adds five focused, zero-backend-cost tools and a

@@ -5,7 +5,7 @@ export const SITE_DESCRIPTION =
   "Source-cited appliance codes, safety-gated diagnostics, and free on-device tools for repair quotes, warranty questions, and replacement decisions.";
 
 /** Keep in sync with package.json — tests/unit/seo.test.tsx enforces it. */
-export const SITE_VERSION = "0.4.0";
+export const SITE_VERSION = "0.5.0";
 
 /** Public source repository, used for corrections and content feedback. */
 export const REPOSITORY_URL = "https://github.com/draqo2337-cmd/faultflow";
