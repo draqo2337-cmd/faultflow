@@ -83,7 +83,7 @@ export function ResolutionCard({ node, tree, onRestart, isFinalStep = true }: Re
           <p className={`text-xs font-bold uppercase tracking-wide ${isPro ? "text-pro-800" : "text-diy-800"}`}>
             {isPro ? "Licensed Pro Required" : "DIY resolution"}
           </p>
-          <h2 id={`${node.id}-title`} className="mt-1 text-2xl font-semibold text-ink">
+          <h2 id={`${node.id}-title`} tabIndex={-1} className="mt-1 scroll-mt-24 text-2xl font-semibold text-ink">
             {node.title}
           </h2>
         </div>

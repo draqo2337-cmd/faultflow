@@ -47,7 +47,7 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
           <p className="text-xs font-semibold uppercase tracking-wide text-safety-800">
             Mandatory safety gate
           </p>
-          <h2 id={`${node.id}-title`} className="mt-1 text-xl font-semibold text-ink">
+          <h2 id={`${node.id}-title`} tabIndex={-1} className="mt-1 scroll-mt-24 text-xl font-semibold text-ink">
             {node.title}
           </h2>
         </div>
@@ -86,7 +86,7 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
         type="button"
         onClick={handleContinue}
         disabled={!allRequiredChecked}
-        className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-md bg-safety-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-safety-800 disabled:cursor-not-allowed disabled:bg-safety-300 disabled:text-safety-900"
+        className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-md bg-safety-action px-5 py-3 font-semibold text-white transition-colors hover:bg-safety-action-hover disabled:cursor-not-allowed disabled:bg-safety-300 disabled:text-safety-900"
       >
         <ShieldCheck aria-hidden="true" className="h-5 w-5" />
         Continue — safety checks complete

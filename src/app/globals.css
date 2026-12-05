@@ -8,6 +8,13 @@
  *  - diy:     emerald — DIY resolutions / "Confirmed Fix"
  *  - pro:     crimson — Licensed Pro Required hard stops
  *  - canvas/ink/line: neutral slate document palette
+ *
+ * Dark mode re-maps the *semantic* tokens under html[data-theme="dark"]:
+ * neutral surfaces go deep navy, tinted 50/100 surfaces become deep tints,
+ * and 700–900 text accents become light accents. Solid button colours use the
+ * separate action-* tokens, which stay identical in both themes so white
+ * button text never lands on a pale background.
+ *
  * Workshop Mode (dark slate) overrides come from the [data-workshop] block.
  */
 @theme {
@@ -57,6 +64,14 @@
   --color-pro-800: #991b1b;
   --color-pro-900: #7f1d1d;
 
+  /* Solid action colours — identical in light and dark, always paired with white text. */
+  --color-action: #2563eb;
+  --color-action-hover: #1d4ed8;
+  --color-safety-action: #b45309;
+  --color-safety-action-hover: #92400e;
+  --color-diy-action: #047857;
+  --color-diy-action-hover: #065f46;
+
   /* Workshop Mode palette (WCAG AA on dark slate) */
   --color-workshop-bg: #0f172a;
   --color-workshop-surface: #1e293b;
@@ -79,8 +94,64 @@
     outline-offset: 2px;
   }
 
+  /* ── Dark theme token map ─────────────────────────────────────────── */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-canvas: #0b1220;
+    --color-canvas-muted: #111a2e;
+    --color-ink: #e6edf7;
+    --color-ink-soft: #a8b6ca;
+    --color-line: #26344c;
+
+    --color-primary-50: #0f1f38;
+    --color-primary-100: #14294a;
+    --color-primary-300: #3f6ea8;
+    --color-primary-400: #60a5fa;
+    --color-primary-700: #8ec1ff;
+    --color-primary-800: #b7d6ff;
+    --color-primary-900: #d6e6ff;
+
+    --color-safety-50: #2a1e0a;
+    --color-safety-100: #3a2a0d;
+    --color-safety-300: #6b4e14;
+    --color-safety-700: #f5c15a;
+    --color-safety-800: #ffd98a;
+    --color-safety-900: #ffe8b8;
+
+    --color-diy-50: #07231a;
+    --color-diy-100: #0a3327;
+    --color-diy-300: #1f6b52;
+    --color-diy-700: #6ee7b7;
+    --color-diy-800: #a7f3d0;
+    --color-diy-900: #d1fae5;
+
+    --color-pro-50: #2a1013;
+    --color-pro-100: #3a1418;
+    --color-pro-300: #6e2a30;
+    --color-pro-700: #fca5a5;
+    --color-pro-800: #fecaca;
+    --color-pro-900: #fee2e2;
+  }
+
+  html[data-theme="dark"] :focus-visible {
+    outline-color: var(--color-primary-400);
+  }
+
+  /* ThemeToggle trigger icons are chosen by CSS, so they are correct before hydration. */
+  .theme-icon-dark {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-icon-light {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-icon-dark {
+    display: inline-block;
+  }
+
   /*
-   * Workshop Mode foundation. Phase 5's WorkshopModeToggle sets
+   * Workshop Mode foundation. The component sets
    * `document.documentElement.dataset.workshop = "true"`; the component also
    * enforces min-h-[56px] tap targets via utilities at usage sites.
    */
@@ -104,6 +175,72 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+  }
+
+  @keyframes faultflow-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-dialog-in {
+      animation: faultflow-dialog-in 140ms ease-out;
+    }
+  }
+
+  /* ── Print: workshop-friendly paper output for diagnostic guides ───── */
+  @media print {
+    html[data-theme] {
+      color-scheme: light;
+      --color-canvas: #ffffff;
+      --color-canvas-muted: #f8fafc;
+      --color-ink: #0f172a;
+      --color-ink-soft: #475569;
+      --color-line: #cbd5e1;
+      --color-primary-50: #eff6ff;
+      --color-primary-100: #dbeafe;
+      --color-primary-700: #1d4ed8;
+      --color-primary-800: #1e40af;
+      --color-primary-900: #1e3a8a;
+      --color-safety-50: #fffbeb;
+      --color-safety-100: #fef3c7;
+      --color-safety-300: #fcd34d;
+      --color-safety-700: #b45309;
+      --color-safety-800: #92400e;
+      --color-safety-900: #78350f;
+      --color-diy-50: #ecfdf5;
+      --color-diy-100: #d1fae5;
+      --color-diy-700: #047857;
+      --color-diy-800: #065f46;
+      --color-diy-900: #064e3b;
+      --color-pro-50: #fef2f2;
+      --color-pro-100: #fee2e2;
+      --color-pro-300: #fca5a5;
+      --color-pro-700: #b91c1c;
+      --color-pro-800: #991b1b;
+      --color-pro-900: #7f1d1d;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 10px;
+      color: #475569;
+    }
+
+    .print-avoid-break {
+      break-inside: avoid;
     }
   }
 }

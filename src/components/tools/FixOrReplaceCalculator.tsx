@@ -1,0 +1,307 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { ArrowRight, Calculator, Info, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
+import {
+  calculateFixOrReplace,
+  FIX_OR_REPLACE_DEFAULTS,
+  type FixOrReplaceInput,
+  type FixOrReplaceResult,
+} from "@/lib/diagnostics/fix-vs-replace";
+
+type Currency = "USD" | "GBP";
+
+const CURRENCIES: Currency[] = ["USD", "GBP"];
+
+function formatMoney(value: number, currency: Currency): string {
+  return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-GB", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function readPositiveParam(value: string | null): number | undefined {
+  if (!value) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+interface NumberFieldProps {
+  id: string;
+  label: string;
+  hint?: string;
+  value: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  onChange: (value: number) => void;
+}
+
+function NumberField({ id, label, hint, value, min = 0, max = 100000, step = 1, onChange }: NumberFieldProps) {
+  return (
+    <label htmlFor={id} className="block text-sm font-medium text-ink">
+      {label}
+      <input
+        id={id}
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(event) => {
+          const next = Number(event.target.value);
+          onChange(Number.isFinite(next) ? Math.min(max, Math.max(min, next)) : min);
+        }}
+        className="mt-1.5 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-ink"
+      />
+      {hint && (
+        <span id={`${id}-hint`} className="mt-1 block text-xs font-normal leading-5 text-ink-soft">
+          {hint}
+        </span>
+      )}
+    </label>
+  );
+}
+
+const VERDICT_STYLES: Record<
+  FixOrReplaceResult["verdict"],
+  { label: string; title: string; wrapper: string; badge: string; Icon: typeof Wrench }
+> = {
+  repair: {
+    label: "Repair",
+    title: "Repairing looks like the better bet",
+    wrapper: "border-diy-600 bg-diy-50",
+    badge: "bg-diy-100 text-diy-900",
+    Icon: Wrench,
+  },
+  replace: {
+    label: "Replace",
+    title: "Replacement is the stronger case",
+    wrapper: "border-pro-600 bg-pro-50",
+    badge: "bg-pro-100 text-pro-900",
+    Icon: ShieldAlert,
+  },
+  close_call: {
+    label: "Close call",
+    title: "Too close to call — get a second quote",
+    wrapper: "border-safety-500 bg-safety-50",
+    badge: "bg-safety-100 text-safety-900",
+    Icon: Calculator,
+  },
+};
+
+export function FixOrReplaceCalculator() {
+  const searchParams = useSearchParams();
+  const [currency, setCurrency] = useState<Currency>(
+    searchParams.get("currency") === "GBP" ? "GBP" : "USD",
+  );
+  const [input, setInput] = useState<FixOrReplaceInput>(() => ({
+    ...FIX_OR_REPLACE_DEFAULTS,
+    repairCost: readPositiveParam(searchParams.get("repair")) ?? FIX_OR_REPLACE_DEFAULTS.repairCost,
+    replacementCost:
+      readPositiveParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
+  }));
+
+  const result = useMemo(() => calculateFixOrReplace(input), [input]);
+  const verdict = VERDICT_STYLES[result.verdict];
+  const maxTotal = Math.max(result.repairTotal, result.replaceTotal, 1);
+  const money = (value: number) => formatMoney(value, currency);
+
+  function update<K extends keyof FixOrReplaceInput>(key: K, value: FixOrReplaceInput[K]): void {
+    setInput((previous) => ({ ...previous, [key]: value }));
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+      <section aria-labelledby="calculator-inputs-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="calculator-inputs-title" className="text-lg font-semibold text-ink">
+            Your numbers
+          </h2>
+          <div role="group" aria-label="Currency" className="inline-flex rounded-md border border-line p-0.5">
+            {CURRENCIES.map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={currency === code}
+                onClick={() => setCurrency(code)}
+                className={`min-h-[36px] rounded px-3 text-sm font-medium ${
+                  currency === code ? "bg-primary-600 text-white" : "text-ink-soft hover:text-ink"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5 space-y-5">
+          <NumberField
+            id="repair-cost"
+            label={`Repair quote (${currency})`}
+            hint="The price you were quoted for this specific fault, parts and labour included."
+            value={input.repairCost}
+            onChange={(value) => update("repairCost", value)}
+          />
+          <NumberField
+            id="replacement-cost"
+            label={`New appliance price (${currency})`}
+            hint="A like-for-like replacement, before delivery and installation."
+            value={input.replacementCost}
+            onChange={(value) => update("replacementCost", value)}
+          />
+          <NumberField
+            id="installation-cost"
+            label={`Delivery / installation (${currency})`}
+            hint="Connection, levelling, old-machine removal, or disposal."
+            value={input.installationCost ?? 0}
+            onChange={(value) => update("installationCost", value)}
+          />
+
+          <div>
+            <label htmlFor="age-years" className="flex items-center justify-between text-sm font-medium text-ink">
+              <span>Age of the appliance</span>
+              <span className="font-mono text-ink-soft">{input.ageYears} yr</span>
+            </label>
+            <input
+              id="age-years"
+              type="range"
+              min={0}
+              max={25}
+              step={1}
+              value={input.ageYears}
+              onChange={(event) => update("ageYears", Number(event.target.value))}
+              className="mt-2 w-full accent-primary-600"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="expected-life" className="flex items-center justify-between text-sm font-medium text-ink">
+              <span>Expected service life</span>
+              <span className="font-mono text-ink-soft">{input.expectedLifeYears} yr</span>
+            </label>
+            <input
+              id="expected-life"
+              type="range"
+              min={6}
+              max={25}
+              step={1}
+              value={input.expectedLifeYears}
+              onChange={(event) => update("expectedLifeYears", Number(event.target.value))}
+              className="mt-2 w-full accent-primary-600"
+            />
+          </div>
+
+          <NumberField
+            id="energy-savings"
+            label={`Monthly energy saving from new (${currency})`}
+            hint="Optional. Leave at 0 if you do not want to credit efficiency gains."
+            value={input.monthlyEnergySavings ?? 0}
+            max={1000}
+            onChange={(value) => update("monthlyEnergySavings", value)}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setInput(FIX_OR_REPLACE_DEFAULTS)}
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-4 text-sm font-medium text-ink hover:border-primary-500 hover:bg-primary-50"
+        >
+          <RotateCcw aria-hidden="true" className="h-4 w-4" />
+          Reset example numbers
+        </button>
+      </section>
+
+      <section aria-labelledby="calculator-result-title" aria-live="polite" className="space-y-5">
+        <div className={`rounded-xl border-2 p-5 sm:p-6 ${verdict.wrapper}`}>
+          <div className="flex items-start gap-3">
+            <verdict.Icon aria-hidden="true" className="mt-1 h-7 w-7 shrink-0" />
+            <div>
+              <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${verdict.badge}`}>
+                {verdict.label}
+              </span>
+              <h2 id="calculator-result-title" className="mt-2 text-2xl font-semibold text-ink">
+                {verdict.title}
+              </h2>
+            </div>
+          </div>
+
+          <p className="mt-4 leading-7 text-ink">
+            Over the next <strong>{result.horizonYears}</strong>{" "}
+            {result.horizonYears === 1 ? "year" : "years"} we estimate{" "}
+            <strong>{money(result.repairTotal)}</strong> to keep this machine running versus{" "}
+            <strong>{money(result.replaceTotal)}</strong> to replace it now
+            {result.savingsFromRepair >= 0
+              ? ` — about ${money(result.savingsFromRepair)} in favour of repair.`
+              : ` — about ${money(Math.abs(result.savingsFromRepair))} in favour of replacement.`}
+          </p>
+
+          <div className="mt-5 space-y-3">
+            <div>
+              <div className="flex items-center justify-between text-sm text-ink">
+                <span>Repair route</span>
+                <span className="font-mono font-semibold">{money(result.repairTotal)}</span>
+              </div>
+              <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-canvas/70">
+                <div className="h-full rounded-full bg-diy-600" style={{ width: `${(result.repairTotal / maxTotal) * 100}%` }} />
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between text-sm text-ink">
+                <span>Replace route</span>
+                <span className="font-mono font-semibold">{money(result.replaceTotal)}</span>
+              </div>
+              <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-canvas/70">
+                <div className="h-full rounded-full bg-pro-600" style={{ width: `${(result.replaceTotal / maxTotal) * 100}%` }} />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-line bg-canvas p-4">
+            <p className="text-xs uppercase tracking-wide text-ink-soft">Life left</p>
+            <p className="mt-1 text-xl font-semibold text-ink">{result.remainingLifeYears} yr</p>
+          </div>
+          <div className="rounded-lg border border-line bg-canvas p-4">
+            <p className="text-xs uppercase tracking-wide text-ink-soft">Repair vs new</p>
+            <p className="mt-1 text-xl font-semibold text-ink">{result.repairCostSharePercent}%</p>
+          </div>
+          <div className="rounded-lg border border-line bg-canvas p-4">
+            <p className="text-xs uppercase tracking-wide text-ink-soft">Annual upkeep</p>
+            <p className="mt-1 text-xl font-semibold text-ink">{money(result.annualMaintenanceBudget)}</p>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-line bg-canvas p-5">
+          <h3 className="font-semibold text-ink">Why this result</h3>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
+            {result.reasons.map((reason) => (
+              <li key={reason} className="flex gap-2">
+                <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary-600" />
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+          <details className="mt-4 rounded-lg bg-canvas-muted p-4 text-sm leading-6 text-ink-soft">
+            <summary className="cursor-pointer font-medium text-ink">How the estimate works</summary>
+            <p className="mt-2">
+              The repair route adds your quote, an annual maintenance budget of{" "}
+              {money(result.annualMaintenanceBudget)} (higher for older machines), and the energy a
+              new machine would save over the planning window. The replacement route is the purchase
+              price plus delivery/installation. Nothing here is a price promise or financial advice.
+            </p>
+          </details>
+          <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-ink-soft">
+            <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+            Estimates only. Confirm parts, labour, and local call-out charges before deciding, and
+            never repair gas, refrigerant, or mains-voltage faults yourself.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

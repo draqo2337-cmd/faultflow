@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Clock3, ShieldCheck } from "lucide-react";
+import { Calculator, ChevronRight, Clock3, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DiagnosticEngine } from "@/components/diagnostic/DiagnosticEngine";
+import { PrintButton } from "@/components/diagnostic/PrintButton";
 import { SourceVerificationPanel } from "@/components/diagnostic/SourceVerificationPanel";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   APPLIANCE_DISPLAY,
   BRAND_DISPLAY,
   diagnosticTrees,
   getTree,
 } from "@/data/trees";
-import type { ApplianceType } from "@/types/diagnostic";
+import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
+import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
 
 interface TreeParams {
   brand: string;
@@ -30,6 +33,15 @@ function applianceLabel(appliance: string): string {
     : appliance;
 }
 
+/** Lowest professional estimate across the tree's resolutions, used to prefill the calculator. */
+function suggestedRepairCost(tree: DiagnosticTree): number | undefined {
+  const minimums = Object.values(tree.nodes)
+    .filter((node) => node.type === "resolution_diy" || node.type === "resolution_pro")
+    .map((node) => node.estimatedProCost.USD.min)
+    .filter((value) => Number.isFinite(value) && value > 0);
+  return minimums.length > 0 ? Math.min(...minimums) : undefined;
+}
+
 export async function generateStaticParams(): Promise<TreeParams[]> {
   return diagnosticTrees.map((tree) => ({
     brand: tree.brand,
@@ -46,12 +58,18 @@ export async function generateMetadata({ params }: TreePageProps): Promise<Metad
   return {
     title: tree.title,
     description: tree.summary,
+    keywords: [...tree.symptomKeywords, tree.errorCode].filter((value): value is string => Boolean(value)),
     alternates: { canonical },
     openGraph: {
       title: `${tree.title} | FaultFlow`,
       description: tree.summary,
       url: canonical,
       type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${tree.title} | FaultFlow`,
+      description: tree.summary,
     },
   };
 }
@@ -63,11 +81,40 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
   const brandName = BRAND_DISPLAY[tree.brand] ?? tree.brand;
   const applianceName = applianceLabel(tree.applianceType);
   const hubPath = `/diagnose/${tree.brand}/${tree.applianceType}`;
+  const treePath = `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`;
+  const repairEstimate = suggestedRepairCost(tree);
+  const calculatorHref = repairEstimate
+    ? `/fix-or-replace?repair=${repairEstimate}&currency=USD`
+    : "/fix-or-replace";
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Diagnostics", path: "/diagnose" },
+          { name: `${brandName} ${applianceName}`, path: hubPath },
+          { name: tree.title, path: treePath },
+        ])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: tree.title,
+          description: tree.summary,
+          dateModified: tree.lastVerifiedAt,
+          mainEntityOfPage: absoluteUrl(treePath),
+          author: { "@type": "Organization", name: "FaultFlow" },
+          publisher: { "@type": "Organization", name: "FaultFlow" },
+        }}
+      />
+      {tree.faqs.length > 0 && <JsonLd data={faqPageJsonLd(tree.faqs)} />}
+
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-1 text-sm text-ink-soft">
+          <li><Link href="/" className="hover:text-primary-700">Home</Link></li>
+          <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
           <li><Link href="/diagnose" className="hover:text-primary-700">Diagnostics</Link></li>
           <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
           <li><Link href={hubPath} className="hover:text-primary-700">{brandName} {applianceName}</Link></li>
@@ -81,6 +128,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
           {tree.errorCode && <span className="rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-800">{tree.errorCode}</span>}
           <span className="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" className="h-4 w-4" />{tree.estimatedTimeMinutes} min typical</span>
           <span className="capitalize">{tree.difficulty}</span>
+          <span className="ml-auto"><PrintButton /></span>
         </div>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{tree.title}</h1>
         <p className="mt-4 max-w-3xl leading-7 text-ink-soft">{tree.summary}</p>
@@ -97,6 +145,18 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">
               {tree.safetyPrerequisites.map((prerequisite, index) => <li key={`safety-${index}`}>{prerequisite}</li>)}
             </ul>
+          </section>
+          <section aria-labelledby="repair-or-replace" className="rounded-lg border border-line bg-canvas p-4">
+            <h2 id="repair-or-replace" className="flex items-center gap-2 font-semibold text-ink"><Calculator aria-hidden="true" className="h-5 w-5 text-primary-600" />Repair or replace?</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">
+              Got a repair quote? Compare five years of repairs with the cost of a new machine.
+            </p>
+            <Link
+              href={calculatorHref}
+              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-action px-4 text-sm font-semibold text-white transition-colors hover:bg-action-hover"
+            >
+              Open the calculator
+            </Link>
           </section>
         </aside>
       </div>
@@ -125,7 +185,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
         <h2 id="diagnostic-faqs" className="text-2xl font-semibold text-ink">Frequently asked questions</h2>
         <div className="mt-4 space-y-3">
           {tree.faqs.map((faq) => (
-            <details key={faq.question} className="rounded-lg border border-line p-4">
+            <details key={faq.question} className="print-avoid-break rounded-lg border border-line p-4">
               <summary className="cursor-pointer font-semibold text-ink">{faq.question}</summary>
               <p className="mt-3 leading-7 text-ink-soft">{faq.answer}</p>
             </details>

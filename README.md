@@ -1,18 +1,26 @@
 # FaultFlow
 
-Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with mandatory safety gates, source-verified diagnostic trees, honest community fix-rate telemetry, and a Fix-vs-Replace cost calculator (calculator arrives in Phase 5).
+Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with mandatory safety gates, source-verified diagnostic trees, honest community fix-rate telemetry, and a **Fix-vs-Replace cost calculator**.
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma (SQLite dev / PostgreSQL prod) · Zod · Vitest + Testing Library**.
 
-> **Project status:** Phases 1–4 complete and verified (foundation, diagnostic engine + 3 seed trees, database + voting API). Search, calculator, Workshop Mode, SEO/ads, and final QA are later phases. All diagnostic content is `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No votes or fix-rate statistics are fabricated.**
+> **Project status:** v0.2.0. The diagnostic engine, voting API, site-wide search, Fix-vs-Replace calculator, dark mode, and SEO/accessibility pass are complete and verified. Workshop Mode and ads remain later phases. All diagnostic content is `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No votes or fix-rate statistics are fabricated.** See `CHANGELOG.md` for release notes.
 
 ## Implemented so far
 
 - **3 source-cited seed diagnostic trees** (Bosch washer E18, LG washer UE/uE, Whirlpool dishwasher not draining), each with mandatory safety gates, certainty labels (`confirmed_fault` / `possible_cause`), cost estimates, and pro hard-stops.
-- **Interactive engine:** one focused step per screen, clickable breadcrumb backtracking, reset, ARIA-live announcements. Safety gates are enforced in both the UI and the handler.
+- **Interactive engine:** one focused step per screen with a visible "Step N of about M" progress line, clickable breadcrumb backtracking, reset/start-over, ARIA-live announcements, focus moved to each new step heading, and safety gates enforced in both the UI and the handler.
+- **Site-wide search:** a command-palette style dialog (header button or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) with fuzzy scoring over titles, brands, error codes and symptoms; ARIA combobox/listbox semantics, keyboard navigation, a focus trap, suggestions, and an empty state that links to issue reporting.
+- **Diagnostics finder** on `/diagnose`: instant text filtering plus brand, appliance and difficulty chips with live result counts and `aria-pressed` states.
+- **Fix-vs-Replace calculator** (`/fix-or-replace`): five-year cost comparison from a repair quote, replacement price, installation, age, expected life and optional energy savings, with a verdict, bar comparison, assumptions and a "how the estimate works" disclosure. Tree pages deep-link it with the lowest pro cost prefilled.
+- **Dark mode:** light/dark/system theme with a pre-paint inline script (no flash), persisted in `localStorage`, exposed through an accessible menu (`menuitemradio`) in the header.
+- **How it works** (`/how-it-works`): methodology, badge meanings, safety policy, confidence thresholds (15/30/100 reports), privacy, limitations and corrections.
+- **Print-friendly trees:** a print stylesheet plus a "Print guide" button that forces light tokens for paper.
 - **Graph validator** (`npm run validate:trees`): broken links, orphans, cycles, dead ends, missing sources, invalid dates/costs, and — fail-safe — any instruction-carrying node reachable without a preceding safety gate.
 - **Voting API** `GET/POST /api/votes`: Zod strict validation, same-origin checks, sliding-window rate limiting, cookie/network dedupe (HTTP 409), honeypot + optional Cloudflare Turnstile, transactional vote + aggregate writes.
 - **Honest statistics:** fix-rate percentages stay hidden below **15 real reports**; Low/Moderate/High confidence bands at 15/30/100; automatic editorial-review flag when >50% of ≥15 reports say "still broken".
+- **SEO & metadata:** canonical URLs, Open Graph/Twitter cards, a generated OG image, JSON-LD (WebSite, WebApplication, BreadcrumbList, Article, FAQPage), `sitemap.xml`, `robots.txt`, a web manifest, and an SVG favicon.
+- **Accessibility:** skip link, landmarks, visible focus rings, 44px+ touch targets, `aria-current` navigation, live regions, reduced-motion-safe transitions, and semantic headings.
 - **Security:** env validation with a server-only guard, sensitive-key-redacting structured logger, CSP + security headers, constant-time admin token guard.
 
 ## Getting started
@@ -52,13 +60,13 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run dev` | Start the dev server |
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` (strict) |
+| `npm run typecheck` | `tsc --noEmit` (strict; run `npm run build` first on a fresh clone so `.next/types` exists) |
 | `npm run validate:trees` | Graph-integrity validation of all diagnostic trees |
 | `npm test` / `npm run test:watch` | Vitest unit + component + real-SQLite API tests |
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. Latest run: **48/48 passing**.
+Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. Latest run: **101/101 passing** across 16 files.
 
 ## Project layout
 
@@ -66,13 +74,18 @@ Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your 
 prisma/            schema + migrations (SQLite dev; switch provider for PostgreSQL prod)
 scripts/           validate-trees.ts CLI
 src/
-  app/             routes: /, /diagnose (index, brand+appliance hub, [slug] tree), /api/votes
-  components/      diagnostic engine, safety gate, question/resolution cards, vote widget
+  app/             routes: /, /diagnose (index, brand+appliance hub, [slug] tree),
+                   /fix-or-replace, /how-it-works, /api/votes, sitemap, robots, manifest, OG image
+  components/      diagnostic engine + cards, search dialog/trigger/finder, theme toggle,
+                   header/footer, fix-vs-replace calculator, JSON-LD, print button
   data/trees/      the 3 seed trees + registry (typed, source-cited)
-  lib/             env, db, logger, diagnostics (validator/stats/provenance), security, privacy
+  data/            search index derived from the tree registry
+  lib/             env, db, logger, diagnostics (validator/stats/provenance), search scoring,
+                   theme store, fix-vs-replace model, SEO helpers, security, privacy
   types/           strict diagnostic tree contracts
-tests/             unit/, api/ (real route handlers against real SQLite)
+tests/             unit/ (components, libs), api/ (real route handlers against real SQLite)
 VERIFICATION_TODO.md   human sign-off checklist for all unverified content
+CHANGELOG.md           release notes
 ```
 
 ## Content verification
