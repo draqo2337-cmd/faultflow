@@ -15,6 +15,7 @@ vi.mock("next/navigation", () => ({
 
 import { Header } from "@/components/layout/Header";
 import { searchIndex } from "@/data/search-index";
+import { MarketProvider, MARKET_STORAGE_KEY } from "@/lib/market/market-context";
 
 beforeEach(() => {
   pathname.value = "/diagnose";
@@ -50,7 +51,7 @@ describe("Header", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
 
-    await user.click(screen.getByRole("combobox"));
+    await user.click(screen.getByRole("combobox", { name: /Search tools, diagnostics, and error codes by symptom/ }));
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
@@ -71,6 +72,19 @@ describe("Header", () => {
     await user.click(toggle);
     expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
     expect(document.getElementById("mobile-nav")).toBeInTheDocument();
+  });
+
+  it("persists a selected market and exposes the mobile selector in the menu", async () => {
+    const user = userEvent.setup();
+    render(<MarketProvider><Header trees={searchIndex} /></MarketProvider>);
+
+    const marketSelect = screen.getByRole("combobox", { name: "Market for costs and safety" });
+    await user.selectOptions(marketSelect, "UK");
+    expect(window.localStorage.getItem(MARKET_STORAGE_KEY)).toBe("UK");
+
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getAllByLabelText("Market for costs and safety")).toHaveLength(2);
+    expect(screen.getAllByLabelText("Market for costs and safety")[1]).toHaveValue("UK");
   });
 
   it("changes and persists the colour theme", async () => {

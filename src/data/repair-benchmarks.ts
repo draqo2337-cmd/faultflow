@@ -2,7 +2,11 @@ import type { CatalogAppliance } from "@/types/catalog";
 
 export const REPAIR_FAULTS = [
   { id: "drain-pump", label: "Drain pump" },
+  { id: "water-inlet-valve", label: "Water inlet valve" },
+  { id: "water-leak-hose", label: "Water leak / hose" },
   { id: "door-lock", label: "Door lock / latch" },
+  { id: "drum-bearings", label: "Drum bearings" },
+  { id: "door-seal-gasket", label: "Door seal / gasket" },
   { id: "heating-element", label: "Heating element" },
   { id: "control-board", label: "Control board" },
   { id: "sealed-system", label: "Sealed system / compressor" },
@@ -23,6 +27,16 @@ export const REPAIR_QUESTIONS: Record<RepairFaultCategory, readonly string[]> = 
     "Does the price include the complete lock assembly, fitting, diagnosis, and call-out?",
     "Is the replacement compatible with my exact model, and what parts and labor warranty applies?",
   ],
+  "water-inlet-valve": [
+    "What checks ruled out a closed tap, kinked hose, blocked inlet screen, or low household water pressure?",
+    "What test confirms the inlet valve itself has failed rather than a control, wiring, or pressure-sensing issue?",
+    "Does the written quote include the model-matched valve, fitting, diagnosis, call-out, and a parts-and-labor warranty?",
+  ],
+  "water-leak-hose": [
+    "Where exactly is the leak, and what evidence identifies the hose or connection as its source?",
+    "Will the repair include the correct hose, clamps or seals, installation, and a leak test under normal operation?",
+    "Does the quote include diagnosis, call-out, labor, and any follow-up if the leak returns?",
+  ],
   "heating-element": [
     "What test confirmed the element failed, and were the fuse, thermostat, and wiring checked?",
     "Does the quote include the element, labor, diagnosis, call-out, and any tax or VAT?",
@@ -42,6 +56,16 @@ export const REPAIR_QUESTIONS: Record<RepairFaultCategory, readonly string[]> = 
     "What measured temperature or resistance result shows the sensor is outside its specification?",
     "Were the connector, wiring, thermostat, and control board checked before naming the sensor?",
     "Does the price include the sensor, fitting, diagnosis, calibration, call-out, and a parts warranty?",
+  ],
+  "drum-bearings": [
+    "What inspection or test confirms bearing wear rather than an unbalanced load, loose item, or another noisy component?",
+    "Does this model allow bearing replacement separately, or does the quote require a tub or drum assembly?",
+    "Does the written price include parts, the labor-intensive repair, call-out, and a warranty on the work?",
+  ],
+  "door-seal-gasket": [
+    "Was the seal checked for trapped debris, installation issues, and damage before recommending replacement?",
+    "Is the proposed gasket the correct part for my exact model, and does the quote include fitting and a leak test?",
+    "Are diagnosis, call-out, labor, and the new seal all included in the written total?",
   ],
 };
 
@@ -334,6 +358,10 @@ export const repairBenchmarks: readonly RepairBenchmark[] = [
   ...GBP_BENCHMARKS,
   ...EUR_BENCHMARKS,
 ];
+
+export const BENCHMARKED_APPLIANCE_FAULT_PAIRS = new Set(
+  repairBenchmarks.map((benchmark) => `${benchmark.appliance}|${benchmark.fault}`),
+);
 
 export function findRepairBenchmark(
   appliance: CatalogAppliance,

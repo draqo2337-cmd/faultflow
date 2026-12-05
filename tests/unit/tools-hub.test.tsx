@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ToolsPage, { metadata } from "@/app/tools/page";
 
 describe("Tools hub", () => {
-  it("renders all five new utilities and the fix-or-replace calculator", () => {
+  it("renders all six new utilities and the fix-or-replace calculator", () => {
     render(<ToolsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Tools for appliance owners" })).toBeInTheDocument();
@@ -14,7 +14,7 @@ describe("Tools hub", () => {
         "/tools/warranty-rights",
         "/tools/quote-check",
         "/my-appliances",
-        "/fix-or-replace#energy-waste",
+        "/tools/energy-waste",
         "/fix-or-replace",
       ]),
     );

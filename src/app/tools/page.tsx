@@ -65,7 +65,7 @@ const TOOL_CARDS: readonly ToolCard[] = [
     icon: House,
   },
   {
-    href: "/fix-or-replace#energy-waste",
+    href: "/tools/energy-waste",
     title: "Hidden Energy Waste estimator",
     description: "Explore an illustrative extra-kWh and cost estimate for a selected appliance condition and electricity rate.",
     category: "Energy estimate",

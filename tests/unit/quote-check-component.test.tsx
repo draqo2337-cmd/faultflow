@@ -1,7 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { QuoteCheckTool } from "@/components/tools/QuoteCheckTool";
+import { REPAIR_FAULTS, REPAIR_QUESTIONS } from "@/data/repair-benchmarks";
+import { MarketProvider, MARKET_STORAGE_KEY } from "@/lib/market/market-context";
 
 async function choose(user: ReturnType<typeof userEvent.setup>, appliance: string, fault: string) {
   await user.selectOptions(screen.getByLabelText("Appliance"), appliance);
@@ -16,6 +18,23 @@ describe("QuoteCheckTool", () => {
     expect(screen.getByLabelText("Currency")).toHaveValue("USD");
     expect(screen.getByText(/Choose an appliance and fault category/)).toBeInTheDocument();
     expect(screen.getByText(/Choose a fault category to see three specific questions/)).toBeInTheDocument();
+  });
+
+  it("offers at least ten fault categories and discloses benchmark coverage up front", () => {
+    render(<QuoteCheckTool />);
+    expect(REPAIR_FAULTS.length).toBeGreaterThanOrEqual(10);
+    for (const fault of ["water-inlet-valve", "water-leak-hose", "drum-bearings", "door-seal-gasket"] as const) {
+      expect(REPAIR_QUESTIONS[fault]).toHaveLength(3);
+    }
+    expect(screen.getByText(/Published benchmarks cover .* appliance\/fault combinations/)).toBeInTheDocument();
+  });
+
+  it("uses the saved market currency without converting an entered quote", async () => {
+    window.localStorage.setItem(MARKET_STORAGE_KEY, "UK");
+    render(<MarketProvider><QuoteCheckTool /></MarketProvider>);
+
+    await waitFor(() => expect(screen.getByLabelText("Currency")).toHaveValue("GBP"));
+    expect(screen.getByLabelText(/Technician's quote/)).toHaveValue(null);
   });
 
   it("shows the sourced range and a fair verdict at the upper boundary", async () => {

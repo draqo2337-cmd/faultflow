@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Info, Zap } from "lucide-react";
 import {
   calculateEnergyWaste,
@@ -10,13 +11,16 @@ import {
   type EnergyWasteApplianceId,
   type EnergyWasteCurrency,
 } from "@/lib/tools/energy-waste";
+import type { Market } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 
 interface EnergyWasteEstimatorProps {
-  onApply: (monthlySavings: number, currency: EnergyWasteCurrency) => void;
+  onApply?: (monthlySavings: number, currency: EnergyWasteCurrency) => void;
 }
 
 const APPLIANCE_IDS = Object.keys(ENERGY_WASTE_PROFILES) as EnergyWasteApplianceId[];
 const RATE_PRESET_IDS = Object.keys(ELECTRICITY_RATE_PRESETS) as ElectricityRatePresetId[];
+const MARKET_RATE_PRESET: Readonly<Record<Market, ElectricityRatePresetId>> = { US: "US", UK: "UK", EU: "EU" };
 
 function formatMoney(value: number, currency: EnergyWasteCurrency): string {
   const locale = currency === "USD" ? "en-US" : currency === "GBP" ? "en-GB" : "en-IE";
@@ -33,6 +37,7 @@ function formatKwh(value: number): string {
 }
 
 export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
+  const { market, marketReady, marketVersion } = useMarket();
   const [applianceId, setApplianceId] = useState<EnergyWasteApplianceId>("refrigerator");
   const [conditionId, setConditionId] = useState(
     ENERGY_WASTE_PROFILES.refrigerator.conditions[0].id,
@@ -54,6 +59,21 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
     () => calculateEnergyWaste(applianceId, conditionId, annualUseKwh, electricityRate),
     [applianceId, conditionId, annualUseKwh, electricityRate],
   );
+
+  useEffect(() => {
+    if (!marketReady) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const presetId = MARKET_RATE_PRESET[market];
+      const preset = ELECTRICITY_RATE_PRESETS[presetId];
+      setRatePresetId(presetId);
+      setElectricityRate(preset.rate);
+      setCurrency(preset.currency);
+      setApplied(false);
+    });
+    return () => { cancelled = true; };
+  }, [market, marketReady, marketVersion]);
 
   function selectAppliance(nextId: EnergyWasteApplianceId): void {
     const nextProfile = ENERGY_WASTE_PROFILES[nextId];
@@ -232,18 +252,25 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
         </div>
       </div>
 
+      <p className="mt-4 text-xs leading-5 text-ink-soft">The regional rate is only a starting reference, not a current or local tariff. Check your bill and edit the rate; five-year costs assume it stays unchanged.</p>
       <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-        <button
-          type="button"
-          onClick={() => {
-            onApply(estimate.monthlySavings, currency);
-            setApplied(true);
-          }}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-        >
-          Apply Energy Savings to Fix-vs-Replace Calculator
-        </button>
-        {applied && (
+        {onApply ? (
+          <button
+            type="button"
+            onClick={() => {
+              onApply(estimate.monthlySavings, currency);
+              setApplied(true);
+            }}
+            className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+          >
+            Apply Energy Savings to Fix-vs-Replace Calculator
+          </button>
+        ) : (
+          <Link href="/fix-or-replace" className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700">
+            Open Fix-vs-Replace Calculator
+          </Link>
+        )}
+        {applied && onApply && (
           <p role="status" className="text-sm leading-6 text-ink-soft">
             Applied {formatMoney(estimate.monthlySavings, currency)} per month to the comparison above.
           </p>

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -14,6 +14,12 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { FixOrReplaceCalculator } from "@/components/tools/FixOrReplaceCalculator";
+import { MarketProvider, MARKET_STORAGE_KEY, useMarket } from "@/lib/market/market-context";
+
+function MarketSwitcher() {
+  const { setMarket } = useMarket();
+  return <button type="button" onClick={() => setMarket("UK")}>Switch market to UK</button>;
+}
 
 beforeEach(() => {
   searchParams.set("repair", "300");
@@ -27,6 +33,43 @@ describe("FixOrReplaceCalculator", () => {
     expect(screen.getByLabelText(/Repair quote/)).toHaveValue(300);
     expect(screen.getByRole("button", { name: "GBP" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: /Too close to call/i })).toBeInTheDocument();
+  });
+
+  it("uses the persisted market currency when the URL does not specify one", async () => {
+    searchParams.delete("currency");
+    window.localStorage.setItem(MARKET_STORAGE_KEY, "EU");
+    render(<MarketProvider><FixOrReplaceCalculator /></MarketProvider>);
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "EUR" })).toHaveAttribute("aria-pressed", "true"));
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(300);
+  });
+
+  it("clears currency-valued inputs and announces no conversion when the selected market changes", async () => {
+    const user = userEvent.setup();
+    searchParams.delete("currency");
+    render(<MarketProvider><MarketSwitcher /><FixOrReplaceCalculator /></MarketProvider>);
+
+    await user.click(screen.getByRole("button", { name: "Switch market to UK" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "GBP" })).toHaveAttribute("aria-pressed", "true"));
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(0);
+    expect(screen.getByLabelText(/New appliance price/)).toHaveValue(0);
+    expect(screen.getByRole("status")).toHaveTextContent(/cost amounts were cleared.*no currency conversion/i);
+  });
+
+  it("clears currency-valued inputs when another tab changes the saved market", async () => {
+    searchParams.delete("currency");
+    render(<MarketProvider><FixOrReplaceCalculator /></MarketProvider>);
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "USD" })).toHaveAttribute("aria-pressed", "true"));
+    await act(async () => {
+      window.localStorage.setItem(MARKET_STORAGE_KEY, "UK");
+      window.dispatchEvent(new StorageEvent("storage", { key: MARKET_STORAGE_KEY, newValue: "UK" }));
+    });
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "GBP" })).toHaveAttribute("aria-pressed", "true"));
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(0);
+    expect(screen.getByLabelText(/New appliance price/)).toHaveValue(0);
+    expect(screen.getByRole("status")).toHaveTextContent(/cost amounts were cleared.*no currency conversion/i);
   });
 
   it("preserves a zero repair quote and EUR from the quote-check link", () => {
@@ -46,6 +89,8 @@ describe("FixOrReplaceCalculator", () => {
     await user.click(screen.getByRole("button", { name: "USD" }));
     expect(screen.getByRole("button", { name: "USD" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/Repair quote \(USD\)/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Repair quote/)).toHaveValue(0);
+    expect(screen.getByRole("status")).toHaveTextContent(/no currency conversion was performed/i);
   });
 
   it("recommends repair for a cheap repair against an expensive replacement", async () => {

@@ -1,16 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, ExternalLink, Info, Wrench } from "lucide-react";
 import { applianceCategories } from "@/data/catalog";
 import {
+  BENCHMARKED_APPLIANCE_FAULT_PAIRS,
   REPAIR_FAULTS,
   REPAIR_QUESTIONS,
   findRepairBenchmark,
   type RepairCurrency,
   type RepairFaultCategory,
 } from "@/data/repair-benchmarks";
+import { MARKET_CURRENCY } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 import {
   buildFixOrReplaceHref,
   evaluateRepairQuote,
@@ -18,7 +21,7 @@ import {
   parseQuoteAmount,
   type QuoteVerdict,
 } from "@/lib/tools/quote-check";
-import type { CatalogAppliance } from "@/types/catalog";
+import { APPLIANCE_CATEGORIES, type CatalogAppliance } from "@/types/catalog";
 
 const CURRENCIES: { value: RepairCurrency; label: string }[] = [
   { value: "USD", label: "USD — US dollar ($)" },
@@ -59,6 +62,7 @@ const INITIAL_FORM: QuoteForm = {
 };
 
 export function QuoteCheckTool() {
+  const { market, marketReady, marketVersion } = useMarket();
   const [form, setForm] = useState<QuoteForm>(INITIAL_FORM);
   const [currencyNotice, setCurrencyNotice] = useState("");
   const quoteValue = parseQuoteAmount(form.quote);
@@ -74,6 +78,22 @@ export function QuoteCheckTool() {
     () => (benchmark && quoteValue !== undefined ? evaluateRepairQuote(quoteValue, benchmark) : undefined),
     [benchmark, quoteValue],
   );
+
+  useEffect(() => {
+    if (!marketReady) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const currency = MARKET_CURRENCY[market] as RepairCurrency;
+      setForm((previous) => previous.currency === currency
+        ? previous
+        : { ...previous, currency, quote: marketVersion > 0 ? "" : previous.quote });
+      if (marketVersion > 0) {
+        setCurrencyNotice("Market changed. The currency follows your market; any previous quote was cleared and not converted.");
+      }
+    });
+    return () => { cancelled = true; };
+  }, [market, marketReady, marketVersion]);
 
   function update<K extends keyof QuoteForm>(key: K, value: QuoteForm[K]): void {
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -99,6 +119,9 @@ export function QuoteCheckTool() {
         </h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">
           Choose the closest match, then enter the written technician quote. The comparison is a guide, not a diagnosis.
+        </p>
+        <p className="mt-3 rounded-lg border border-primary-200 bg-primary-50 p-3 text-xs leading-5 text-primary-900">
+          Published benchmarks cover {BENCHMARKED_APPLIANCE_FAULT_PAIRS.size} of {APPLIANCE_CATEGORIES.length * REPAIR_FAULTS.length} appliance/fault combinations, across selected markets and currencies. Availability depends on your choices; unsupported combinations show no price rather than an invented or converted estimate.
         </p>
 
         <div className="mt-5 space-y-4">

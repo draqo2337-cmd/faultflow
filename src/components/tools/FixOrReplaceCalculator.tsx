@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Calculator, Info, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
 import { EnergyWasteEstimator } from "@/components/tools/EnergyWasteEstimator";
+import { MARKET_CURRENCY } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 import {
   calculateFixOrReplace,
   FIX_OR_REPLACE_DEFAULTS,
@@ -97,11 +99,14 @@ const VERDICT_STYLES: Record<
 
 export function FixOrReplaceCalculator() {
   const searchParams = useSearchParams();
+  const { market, marketReady, marketVersion } = useMarket();
   const sourceBrand = searchParams.get("brand");
   const sourceCode = searchParams.get("code");
   const sourceCurrency = searchParams.get("currency");
   const [currency, setCurrency] = useState<Currency>(
-    sourceCurrency === "GBP" || sourceCurrency === "EUR" ? sourceCurrency : "USD",
+    sourceCurrency === "USD" || sourceCurrency === "GBP" || sourceCurrency === "EUR"
+      ? sourceCurrency
+      : MARKET_CURRENCY[market],
   );
   const [input, setInput] = useState<FixOrReplaceInput>(() => ({
     ...FIX_OR_REPLACE_DEFAULTS,
@@ -109,6 +114,25 @@ export function FixOrReplaceCalculator() {
     replacementCost:
       readNonnegativeParam(searchParams.get("replace")) ?? FIX_OR_REPLACE_DEFAULTS.replacementCost,
   }));
+  const [currencyNotice, setCurrencyNotice] = useState("");
+
+  useEffect(() => {
+    if (!marketReady) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const nextCurrency = MARKET_CURRENCY[market];
+      const hasExplicitCurrency = sourceCurrency === "USD" || sourceCurrency === "GBP" || sourceCurrency === "EUR";
+      if ((marketVersion > 0 || !hasExplicitCurrency) && currency !== nextCurrency) {
+        setCurrency(nextCurrency);
+        if (marketVersion > 0) {
+          setInput((previous) => ({ ...previous, repairCost: 0, replacementCost: 0, installationCost: 0, monthlyEnergySavings: 0 }));
+          setCurrencyNotice(`Market changed to ${market} (${nextCurrency}). Cost amounts were cleared; enter local prices again. No currency conversion was performed.`);
+        }
+      }
+    });
+    return () => { cancelled = true; };
+  }, [currency, market, marketReady, marketVersion, sourceCurrency]);
 
   const result = useMemo(() => calculateFixOrReplace(input), [input]);
   const verdict = VERDICT_STYLES[result.verdict];
@@ -119,9 +143,20 @@ export function FixOrReplaceCalculator() {
     setInput((previous) => ({ ...previous, [key]: value }));
   }
 
-  function applyEnergySavings(monthlySavings: number, nextCurrency: Currency): void {
+  function selectCurrency(nextCurrency: Currency): void {
+    if (nextCurrency === currency) return;
     setCurrency(nextCurrency);
-    setInput((previous) => ({ ...previous, monthlyEnergySavings: monthlySavings }));
+    setInput((previous) => ({ ...previous, repairCost: 0, replacementCost: 0, installationCost: 0, monthlyEnergySavings: 0 }));
+    setCurrencyNotice(`Currency changed to ${nextCurrency}. Cost amounts were cleared; enter prices in the selected currency. No currency conversion was performed.`);
+  }
+
+  function applyEnergySavings(monthlySavings: number, nextCurrency: Currency): void {
+    if (nextCurrency !== currency) {
+      selectCurrency(nextCurrency);
+      setInput((previous) => ({ ...previous, monthlyEnergySavings: monthlySavings }));
+    } else {
+      setInput((previous) => ({ ...previous, monthlyEnergySavings: monthlySavings }));
+    }
     document
       .getElementById("calculator-inputs-title")
       ?.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -141,7 +176,7 @@ export function FixOrReplaceCalculator() {
                 key={code}
                 type="button"
                 aria-pressed={currency === code}
-                onClick={() => setCurrency(code)}
+                onClick={() => selectCurrency(code)}
                 className={`min-h-[36px] rounded px-3 text-sm font-medium ${
                   currency === code ? "bg-primary-600 text-white" : "text-ink-soft hover:text-ink"
                 }`}
@@ -151,6 +186,7 @@ export function FixOrReplaceCalculator() {
             ))}
           </div>
         </div>
+        {currencyNotice && <p role="status" aria-live="polite" className="mt-3 rounded-md border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">{currencyNotice}</p>}
 
         {sourceBrand && sourceCode && (
           <p role="status" className="mt-4 rounded-lg border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">

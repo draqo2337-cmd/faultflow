@@ -65,7 +65,7 @@ const toolSearchIndex: readonly SearchableTool[] = [
   {
     kind: "tool",
     id: "energy-waste-estimator",
-    href: "/fix-or-replace#energy-waste",
+    href: "/tools/energy-waste",
     title: "Hidden energy waste estimator",
     summary: "Estimate extra appliance electricity use and cost from a selected condition and local rate.",
     symptomKeywords: ["energy waste", "electricity", "kwh", "tariff", "power cost", "efficiency"],

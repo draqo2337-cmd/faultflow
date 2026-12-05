@@ -14,7 +14,7 @@ import {
 } from "@/data/trees";
 import { absoluteUrl, breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo";
 import { hasVerifiedModelCompatibility } from "@/lib/diagnostics/provenance";
-import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
+import type { ApplianceType } from "@/types/diagnostic";
 
 interface TreeParams {
   brand: string;
@@ -32,15 +32,6 @@ function applianceLabel(appliance: string): string {
   return Object.prototype.hasOwnProperty.call(APPLIANCE_DISPLAY, appliance)
     ? APPLIANCE_DISPLAY[appliance as ApplianceType]
     : appliance;
-}
-
-/** Lowest professional estimate across the tree's resolutions, used to prefill the calculator. */
-function suggestedRepairCost(tree: DiagnosticTree): number | undefined {
-  const minimums = Object.values(tree.nodes)
-    .filter((node) => node.type === "resolution_diy" || node.type === "resolution_pro")
-    .map((node) => node.estimatedProCost.USD.min)
-    .filter((value) => Number.isFinite(value) && value > 0);
-  return minimums.length > 0 ? Math.min(...minimums) : undefined;
 }
 
 export async function generateStaticParams(): Promise<TreeParams[]> {
@@ -83,10 +74,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
   const applianceName = applianceLabel(tree.applianceType);
   const hubPath = `/diagnose/${tree.brand}/${tree.applianceType}`;
   const treePath = `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`;
-  const repairEstimate = suggestedRepairCost(tree);
-  const calculatorHref = repairEstimate
-    ? `/fix-or-replace?repair=${repairEstimate}&currency=USD`
-    : "/fix-or-replace";
+  const calculatorHref = `/fix-or-replace?brand=${encodeURIComponent(brandName)}&code=${encodeURIComponent(tree.errorCode ?? tree.title)}`;
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">

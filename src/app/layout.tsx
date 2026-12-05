@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ConsentProvider, PrivacyAnalytics } from "@/lib/privacy/consent-context";
+import { MarketProvider } from "@/lib/market/market-context";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -78,20 +79,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <ConsentProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-action focus:px-4 focus:py-2 focus:text-white"
-          >
-            Skip to main content
-          </a>
-          <Header trees={globalSearchIndex} />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <PrivacyAnalytics />
-          <JsonLd data={webSiteJsonLd()} />
-          <JsonLd data={webApplicationJsonLd()} />
+          <MarketProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-action focus:px-4 focus:py-2 focus:text-white"
+            >
+              Skip to main content
+            </a>
+            <Header trees={globalSearchIndex} />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <PrivacyAnalytics />
+            <JsonLd data={webSiteJsonLd()} />
+            <JsonLd data={webApplicationJsonLd()} />
+          </MarketProvider>
         </ConsentProvider>
       </body>
     </html>

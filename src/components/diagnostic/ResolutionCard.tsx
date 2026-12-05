@@ -1,4 +1,5 @@
-import { AlertTriangle, CheckCircle2, Clock3, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AlertTriangle, CheckCircle2, Clock3, Copy, RotateCcw, ShieldAlert, Wrench } from "lucide-react";
 import type {
   CostEstimateRange,
   CurrencyCode,
@@ -8,11 +9,16 @@ import type {
 } from "@/types/diagnostic";
 import { SourceVerificationPanel } from "./SourceVerificationPanel";
 import { VoteFeedbackWidget } from "./VoteFeedbackWidget";
+import { buildTechnicianBrief, type TechnicianBriefAnswer, type TechnicianBriefSafetyCheck } from "@/lib/diagnostics/technician-brief";
+import { getMarketSafetyGuidance } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 
 interface ResolutionCardProps {
   node: ResolutionDiyNode | ResolutionProNode;
   tree: DiagnosticTree;
   onRestart: () => void;
+  answers: readonly TechnicianBriefAnswer[];
+  safetyChecks: readonly TechnicianBriefSafetyCheck[];
   isFinalStep?: boolean;
 }
 
@@ -58,15 +64,52 @@ function CostTable({ node }: { node: ResolutionDiyNode | ResolutionProNode }) {
         </table>
       </div>
       <p className="mt-3 text-xs leading-5 text-ink-soft">
-        These are planning estimates, not live prices. Confirm the exact model, part, labour, and call-out charges locally.
+        These are planning estimates in USD and GBP, not live local prices or converted amounts. No EUR estimate is shown. Confirm the exact model, part, labour, and call-out charges locally.
       </p>
     </section>
   );
 }
 
-export function ResolutionCard({ node, tree, onRestart, isFinalStep = true }: ResolutionCardProps) {
+export function ResolutionCard({ node, tree, onRestart, answers, safetyChecks, isFinalStep = true }: ResolutionCardProps) {
+  const { market } = useMarket();
+  const [copyStatus, setCopyStatus] = useState("");
+  const [manualCopy, setManualCopy] = useState(false);
   const isPro = node.type === "resolution_pro";
   const confirmed = node.certaintyLevel === "confirmed_fault";
+  const technicianBrief = useMemo(
+    () => buildTechnicianBrief(tree, node, answers, safetyChecks),
+    [tree, node, answers, safetyChecks],
+  );
+
+  async function copyTechnicianBrief(): Promise<void> {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(technicianBrief);
+      setManualCopy(false);
+      setCopyStatus("Technician brief copied to your clipboard.");
+    } catch {
+      let copied = false;
+      let textarea: HTMLTextAreaElement | undefined;
+      try {
+        textarea = document.createElement("textarea");
+        textarea.value = technicianBrief;
+        textarea.setAttribute("readonly", "true");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand?.("copy") ?? false;
+      } catch {
+        copied = false;
+      } finally {
+        textarea?.remove();
+      }
+      setManualCopy(!copied);
+      setCopyStatus(copied
+        ? "Technician brief copied to your clipboard."
+        : "Automatic copying is unavailable. Select the brief below and copy it manually.");
+    }
+  }
 
   return (
     <article
@@ -135,9 +178,37 @@ export function ResolutionCard({ node, tree, onRestart, isFinalStep = true }: Re
         </>
       )}
 
+      <section aria-labelledby={`${node.id}-parts-tools-title`} className="mt-5 rounded-lg border border-line bg-canvas p-4">
+        <h3 id={`${node.id}-parts-tools-title`} className="font-semibold text-ink">Parts &amp; Tools Needed</h3>
+        {node.type === "resolution_diy" ? (
+          <ul className="mt-2 space-y-1 text-sm leading-6 text-ink-soft">
+            <li><strong className="text-ink">Parts / supplies:</strong> {node.partName ?? "No replacement part is identified in this resolution."}</li>
+            <li><strong className="text-ink">Tools:</strong> {node.toolsRequired.length > 0 ? node.toolsRequired.join(", ") : "No special tools are listed."}</li>
+          </ul>
+        ) : (
+          <p className="mt-2 text-sm leading-6 text-ink-soft">Parts and tools should be confirmed by a qualified technician after model-specific inspection; no part is pre-diagnosed here.</p>
+        )}
+      </section>
+
       <CostTable node={node} />
+      <p className="mt-3 rounded-lg border border-safety-300 bg-canvas p-3 text-sm leading-6 text-ink-soft" aria-label="Regional electrical safety guidance">
+        {getMarketSafetyGuidance(market)}
+      </p>
       <div className="mt-5"><SourceVerificationPanel tree={tree} node={node} /></div>
       <VoteFeedbackWidget treeId={tree.id} nodeId={node.id} />
+      <section aria-labelledby={`${node.id}-technician-brief-title`} className="mt-5 rounded-lg border border-line bg-canvas p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 id={`${node.id}-technician-brief-title`} className="font-semibold text-ink">Take this result to a technician</h3>
+          <button type="button" onClick={copyTechnicianBrief} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+            <Copy aria-hidden="true" className="h-4 w-4" /> Copy Technician Brief
+          </button>
+        </div>
+        <p className="mt-2 text-sm leading-6 text-ink-soft">Copies the suspected fault, your selected answers, and the safety checks recorded on this path. It is a handoff summary, not a repair authorization.</p>
+        {copyStatus && <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-soft">{copyStatus}</p>}
+        {manualCopy && <label className="mt-3 block text-sm font-medium text-ink">Technician brief — select and copy
+          <textarea readOnly value={technicianBrief} rows={12} onFocus={(event) => event.currentTarget.select()} className="mt-1 block w-full rounded-md border border-line bg-canvas-muted p-3 font-mono text-xs leading-5 text-ink" />
+        </label>}
+      </section>
       {isFinalStep && <p className="mt-4 text-sm text-ink-soft">End of this diagnostic path.</p>}
       <button
         type="button"

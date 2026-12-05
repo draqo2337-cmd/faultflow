@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
 import type { SafetyGateNode } from "@/types/diagnostic";
+import { getMarketSafetyGuidance } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 
 interface SafetyGateCardProps {
   node: SafetyGateNode;
-  onAcknowledge: (nextNodeId: string) => void;
+  onAcknowledge: (nextNodeId: string, checkedItems: string[]) => void;
 }
 
 /**
@@ -15,6 +17,7 @@ interface SafetyGateCardProps {
  * calling the engine, so a synthetic click cannot skip the gate.
  */
 export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
+  const { market } = useMarket();
   const [checkedItems, setCheckedItems] = useState<ReadonlySet<string>>(new Set());
   const requiredItems = node.checklistItems.filter((item) => item.required);
   const allRequiredChecked = requiredItems.every((item) => checkedItems.has(item.id));
@@ -33,7 +36,7 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
 
   function handleContinue(): void {
     if (!allRequiredChecked) return;
-    onAcknowledge(node.nextNodeId);
+    onAcknowledge(node.nextNodeId, node.checklistItems.filter((item) => checkedItems.has(item.id)).map((item) => item.label));
   }
 
   return (
@@ -54,6 +57,9 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
       </div>
 
       <p className="mt-4 leading-7 text-ink">{node.warningSummary}</p>
+      <p className="mt-3 rounded-md border border-safety-300 bg-canvas p-3 text-sm leading-6 text-ink-soft" aria-label="Regional electrical safety guidance">
+        {getMarketSafetyGuidance(market)}
+      </p>
 
       <fieldset className="mt-5">
         <legend className="text-sm font-semibold text-ink">

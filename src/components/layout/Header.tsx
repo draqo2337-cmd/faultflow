@@ -7,6 +7,8 @@ import { Menu, Search, Wrench, X } from "lucide-react";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { OPEN_SEARCH_EVENT } from "@/components/search/SearchTrigger";
 import type { SearchableItem } from "@/lib/search/trees";
+import { MARKET_CURRENCY_LABEL, MARKET_LABEL, MARKETS } from "@/lib/market/market";
+import { useMarket } from "@/lib/market/market-context";
 import { SITE_NAME } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -32,6 +34,7 @@ function isActive(pathname: string, href: string): boolean {
  */
 export function Header({ trees }: { trees: readonly SearchableItem[] }) {
   const pathname = usePathname();
+  const { market, setMarket } = useMarket();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -90,6 +93,18 @@ export function Header({ trees }: { trees: readonly SearchableItem[] }) {
         </ul>
 
         <div className="ml-auto flex items-center gap-2">
+          <label className="hidden items-center sm:flex">
+            <span className="sr-only">Market for costs and safety</span>
+            <select
+              aria-label="Market for costs and safety"
+              value={market}
+              onChange={(event) => setMarket(event.target.value as (typeof MARKETS)[number])}
+              className="h-10 max-w-[7.5rem] rounded-md border border-line bg-canvas px-2 text-xs font-medium text-ink"
+            >
+              {MARKETS.map((item) => <option key={item} value={item}>{item} · {MARKET_CURRENCY_LABEL[item]}</option>)}
+            </select>
+          </label>
+
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -121,6 +136,19 @@ export function Header({ trees }: { trees: readonly SearchableItem[] }) {
 
       {menuOpen && (
         <div id="mobile-nav" className="border-t border-line bg-canvas lg:hidden">
+          <div className="mx-auto w-full max-w-6xl px-4 pt-3">
+            <label htmlFor="mobile-market" className="block text-xs font-semibold text-ink-soft">
+              Market for costs and safety
+              <select
+                id="mobile-market"
+                value={market}
+                onChange={(event) => setMarket(event.target.value as (typeof MARKETS)[number])}
+                className="mt-1 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-sm text-ink"
+              >
+                {MARKETS.map((item) => <option key={item} value={item}>{MARKET_LABEL[item]} · {MARKET_CURRENCY_LABEL[item]}</option>)}
+              </select>
+            </label>
+          </div>
           <ul className="mx-auto w-full max-w-6xl space-y-1 px-4 py-3">
             {NAV_ITEMS.map((item) => {
               const active = isActive(pathname, item.href);

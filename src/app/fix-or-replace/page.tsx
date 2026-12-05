@@ -4,16 +4,17 @@ import Link from "next/link";
 import { Calculator, ChevronRight, Info } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FixOrReplaceCalculator } from "@/components/tools/FixOrReplaceCalculator";
+import { FixOrReplaceNoScriptFallback } from "@/components/tools/FixOrReplaceNoScriptFallback";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Fix or replace? Appliance cost calculator",
   description:
-    "Compare the next five years of repairing an appliance with the cost of replacing it now. Transparent assumptions, no sign-up, and clear repair-versus-replace guidance.",
+    "Compare repair and replacement costs for washers, dishwashers, fridges, dryers, ovens, microwaves, air conditioners, and small appliances using your own prices.",
   alternates: { canonical: "/fix-or-replace" },
   openGraph: {
     title: "Fix or replace? Appliance cost calculator | FaultFlow",
-    description: "Compare five years of repairs with the cost of a new washing machine or dishwasher.",
+    description: "Compare your repair quote and replacement price for eight appliance categories, with assumptions and safety notes shown alongside the result.",
     url: "/fix-or-replace",
   },
 };
@@ -31,6 +32,17 @@ const RULES_OF_THUMB = [
     title: "Efficiency counts",
     body: "A modern washer or dishwasher can use meaningfully less water and electricity. If you know your tariff, include the monthly saving so the comparison reflects running costs, not just the sticker price.",
   },
+];
+
+const APPLIANCE_GUIDANCE = [
+  { label: "Washing machine", text: "Include the repair quote, delivery, installation, and removal of the old washer. Stop if water is near electrical equipment." },
+  { label: "Dishwasher", text: "Compare the written repair total with a like-for-like installed replacement; ask whether leak testing and call-out are included." },
+  { label: "Refrigerator & freezer", text: "Factor food-storage needs and urgency into the decision. Sealed-system or refrigerant work belongs with qualified service." },
+  { label: "Clothes dryer", text: "Include venting and installation costs. Keep the accessible lint filter clean, and do not use a dryer with a blocked or unsafe vent." },
+  { label: "Oven, stove & range", text: "Compare model-matched parts and installation. Gas work and internal electrical repairs require a qualified professional." },
+  { label: "Microwave", text: "A low purchase price can make replacement practical, but internal high-voltage components are not a DIY repair." },
+  { label: "Air conditioner & mini-split", text: "Include installation and efficiency differences. Refrigerant handling and fixed electrical work require qualified service." },
+  { label: "Small appliance", text: "Compare repair, shipping, and parts with a replacement that has a suitable warranty; do not open sealed electrical assemblies." },
 ];
 
 export default function FixOrReplacePage() {
@@ -80,14 +92,16 @@ export default function FixOrReplacePage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <div className="rounded-xl border border-line bg-canvas-muted p-10 text-center text-ink-soft">
-              Loading the calculator…
+            <div role="status" className="rounded-xl border border-line bg-canvas-muted p-6 text-ink-soft sm:p-10">
+              <p>Loading the interactive calculator. The guidance below is available now.</p>
+              <div aria-hidden="true" className="mt-5 grid gap-3 sm:grid-cols-2"><div className="h-12 animate-pulse rounded-md bg-canvas" /><div className="h-12 animate-pulse rounded-md bg-canvas" /></div>
             </div>
           }
         >
           <FixOrReplaceCalculator />
         </Suspense>
       </div>
+      <FixOrReplaceNoScriptFallback />
 
       <section aria-labelledby="rules-title" className="mt-12">
         <h2 id="rules-title" className="text-2xl font-semibold tracking-tight text-ink">
@@ -103,12 +117,20 @@ export default function FixOrReplacePage() {
         </ul>
       </section>
 
+      <section aria-labelledby="appliance-guidance-title" className="mt-12">
+        <h2 id="appliance-guidance-title" className="text-2xl font-semibold tracking-tight text-ink">Consider the appliance, not just the price</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">The calculator uses the figures you enter. These practical prompts help account for installation, urgency, and safety differences; they are not product-specific repair instructions.</p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {APPLIANCE_GUIDANCE.map((item) => <li key={item.label} className="rounded-xl border border-line bg-canvas p-4"><h3 className="font-semibold text-ink">{item.label}</h3><p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p></li>)}
+        </ul>
+      </section>
+
       <p className="mt-8 flex items-start gap-2 rounded-xl border border-safety-300 bg-safety-50 p-4 text-sm leading-6 text-ink-soft">
         <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-safety-700" />
         <span>
           This calculator is a planning aid, not financial advice or a price promise. It cannot see
           local parts prices, warranty terms, or the true condition of your machine. For gas,
-          refrigerant, or mains-voltage faults, always use a licensed technician — and compare their
+          refrigerant, or mains-voltage faults, always use a locally qualified professional — and compare their
           quote before authorising work.{" "}
           <Link href="/diagnose" className="font-semibold text-primary-700 hover:underline">
             Start with a diagnosis first

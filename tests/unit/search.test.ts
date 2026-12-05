@@ -54,7 +54,7 @@ describe("searchTrees", () => {
 });
 
 describe("global tool search index", () => {
-  it("indexes the tools hub, five utilities, estimator deep link, and calculator", () => {
+  it("indexes the tools hub, six utilities, estimator, and calculator", () => {
     const toolRoutes = globalSearchIndex
       .filter((item) => item.kind === "tool")
       .map((item) => item.href);
@@ -64,14 +64,14 @@ describe("global tool search index", () => {
       "/tools/warranty-rights",
       "/tools/quote-check",
       "/my-appliances",
-      "/fix-or-replace#energy-waste",
+      "/tools/energy-waste",
       "/fix-or-replace",
     ]);
     expect(searchTrees(globalSearchIndex, "blink counter").map((item) => item.href)).toContain(
       "/tools/blink-counter",
     );
     expect(searchTrees(globalSearchIndex, "energy waste").map((item) => item.href)).toContain(
-      "/fix-or-replace#energy-waste",
+      "/tools/energy-waste",
     );
   });
 });

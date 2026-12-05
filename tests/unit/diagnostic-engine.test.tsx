@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { DiagnosticEngine } from "@/components/diagnostic/DiagnosticEngine";
 import { diagnosticTrees } from "@/data/trees";
 import type { DiagnosticTree } from "@/types/diagnostic";
@@ -86,5 +86,52 @@ describe("DiagnosticEngine branching", () => {
     if (firstNode.type !== "question") throw new Error("unexpected start");
     await user.click(screen.getByRole("button", { name: firstNode.options[0].label }));
     expect(screen.getByRole("status")).toHaveTextContent("Rebalance heavy or single items before washing");
+  });
+
+  it("copies a technician brief with the selected answer, safety check, suspected fault, and parts/tools", async () => {
+    const selected = diagnosticTrees
+      .flatMap((candidate) => collectTerminalPaths(candidate).map((path) => ({ tree: candidate, path })))
+      .find(({ tree, path }) => path.some((id) => tree.nodes[id]?.type === "safety_gate")
+        && path.some((id) => tree.nodes[id]?.type === "question"));
+    if (!selected) throw new Error("No diagnostic path with a safety gate and question was found");
+
+    const { tree, path } = selected;
+    const questionIndex = path.findIndex((id) => tree.nodes[id]?.type === "question");
+    const question = tree.nodes[path[questionIndex]];
+    const chosenAnswer = path[questionIndex + 1];
+    if (question.type !== "question") throw new Error("unexpected question node");
+    const chosenOption = question.options.find((option) => option.nextNodeId === chosenAnswer);
+    if (!chosenOption) throw new Error("path has no matching answer option");
+    const gateId = path.find((id) => tree.nodes[id]?.type === "safety_gate");
+    if (!gateId) throw new Error("path has no safety gate");
+    const gate = tree.nodes[gateId];
+    if (gate.type !== "safety_gate") throw new Error("unexpected safety gate node");
+    const firstRequiredCheck = gate.checklistItems.find((item) => item.required);
+    if (!firstRequiredCheck) throw new Error("safety gate has no required check");
+
+    const writeText = vi.fn(async (text: string) => {
+      void text;
+    });
+    const browserNavigator = new Proxy(window.navigator, {
+      get(target, property) {
+        if (property === "clipboard") return { writeText };
+        return Reflect.get(target, property, target);
+      },
+    });
+    vi.stubGlobal("navigator", browserNavigator);
+    const user = userEvent.setup();
+    render(<DiagnosticEngine tree={tree} />);
+    await completePath(tree, path, user);
+
+    expect(screen.getByRole("heading", { name: "Parts & Tools Needed" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Copy Technician Brief" }));
+
+    expect(writeText).toHaveBeenCalledOnce();
+    const brief = writeText.mock.calls[0][0];
+    expect(brief).toContain(`- ${question.title} — ${question.prompt}: ${chosenOption.label}`);
+    expect(brief).toContain(`- ${gate.title}: ${firstRequiredCheck.label}`);
+    expect(brief).toContain(`Suspected fault or outcome: ${tree.nodes[path[path.length - 1]].title}`);
+    expect(brief).toContain("Parts & tools needed:");
+    expect(screen.getByText("Technician brief copied to your clipboard.")).toHaveAttribute("role", "status");
   });
 });

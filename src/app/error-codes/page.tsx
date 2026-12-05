@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
+import { ErrorCodeNoScriptFallback } from "@/components/catalog/ErrorCodeNoScriptFallback";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { errorCodes } from "@/data/error-codes";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
@@ -29,6 +30,7 @@ export default function ErrorCodesPage({ searchParams }: Props) {
         <ErrorCodeResults searchParams={searchParams} />
       </Suspense>
     </div>
+    <ErrorCodeNoScriptFallback entries={errorCodes} />
     <aside className="mt-7 rounded-xl border border-safety-300 bg-safety-50 p-4 text-sm leading-6 text-ink-soft"><strong className="text-ink">Model and safety note:</strong> appliance codes can differ by model and region. Check the exact manual before acting. Quick checks are limited to safe, user-level steps; do not open panels, handle wiring, bypass safety devices, or work on gas, refrigerant, or mains-voltage systems.</aside>
   </div>;
 }

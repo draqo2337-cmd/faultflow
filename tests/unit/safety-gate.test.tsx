@@ -5,6 +5,7 @@ import { DiagnosticEngine } from "@/components/diagnostic/DiagnosticEngine";
 import { boschWasherE18 } from "@/data/trees/bosch-washer-e18";
 import { whirlpoolDishwasherNotDraining } from "@/data/trees/whirlpool-dishwasher-not-draining";
 import { diagnosticTrees } from "@/data/trees";
+import { MarketProvider, MARKET_STORAGE_KEY } from "@/lib/market/market-context";
 
 describe("safety-gate enforcement", () => {
   it("blocks advancement until every required acknowledgement is checked", async () => {
@@ -52,6 +53,14 @@ describe("safety-gate enforcement", () => {
     expect(screen.getByRole("heading", { name: /Blinking Clean light without standing water/ })).toBeInTheDocument();
     expect(screen.getByText("Why DIY stops here")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Repair / retest steps" })).not.toBeInTheDocument();
+  });
+
+  it("shows UK-specific voltage and qualified-electrician wording at a safety gate", async () => {
+    window.localStorage.setItem(MARKET_STORAGE_KEY, "UK");
+    render(<MarketProvider><DiagnosticEngine tree={boschWasherE18} /></MarketProvider>);
+
+    expect(await screen.findByLabelText("Regional electrical safety guidance")).toHaveTextContent(/230 V/);
+    expect(screen.getByLabelText("Regional electrical safety guidance")).toHaveTextContent(/qualified electrician/);
   });
 
   it("has no DIY instructions on any professional terminal node", () => {

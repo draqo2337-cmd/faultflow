@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { DiagnosticTree, QuestionOption } from "@/types/diagnostic";
+import type { TechnicianBriefAnswer, TechnicianBriefSafetyCheck } from "@/lib/diagnostics/technician-brief";
 import { SafetyGateCard } from "./SafetyGateCard";
 import { QuestionCard } from "./QuestionCard";
 import { ResolutionCard } from "./ResolutionCard";
@@ -46,6 +47,8 @@ function computeMaxDepth(tree: DiagnosticTree): number {
 
 export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   const [history, setHistory] = useState<string[]>([tree.startNodeId]);
+  const [answers, setAnswers] = useState<TechnicianBriefAnswer[]>([]);
+  const [safetyChecks, setSafetyChecks] = useState<TechnicianBriefSafetyCheck[]>([]);
   const [announcement, setAnnouncement] = useState("");
 
   const currentNodeId = history[history.length - 1] ?? tree.startNodeId;
@@ -70,19 +73,41 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   }
 
   function selectOption(option: QuestionOption): void {
+    if (node?.type !== "question") return;
+    setAnswers((previous) => [...previous.filter((answer) => answer.nodeId !== node.id), {
+      nodeId: node.id,
+      title: node.title,
+      prompt: node.prompt,
+      answer: option.label,
+    }]);
     advance(option.nextNodeId);
+  }
+
+  function acknowledgeSafetyGate(nextNodeId: string, checkedItems: string[]): void {
+    if (node?.type !== "safety_gate") return;
+    setSafetyChecks((previous) => [...previous.filter((check) => check.gateId !== node.id), {
+      gateId: node.id,
+      title: node.title,
+      checkedItems,
+    }]);
+    advance(nextNodeId);
   }
 
   function goBackTo(index: number): void {
     const target = tree.nodes[history[index]];
     if (!target || index < 0 || index >= history.length) return;
+    const retainedNodes = new Set(history.slice(0, index + 1));
     setHistory(history.slice(0, index + 1));
+    setAnswers((previous) => previous.filter((answer) => retainedNodes.has(answer.nodeId)));
+    setSafetyChecks((previous) => previous.filter((check) => retainedNodes.has(check.gateId)));
     setAnnouncement(`Returned to: ${target.title}`);
   }
 
   function reset(): void {
     const startNode = tree.nodes[tree.startNodeId];
     setHistory([tree.startNodeId]);
+    setAnswers([]);
+    setSafetyChecks([]);
     setAnnouncement(`Diagnostic restarted: ${startNode?.title ?? "start"}`);
   }
 
@@ -153,7 +178,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
 
       <div className="mt-5">
         {node?.type === "safety_gate" && (
-          <SafetyGateCard key={node.id} node={node} onAcknowledge={advance} />
+          <SafetyGateCard key={node.id} node={node} onAcknowledge={acknowledgeSafetyGate} />
         )}
         {node?.type === "question" && <QuestionCard key={node.id} node={node} onSelect={selectOption} />}
         {isAtResolution && node && (
@@ -162,6 +187,8 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
             node={node}
             tree={tree}
             onRestart={reset}
+            answers={answers}
+            safetyChecks={safetyChecks}
             isFinalStep={true}
           />
         )}
