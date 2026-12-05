@@ -18,6 +18,10 @@ export const searchIndex: readonly SearchableTree[] = diagnosticTrees.map((tree)
     tree,
     BRAND_DISPLAY[tree.brand] ?? tree.brand,
     APPLIANCE_DISPLAY[tree.applianceType] ?? tree.applianceType,
+    errorCodes
+      .filter((entry) => entry.linkedTreeSlug === tree.slug
+        && (entry.brand === tree.brand || tree.brandAliases?.includes(entry.brand)))
+      .flatMap((entry) => [entry.code, ...(entry.aliases ?? [])]),
   ),
 );
 
@@ -37,6 +41,14 @@ const toolSearchIndex: readonly SearchableTool[] = [
     title: "Appliance LED blink-code counter",
     summary: "Count repeating indicator-light flashes and check for a source-verified match.",
     symptomKeywords: ["blink", "blinks", "flashes", "led", "light pattern", "blink counter"],
+  },
+  {
+    kind: "tool",
+    id: "model-finder",
+    href: "/tools/model-finder",
+    title: "Appliance model number and rating-plate finder",
+    summary: "Find manufacturer-published label locations, decode cautious model-prefix hints, and open brand and code guides.",
+    symptomKeywords: ["model number", "rating plate", "serial label", "E-Nr", "where is my model number", "model finder"],
   },
   {
     kind: "tool",
@@ -95,6 +107,7 @@ export const globalSearchIndex: readonly SearchableItem[] = [
     title: `${entry.code}${entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""} — ${entry.title}`,
     summary: `${entry.plainEnglishMeaning} ${entry.aliases?.join(" ") ?? ""} ${entry.models.join(" ")} ${entry.modelScopeNote}`,
     errorCode: entry.code,
+    errorCodeAliases: entry.aliases ?? [],
     symptomKeywords: [...entry.likelyCauses, ...entry.safeQuickChecks],
     difficulty: "easy",
     estimatedTimeMinutes: 0,

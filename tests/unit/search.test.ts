@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { globalSearchIndex, searchIndex } from "@/data/search-index";
 import { boschWasherE18 } from "@/data/trees/bosch-washer-e18";
+import { filterErrorCodes } from "@/data/error-codes";
 import {
   filterTrees,
   listFacets,
@@ -48,19 +49,58 @@ describe("searchTrees", () => {
     expect(ids(searchTrees(searchIndex, "dishwasher"))).toHaveLength(7);
   });
 
+  it.each([
+    ["4 c", "4C"],
+    ["uE", "UE"],
+    ["er if", "ER IF"],
+    ["f 11", "F11"],
+  ])("matches separated/case-varied code query %s", (query, expectedCode) => {
+    const compact = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    expect(searchTrees(globalSearchIndex, query).some((item) =>
+      "errorCode" in item && [item.errorCode ?? "", ...(item.errorCodeAliases ?? [])]
+        .flatMap((code) => code.split(/[\/;,|]+/))
+        .some((code) => compact(code) === compact(expectedCode)),
+    )).toBe(true);
+    expect(searchTrees(searchIndex, query).some((item) =>
+      "errorCode" in item && [item.errorCode ?? "", ...(item.errorCodeAliases ?? [])]
+        .flatMap((code) => code.split(/[\/;,|]+/))
+        .some((code) => compact(code) === compact(expectedCode)),
+    )).toBe(true);
+    expect(filterErrorCodes({ query }).some((entry) =>
+      [entry.code, ...(entry.aliases ?? [])].some((code) => compact(code) === compact(expectedCode)),
+    )).toBe(true);
+  });
+
+  it.each([
+    ["water sitting in bottom", "f11"],
+    ["not spinning", "ue"],
+    ["freezer cold fridge warm", "22e"],
+    ["clothes still wet", "d80"],
+    ["leaking on floor", "e15"],
+  ])("maps homeowner phrase %s to a sourced code or tree", (query, expectedCode) => {
+    const compact = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const results = searchTrees(globalSearchIndex, query);
+    expect(results.some((item) => "errorCode" in item
+      && [item.errorCode ?? "", ...(item.errorCodeAliases ?? [])]
+        .flatMap((code) => code.split(/[\/;,|]+/))
+        .some((code) => compact(code) === compact(expectedCode)),
+    )).toBe(true);
+  });
+
   it("returns no results for an unknown symptom", () => {
     expect(searchTrees(searchIndex, "microwave sparking")).toHaveLength(0);
   });
 });
 
 describe("global tool search index", () => {
-  it("indexes the tools hub, six utilities, estimator, and calculator", () => {
+  it("indexes the tools hub, Model Finder, and existing tools", () => {
     const toolRoutes = globalSearchIndex
       .filter((item) => item.kind === "tool")
       .map((item) => item.href);
     expect(toolRoutes).toEqual([
       "/tools",
       "/tools/blink-counter",
+      "/tools/model-finder",
       "/tools/warranty-rights",
       "/tools/quote-check",
       "/my-appliances",
@@ -72,6 +112,9 @@ describe("global tool search index", () => {
     );
     expect(searchTrees(globalSearchIndex, "energy waste").map((item) => item.href)).toContain(
       "/tools/energy-waste",
+    );
+    expect(searchTrees(globalSearchIndex, "where is my model number").map((item) => item.href)).toContain(
+      "/tools/model-finder",
     );
   });
 });

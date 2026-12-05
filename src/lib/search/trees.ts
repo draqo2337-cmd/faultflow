@@ -1,4 +1,5 @@
 import type { ApplianceType, DiagnosticTree } from "@/types/diagnostic";
+import { findSymptomSynonym, normalizeErrorCode, splitErrorCodeValues } from "@/lib/search/synonyms";
 
 /**
  * Lightweight, dependency-free search over the diagnostic registry.
@@ -24,6 +25,7 @@ export interface SearchableTree extends SearchableBase {
   applianceType: ApplianceType;
   applianceLabel: string;
   errorCode?: string;
+  errorCodeAliases?: string[];
   difficulty: DiagnosticTree["difficulty"];
   estimatedTimeMinutes: number;
   verificationStatus: DiagnosticTree["verificationStatus"];
@@ -89,6 +91,29 @@ export function searchTrees<T extends SearchableItem>(
   const normalized = normalize(query);
   if (!normalized) return [...trees];
 
+  const compactQuery = normalizeErrorCode(query);
+  const exactCodeMatches = trees.filter((tree) =>
+    "errorCode" in tree && [tree.errorCode ?? "", ...(tree.errorCodeAliases ?? [])]
+      .flatMap(splitErrorCodeValues)
+      .some((code) => normalizeErrorCode(code) === compactQuery),
+  );
+  if (exactCodeMatches.length > 0) return exactCodeMatches;
+
+  const synonym = findSymptomSynonym(query);
+  if (synonym) {
+    const synonymCodes = new Set(synonym.codes.map(normalizeErrorCode));
+    const synonymKeywords = synonym.keywords.map(normalize);
+    return trees.filter((tree) => {
+      if (!("errorCode" in tree)) return false;
+      const codes = [tree.errorCode ?? "", ...(tree.errorCodeAliases ?? [])]
+        .flatMap(splitErrorCodeValues)
+        .map(normalizeErrorCode);
+      if (codes.some((code) => synonymCodes.has(code))) return true;
+      const searchable = normalize([tree.title, tree.summary, ...tree.symptomKeywords].join(" "));
+      return synonymKeywords.some((keyword) => searchable.includes(keyword));
+    });
+  }
+
   const tokens = Array.from(new Set(normalized.split(" ").filter(Boolean)));
   const scored: { tree: T; score: number }[] = [];
 
@@ -147,6 +172,7 @@ export function toSearchableTree(
   tree: DiagnosticTree,
   brandLabel: string,
   applianceLabel: string,
+  errorCodeAliases: readonly string[] = [],
 ): SearchableTree {
   return {
     kind: "diagnostic",
@@ -159,6 +185,7 @@ export function toSearchableTree(
     title: tree.title,
     summary: tree.summary,
     errorCode: tree.errorCode,
+    ...(errorCodeAliases.length ? { errorCodeAliases: [...new Set(errorCodeAliases)] } : {}),
     symptomKeywords: tree.symptomKeywords,
     difficulty: tree.difficulty,
     estimatedTimeMinutes: tree.estimatedTimeMinutes,

@@ -35,6 +35,10 @@ const EMPTY_DRAFT: ApplianceDraft = {
   purchaseDate: "",
 };
 
+interface MyAppliancesToolProps {
+  prefill?: Partial<Pick<ApplianceDraft, "brand" | "applianceType" | "modelNumber">>;
+}
+
 const STORAGE_UNAVAILABLE = "\u0000faultflow-storage-unavailable";
 const passportListeners = new Set<() => void>();
 
@@ -78,7 +82,7 @@ function formatDate(value: string): string {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(value));
 }
 
-export function MyAppliancesTool() {
+export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
   const rawSnapshot = useSyncExternalStore(subscribeToPassport, getPassportSnapshot, getServerPassportSnapshot);
   const loaded = useSyncExternalStore(subscribeToPassport, () => true, () => false);
   const storageUnavailable = rawSnapshot === STORAGE_UNAVAILABLE;
@@ -92,7 +96,7 @@ export function MyAppliancesTool() {
   const storedDataError = invalidStoredData && !parsedSnapshot.ok
     ? `Saved passport could not be read: ${parsedSnapshot.error} Import a valid backup to recover, or clear this browser's saved data.`
     : "";
-  const [draft, setDraft] = useState<ApplianceDraft>(EMPTY_DRAFT);
+  const [draft, setDraft] = useState<ApplianceDraft>(() => ({ ...EMPTY_DRAFT, ...prefill }));
   const [editingId, setEditingId] = useState<string | null>(null);
   const [confirmingDeleteId, setConfirmingDeleteId] = useState<string | null>(null);
   const [status, setStatus] = useState("");

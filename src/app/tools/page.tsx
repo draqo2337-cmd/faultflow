@@ -7,6 +7,7 @@ import {
   CircleDollarSign,
   House,
   Lightbulb,
+  Search,
   Scale,
   Zap,
   type LucideIcon,
@@ -17,8 +18,8 @@ import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Free Appliance Tools and Calculators",
-  description:
-    "Browse FaultFlow's free appliance tools: blink-code counter, warranty email helper, repair quote checker, local appliance passport, and cost calculators.",
+    description:
+    "Browse FaultFlow's free appliance tools: model-number finder, blink-code counter, warranty email helper, repair quote checker, local appliance passport, and cost calculators.",
   alternates: { canonical: "/tools" },
   ...socialMetadata({
     path: "/tools",
@@ -37,6 +38,13 @@ interface ToolCard {
 }
 
 const TOOL_CARDS: readonly ToolCard[] = [
+  {
+    href: "/tools/model-finder",
+    title: "Model number and rating-plate finder",
+    description: "Find sourced label locations, get a cautious model-prefix hint, and open related brand or code guides.",
+    category: "Model helper",
+    icon: Search,
+  },
   {
     href: "/tools/blink-counter",
     title: "Blink-code counter",

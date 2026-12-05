@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock3, Search, X } from "lucide-react";
+import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
 import { searchTrees, type SearchableItem } from "@/lib/search/trees";
 
 interface SearchDialogProps {
@@ -231,12 +231,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             <p className="mt-2 text-sm text-ink-soft">
               Try a tool name, model number, brand, symptom, or common code alias. Only sourced codes and diagnostic trees are listed.
             </p>
-            <Link
-              href="/error-codes"
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-md border border-line px-4 text-sm font-semibold text-primary-700 hover:border-primary-500 hover:bg-primary-50"
-            >
-              Browse the error-code directory
-            </Link>
+            <ZeroResultPaths />
           </div>
         )}
 

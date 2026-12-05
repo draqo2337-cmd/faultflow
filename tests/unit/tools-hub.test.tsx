@@ -3,13 +3,14 @@ import { describe, expect, it } from "vitest";
 import ToolsPage, { metadata } from "@/app/tools/page";
 
 describe("Tools hub", () => {
-  it("renders all six new utilities and the fix-or-replace calculator", () => {
+  it("renders the Model Finder, existing utilities, and the fix-or-replace calculator", () => {
     render(<ToolsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Tools for appliance owners" })).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(
       expect.arrayContaining([
+        "/tools/model-finder",
         "/tools/blink-counter",
         "/tools/warranty-rights",
         "/tools/quote-check",

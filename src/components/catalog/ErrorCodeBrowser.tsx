@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
+import { findSymptomSynonym, normalizeErrorCode, normalizeSearchPhrase } from "@/lib/search/synonyms";
+import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
 import type { ErrorCodeEntry } from "@/types/catalog";
 
 interface Props {
@@ -29,7 +31,13 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
   const [page, setPage] = useState(1);
 
   const matches = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase();
+    const q = query.trim();
+    const normalizedQuery = normalizeSearchPhrase(q);
+    const compactQuery = normalizeErrorCode(q);
+    const hasExactCodeMatch = q !== "" && entries.some((entry) =>
+      [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery),
+    );
+    const synonym = findSymptomSynonym(q);
     return entries.filter((entry) => {
       if (brand !== "all" && entry.brand !== brand) return false;
       if (appliance !== "all" && entry.appliance !== appliance) return false;
@@ -37,12 +45,20 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
       if (severity !== "all" && entry.severity !== severity) return false;
       if (hasTree === "yes" && !entry.linkedTreeSlug) return false;
       if (hasTree === "no" && entry.linkedTreeSlug) return false;
-      if (!q) return true;
+      if (hasExactCodeMatch) {
+        return [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery);
+      }
       const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
-      const searchable = [entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, brandName, entry.brand,
+      const searchable = normalizeSearchPhrase([entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, brandName, entry.brand,
         entry.region, entry.appliance, ...entry.models, ...entry.likelyCauses, ...entry.safeQuickChecks,
-        entry.modelScopeNote].join(" ").toLocaleLowerCase();
-      return q.replace(/[\/]+/g, " ").split(/\s+/).filter(Boolean).every((token) => searchable.includes(token));
+        entry.modelScopeNote].join(" "));
+      if (synonym) {
+        const targetCodes = new Set(synonym.codes.map(normalizeErrorCode));
+        return [entry.code, ...(entry.aliases ?? [])].some((code) => targetCodes.has(normalizeErrorCode(code)))
+          || synonym.keywords.some((keyword) => searchable.includes(normalizeSearchPhrase(keyword)));
+      }
+      if (!normalizedQuery) return true;
+      return normalizedQuery.split(/\s+/).filter(Boolean).every((token) => searchable.includes(token));
     });
   }, [entries, query, brand, appliance, region, severity, hasTree]);
 
@@ -56,7 +72,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
       return result.sort((a, b) => (brandBySlug(a.brand)?.name ?? a.brand).localeCompare(brandBySlug(b.brand)?.name ?? b.brand)
         || a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: "base" }));
     }
-    const normalize = (value: string) => value.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const normalizedQuery = normalize(query);
     if (!normalizedQuery) return result;
     const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
@@ -146,7 +162,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
             </div>
           </article>
         </li>)}
-      </ul> : <div className="mt-4 rounded-xl border border-line bg-canvas p-8 text-center"><h2 className="font-semibold text-ink">No matching codes</h2><p className="mt-2 text-sm text-ink-soft">Try another brand, category, code alias, model or symptom.</p></div>}
+      </ul> : <div className="mt-4 rounded-xl border border-line bg-canvas p-6 sm:p-8"><div className="text-center"><h2 className="font-semibold text-ink">No matching codes</h2><p className="mt-2 text-sm text-ink-soft">Try another brand, category, code alias, model or symptom.</p></div><ZeroResultPaths /></div>}
 
       {pageCount > 1 && <nav aria-label="Error-code pages" className="mt-6 flex items-center justify-center gap-3">
         <button type="button" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-sm text-ink disabled:opacity-50"><ChevronLeft aria-hidden="true" className="h-4 w-4" />Previous</button>

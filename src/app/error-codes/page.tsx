@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
 import { ErrorCodeNoScriptFallback } from "@/components/catalog/ErrorCodeNoScriptFallback";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { errorCodes } from "@/data/error-codes";
+import { applianceCategories, brands } from "@/data/catalog";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
 
@@ -29,7 +31,8 @@ export default function ErrorCodesPage({ searchParams }: Props) {
       <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">Manufacturer-source catalog</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Appliance error code lookup</h1>
       <p className="mt-3 leading-7 text-ink-soft">Search by code, brand, model, or symptom. Each entry identifies its cited source and distinguishes exact model-series evidence from broader support-guide scope.</p>
-      <p className="mt-3 text-sm text-ink-soft">{errorCodes.length} catalog entries · 8 appliance categories · 24 brands listed</p>
+      <p className="mt-3 text-sm"><Link href="/tools/model-finder" className="font-semibold text-primary-700 hover:underline">Where is my model number?</Link></p>
+      <p className="mt-3 text-sm text-ink-soft">{errorCodes.length} catalog entries · {applianceCategories.length} appliance categories · {brands.length} brands listed</p>
     </header>
     <div className="mt-7">
       <Suspense fallback={<p className="rounded-xl border border-line bg-canvas p-5 text-sm text-ink-soft">Loading the error-code directory…</p>}>

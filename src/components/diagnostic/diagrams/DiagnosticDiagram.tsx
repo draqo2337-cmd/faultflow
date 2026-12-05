@@ -1,5 +1,7 @@
 import { useId, type ReactNode } from "react";
+import { CATEGORY_LABELS } from "@/data/catalog";
 import type { DiagnosticDiagramId } from "@/types/diagnostic";
+import type { CatalogAppliance } from "@/types/catalog";
 
 interface DiagramDefinition {
   title: string;
@@ -41,15 +43,15 @@ const DEFINITIONS: Record<DiagnosticDiagramId, DiagramDefinition> = {
   },
 };
 
-function Label({ x, y, children }: { x: number; y: number; children: ReactNode }) {
+function Label({ x, y, children, highlighted = false }: { x: number; y: number; children: ReactNode; highlighted?: boolean }) {
   return (
-    <text x={x} y={y} fill="currentColor" stroke="none" fontSize="9" fontWeight="600">
+    <text x={x} y={y} fill="currentColor" stroke="none" fontSize="9" fontWeight={highlighted ? "800" : "600"} className={highlighted ? "text-primary-700" : undefined}>
       {children}
     </text>
   );
 }
 
-function DiagramArtwork({ id, arrowId }: { id: DiagnosticDiagramId; arrowId: string }) {
+function DiagramArtwork({ id, arrowId, highlightAppliance }: { id: DiagnosticDiagramId; arrowId: string; highlightAppliance?: CatalogAppliance }) {
   switch (id) {
     case "washer-drain-filter":
       return (
@@ -211,24 +213,27 @@ function DiagramArtwork({ id, arrowId }: { id: DiagnosticDiagramId; arrowId: str
           <rect x="255" y="34" width="51" height="86" rx="5" />
           <path d="M255 69h51" />
           <rect x="258" y="73" width="26" height="8" rx="1" />
-          <Label x={9} y={141}>Washer: door rim / rear panel</Label>
-          <Label x={91} y={141}>Dishwasher: door edge</Label>
-          <Label x={178} y={141}>Fridge: inner wall</Label>
-          <Label x={251} y={141}>Oven: frame / drawer</Label>
-          <Label x={8} y={162}>Dryer / microwave: check the accessible frame or rear label</Label>
-          <Label x={8} y={177}>Mini-split / small appliance: exterior label positions vary</Label>
+          <Label x={9} y={141} highlighted={highlightAppliance === "washing-machine"}>Washer: door rim / rear panel</Label>
+          <Label x={91} y={141} highlighted={highlightAppliance === "dishwasher"}>Dishwasher: door edge</Label>
+          <Label x={178} y={141} highlighted={highlightAppliance === "refrigerator"}>Fridge: inner wall</Label>
+          <Label x={251} y={141} highlighted={highlightAppliance === "oven-range"}>Oven: frame / drawer</Label>
+          <Label x={8} y={162} highlighted={highlightAppliance === "dryer" || highlightAppliance === "microwave"}>Dryer / microwave: check the accessible frame or rear label</Label>
+          <Label x={8} y={177} highlighted={highlightAppliance === "air-conditioner" || highlightAppliance === "small-appliances"}>Mini-split / small appliance: exterior label positions vary</Label>
           <Label x={8} y={192}>Do not remove covers to find labels. Check the exact manual.</Label>
         </g>
       );
   }
 }
 
-export function DiagnosticDiagram({ id }: { id: DiagnosticDiagramId }) {
+export function DiagnosticDiagram({ id, highlightAppliance }: { id: DiagnosticDiagramId; highlightAppliance?: CatalogAppliance }) {
   const reactId = useId();
   const titleId = `${reactId}-title`;
   const descriptionId = `${reactId}-description`;
   const arrowId = `${reactId}-arrow`;
   const definition = DEFINITIONS[id];
+  const caption = highlightAppliance
+    ? `${definition.caption} Common areas associated with ${CATEGORY_LABELS[highlightAppliance].toLocaleLowerCase()} are emphasized; this remains an illustrative guide.`
+    : definition.caption;
 
   return (
     <details className="mt-5 overflow-hidden rounded-lg border border-line bg-canvas">
@@ -250,16 +255,16 @@ export function DiagnosticDiagram({ id }: { id: DiagnosticDiagramId }) {
           focusable="false"
         >
           <title id={titleId}>{definition.title}</title>
-          <desc id={descriptionId}>{definition.caption}</desc>
+          <desc id={descriptionId}>{caption}</desc>
           <defs>
             <marker id={arrowId} markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
               <path d="M0 0 7 3.5 0 7" fill="currentColor" stroke="none" />
             </marker>
           </defs>
-          <DiagramArtwork id={id} arrowId={arrowId} />
+          <DiagramArtwork id={id} arrowId={arrowId} highlightAppliance={highlightAppliance} />
         </svg>
         <figcaption className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-ink-soft">
-          {definition.caption}
+          {caption}
         </figcaption>
       </figure>
     </details>

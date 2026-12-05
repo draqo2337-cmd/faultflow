@@ -7,6 +7,7 @@ import ErrorCodesPage, { metadata as errorCodesMetadata } from "@/app/error-code
 import ErrorCodePage, { generateMetadata as codeMetadata, generateStaticParams as codeParams } from "@/app/error-codes/[brand]/[code]/page";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
 import { errorCodes, filterErrorCodes, findErrorCode } from "@/data/error-codes";
+import { applianceCategories, brands } from "@/data/catalog";
 
 describe("catalog routes", () => {
   it("renders a market-grouped brand directory with working hub paths", () => {
@@ -46,6 +47,9 @@ describe("catalog routes", () => {
     const page = ErrorCodesPage({ searchParams: Promise.resolve({ appliance: "washing-machine" }) });
     expect(page).toBeDefined();
     expect(errorCodesMetadata.alternates).toEqual(expect.objectContaining({ canonical: "/error-codes" }));
+    render(page);
+    expect(screen.getByRole("link", { name: "Where is my model number?" })).toHaveAttribute("href", "/tools/model-finder");
+    expect(screen.getByText(`${errorCodes.length} catalog entries · ${applianceCategories.length} appliance categories · ${brands.length} brands listed`)).toBeInTheDocument();
   });
 
   it("filters the directory by source-listed alias and shows the dedicated code guide", async () => {

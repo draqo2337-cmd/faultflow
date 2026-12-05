@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { DiagnosticFinder } from "@/components/search/DiagnosticFinder";
+import DiagnoseIndexPage from "@/app/diagnose/page";
 import { applianceCategories, brands } from "@/data/catalog";
 import { searchIndex } from "@/data/search-index";
 
@@ -10,6 +11,11 @@ function statusText(): string {
 }
 
 describe("DiagnosticFinder", () => {
+  it("links to Where is my model number from the diagnostics landing page", () => {
+    render(<DiagnoseIndexPage />);
+    expect(screen.getByRole("link", { name: "Where is my model number?" })).toHaveAttribute("href", "/tools/model-finder");
+  });
+
   it("lists every published tree by default", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
     expect(statusText()).toMatch(/30 of 30/);

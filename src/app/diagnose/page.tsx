@@ -54,6 +54,10 @@ export default function DiagnoseIndexPage() {
         </p>
       </header>
 
+      <p className="mt-4 text-sm">
+        <Link href="/tools/model-finder" className="font-semibold text-primary-700 hover:underline">Where is my model number?</Link>
+      </p>
+
       <SiteMetricsSummary metrics={metrics} className="mt-6" />
 
       <section aria-labelledby="catalog-categories" className="mt-7">

@@ -8,6 +8,7 @@ import smallAppliances from "./small-appliances.json";
 import washingMachine from "./washing-machine.json";
 import { brandBySlug, brands } from "@/data/catalog";
 import type { CatalogAppliance, ErrorCodeEntry, ErrorSeverity } from "@/types/catalog";
+import { findSymptomSynonym, normalizeErrorCode, normalizeSearchPhrase } from "@/lib/search/synonyms";
 
 const categories: readonly ErrorCodeEntry[][] = [
   washingMachine as ErrorCodeEntry[], dishwasher as ErrorCodeEntry[], refrigerator as ErrorCodeEntry[],
@@ -29,21 +30,36 @@ export interface ErrorCodeFilters {
 const searchText = new Map<string, string>();
 for (const entry of errorCodes) {
   const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
-  searchText.set(entry.id, [entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, entry.brand, brandName,
+  searchText.set(entry.id, normalizeSearchPhrase([entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, entry.brand, brandName,
     entry.appliance, entry.region, ...entry.models, ...entry.likelyCauses, ...entry.safeQuickChecks,
-    entry.modelScopeNote].join(" ").toLocaleLowerCase());
+    entry.modelScopeNote].join(" ")));
 }
 
 export function filterErrorCodes(filters: ErrorCodeFilters = {}): ErrorCodeEntry[] {
-  const query = filters.query?.trim().toLocaleLowerCase() ?? "";
-  const queryTokens = query.replace(/[\/]+/g, " ").split(/\s+/).filter(Boolean);
+  const query = filters.query?.trim() ?? "";
+  const normalizedQuery = normalizeSearchPhrase(query);
+  const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  const compactQuery = normalizeErrorCode(query);
+  const hasExactCodeMatch = query !== "" && errorCodes.some((entry) =>
+    [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery),
+  );
+  const synonym = findSymptomSynonym(query);
+  const synonymCodes = new Set(synonym?.codes.map(normalizeErrorCode) ?? []);
+  const synonymKeywords = synonym?.keywords.map(normalizeSearchPhrase) ?? [];
   return errorCodes.filter((entry) => {
     if (filters.brand && filters.brand !== "all" && entry.brand !== filters.brand) return false;
     if (filters.appliance && filters.appliance !== "all" && entry.appliance !== filters.appliance) return false;
     if (filters.region && filters.region !== "all" && entry.region !== filters.region) return false;
     if (filters.severity && filters.severity !== "all" && entry.severity !== filters.severity) return false;
-    if (queryTokens.length === 0) return true;
+    if (hasExactCodeMatch) {
+      return [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery);
+    }
     const haystack = searchText.get(entry.id) ?? "";
+    if (synonym) {
+      return [entry.code, ...(entry.aliases ?? [])].some((code) => synonymCodes.has(normalizeErrorCode(code)))
+        || synonymKeywords.some((keyword) => haystack.includes(keyword));
+    }
+    if (queryTokens.length === 0) return true;
     return queryTokens.every((token) => haystack.includes(token));
   });
 }

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, House } from "lucide-react";
 import { MyAppliancesTool } from "@/components/tools/MyAppliancesTool";
+import { applianceCategories, brands } from "@/data/catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
+import type { CatalogAppliance } from "@/types/catalog";
 
 export const metadata: Metadata = {
   title: "My Home Appliances Passport",
@@ -18,7 +20,22 @@ export const metadata: Metadata = {
   }),
 };
 
-export default function MyAppliancesPage() {
+type QueryValue = string | string[] | undefined;
+type Props = { searchParams: Promise<{ brand?: QueryValue; appliance?: QueryValue; model?: QueryValue }> };
+
+function singleQueryValue(value: QueryValue): string {
+  return typeof value === "string" ? value : "";
+}
+
+export default async function MyAppliancesPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const brandParam = singleQueryValue(params.brand);
+  const applianceParam = singleQueryValue(params.appliance);
+  const brand = brands.find((item) => item.slug === brandParam)?.slug ?? "";
+  const applianceType: CatalogAppliance | "" = applianceCategories.find((item) => item.slug === applianceParam)?.slug ?? "";
+  const modelNumber = singleQueryValue(params.model).trim().slice(0, 120);
+  const prefill = { brand, applianceType, modelNumber };
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
@@ -54,7 +71,7 @@ export default function MyAppliancesPage() {
       </header>
 
       <div className="mt-8">
-        <MyAppliancesTool />
+        <MyAppliancesTool prefill={prefill} />
       </div>
     </div>
   );

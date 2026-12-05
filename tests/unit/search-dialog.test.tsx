@@ -54,6 +54,13 @@ describe("SearchDialog", () => {
     expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/error-codes\/samsung\//));
   });
 
+  it("finds diagnostic guidance from a homeowner symptom phrase", async () => {
+    const user = userEvent.setup();
+    render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
+    await user.type(screen.getByRole("combobox"), "not spinning");
+    expect(screen.getAllByRole("option").some((option) => option.textContent?.includes("LG Washer UE"))).toBe(true);
+  });
+
   it("searches utility tools and navigates to their route", async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();
@@ -91,12 +98,15 @@ describe("SearchDialog", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("shows a useful empty state and links to the catalog", async () => {
+  it("shows three guided paths in the empty state", async () => {
     const user = userEvent.setup();
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
     await user.type(screen.getByRole("combobox"), "microwave nonexistent-fault");
     expect(screen.getByText(/No tool, diagnostic, or error-code result matches/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Browse the error-code directory/i })).toHaveAttribute("href", "/error-codes");
+    expect(screen.getByRole("link", { name: /Count the blinking lights/i })).toHaveAttribute("href", "/tools/blink-counter");
+    expect(screen.getByRole("link", { name: "Symptoms" })).toHaveAttribute("href", "/diagnose");
+    expect(screen.getByRole("link", { name: "Brands" })).toHaveAttribute("href", "/brands");
+    expect(screen.getByRole("link", { name: /Request a missing code or model/i })).toHaveAttribute("href", "/contact");
   });
 
   it("closes from the close button", async () => {

@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MyAppliancesTool } from "@/components/tools/MyAppliancesTool";
+import MyAppliancesPage from "@/app/my-appliances/page";
 import {
   PASSPORT_STORAGE_KEY,
   serializePassport,
@@ -63,6 +64,37 @@ describe("MyAppliancesTool", () => {
     expect(screen.getByRole("button", { name: /export json backup/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/choose an appliance passport json backup/i)).toBeInTheDocument();
     expect(screen.getByText(/no account or server storage is used/i)).toBeInTheDocument();
+  });
+
+  it("accepts quick-add values without saving a record automatically", () => {
+    render(<MyAppliancesTool prefill={{ brand: "miele", applianceType: "washing-machine", modelNumber: "WCA030" }} />);
+
+    expect(screen.getByLabelText("Brand")).toHaveValue("miele");
+    expect(screen.getByLabelText("Appliance type")).toHaveValue("washing-machine");
+    expect(screen.getByLabelText(/model number/i)).toHaveValue("WCA030");
+    expect(screen.getByLabelText("Nickname")).toHaveValue("");
+    expect(screen.getByText(/passport is ready for its first appliance/i)).toBeInTheDocument();
+    expect(window.localStorage.getItem(PASSPORT_STORAGE_KEY)).toBeNull();
+  });
+
+  it("validates query-based quick-add fields on the My Appliances route", async () => {
+    const page = await MyAppliancesPage({ searchParams: Promise.resolve({ brand: "miele", appliance: "washing-machine", model: "WCA030" }) });
+    render(page);
+    expect(screen.getByLabelText("Brand")).toHaveValue("miele");
+    expect(screen.getByLabelText("Appliance type")).toHaveValue("washing-machine");
+    expect(screen.getByLabelText(/model number/i)).toHaveValue("WCA030");
+    expect(window.localStorage.getItem(PASSPORT_STORAGE_KEY)).toBeNull();
+  });
+
+  it("rejects invalid and repeated query parameters instead of guessing a prefill", async () => {
+    const page = await MyAppliancesPage({
+      searchParams: Promise.resolve({ brand: ["miele", "bosch"], appliance: "../../invalid", model: ["WCA030", "other"] }),
+    });
+    render(page);
+    expect(screen.getByLabelText("Brand")).toHaveValue("");
+    expect(screen.getByLabelText("Appliance type")).toHaveValue("");
+    expect(screen.getByLabelText(/model number/i)).toHaveValue("");
+    expect(window.localStorage.getItem(PASSPORT_STORAGE_KEY)).toBeNull();
   });
 
   it("adds an appliance, shows brand-filtered links and stores it locally", async () => {
