@@ -37,10 +37,13 @@ describe("searchTrees", () => {
       "bosch-siemens-dishwasher-e24-e25-drainage",
       "bosch-dishwasher-e15-basepan-water",
       "bosch-washer-e18",
+      "bosch-siemens-heat-pump-dryer-filter-container",
     ]);
     expect(ids(searchTrees(searchIndex, "lg"))).toEqual([
       "lg-refrigerator-er-if-ice-maker-fan",
       "lg-washer-ue",
+      "lg-dryer-flow-sense-restriction",
+      "panasonic-lg-samsung-microwave-no-heat-h97-h98",
     ]);
     expect(ids(searchTrees(searchIndex, "dishwasher"))).toHaveLength(7);
   });
@@ -78,8 +81,9 @@ describe("filterTrees", () => {
     expect(filterTrees(searchIndex, { brand: "lg" }).map((tree) => tree.id)).toEqual([
       "lg-washer-ue",
       "lg-refrigerator-er-if-ice-maker-fan",
+      "lg-dryer-flow-sense-restriction",
     ]);
-    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(11);
+    expect(filterTrees(searchIndex, { difficulty: "moderate" })).toHaveLength(13);
     expect(filterTrees(searchIndex, { appliance: "dishwasher" })).toHaveLength(7);
     expect(
       filterTrees(searchIndex, { brand: "lg", difficulty: "moderate" }),
@@ -97,7 +101,7 @@ describe("listFacets", () => {
     const facets = listFacets(searchIndex);
     expect(facets.brands.map((brand) => brand.value)).toEqual([
       "bosch", "lg", "whirlpool", "samsung", "maytag", "haier", "midea", "hisense", "ge", "gree",
-      "miele", "beko", "electrolux", "hotpoint",
+      "miele", "beko", "electrolux", "hotpoint", "panasonic",
     ]);
     expect(facets.brands[1]?.label).toBe("LG");
     expect(facets.appliances.map((appliance) => appliance.value)).toEqual([
@@ -106,6 +110,8 @@ describe("listFacets", () => {
       "refrigerator",
       "dryer",
       "air_conditioner",
+      "oven",
+      "microwave",
     ]);
   });
 });

@@ -12,7 +12,7 @@ function statusText(): string {
 describe("DiagnosticFinder", () => {
   it("lists every published tree by default", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
-    expect(statusText()).toMatch(/23 of 23/);
+    expect(statusText()).toMatch(/30 of 30/);
     expect(screen.getByRole("heading", { name: /Bosch Washer E18/i })).toBeInTheDocument();
   });
 
@@ -27,14 +27,14 @@ describe("DiagnosticFinder", () => {
     expect(applianceCategories).toHaveLength(8);
 
     await user.click(screen.getByRole("button", { name: "AUX" }));
-    expect(statusText()).toMatch(/0 of 23/);
+    expect(statusText()).toMatch(/0 of 30/);
   });
 
   it("filters by free-text error code", async () => {
     const user = userEvent.setup();
     render(<DiagnosticFinder trees={searchIndex} />);
     await user.type(screen.getByRole("searchbox"), "e18");
-    expect(statusText()).toMatch(/2 of 23/);
+    expect(statusText()).toMatch(/2 of 30/);
     expect(screen.queryByRole("heading", { name: /LG front-load/i })).not.toBeInTheDocument();
   });
 
@@ -43,11 +43,11 @@ describe("DiagnosticFinder", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
     await user.type(screen.getByRole("searchbox"), "draining");
     await user.click(screen.getByRole("button", { name: "LG" }));
-    expect(statusText()).toMatch(/0 of 23/);
+    expect(statusText()).toMatch(/0 of 30/);
     expect(screen.getByText(/No published tree matches those filters/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Show all diagnostics/i }));
-    expect(statusText()).toMatch(/23 of 23/);
+    expect(statusText()).toMatch(/30 of 30/);
     expect(screen.getByRole("searchbox")).toHaveValue("");
   });
 
@@ -58,6 +58,6 @@ describe("DiagnosticFinder", () => {
     expect(easy).toHaveAttribute("aria-pressed", "false");
     await user.click(easy);
     expect(easy).toHaveAttribute("aria-pressed", "true");
-    expect(statusText()).toMatch(/11 of 23/);
+    expect(statusText()).toMatch(/14 of 30/);
   });
 });

@@ -4,6 +4,7 @@ import { lgWasherUe } from "./lg-washer-ue";
 import { whirlpoolDishwasherNotDraining } from "./whirlpool-dishwasher-not-draining";
 import { expandedDiagnosticTrees } from "./expanded";
 import { phase2EuDiagnosticTrees } from "./phase2-eu";
+import { phase3NonWasherDiagnosticTrees } from "./phase3-non-washer";
 
 /**
  * Canonical tree registry — the single source of truth for all published
@@ -17,6 +18,7 @@ export const diagnosticTrees: readonly DiagnosticTree[] = [
   whirlpoolDishwasherNotDraining,
   ...expandedDiagnosticTrees,
   ...phase2EuDiagnosticTrees,
+  ...phase3NonWasherDiagnosticTrees,
 ];
 
 export const BRAND_DISPLAY: Record<string, string> = {
@@ -38,6 +40,7 @@ export const BRAND_DISPLAY: Record<string, string> = {
   indesit: "Indesit",
   siemens: "Siemens",
   zanussi: "Zanussi",
+  panasonic: "Panasonic",
 };
 
 export const APPLIANCE_DISPLAY: Record<ApplianceType, string> = {

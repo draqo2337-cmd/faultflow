@@ -16,7 +16,7 @@ describe("catalog routes", () => {
     expect(screen.getByRole("heading", { name: "US" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "UK & EU" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Global" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Whirlpool/ })).toHaveTextContent("Listed categories: Washing machine, Dishwasher, Clothes dryer");
+    expect(screen.getByRole("link", { name: /Whirlpool/ })).toHaveTextContent("Listed categories: Washing machine, Dishwasher, Refrigerator & freezer, Clothes dryer");
   });
 
   it("statically enumerates every directory brand and renders its sourced hub", async () => {

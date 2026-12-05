@@ -36,8 +36,8 @@ function terminalTypes(tree: DiagnosticTree, startNodeId: string): string[] {
 }
 
 describe("Phase 2 EU/UK diagnostic trees", () => {
-  it("registers eight new sourced trees without altering the 15-tree baseline", () => {
-    expect(diagnosticTrees).toHaveLength(23);
+  it("retains eight Phase 2 trees alongside the 15-tree baseline and Phase 3 additions", () => {
+    expect(diagnosticTrees).toHaveLength(30);
     const phase2Trees = diagnosticTrees.filter((tree) => phase2TreeIds.includes(tree.id));
     expect(phase2Trees).toHaveLength(8);
     expect(errorCodes).toHaveLength(453);
@@ -74,7 +74,7 @@ describe("Phase 2 EU/UK diagnostic trees", () => {
     const params = await treeParams();
     const routeKeys = params.map(({ brand, appliance, slug }) => `${brand}/${appliance}/${slug}`);
     expect(new Set(routeKeys).size).toBe(routeKeys.length);
-    expect(params).toHaveLength(27);
+    expect(params).toHaveLength(40);
     expect(params).toContainEqual({ brand: "aeg", appliance: "washer", slug: "e20-drainage" });
     expect(params).toContainEqual({ brand: "siemens", appliance: "dishwasher", slug: "e24-e25-drainage" });
   });

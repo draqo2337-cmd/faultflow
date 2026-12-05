@@ -82,7 +82,7 @@
       "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
     ],
     "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "f10-f2-model-scoped",
     "source": {
       "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
       "publisher": "GE Appliances",
@@ -449,7 +449,7 @@
       "Record the code and contact Frigidaire if it remains or returns."
     ],
     "safetyNote": "Do not dismantle the range or probe electrical parts. For a recurring code or a lock/over-temperature condition, stop using the affected oven function and contact Frigidaire service; follow the model manual before any power reset.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "f10-f2-model-scoped",
     "source": {
       "title": "Ranges - Error Code Guide",
       "publisher": "Frigidaire",

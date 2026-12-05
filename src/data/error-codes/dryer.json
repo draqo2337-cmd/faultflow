@@ -509,7 +509,7 @@
       "Check the exterior exhaust hood for visible lint or blockage"
     ],
     "safetyNote": "If airflow remains poor, stop relying on the dryer and arrange professional vent cleaning; do not dismantle inaccessible ductwork.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "af-not-drying-airflow",
     "source": {
       "title": "AF or Check Vent - Dryer",
       "publisher": "Whirlpool Product Help",
@@ -1443,7 +1443,7 @@
       "If the code or long drying persists, arrange cleaning/inspection of the full vent run by a qualified venting specialist."
     ],
     "safetyNote": "Restricted dryer exhaust can present a fire hazard. Stop using the dryer if airflow is severely blocked or the vent is hot/damaged; do not disassemble the dryer or probe its internal ducting.",
-    "linkedTreeSlug": null,
+    "linkedTreeSlug": "af-not-drying-airflow",
     "source": {
       "title": "Error Codes in Dryers",
       "publisher": "Maytag",
