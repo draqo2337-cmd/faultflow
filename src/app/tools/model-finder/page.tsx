@@ -27,6 +27,10 @@ const modelFinderCodes: readonly ModelFinderCode[] = errorCodes.map((entry) => (
   code: entry.code,
   title: entry.title,
   href: getEntryPath(entry),
+  meaning: entry.plainEnglishMeaning,
+  sourceTitle: entry.source.title,
+  sourcePublisher: entry.source.publisher,
+  sourceUrl: entry.source.url,
 }));
 
 export default function ModelFinderPage() {

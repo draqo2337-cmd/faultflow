@@ -25,11 +25,22 @@ describe("Phase 4 trust pages", () => {
 
   it("details the vote cookie, salted deduplication, localStorage, and privacy rights", () => {
     render(<PrivacyPolicyPage />);
-    expect(screen.getByText(/faultflow_voter/)).toBeInTheDocument();
-    expect(screen.getByText(/one-way hash/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/faultflow_voter/)).toHaveLength(2);
+    expect(screen.getAllByText(/one-way hash/i)).toHaveLength(2);
     expect(screen.getByRole("heading", { name: /Browser storage and localStorage/i })).toBeInTheDocument();
     expect(screen.getByText(/access, correct, delete, restrict or object/i)).toBeInTheDocument();
     expect(screen.getByText(/does not mean that a technician inspected or verified a repair/i)).toBeInTheDocument();
+  });
+
+  it("discloses repair-cost report fields, pseudonymous deduplication, aggregation threshold, and retention", () => {
+    render(<PrivacyPolicyPage />);
+    expect(screen.getByRole("heading", { name: /Repair-cost reports and duplicate prevention/i })).toBeInTheDocument();
+    expect(screen.getByText(/broad city, country, currency, amount/i)).toBeInTheDocument();
+    expect(screen.getByText(/salted, one-way hash scoped to the appliance, repair category, country, and city/i)).toBeInTheDocument();
+    expect(screen.getByText(/no automatic expiry configured/i)).toBeInTheDocument();
+    expect(screen.getByText(/median, lowest, and highest prices are withheld/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "contact form" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "contact form" }).every((link) => link.getAttribute("href") === "/contact")).toBe(true);
   });
 
   it("provides US/EU safety disclaimers and a contact path in the terms", () => {

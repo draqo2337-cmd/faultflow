@@ -3,8 +3,10 @@
 import { useMemo, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { BookOpen, CalendarDays, Download, Pencil, Plus, ShieldCheck, Trash2, Upload } from "lucide-react";
+import { ApplianceQrSticker } from "@/components/tools/ApplianceQrSticker";
 import { applianceCategories, brands } from "@/data/catalog";
 import {
+  buildApplianceModelFinderHref,
   createApplianceId,
   getMaintenanceTasks,
   isValidPurchaseDate,
@@ -354,7 +356,8 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
                         <div><dt className="inline text-ink-soft">Purchased: </dt><dd className="inline text-ink">{appliance.purchaseDate ? formatDate(`${appliance.purchaseDate}T00:00:00`) : "Not recorded"}</dd></div>
                       </dl>
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
+                      <ApplianceQrSticker appliance={appliance} />
                       <button type="button" onClick={() => handleEdit(appliance)} aria-label={`Edit ${appliance.nickname}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink hover:bg-canvas-muted">
                         <Pencil aria-hidden="true" className="h-4 w-4" /> Edit
                       </button>
@@ -377,6 +380,9 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
                     <Link href={`/error-codes?brand=${encodeURIComponent(appliance.brand)}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-primary-700 hover:bg-canvas-muted">
                       <BookOpen aria-hidden="true" className="h-4 w-4" /> {brand?.name ?? "Brand"} error codes
+                    </Link>
+                    <Link href={`${buildApplianceModelFinderHref(appliance)}#recall-known-issues`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-primary-700 hover:bg-canvas-muted">
+                      Recall &amp; known-issue check
                     </Link>
                     <Link href="/tools/warranty-rights" className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-primary-700 hover:bg-canvas-muted">
                       <ShieldCheck aria-hidden="true" className="h-4 w-4" /> Warranty check

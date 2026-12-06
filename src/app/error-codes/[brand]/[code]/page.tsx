@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ExternalLink, ShieldCheck, Wrench } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ModelScopeBadge } from "@/components/catalog/ModelScopeBadge";
+import { RepairCostWidget } from "@/components/tools/RepairCostWidget";
 import { brandBySlug, categoryBySlug } from "@/data/catalog";
 import { errorCodes, findErrorCode } from "@/data/error-codes";
 import { diagnosticTrees } from "@/data/trees";
@@ -105,6 +106,15 @@ export default async function ErrorCodePage({ params }: Props) {
     <aside className="mt-6 rounded-xl border border-safety-300 bg-safety-50 p-5"><h2 className="font-semibold text-ink">Safety note</h2><p className="mt-2 text-sm leading-6 text-ink-soft">{entry.safetyNote}</p></aside>
 
     <section className="mt-6 rounded-xl border border-line bg-canvas p-5" aria-labelledby="source"><h2 id="source" className="text-lg font-semibold text-ink">Manufacturer source</h2><p className="mt-2 text-sm font-medium text-ink">{entry.source.title} · {entry.source.publisher}</p>{entry.source.evidenceNote && <p className="mt-2 text-sm leading-6 text-ink-soft">{entry.source.evidenceNote}</p>}<a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary-700 hover:underline">Read cited source <ExternalLink aria-hidden="true" className="h-4 w-4" /></a></section>
+
+    <div className="mt-6">
+      <RepairCostWidget
+        idPrefix={`error-code-cost-${entry.brand}-${entry.slug}`}
+        appliance={entry.appliance}
+        brand={entry.brand}
+        errorCode={entry.code}
+      />
+    </div>
 
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
       {treeUrl && <Link href={treeUrl} className="rounded-xl bg-action p-4 text-sm font-semibold text-white hover:bg-action-hover"><span className="block">Open the interactive diagnostic</span><span className="mt-1 block font-normal text-white/80">A source-cited tree is available for a related fault.</span></Link>}

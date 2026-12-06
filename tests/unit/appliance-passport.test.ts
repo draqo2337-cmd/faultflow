@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applianceCategories } from "@/data/catalog";
 import {
   createPassportExport,
+  buildApplianceModelFinderHref,
   getMaintenanceTasks,
   isValidPurchaseDate,
   mergeImportedAppliances,
@@ -21,6 +22,14 @@ const appliance: PassportAppliance = {
 };
 
 describe("appliance passport utilities", () => {
+  it("builds a local model-finder link without exposing the private nickname", () => {
+    const href = buildApplianceModelFinderHref(appliance);
+    expect(href).toBe("/tools/model-finder?brand=bosch&appliance=washing-machine&model=WAT28400UC");
+    expect(href).not.toContain(appliance.nickname);
+    expect(href).not.toContain("http");
+    expect(buildApplianceModelFinderHref({ ...appliance, modelNumber: "M&X/42" })).toContain("model=M%26X%2F42");
+  });
+
   it("provides at least one owner-level maintenance reminder for every catalog category", () => {
     for (const category of applianceCategories) {
       expect(getMaintenanceTasks(category.slug).length).toBeGreaterThan(0);

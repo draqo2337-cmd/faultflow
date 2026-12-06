@@ -105,6 +105,8 @@ describe("MyAppliancesTool", () => {
     expect(screen.getByRole("heading", { name: "Laundry washer" })).toBeInTheDocument();
     expect(screen.getByText("WAT28400UC")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /bosch error codes/i })).toHaveAttribute("href", "/error-codes?brand=bosch");
+    expect(screen.getByRole("link", { name: /recall & known-issue check/i })).toHaveAttribute("href", "/tools/model-finder?brand=bosch&appliance=washing-machine&model=WAT28400UC#recall-known-issues");
+    expect(screen.getByRole("button", { name: /print qr sticker for laundry washer/i })).toHaveClass("min-h-[44px]");
     expect(screen.getByRole("link", { name: /warranty check/i })).toHaveAttribute("href", "/tools/warranty-rights");
     expect(screen.getByText(/saved on this device only/i)).toBeInTheDocument();
 

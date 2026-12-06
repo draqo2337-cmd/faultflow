@@ -77,6 +77,7 @@ describe("Quote Shield component", () => {
     const user = userEvent.setup();
     render(<QuoteCheckTool />);
     await chooseDrainBenchmark(user);
+    expect(screen.getByRole("heading", { name: "What People Actually Paid" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Itemize quote" }));
     await addItem(user, "Drain pump replacement", "300");
     await addItem(user, "Diagnostic fee", "95");

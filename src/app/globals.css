@@ -248,3 +248,29 @@
     }
   }
 }
+
+/* Isolate a selected appliance sticker for paper printing without changing the on-screen page. */
+@media print {
+  body.faultflow-printing-label .faultflow-print-hidden {
+    display: none !important;
+  }
+
+  body.faultflow-printing-label .faultflow-print-ancestor {
+    display: contents !important;
+  }
+
+  body.faultflow-printing-label #faultflow-print-label {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    width: 3.6in !important;
+    min-height: 2.25in;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

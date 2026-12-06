@@ -153,6 +153,16 @@ export function getMaintenanceTasks(applianceType: CatalogAppliance): readonly M
   return maintenanceByAppliance[applianceType];
 }
 
+/** Build a local, prefilled model-finder URL without including the private nickname. */
+export function buildApplianceModelFinderHref(
+  appliance: Pick<PassportAppliance, "brand" | "applianceType" | "modelNumber">,
+): string {
+  const params = new URLSearchParams({ brand: appliance.brand, appliance: appliance.applianceType });
+  const model = appliance.modelNumber.trim();
+  if (model) params.set("model", model);
+  return `/tools/model-finder?${params.toString()}`;
+}
+
 export function createApplianceId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();

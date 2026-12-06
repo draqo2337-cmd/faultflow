@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Copy, ExternalLink, Info, Plus, Trash2, Wrench } from "lucide-react";
+import { RepairCostWidget } from "@/components/tools/RepairCostWidget";
 import { applianceCategories } from "@/data/catalog";
 import {
   BENCHMARKED_APPLIANCE_FAULT_PAIRS,
@@ -526,6 +527,16 @@ export function QuoteCheckTool() {
             </div>
           </div>
         </section>
+
+        {form.appliance && form.fault && (
+          <RepairCostWidget
+            idPrefix="quote-repair-cost"
+            appliance={form.appliance}
+            faultCategory={form.fault}
+            brand={selectedCode?.appliance === form.appliance ? selectedCode.brand : undefined}
+            errorCode={selectedCode?.appliance === form.appliance ? selectedCode.code : undefined}
+          />
+        )}
 
         {entryMode === "itemized" && lineItems.length > 0 && (
           <section aria-labelledby="quote-mismatch-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">

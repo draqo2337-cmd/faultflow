@@ -4,12 +4,12 @@ import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How FaultFlow handles vote deduplication, browser storage, optional analytics, contact messages, and privacy requests.",
+  description: "How FaultFlow handles vote and repair-cost reports, browser storage, contact messages, and privacy requests.",
   alternates: { canonical: "/privacy-policy" },
   ...socialMetadata({
     path: "/privacy-policy",
     title: "Privacy Policy | FaultFlow",
-    description: "How FaultFlow handles vote deduplication, browser storage, optional analytics, contact messages, and privacy requests.",
+    description: "How FaultFlow handles vote and repair-cost reports, browser storage, contact messages, and privacy requests.",
   }),
 };
 
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
       <header>
         <p className="text-sm font-semibold text-primary-700">Privacy</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-ink-soft">Last updated: December 5, 2026</p>
+        <p className="mt-3 text-sm text-ink-soft">Last updated: December 6, 2026</p>
         <p className="mt-4 max-w-3xl leading-7 text-ink-soft">This policy explains the information FaultFlow processes when you browse the site, submit a community report, or use the contact form. FaultFlow does not require an account.</p>
       </header>
 
@@ -29,6 +29,14 @@ export default function PrivacyPolicyPage() {
           <p className="mt-2">When you vote on a diagnostic result, FaultFlow sets a first-party, HttpOnly cookie named <code className="rounded bg-canvas-muted px-1">faultflow_voter</code> with a random token. It is configured to last up to one year and is used to discourage repeat reports for the same resolution. The token is not an account or a name.</p>
           <p className="mt-2">The application stores a salted, one-way hash for vote deduplication, together with the resolution and report. If the cookie is unavailable, a salted hash derived from the network address and user-agent is used as a fallback. Rate limiting also uses a salted network hash held in process memory; it is not saved with contact messages. FaultFlow&rsquo;s application tables do not store raw IP addresses, though the hosting provider may process routine network logs under its own terms.</p>
           <p className="mt-2">Percentages are hidden until at least 15 deduplicated community reports exist for a resolution. Deduplication does not mean that a technician inspected or verified a repair. Reports are self-reported, and aggregated results are not guarantees.</p>
+        </section>
+
+        <section aria-labelledby="privacy-repair-cost">
+          <h2 id="privacy-repair-cost" className="text-xl font-semibold text-ink">Repair-cost reports and duplicate prevention</h2>
+          <p className="mt-2">If you submit a repair-cost report, FaultFlow stores the appliance type, optional brand and error code, repair category, broad city, country, currency, amount, whether the work was DIY or professional, and the submission time. The form has no name, email, phone, street address, postcode, or IP-address field. Please enter a city only and do not put personal details in that field. The application database does not store a raw IP address with the report; the hosting provider may process routine network logs under its own terms.</p>
+          <p className="mt-2">To discourage repeat reports, FaultFlow uses the <code className="rounded bg-canvas-muted px-1">faultflow_voter</code> token described above when available and stores a salted, one-way hash scoped to the appliance, repair category, country, and city. If the cookie is unavailable, the hash is derived from a salted network key based on the network address and user-agent. A salted network hash is also used for rate limiting in process memory. These hashes are not account names, but they are used as pseudonymous duplicate-prevention data.</p>
+          <p className="mt-2">Repair-cost records have no automatic expiry configured and remain in the application database until removed by the site operator. FaultFlow displays aggregates rather than report-level records. When fewer than five reports exist, the count and an early-data warning may be shown, but median, lowest, and highest prices are withheld. Reports are self-reported observations, not verified quotes.</p>
+          <p className="mt-2">To request access to, correction of, or deletion of a report, use the <Link href="/contact" className="font-semibold text-primary-700 underline underline-offset-2">contact form</Link> and select General Feedback. Since reports are not linked to an account or direct contact details, include the city, appliance, repair category, and approximate date if you know them; FaultFlow may be unable to locate a report without enough detail.</p>
         </section>
 
         <section aria-labelledby="privacy-local-storage">

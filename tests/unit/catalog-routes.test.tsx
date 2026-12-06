@@ -145,6 +145,7 @@ describe("catalog routes", () => {
     render(page);
     expect(screen.getByRole("heading", { name: /4C — Not filling/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Manufacturer source" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What People Actually Paid" })).toBeInTheDocument();
   });
 
   it("links code guides to their brand hub and same-brand appliance codes with matching HowTo data", async () => {

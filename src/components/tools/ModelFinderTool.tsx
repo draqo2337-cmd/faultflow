@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Search } from "lucide-react";
+import { ArrowRight, ExternalLink, Search, ShieldCheck } from "lucide-react";
 import { DiagnosticDiagram } from "@/components/diagnostic/diagrams/DiagnosticDiagram";
 import { findRatingPlateGuide } from "@/data/model-finder-guides";
 import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
 import { decodeModelNumber } from "@/lib/model-number-decoder";
+import { getOfficialRecallPortal } from "@/lib/recalls/official-portals";
+import { useMarket } from "@/lib/market/market-context";
 import type { CatalogAppliance } from "@/types/catalog";
 
 export interface ModelFinderCode {
@@ -15,6 +17,10 @@ export interface ModelFinderCode {
   code: string;
   title: string;
   href: string;
+  meaning?: string;
+  sourceTitle?: string;
+  sourcePublisher?: string;
+  sourceUrl?: string;
 }
 
 interface Props {
@@ -38,6 +44,24 @@ export function ModelFinderTool({ codes }: Props) {
   const [modelNumber, setModelNumber] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("");
   const [selectedAppliance, setSelectedAppliance] = useState<CatalogAppliance | "">("");
+  const { market } = useMarket();
+  const recallPortal = getOfficialRecallPortal(market);
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const params = new URLSearchParams(window.location.search);
+      const brand = brands.find((item) => item.slug === params.get("brand"))?.slug ?? "";
+      const appliance = applianceCategories.find((item) => item.slug === params.get("appliance"))?.slug ?? "";
+      const model = params.get("model")?.trim().slice(0, 120) ?? "";
+      if (brand) setSelectedBrand(brand);
+      if (appliance) setSelectedAppliance(appliance);
+      if (model) setModelNumber(model);
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   const guess = useMemo(() => decodeModelNumber(modelNumber), [modelNumber]);
 
   const activeBrand = selectedBrand || guess?.brand || "";
@@ -47,10 +71,12 @@ export function ModelFinderTool({ codes }: Props) {
   const guide = activeBrand && activeAppliance
     ? findRatingPlateGuide(activeBrand, activeAppliance as CatalogAppliance)
     : undefined;
-  const relatedCodes = useMemo(
-    () => codes.filter((entry) => entry.brand === activeBrand && entry.appliance === activeAppliance).slice(0, 5),
+  const matchingCodes = useMemo(
+    () => codes.filter((entry) => entry.brand === activeBrand && entry.appliance === activeAppliance),
     [codes, activeBrand, activeAppliance],
   );
+  const relatedCodes = matchingCodes.slice(0, 5);
+  const issueReferences = matchingCodes.filter((entry) => entry.sourceUrl?.startsWith("https://")).slice(0, 3);
   const quickAddHref = activeBrand && activeAppliance
     ? modelQuickAddHref(activeBrand, activeAppliance as CatalogAppliance, modelNumber)
     : "/my-appliances";
@@ -205,6 +231,49 @@ export function ModelFinderTool({ codes }: Props) {
           </div>
         </section>
       )}
+
+      <section id="recall-known-issues" className="scroll-mt-24 rounded-xl border border-line bg-canvas p-5 sm:p-6" aria-labelledby="recall-known-issues-title">
+        <div className="flex items-start gap-3">
+          <ShieldCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary-700" />
+          <div className="min-w-0">
+            <h2 id="recall-known-issues-title" className="text-xl font-semibold text-ink">Recall &amp; documented issue check</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">
+              Official portal for {recallPortal.region}. FaultFlow does not query this registry or determine recall status. Search the exact brand and model there, then follow the official notice if one matches.
+            </p>
+            <a href={recallPortal.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover">
+              Open {recallPortal.name} <ExternalLink aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-5 border-t border-line pt-4">
+          <h3 className="font-semibold text-ink">Source-cited issue references</h3>
+          <p className="mt-1 text-sm leading-6 text-ink-soft">
+            Existing FaultFlow error-code guides may describe manufacturer-documented fault patterns for your selection. These references are not recall findings, do not establish how common an issue is, and may not apply to your exact model.
+          </p>
+          {activeBrand && activeAppliance && issueReferences.length > 0 ? (
+            <ul className="mt-3 divide-y divide-line rounded-lg border border-line">
+              {issueReferences.map((entry) => (
+                <li key={`${entry.brand}-${entry.appliance}-${entry.code}`} className="p-3">
+                  <Link href={entry.href} className="font-semibold text-primary-700 underline underline-offset-2">
+                    {entry.code}: {entry.title}
+                  </Link>
+                  {entry.meaning && <p className="mt-1 text-sm leading-5 text-ink-soft">{entry.meaning}</p>}
+                  <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary-700 underline underline-offset-2">
+                    {entry.sourceTitle ?? entry.sourcePublisher ?? "Cited source"} <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 rounded-lg border border-line bg-canvas-muted p-3 text-sm leading-6 text-ink-soft">
+              {activeBrand && activeAppliance
+                ? "No source-cited issue reference is available for this brand and appliance selection. This does not mean there is no recall or known issue; check the official portal and exact model manual."
+                : "Choose a brand and appliance above to see any matching source-cited issue references."}
+            </p>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
