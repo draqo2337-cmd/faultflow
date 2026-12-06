@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { FlowyStage, FLOWY_IDLE_DURATION_MS, FLOWY_POKE_WINDOW_MS, FLOWY_SKIT_INTERVAL_MS, FLOWY_SKIT_VISIBLE_MS, FLOWY_TRAVEL_DURATION_MS, FLOWY_WELCOME_DURATION_MS, FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
 import { FlowyProvider, useFlowy } from "@/components/mascot/FlowyProvider";
 import { FLOWY_SNOOZE_STORAGE_KEY } from "@/lib/mascot/flowy-state";
+import { diagnosticTrees } from "@/data/trees";
+import { FLOWY_RESUME_STORAGE_KEY, saveResumeProgress } from "@/lib/mascot/resume-tracker";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
 
@@ -269,5 +271,82 @@ describe("FlowyStage", () => {
     expect(document.activeElement).toBe(launcher);
     fireEvent.pointerEnter(launcher);
     expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "happy");
+  });
+
+  it("opens an accessible, thumb-friendly, pointer-enabled drawer and closes on Escape with focus restored", () => {
+    const view = renderStage();
+    const launcher = screen.getByRole("button", { name: "Flowy, appliance repair helper" });
+    fireEvent.click(launcher);
+
+    const drawer = screen.getByRole("dialog", { name: "Flowy Helper" });
+    expect(drawer).toHaveAttribute("aria-modal", "false");
+    expect(drawer).toHaveStyle({ pointerEvents: "auto" });
+    expect(drawer).toHaveClass("end-0", "w-[min(23rem,calc(100vw-2rem))]");
+    expect(screen.getByRole("textbox", { name: "Appliance code or symptom" })).toHaveFocus();
+    expect(launcher).toHaveAttribute("aria-expanded", "true");
+    expect(document.querySelector("[data-flowy-stage]")).toHaveStyle({ pointerEvents: "none" });
+
+    fireEvent.keyDown(drawer, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
+    expect(launcher).toHaveAttribute("aria-expanded", "false");
+    expect(launcher).toHaveFocus();
+
+    fireEvent.click(launcher);
+    vi.mocked(usePathname).mockReturnValue("/tools");
+    view.rerender(<Harness />);
+    expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
+  });
+
+  it("shows a subtle launcher dot and a resume card for a saved registered tree", () => {
+    const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
+    if (!tree) throw new Error("LG tree missing");
+    const firstNode = tree.nodes[tree.startNodeId];
+    if (firstNode.type !== "question") throw new Error("unexpected start");
+    const option = firstNode.options.find((candidate) => tree.nodes[candidate.nextNodeId]?.type === "question");
+    if (!option) throw new Error("expected an unfinished question branch");
+    expect(saveResumeProgress(tree, [firstNode.id, option.nextNodeId], [{
+      nodeId: firstNode.id,
+      title: firstNode.title,
+      prompt: firstNode.prompt,
+      answer: option.label,
+    }], [])).toBe(true);
+
+    renderStage();
+    expect(screen.getByTestId("flowy-resume-indicator")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("flowy-launcher"));
+    expect(screen.getByTestId("flowy-resume-card")).toHaveTextContent("Resume your LG");
+    const resumeLink = screen.getByRole("link", { name: "Resume diagnosis" });
+    expect(resumeLink).toHaveAttribute("href", `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}?resume=1`);
+  });
+
+  it("hides the resume indicator and card when a saved route no longer matches its diagnostic graph", () => {
+    const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
+    if (!tree) throw new Error("LG tree missing");
+    const progress = tree.nodes[tree.startNodeId];
+    if (progress.type !== "question") throw new Error("unexpected start");
+    const option = progress.options.find((candidate) => tree.nodes[candidate.nextNodeId]?.type === "question");
+    if (!option) throw new Error("expected an unfinished question branch");
+    expect(saveResumeProgress(tree, [progress.id, option.nextNodeId], [{
+      nodeId: progress.id,
+      title: progress.title,
+      prompt: progress.prompt,
+      answer: option.label,
+    }], [])).toBe(true);
+    const stored = JSON.parse(window.localStorage.getItem(FLOWY_RESUME_STORAGE_KEY) ?? "null") as Record<string, unknown>;
+    stored.history = [progress.id, "invented-node"];
+    window.localStorage.setItem(FLOWY_RESUME_STORAGE_KEY, JSON.stringify(stored));
+
+    renderStage();
+    expect(screen.queryByTestId("flowy-resume-indicator")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("flowy-launcher"));
+    expect(screen.queryByTestId("flowy-resume-card")).not.toBeInTheDocument();
+  });
+
+  it("does not render the drawer on emergency routes, even if the open state was requested", () => {
+    vi.mocked(usePathname).mockReturnValue("/emergency");
+    render(<FlowyProvider><OpenControl /><FlowyStage /></FlowyProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "open drawer state" }));
+    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
   });
 });

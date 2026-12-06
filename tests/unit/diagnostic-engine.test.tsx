@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DiagnosticEngine } from "@/components/diagnostic/DiagnosticEngine";
 import { diagnosticTrees } from "@/data/trees";
 import type { DiagnosticTree } from "@/types/diagnostic";
+import { FLOWY_RESUME_STORAGE_KEY } from "@/lib/mascot/resume-tracker";
 
 function collectTerminalPaths(tree: DiagnosticTree): string[][] {
   const paths: string[][] = [];
@@ -112,6 +113,33 @@ describe("DiagnosticEngine branching", () => {
     await user.click(back);
     expect(progress).toHaveAttribute("aria-valuenow", "1");
     expect(screen.getByRole("heading", { name: firstNode.title })).toBeInTheDocument();
+  });
+
+  it("saves an unfinished branch and restores it only from an explicit resume link", async () => {
+    const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
+    if (!tree) throw new Error("LG tree missing");
+    const firstNode = tree.nodes[tree.startNodeId];
+    if (firstNode.type !== "question") throw new Error("unexpected start");
+    const option = firstNode.options.find((candidate) => tree.nodes[candidate.nextNodeId]?.type === "question");
+    if (!option) throw new Error("expected an unfinished question branch");
+    const resumedNode = tree.nodes[option.nextNodeId];
+    if (!resumedNode) throw new Error("expected a registered next node");
+    const user = userEvent.setup();
+    const view = render(<DiagnosticEngine tree={tree} />);
+    await user.click(screen.getByRole("button", { name: option.label }));
+    await waitFor(() => expect(window.localStorage.getItem(FLOWY_RESUME_STORAGE_KEY)).not.toBeNull());
+    view.unmount();
+
+    const originalUrl = `${window.location.pathname}${window.location.search}`;
+    window.history.replaceState({}, "", "/?resume=1");
+    try {
+      render(<DiagnosticEngine tree={tree} />);
+      await waitFor(() => expect(screen.getByRole("progressbar", { name: "Diagnostic progress" })).toHaveAttribute("aria-valuenow", "2"));
+      expect(screen.getByRole("status")).toHaveTextContent(/Resumed diagnosis at/);
+      expect(screen.getByRole("heading", { name: resumedNode.title })).toBeInTheDocument();
+    } finally {
+      window.history.replaceState({}, "", originalUrl || "/");
+    }
   });
 
   it("copies a technician brief with the selected answer, safety check, suspected fault, and parts/tools", async () => {

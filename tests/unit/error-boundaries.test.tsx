@@ -28,10 +28,15 @@ describe("route recovery pages", () => {
     expect(html).not.toContain("secret runtime detail");
   });
 
-  it("keeps the custom 404 helpful with search and published diagnostics", () => {
+  it("keeps the custom 404 branded with instant triage, search, and recovery routes", () => {
     render(<NotFound />);
-    expect(screen.getByRole("heading", { name: "Diagnostic page not found" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Search for your fault/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Back to the homepage" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("heading", { name: "Oops—Flowy unplugged this page!" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Find a cited answer" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Appliance code or symptom" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Search all FaultFlow pages/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Error Codes" })).toHaveAttribute("href", "/error-codes");
+    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("href", "/tools");
+    expect(screen.getByText("Browse the published diagnostics")).toBeInTheDocument();
   });
 });

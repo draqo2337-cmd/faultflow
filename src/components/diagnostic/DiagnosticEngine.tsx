@@ -7,6 +7,8 @@ import { SafetyGateCard } from "./SafetyGateCard";
 import { QuestionCard } from "./QuestionCard";
 import { ResolutionCard } from "./ResolutionCard";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
+import { clearResumeProgress, readResumeProgressForTree, saveResumeProgress } from "@/lib/mascot/resume-tracker";
 
 /**
  * Interactive diagnostic engine (client component).
@@ -48,6 +50,7 @@ function computeMaxDepth(tree: DiagnosticTree): number {
 
 export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   const { locale, t } = useI18n();
+  const triggerSafetyMode = useFlowyOptional()?.triggerSafetyMode;
   const [history, setHistory] = useState<string[]>([tree.startNodeId]);
   const [answers, setAnswers] = useState<TechnicianBriefAnswer[]>([]);
   const [safetyChecks, setSafetyChecks] = useState<TechnicianBriefSafetyCheck[]>([]);
@@ -55,7 +58,39 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
 
   const currentNodeId = history[history.length - 1] ?? tree.startNodeId;
   const node = tree.nodes[currentNodeId];
+  const isAtResolution = node?.type === "resolution_diy" || node?.type === "resolution_pro";
   const maxDepth = useMemo(() => computeMaxDepth(tree), [tree]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || new URLSearchParams(window.location.search).get("resume") !== "1") return;
+    const restoreTimer = window.setTimeout(() => {
+      const progress = readResumeProgressForTree(tree);
+      if (!progress) return;
+      setHistory(progress.history);
+      setAnswers(progress.answers);
+      setSafetyChecks(progress.safetyChecks);
+      const resumedNode = tree.nodes[progress.history[progress.history.length - 1]];
+      setAnnouncement(`Resumed diagnosis at ${resumedNode?.title ?? tree.title}`);
+    }, 0);
+    return () => window.clearTimeout(restoreTimer);
+  }, [tree]);
+
+  useEffect(() => {
+    if (!triggerSafetyMode) return;
+    const active = node?.type === "safety_gate";
+    triggerSafetyMode(active);
+    return () => {
+      if (active) triggerSafetyMode(false);
+    };
+  }, [node?.type, triggerSafetyMode]);
+
+  useEffect(() => {
+    if (isAtResolution) {
+      clearResumeProgress(tree.id);
+      return;
+    }
+    if (history.length > 1) saveResumeProgress(tree, history, answers, safetyChecks);
+  }, [answers, history, isAtResolution, safetyChecks, tree]);
 
   useEffect(() => {
     if (history.length <= 1) return;
@@ -102,11 +137,13 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
     setHistory(history.slice(0, index + 1));
     setAnswers((previous) => previous.filter((answer) => retainedNodes.has(answer.nodeId)));
     setSafetyChecks((previous) => previous.filter((check) => retainedNodes.has(check.gateId)));
+    if (index === 0) clearResumeProgress(tree.id);
     setAnnouncement(`Returned to: ${target.title}`);
   }
 
   function reset(): void {
     const startNode = tree.nodes[tree.startNodeId];
+    clearResumeProgress(tree.id);
     setHistory([tree.startNodeId]);
     setAnswers([]);
     setSafetyChecks([]);
@@ -114,8 +151,6 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   }
 
   const progressPercent = Math.min(100, Math.round((history.length / maxDepth) * 100));
-  const isAtResolution = node?.type === "resolution_diy" || node?.type === "resolution_pro";
-
   return (
     <section
       aria-label={t("diagnostic.interactive")}

@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { FlowyCharacter } from "@/components/mascot/FlowyCharacter";
+import { FlowyDrawer } from "@/components/mascot/FlowyDrawer";
 import { useFlowy } from "@/components/mascot/FlowyProvider";
 import { isEmergencyPath, type FlowyMessageKey } from "@/lib/mascot/flowy-state";
+import { FLOWY_RESUME_EVENT, FLOWY_RESUME_STORAGE_KEY, readValidatedResumeProgress } from "@/lib/mascot/resume-tracker";
 
 export const FLOWY_WELCOME_SESSION_KEY = "faultflow_flowy_welcomed";
 export const FLOWY_WELCOME_DURATION_MS = 5500;
@@ -85,17 +87,19 @@ function getCopy(messageKey: FlowyMessageKey | null): string | null {
 export function FlowyStage() {
   const pathname = usePathname();
   const flowy = useFlowy();
-  const { say, setMood } = flowy;
+  const { say, setMood, setOpen } = flowy;
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [welcomeVisible, setWelcomeVisible] = useState(false);
   const [sleepy, setSleepy] = useState(false);
   const [offline, setOffline] = useState(false);
+  const [resumeAvailable, setResumeAvailable] = useState(false);
   const [skit, setSkit] = useState<SkitKind | null>(null);
   const [travel, setTravel] = useState<TravelVariant | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const welcomeEvaluated = useRef(false);
   const lastPath = useRef<string | null>(null);
+  const drawerPath = useRef<string | null>(null);
   const travelIndex = useRef(0);
   const taps = useRef<number[]>([]);
   const sleepyRef = useRef(false);
@@ -126,6 +130,22 @@ export function FlowyStage() {
     return () => {
       window.removeEventListener("online", updateConnection);
       window.removeEventListener("offline", updateConnection);
+    };
+  }, []);
+
+  useEffect(() => {
+    const updateResume = () => {
+      setResumeAvailable(Boolean(readValidatedResumeProgress()));
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === FLOWY_RESUME_STORAGE_KEY || event.key === null) updateResume();
+    };
+    updateResume();
+    window.addEventListener(FLOWY_RESUME_EVENT, updateResume);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(FLOWY_RESUME_EVENT, updateResume);
+      window.removeEventListener("storage", onStorage);
     };
   }, []);
 
@@ -227,6 +247,13 @@ export function FlowyStage() {
     };
   }, [pathname, prefersReducedMotion, setMood]);
 
+  useEffect(() => {
+    if (!pathname) return;
+    const previousPath = drawerPath.current;
+    drawerPath.current = pathname;
+    if (previousPath && previousPath !== pathname) setOpen(false);
+  }, [pathname, setOpen]);
+
   const handleTap = () => {
     const now = Date.now();
     taps.current = taps.current.filter((timestamp) => now - timestamp <= FLOWY_POKE_WINDOW_MS);
@@ -240,6 +267,12 @@ export function FlowyStage() {
     setMood("happy", 800);
   };
 
+  const handleLauncherClick = () => {
+    handleTap();
+    dismissWelcome();
+    flowy.setOpen(!flowy.isOpen);
+  };
+
   if (!flowy.isReady || isEmergency || flowy.isSnoozed) return null;
 
   return (
@@ -251,6 +284,7 @@ export function FlowyStage() {
       data-travel={travel ?? undefined}
       data-sleepy={sleepy ? "true" : "false"}
     >
+      <FlowyDrawer />
       {skit && canSkit && <SkitScene kind={skit} />}
       {offlineCompanion && (
         <div
@@ -288,16 +322,23 @@ export function FlowyStage() {
       {sleepy && <span className="flowy-sleepy-zzz" aria-hidden="true">Zzz</span>}
       <button
         type="button"
-        className="flowy-launcher group pointer-events-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
+        className="flowy-launcher group pointer-events-auto relative inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
         aria-label="Flowy, appliance repair helper"
         aria-expanded={flowy.isOpen}
+        aria-controls="flowy-helper-drawer"
         data-testid="flowy-launcher"
-        onClick={handleTap}
+        onClick={handleLauncherClick}
         onPointerEnter={() => flowy.setMood("happy", 800)}
-        onFocus={() => flowy.setMood("happy", 800)}
         style={{ pointerEvents: "auto" }}
       >
         <FlowyCharacter mood={mood} prop={prop} size="sm" decorative className="flowy-launcher-character" />
+        {resumeAvailable && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -end-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-cyan-500"
+            data-testid="flowy-resume-indicator"
+          />
+        )}
       </button>
     </div>
   );

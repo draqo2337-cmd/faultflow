@@ -30,6 +30,7 @@ import {
 } from "@/lib/tools/quote-shield";
 import { APPLIANCE_CATEGORIES, type CatalogAppliance } from "@/types/catalog";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
 
 const CURRENCIES: { value: RepairCurrency; label: string }[] = [
   { value: "USD", label: "USD — US dollar ($)" },
@@ -75,8 +76,11 @@ const INITIAL_FORM: QuoteForm = {
   quote: "",
 };
 
+export const FLOWY_QUOTE_REACTION_DEBOUNCE_MS = 300;
+
 export function QuoteCheckTool() {
   const { locale, t } = useI18n();
+  const triggerQuoteReaction = useFlowyOptional()?.triggerQuoteReaction;
   const { market, marketReady, marketVersion } = useMarket();
   const [form, setForm] = useState<QuoteForm>(INITIAL_FORM);
   const [entryMode, setEntryMode] = useState<"total" | "itemized">("total");
@@ -133,6 +137,23 @@ export function QuoteCheckTool() {
     () => (benchmark && comparisonQuoteValue !== undefined ? evaluateRepairQuote(comparisonQuoteValue, benchmark) : undefined),
     [benchmark, comparisonQuoteValue],
   );
+  const verdict = evaluation?.verdict;
+  const lastReactedVerdict = useRef<QuoteVerdict | undefined>(undefined);
+
+  useEffect(() => {
+    if (!verdict || !triggerQuoteReaction) return;
+    const timer = window.setTimeout(() => {
+      if (lastReactedVerdict.current === verdict) return;
+      lastReactedVerdict.current = verdict;
+      const mappedVerdict = verdict === "red-flag"
+        ? "red_flag"
+        : verdict === "slightly-high"
+          ? "high"
+          : "fair";
+      triggerQuoteReaction(mappedVerdict);
+    }, FLOWY_QUOTE_REACTION_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [triggerQuoteReaction, verdict]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BarChart3, Check, LoaderCircle, Send, X } from "lucide-react";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
+import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
 import type { ConfidenceLevel, CurrencyCode, PublicVoteStats } from "@/types/diagnostic";
 
 interface VoteFeedbackWidgetProps {
@@ -23,6 +24,7 @@ function isPublicVoteStats(value: unknown): value is PublicVoteStats {
 }
 
 export function VoteFeedbackWidget({ treeId, nodeId }: VoteFeedbackWidgetProps) {
+  const triggerCelebration = useFlowyOptional()?.triggerCelebration;
   const [stats, setStats] = useState<PublicVoteStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -90,6 +92,7 @@ export function VoteFeedbackWidget({ treeId, nodeId }: VoteFeedbackWidgetProps) 
       }
       setStats(data);
       setSubmitted(true);
+      if (fixed) triggerCelebration?.();
     } catch {
       setError("Your vote could not be saved. Check your connection and try again.");
     } finally {
