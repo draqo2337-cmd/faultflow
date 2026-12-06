@@ -274,3 +274,60 @@
     -webkit-print-color-adjust: exact;
   }
 }
+
+
+/* Flowy Phase 1: tiny inline-SVG motion only; no external animation runtime. */
+.flowy-character {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 5px 7px rgb(15 23 42 / 14%));
+}
+
+html[data-theme="dark"] .flowy-character {
+  filter: drop-shadow(0 5px 10px rgb(34 211 238 / 18%));
+}
+
+.flowy-robot-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.flowy-antenna {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.flowy-antenna-tip {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flowy-robot-body {
+    animation: flowy-gentle-breathe 3.8s ease-in-out infinite;
+  }
+
+  .flowy-antenna {
+    animation: flowy-antenna-bob 3.2s ease-in-out infinite;
+  }
+
+  .flowy-antenna-tip {
+    animation: flowy-antenna-glow 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes flowy-gentle-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.5px) scale(1.008); }
+}
+
+@keyframes flowy-antenna-bob {
+  0%, 100% { transform: rotate(0deg); }
+  38% { transform: rotate(-4deg); }
+  70% { transform: rotate(2deg); }
+}
+
+@keyframes flowy-antenna-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgb(34 211 238 / 0%)); }
+  50% { filter: drop-shadow(0 0 4px rgb(34 211 238 / 76%)); }
+}

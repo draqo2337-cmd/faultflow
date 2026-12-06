@@ -12,6 +12,7 @@ import { webApplicationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
+import { FlowyProvider } from "@/components/mascot/FlowyProvider";
 import { OfflineIndicator } from "@/components/pwa/OfflineIndicator";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
 import "./globals.css";
@@ -77,25 +78,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <ConsentProvider>
           <I18nProvider>
-          <MarketProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-action focus:px-4 focus:py-2 focus:text-white"
-            >
-              Skip to main content
-            </a>
-            <Header trees={globalSearchIndex} />
-            <OfflineIndicator />
-            <PrivacyNotice />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-            <PrivacyAnalytics />
-            <JsonLd data={webSiteJsonLd()} />
-            <JsonLd data={webApplicationJsonLd()} />
-            <PwaRegister />
-          </MarketProvider>
+            <FlowyProvider>
+              <MarketProvider>
+                <a
+                  href="#main-content"
+                  className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-action focus:px-4 focus:py-2 focus:text-white"
+                >
+                  Skip to main content
+                </a>
+                <Header trees={globalSearchIndex} />
+                <OfflineIndicator />
+                <PrivacyNotice />
+                <main id="main-content" className="flex-1">
+                  {children}
+                </main>
+                <Footer />
+                <PrivacyAnalytics />
+                <JsonLd data={webSiteJsonLd()} />
+                <JsonLd data={webApplicationJsonLd()} />
+                <PwaRegister />
+              </MarketProvider>
+            </FlowyProvider>
           </I18nProvider>
         </ConsentProvider>
       </body>
