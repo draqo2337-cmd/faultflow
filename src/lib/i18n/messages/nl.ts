@@ -296,5 +296,17 @@ export const nl: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "Zoek een antwoord met bronvermelding",
   "flowy.notFoundSearch": "Zoek op alle FaultFlow-pagina's",
   "flowy.notFoundBrowse": "Bekijk de gepubliceerde diagnoses",
+  "flowy.grumpy": "Hmpf! Dat was niet aardig!",
+  "flowy.poker": "...",
+  "flowy.forgive": "Oké, oké... ik vergeef je!",
+  "flowy.tickles": "Hihi, dat kriebelt!",
+  "flowy.sigh": "Veel beter! We gaan weer op ontdekking.",
+  "flowy.thinking": "Laat me even nadenken...",
+  "flowy.apologize": "Sorry, Flowy",
+  "flowy.fridge": "Die koelkast ziet er nerveus uit!",
+  "flowy.spark": "Ik heb je—oh, daar ga je!",
+  "flowy.oil": "Even pauze voor een kleine onderhoudsbeurt.",
+  "flowy.music": "Dit is mijn favoriete beat!",
+  "flowy.juggle": "Met moersleutels jongleren? Geen probleem!",
 
 };

@@ -296,5 +296,17 @@ export const tr: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "Kaynaklı yanıt bul",
   "flowy.notFoundSearch": "FaultFlow sayfalarında ara",
   "flowy.notFoundBrowse": "Yayımlanan arıza tespitlerine göz at",
+  "flowy.grumpy": "Hıh! Bu hiç hoş değildi!",
+  "flowy.poker": "...",
+  "flowy.forgive": "Peki, peki... seni affediyorum!",
+  "flowy.tickles": "Hehe, gıdıklıyor!",
+  "flowy.sigh": "Çok daha iyi! Keşfetmeye devam.",
+  "flowy.thinking": "Bir düşüneyim...",
+  "flowy.apologize": "Özür dilerim, Flowy",
+  "flowy.fridge": "Şu buzdolabı gergin görünüyor!",
+  "flowy.spark": "Yakaladım—aa, işte oradasın!",
+  "flowy.oil": "Kısa bir bakım molası.",
+  "flowy.music": "Bu benim en sevdiğim ritim!",
+  "flowy.juggle": "İngiliz anahtarı jonglörlüğü mü? Sorun değil!",
 
 };

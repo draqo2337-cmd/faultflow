@@ -218,6 +218,7 @@ export function FlowyRig({
       data-mood={activeMood}
       data-emotion={activeMood}
       data-prop={prop}
+      data-thinking-bulb={activeMood === "thinking" ? "false" : undefined}
       data-facing={pose.facing}
       data-arm-pose={armPose}
       data-leg-pose={legPose}

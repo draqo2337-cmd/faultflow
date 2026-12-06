@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Profiler } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { FlowyPlayground } from "@/components/mascot/FlowyPlayground";
 import { FlowyProvider } from "@/components/mascot/FlowyProvider";
 import { FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
+import { dispatchFlowyBehavior } from "@/lib/mascot/behavior-events";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { ar } from "@/lib/i18n/messages/ar";
 import { de } from "@/lib/i18n/messages/de";
@@ -201,6 +202,42 @@ describe("FlowyPlayground", () => {
     expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "panic_drag");
   });
 
+  it("integrates recovery, corner poker-face, and the localized apology action", () => {
+    renderPlayground();
+    const stage = document.querySelector<HTMLElement>("[data-flowy-stage]");
+    const launcher = screen.getByTestId("flowy-launcher");
+
+    act(() => dispatchFlowyBehavior({ type: "tossed", x: 100, viewportWidth: 375, characterWidth: 64 }));
+    expect(stage).toHaveAttribute("data-flowy-behavior", "recovering");
+    for (let frame = 0; frame < 19; frame += 1) runFrame(1_000 + frame * 33);
+    expect(stage).toHaveAttribute("data-flowy-behavior", "stomping");
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "grumpy_angry");
+
+    act(() => dispatchFlowyBehavior({ type: "corner-reached" }));
+    expect(stage).toHaveAttribute("data-flowy-behavior", "sulking");
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "poker_face");
+    fireEvent.click(screen.getByTestId("flowy-apologize"));
+    expect(stage).toHaveAttribute("data-flowy-behavior", "forgiven");
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "blush_forgiven");
+  });
+
+  it("shows the thinking pose while the user focuses a live search input and cleans up on blur", async () => {
+    renderPlayground();
+    const input = document.createElement("input");
+    input.type = "search";
+    document.body.append(input);
+    const launcher = screen.getByTestId("flowy-launcher");
+
+    fireEvent.focusIn(input);
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "thinking");
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-thinking-bulb", "false");
+    for (let frame = 0; frame < 66; frame += 1) runFrame(2_000 + frame * 33);
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-thinking-bulb", "true");
+    fireEvent.focusOut(input);
+    await waitFor(() => expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "idle"));
+    input.remove();
+  });
+
   it("allows touch drag-and-toss at 375px without autonomous mobile roaming", async () => {
     setMedia({ desktop: false });
     Object.defineProperty(window, "innerWidth", { configurable: true, value: 375 });
@@ -221,15 +258,25 @@ describe("FlowyPlayground", () => {
     expect(rafRequestCount).toBe(1);
     runFrame(1_000);
     runFrame(1_016);
+    runFrame(1_033);
     expect(stage?.style.transform).toBe("translate3d(0px, 0px, 0px)");
-    expect(frameQueue.size).toBe(0);
+    expect(frameQueue.size).toBe(1);
+    expect(stage).toHaveAttribute("data-flowy-behavior", "recovering");
   });
 
-  it("provides the drag protest in every supported locale", () => {
+  it("provides the drag protest and new behavior copy in every supported locale", () => {
     const dictionaries = [ar, de, en, es, fa, fi, fr, nl, tr, zh];
+    const phase3Keys = [
+      "flowy.apologize", "flowy.fridge", "flowy.spark", "flowy.oil", "flowy.music", "flowy.juggle",
+      "flowy.grumpy", "flowy.poker", "flowy.forgive", "flowy.thinking", "flowy.sigh",
+    ] as const;
     for (const dictionary of dictionaries) {
       expect(dictionary["flowy.dragged"]).toEqual(expect.any(String));
       expect(dictionary["flowy.dragged"]?.length).toBeGreaterThan(0);
+      for (const key of phase3Keys) {
+        expect(dictionary[key]).toEqual(expect.any(String));
+        expect(dictionary[key]?.length).toBeGreaterThan(0);
+      }
     }
   });
 

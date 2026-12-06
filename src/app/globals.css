@@ -363,6 +363,26 @@ html[data-theme="dark"] .flowy-launcher {
   flex: none;
 }
 
+.flowy-character[data-mood="thinking"][data-thinking-bulb="false"] .flowy-gears-bulb > g:nth-child(2) {
+  opacity: 0;
+}
+
+.flowy-apology {
+  display: none;
+  pointer-events: none;
+}
+
+.flowy-stage[data-flowy-behavior="sulking"] .flowy-apology {
+  display: flex;
+  pointer-events: auto;
+}
+
+html[data-theme="dark"] .flowy-apology {
+  border-color: #fb7185;
+  background-color: #4c0519;
+  color: #ffe4e6;
+}
+
 .flowy-stage[data-flowy-snoozed="true"] .flowy-body-breath,
 .flowy-stage[data-flowy-snoozed="true"] .flowy-antenna,
 .flowy-stage[data-flowy-snoozed="true"] .flowy-antenna-tip {

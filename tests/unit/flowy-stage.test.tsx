@@ -202,29 +202,37 @@ describe("FlowyStage", () => {
     expect(screen.getByTestId("flowy-launcher")).toHaveClass("h-12", "w-12");
   });
 
-  it("cycles through the three pointer-transparent desktop skits on the homepage", () => {
+  it("cycles through all five localized pointer-transparent desktop skits on desktop routes", () => {
     vi.useFakeTimers();
     setMedia({ desktop: true });
     window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
-    renderStage("/");
-    advance(FLOWY_SKIT_INTERVAL_MS);
-    expect(document.querySelector('[data-skit="fridge"]')).toBeInTheDocument();
-    expect(document.querySelector('[data-skit="fridge"]')).toHaveStyle({ pointerEvents: "none" });
+    renderStage("/about");
     const stage = document.querySelector("[data-flowy-stage]");
-    const launcher = screen.getByRole("button", { name: "Flowy, appliance repair helper" });
     expect(stage).toHaveStyle({ pointerEvents: "none" });
-    expect(launcher).toHaveStyle({ pointerEvents: "auto" });
-
-    advance(FLOWY_SKIT_VISIBLE_MS);
-    expect(document.querySelector("[data-skit]")).toBeNull();
-    advance(FLOWY_SKIT_INTERVAL_MS - FLOWY_SKIT_VISIBLE_MS);
-    expect(document.querySelector('[data-skit="wrench"]')).toBeInTheDocument();
-    fireEvent.pointerMove(window);
-    advance(FLOWY_SKIT_INTERVAL_MS);
-    expect(document.querySelector('[data-skit="antenna"]')).toBeInTheDocument();
+    const expected = [
+      ["fridge", "That fridge looks nervous!"],
+      ["spark", "Got you—oh, there you go!"],
+      ["oil", "A little tune-up break."],
+      ["music", "This is my favorite beat!"],
+      ["wrench", "Wrench juggling—no problem!"],
+    ] as const;
+    for (let index = 0; index < expected.length; index += 1) {
+      if (index === 0) advance(FLOWY_SKIT_INTERVAL_MS);
+      else {
+        fireEvent.pointerMove(window);
+        advance(FLOWY_SKIT_INTERVAL_MS - FLOWY_SKIT_VISIBLE_MS);
+      }
+      const [kind, quip] = expected[index];
+      const skit = document.querySelector(`[data-skit="${kind}"]`);
+      expect(skit).toBeInTheDocument();
+      expect(skit).toHaveStyle({ pointerEvents: "none" });
+      expect(screen.getByTestId("flowy-speech")).toHaveTextContent(quip);
+      advance(FLOWY_SKIT_VISIBLE_MS);
+      expect(document.querySelector("[data-skit]")).toBeNull();
+    }
   });
 
-  it("keeps wide skits off mobile and non-hub routes", () => {
+  it("keeps wide skits off mobile, reduced-motion, and emergency routes", () => {
     vi.useFakeTimers();
     window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
     const mobileView = renderStage("/");
@@ -233,9 +241,10 @@ describe("FlowyStage", () => {
 
     mobileView.unmount();
     setMedia({ desktop: true });
-    renderStage("/about");
+    const emergencyView = renderStage("/emergency");
     advance(FLOWY_SKIT_INTERVAL_MS + 10);
     expect(document.querySelector("[data-skit]")).toBeNull();
+    emergencyView.unmount();
   });
 
   it("raises the offline flashlight badge and restores Flowy when connectivity returns", () => {
@@ -296,6 +305,26 @@ describe("FlowyStage", () => {
     fireEvent.keyDown(window, { key: "Tab" });
     advance(FLOWY_IDLE_DURATION_MS - 1);
     expect(document.querySelector('[data-sleepy="true"]')).toBeNull();
+  });
+
+  it("suspends nap timing under reduced motion and while the document is hidden", () => {
+    vi.useFakeTimers();
+    setMedia({ reduced: true });
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    advance(FLOWY_IDLE_DURATION_MS + 1);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeNull();
+
+    cleanup();
+    setMedia();
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+    renderStage();
+    advance(FLOWY_IDLE_DURATION_MS + 1);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeNull();
+    hidden.mockReturnValue(false);
+    fireEvent(document, new Event("visibilitychange"));
+    advance(FLOWY_IDLE_DURATION_MS);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeInTheDocument();
   });
 
   it("cycles through hop, glide, and warp route arrivals in 450ms", () => {

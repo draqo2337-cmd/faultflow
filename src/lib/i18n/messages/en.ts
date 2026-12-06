@@ -378,6 +378,18 @@ export const en = {
   "flowy.notFoundFindAnswer": "Find a cited answer",
   "flowy.notFoundSearch": "Search all FaultFlow pages",
   "flowy.notFoundBrowse": "Browse the published diagnostics",
+  "flowy.grumpy": "Hmph! That wasn't nice!",
+  "flowy.poker": "...",
+  "flowy.forgive": "Okay, okay... I forgive you!",
+  "flowy.tickles": "Hehe, that tickles!",
+  "flowy.sigh": "Much better! Back to exploring.",
+  "flowy.thinking": "Let me think...",
+  "flowy.apologize": "I'm sorry, Flowy",
+  "flowy.fridge": "That fridge looks nervous!",
+  "flowy.spark": "Got you—oh, there you go!",
+  "flowy.oil": "A little tune-up break.",
+  "flowy.music": "This is my favorite beat!",
+  "flowy.juggle": "Wrench juggling—no problem!",
 } as const;
 
 export type MessageKey = keyof typeof en;

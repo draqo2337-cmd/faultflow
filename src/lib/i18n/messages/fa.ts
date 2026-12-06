@@ -296,5 +296,17 @@ export const fa: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "پیدا کردن پاسخ مستند",
   "flowy.notFoundSearch": "جست‌وجو در همه صفحه‌های FaultFlow",
   "flowy.notFoundBrowse": "دیدن راهنماهای عیب‌یابی منتشرشده",
+  "flowy.grumpy": "اهم! این کار قشنگی نبود!",
+  "flowy.poker": "...",
+  "flowy.forgive": "باشه، باشه... می‌بخشمت!",
+  "flowy.tickles": "هه‌هه، قلقلکم می‌آید!",
+  "flowy.sigh": "خیلی بهتر شد! برگردیم به گشت‌وگذار.",
+  "flowy.thinking": "بگذار فکر کنم...",
+  "flowy.apologize": "ببخشید، فلووی",
+  "flowy.fridge": "این یخچال انگار نگران است!",
+  "flowy.spark": "گرفتمت—اوه، اینجایی!",
+  "flowy.oil": "یک استراحت کوتاه برای سرویس.",
+  "flowy.music": "این ضرب‌آهنگ محبوب من است!",
+  "flowy.juggle": "آچارها را هوا می‌اندازم و می‌گیرم؟ کاری ندارد!",
 
 };

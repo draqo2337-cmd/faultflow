@@ -296,5 +296,17 @@ export const es: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "Encontrar una respuesta con fuentes",
   "flowy.notFoundSearch": "Buscar en todas las páginas de FaultFlow",
   "flowy.notFoundBrowse": "Ver los diagnósticos publicados",
+  "flowy.grumpy": "¡Hmph! ¡Eso no ha estado bien!",
+  "flowy.poker": "...",
+  "flowy.forgive": "Vale, vale... ¡te perdono!",
+  "flowy.tickles": "¡Je, je, eso hace cosquillas!",
+  "flowy.sigh": "¡Mucho mejor! Volvamos a explorar.",
+  "flowy.thinking": "Déjame pensar...",
+  "flowy.apologize": "Lo siento, Flowy",
+  "flowy.fridge": "¡Ese frigorífico parece nervioso!",
+  "flowy.spark": "¡Te tengo! Uy, ¡ahí vas!",
+  "flowy.oil": "Un pequeño descanso para ponerlo a punto.",
+  "flowy.music": "¡Este es mi ritmo favorito!",
+  "flowy.juggle": "¡Hacer malabares con llaves inglesas no es problema!",
 
 };

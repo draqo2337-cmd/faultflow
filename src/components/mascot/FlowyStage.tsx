@@ -8,6 +8,9 @@ import { useFlowy } from "@/components/mascot/FlowyProvider";
 import { useI18n } from "@/lib/i18n/i18n-context";
 import { isEmergencyPath } from "@/lib/mascot/flowy-state";
 import { FLOWY_RESUME_EVENT, FLOWY_RESUME_STORAGE_KEY, readValidatedResumeProgress } from "@/lib/mascot/resume-tracker";
+import { dispatchFlowyBehavior } from "@/lib/mascot/behavior-events";
+import { nextFlowySkit, type FlowySkitKind } from "@/lib/mascot/behavior-machine";
+import type { FlowyMessageKey } from "@/lib/mascot/flowy-state";
 
 export const FLOWY_WELCOME_SESSION_KEY = "faultflow_flowy_welcomed";
 export const FLOWY_WELCOME_DURATION_MS = 5500;
@@ -18,9 +21,14 @@ export const FLOWY_TRAVEL_DURATION_MS = 450;
 export const FLOWY_POKE_WINDOW_MS = 2500;
 
 const TRAVEL_VARIANTS = ["hop", "glide", "warp"] as const;
-const SKITS = ["fridge", "wrench", "antenna"] as const;
 type TravelVariant = (typeof TRAVEL_VARIANTS)[number];
-type SkitKind = (typeof SKITS)[number];
+const SKIT_MESSAGES = {
+  fridge: "flowy.fridge",
+  spark: "flowy.spark",
+  oil: "flowy.oil",
+  music: "flowy.music",
+  wrench: "flowy.juggle",
+} as const satisfies Record<FlowySkitKind, FlowyMessageKey>;
 
 function useMediaQuery(query: string): boolean {
   const subscribe = useCallback((listener: () => void) => {
@@ -36,11 +44,11 @@ function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
 
-function SkitScene({ kind }: { kind: SkitKind }) {
+function SkitScene({ kind }: { kind: FlowySkitKind }) {
   if (kind === "fridge") {
     return (
       <div className="flowy-skit-scene flowy-skit-fridge" data-skit="fridge" aria-hidden="true" style={{ pointerEvents: "none" }}>
-        <FlowyCharacter className="flowy-skit-robot" mood="surprised" prop="wrench" size="sm" decorative />
+        <FlowyCharacter className="flowy-skit-robot" mood="surprised" prop="ladder" size="sm" decorative />
         <svg className="flowy-skit-fridge-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 112" focusable="false">
           <rect x="30" y="8" width="58" height="89" rx="12" fill="#f8fafc" stroke="#0f172a" strokeWidth="4" />
           <path d="M31 46h56" stroke="#64748b" strokeWidth="3" />
@@ -56,20 +64,26 @@ function SkitScene({ kind }: { kind: SkitKind }) {
     );
   }
 
-  if (kind === "wrench") {
+  if (kind === "spark") {
     return (
-      <div className="flowy-skit-scene flowy-skit-wrench" data-skit="wrench" aria-hidden="true" style={{ pointerEvents: "none" }}>
-        <FlowyCharacter className="flowy-skit-robot" mood="happy" prop="wrench" size="sm" decorative />
-        <span className="flowy-skit-spark" aria-hidden="true">✦</span>
+      <div className="flowy-skit-scene flowy-skit-spark-chase" data-skit="spark" aria-hidden="true" style={{ pointerEvents: "none" }}>
+        <FlowyCharacter className="flowy-skit-robot" mood="curious" prop="none" size="sm" decorative />
+        <span className="flowy-skit-spark-bug" aria-hidden="true">✦</span>
       </div>
     );
   }
 
+  const props = {
+    oil: { mood: "happy", prop: "oil_mug" },
+    music: { mood: "happy", prop: "musical_notes" },
+    wrench: { mood: "happy", prop: "wrench" },
+  } as const;
   return (
-    <div className="flowy-skit-scene flowy-skit-antenna" data-skit="antenna" aria-hidden="true" style={{ pointerEvents: "none" }}>
-      <FlowyCharacter className="flowy-skit-robot" mood="happy" prop="none" size="sm" decorative />
-      <span className="flowy-skit-spark" aria-hidden="true">✦</span>
-      <span className="flowy-skit-ping" aria-hidden="true">ping!</span>
+    <div className={`flowy-skit-scene flowy-skit-${kind}`} data-skit={kind} aria-hidden="true" style={{ pointerEvents: "none" }}>
+      <FlowyCharacter className="flowy-skit-robot" mood={props[kind].mood} prop={props[kind].prop} size="sm" decorative />
+      {kind === "oil" && <span className="flowy-skit-steam" aria-hidden="true">〰</span>}
+      {kind === "music" && <span className="flowy-skit-spark" aria-hidden="true">♫</span>}
+      {kind === "wrench" && <span className="flowy-skit-spark" aria-hidden="true">✦</span>}
     </div>
   );
 }
@@ -85,7 +99,7 @@ export function FlowyStage() {
   const [sleepy, setSleepy] = useState(false);
   const [offline, setOffline] = useState(false);
   const [resumeAvailable, setResumeAvailable] = useState(false);
-  const [skit, setSkit] = useState<SkitKind | null>(null);
+  const [skit, setSkit] = useState<FlowySkitKind | null>(null);
   const [travel, setTravel] = useState<TravelVariant | null>(null);
   const [dockOffset, setDockOffset] = useState(0);
   const [dockObstructed, setDockObstructed] = useState(false);
@@ -109,10 +123,10 @@ export function FlowyStage() {
     && !flowy.isOpen
     && !flowy.safetyMode
     && !sleepy
-    && (pathname === "/" || pathname === "/tools");
+    && !["grumpy_angry", "poker_face", "blush_forgiven", "thinking", "sleepy"].includes(flowy.mood);
   const offlineCompanion = offline && !flowy.safetyMode;
-  const mood = offlineCompanion ? "flashlight" : sleepy ? "sleepy" : flowy.mood;
-  const prop = offlineCompanion ? "flashlight" : sleepy ? "goggles" : flowy.prop;
+  const mood = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.mood : sleepy ? "sleepy" : flowy.mood;
+  const prop = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.prop : sleepy ? "goggles" : flowy.prop;
   const speech = flowy.messageKey ? t(flowy.messageKey) : null;
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
   const showSpeech = !offlineCompanion && (welcomeVisible || transientSpeech);
@@ -267,28 +281,48 @@ export function FlowyStage() {
   }, [dismissWelcome, welcomeVisible]);
 
   useEffect(() => {
-    if (!canAnimate) return;
+    if (!canAnimate || flowy.safetyMode || prefersReducedMotion) {
+      if (sleepyRef.current && (prefersReducedMotion || flowy.safetyMode)) {
+        sleepyRef.current = false;
+        setSleepy(false);
+      }
+      return;
+    }
     let idleTimer: number | undefined;
     const resetIdleTimer = () => {
       if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+      idleTimer = undefined;
+      if (document.hidden) return;
       if (sleepyRef.current) {
         sleepyRef.current = false;
         setSleepy(false);
         setMood("surprised", 650);
+        dispatchFlowyBehavior({ type: "wake" });
       }
       idleTimer = window.setTimeout(() => {
         sleepyRef.current = true;
         setSleepy(true);
+        dispatchFlowyBehavior({ type: "nap" });
       }, FLOWY_IDLE_DURATION_MS);
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+        idleTimer = undefined;
+      } else if (!sleepyRef.current) {
+        resetIdleTimer();
+      }
     };
     const activityEvents: Array<keyof WindowEventMap> = ["pointermove", "touchstart", "keydown", "scroll"];
     resetIdleTimer();
     for (const eventName of activityEvents) window.addEventListener(eventName, resetIdleTimer, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       if (idleTimer !== undefined) window.clearTimeout(idleTimer);
       for (const eventName of activityEvents) window.removeEventListener(eventName, resetIdleTimer);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [canAnimate, setMood]);
+  }, [canAnimate, flowy.safetyMode, prefersReducedMotion, setMood]);
 
   useEffect(() => {
     if (!canSkit) {
@@ -300,11 +334,16 @@ export function FlowyStage() {
     let nextSkit = 0;
     const schedule = () => {
       showTimer = window.setTimeout(() => {
-        const kind = SKITS[nextSkit % SKITS.length];
+        const kind = nextFlowySkit(nextSkit);
         nextSkit += 1;
         setSkit(kind);
+        dispatchFlowyBehavior({ type: "skit-start", skit: kind });
         setMood(kind === "fridge" ? "surprised" : "happy", FLOWY_SKIT_VISIBLE_MS);
-        hideTimer = window.setTimeout(() => setSkit(null), FLOWY_SKIT_VISIBLE_MS);
+        say(SKIT_MESSAGES[kind], FLOWY_SKIT_VISIBLE_MS);
+        hideTimer = window.setTimeout(() => {
+          setSkit(null);
+          dispatchFlowyBehavior({ type: "skit-end" });
+        }, FLOWY_SKIT_VISIBLE_MS);
         schedule();
       }, FLOWY_SKIT_INTERVAL_MS);
     };
@@ -312,8 +351,9 @@ export function FlowyStage() {
     return () => {
       if (showTimer !== undefined) window.clearTimeout(showTimer);
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      dispatchFlowyBehavior({ type: "skit-end" });
     };
-  }, [canSkit, setMood]);
+  }, [canSkit, say, setMood]);
 
   useEffect(() => {
     if (!pathname) return;
@@ -340,6 +380,7 @@ export function FlowyStage() {
   }, [pathname, setOpen]);
 
   const handleTap = () => {
+    if (["grumpy_angry", "poker_face", "blush_forgiven", "thinking", "sleepy"].includes(flowy.mood)) return;
     const now = Date.now();
     taps.current = taps.current.filter((timestamp) => now - timestamp <= FLOWY_POKE_WINDOW_MS);
     taps.current.push(now);
@@ -384,6 +425,8 @@ export function FlowyStage() {
         className="flowy-stage fixed end-4 z-[60] flex flex-col items-end pointer-events-none"
         style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + 1rem + ${dockOffset}px)`, pointerEvents: "none" }}
         data-flowy-stage="true"
+        data-flowy-behavior="exploring"
+        data-flowy-thinking-bulb="false"
         data-flowy-snoozed="true"
         data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
       >
@@ -414,6 +457,8 @@ export function FlowyStage() {
       className="flowy-stage fixed end-4 z-[60] flex flex-col items-end pointer-events-none"
       style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + 1rem + ${dockOffset}px)`, pointerEvents: "none" }}
       data-flowy-stage="true"
+      data-flowy-behavior="exploring"
+      data-flowy-thinking-bulb="false"
       data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
       data-travel={travel ?? undefined}
       data-sleepy={sleepy ? "true" : "false"}
@@ -453,6 +498,15 @@ export function FlowyStage() {
           )}
         </div>
       )}
+      <button
+        type="button"
+        className="flowy-apology mb-2 min-h-11 max-w-[min(18rem,calc(100vw-2rem))] items-center rounded-full border border-rose-300 bg-rose-50 px-4 text-sm font-semibold text-rose-900 shadow-md"
+        data-testid="flowy-apologize"
+        onClick={() => dispatchFlowyBehavior({ type: "apologize" })}
+        style={{ pointerEvents: "auto" }}
+      >
+        {t("flowy.apologize")}
+      </button>
       {sleepy && <span className="flowy-sleepy-zzz" aria-hidden="true">Zzz</span>}
       <button
         ref={launcherRef}

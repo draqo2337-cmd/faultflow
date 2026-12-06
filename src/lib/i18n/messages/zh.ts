@@ -296,5 +296,17 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "查找有依据的解答",
   "flowy.notFoundSearch": "搜索 FaultFlow 的所有页面",
   "flowy.notFoundBrowse": "浏览已发布的诊断指南",
+  "flowy.grumpy": "哼！这样可不友好！",
+  "flowy.poker": "...",
+  "flowy.forgive": "好啦好啦……我原谅你！",
+  "flowy.tickles": "嘿嘿，好痒！",
+  "flowy.sigh": "好多了！继续探索吧。",
+  "flowy.thinking": "让我想一想……",
+  "flowy.apologize": "对不起，Flowy",
+  "flowy.fridge": "那台冰箱看起来有点紧张！",
+  "flowy.spark": "抓到你了——哦，你在这儿！",
+  "flowy.oil": "稍作休息，给我做个小保养。",
+  "flowy.music": "这是我最喜欢的节奏！",
+  "flowy.juggle": "抛接扳手？小菜一碟！",
 
 };

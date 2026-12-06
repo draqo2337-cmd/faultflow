@@ -296,5 +296,17 @@ export const fi: Partial<Record<MessageKey, string>> = {
   "flowy.notFoundFindAnswer": "Etsi lähteistetty vastaus",
   "flowy.notFoundSearch": "Hae kaikilta FaultFlow-sivuilta",
   "flowy.notFoundBrowse": "Selaa julkaistuja vianmääritysohjeita",
+  "flowy.grumpy": "Hmph! Tuo ei ollut kivasti tehty!",
+  "flowy.poker": "...",
+  "flowy.forgive": "No niin, no niin... annan anteeksi!",
+  "flowy.tickles": "Hehe, kutittaa!",
+  "flowy.sigh": "Paljon parempi! Jatketaan tutkimista.",
+  "flowy.thinking": "Mietitäänpä...",
+  "flowy.apologize": "Anteeksi, Flowy",
+  "flowy.fridge": "Tuo jääkaappi näyttää hermostuneelta!",
+  "flowy.spark": "Sainpas sinut—oho, siinähän sinä olet!",
+  "flowy.oil": "Pieni huoltotauko.",
+  "flowy.music": "Tämä on lempibiittini!",
+  "flowy.juggle": "Jakoavainten jongleeraus sujuu kyllä!",
 
 };
