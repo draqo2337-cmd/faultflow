@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     path: "/tools/triage-helper",
     title: "Source-Constrained Appliance Helper | FaultFlow",
     description: "Find existing cited appliance codes and guided diagnostics without guessed repair advice.",
+    imagePath: "/tools/triage-helper/opengraph-image",
   }),
 };
 

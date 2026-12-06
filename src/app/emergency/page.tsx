@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     path: "/emergency",
     title: "60-Second Emergency Mode | FaultFlow",
     description: "Immediate safety steps for appliance leaks, smoke, gas smells, and electrical hazards.",
+    imagePath: "/emergency/opengraph-image",
   }),
 };
 

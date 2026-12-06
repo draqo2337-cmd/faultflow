@@ -15,6 +15,7 @@ describe("catalog site metrics", () => {
       errorCodeEntries: 400,
       brandsListed: 30,
       categoriesCovered: coveredCategories,
+      featuredExperiencePages: 3,
     });
     expect(coveredCategories).toBe(8);
   });

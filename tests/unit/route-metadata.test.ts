@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { metadata as aboutMetadata } from "@/app/about/page";
 import { metadata as brandsMetadata } from "@/app/brands/page";
 import { metadata as contactMetadata } from "@/app/contact/page";
+import { metadata as emergencyMetadata } from "@/app/emergency/page";
 import { metadata as diagnoseMetadata } from "@/app/diagnose/page";
 import { generateMetadata as brandHubMetadata } from "@/app/diagnose/[brand]/page";
 import { generateMetadata as applianceHubMetadata } from "@/app/diagnose/[brand]/[appliance]/page";
@@ -17,6 +18,7 @@ import { metadata as appliancesMetadata } from "@/app/my-appliances/page";
 import { metadata as privacyMetadata } from "@/app/privacy-policy/page";
 import { metadata as termsMetadata } from "@/app/terms/page";
 import { metadata as toolsMetadata } from "@/app/tools/page";
+import { metadata as triageHelperMetadata } from "@/app/tools/triage-helper/page";
 import { metadata as blinkMetadata } from "@/app/tools/blink-counter/page";
 import { metadata as energyMetadata } from "@/app/tools/energy-waste/page";
 import { metadata as quoteMetadata } from "@/app/tools/quote-check/page";
@@ -27,10 +29,12 @@ import { SITE_DESCRIPTION } from "@/lib/site";
 import { absoluteUrl } from "@/lib/seo";
 
 const staticPages = [
+  { route: "/emergency", metadata: emergencyMetadata, image: "/emergency/opengraph-image" },
   { route: "/diagnose", metadata: diagnoseMetadata, image: "/diagnose/opengraph-image" },
   { route: "/brands", metadata: brandsMetadata, image: "/brands/opengraph-image" },
   { route: "/error-codes", metadata: errorCodesMetadata, image: "/error-codes/opengraph-image" },
   { route: "/tools", metadata: toolsMetadata, image: "/tools/opengraph-image" },
+  { route: "/tools/triage-helper", metadata: triageHelperMetadata, image: "/tools/triage-helper/opengraph-image" },
   { route: "/tools/blink-counter", metadata: blinkMetadata, image: "/tools/blink-counter/opengraph-image" },
   { route: "/tools/energy-waste", metadata: energyMetadata, image: "/tools/energy-waste/opengraph-image" },
   { route: "/tools/quote-check", metadata: quoteMetadata, image: "/tools/quote-check/opengraph-image" },
@@ -75,7 +79,11 @@ describe("inner-page social metadata", () => {
       const twitter = twitterMetadata(page.metadata);
       expect(page.metadata.openGraph?.title, page.route).toEqual(expect.any(String));
       expect(page.metadata.openGraph?.description, page.route).toEqual(expect.any(String));
+      expect(page.metadata.alternates?.canonical, page.route).toBe(page.route);
+      expect(page.metadata.openGraph?.url, page.route).toBe(page.route);
       expect(twitter?.card, page.route).toBe("summary_large_image");
+      expect(twitter?.title, page.route).toBe(page.metadata.openGraph?.title);
+      expect(twitter?.description, page.route).toBe(page.metadata.openGraph?.description);
       expect(twitter?.title, page.route).not.toBe(homeTitle);
       expect(twitter?.description, page.route).not.toBe(SITE_DESCRIPTION);
       expect(page.metadata.openGraph?.images, page.route).toEqual(

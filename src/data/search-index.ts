@@ -8,6 +8,7 @@ import {
 } from "@/lib/search/trees";
 import { errorCodes, getEntryPath } from "@/data/error-codes";
 import { brandBySlug, brands, categoryBySlug, diagnosticAppliance } from "@/data/catalog";
+import { FEATURED_PUBLIC_ROUTES } from "@/lib/metrics";
 
 /**
  * Flat, serializable search index for navigation, search, and filtering.
@@ -44,14 +45,14 @@ const brandSearchIndex: readonly SearchableBrand[] = brands.map((brand) => {
 });
 
 const toolSearchIndex: readonly SearchableTool[] = [
-  {
-    kind: "tool",
-    id: "tools-hub",
-    href: "/tools",
-    title: "Appliance tools directory",
-    summary: "Browse FaultFlow's free appliance utilities, calculators, local passport, and guides.",
-    symptomKeywords: ["tools", "utilities", "homeowner", "appliance helper", "tool directory"],
-  },
+  ...FEATURED_PUBLIC_ROUTES.map((route) => ({
+    kind: "tool" as const,
+    id: route.id,
+    href: route.href,
+    title: route.title,
+    summary: route.summary,
+    symptomKeywords: [...route.symptomKeywords],
+  })),
   {
     kind: "tool",
     id: "blink-code-counter",

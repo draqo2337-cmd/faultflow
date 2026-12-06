@@ -20,6 +20,7 @@ describe("Phase 1 trust and content integrity", () => {
       errorCodeEntries: errorCodes.length,
       brandsListed: 30,
       categoriesCovered: 8,
+      featuredExperiencePages: 3,
       linkedSources: 93,
     });
     expect(metrics.linkedSources).toBe(diagnosticTrees.reduce(

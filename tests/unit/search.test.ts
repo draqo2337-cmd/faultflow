@@ -100,6 +100,8 @@ describe("global tool search index", () => {
       .map((item) => item.href);
     expect(toolRoutes).toEqual([
       "/tools",
+      "/emergency",
+      "/tools/triage-helper",
       "/tools/blink-counter",
       "/tools/model-finder",
       "/tools/warranty-rights",

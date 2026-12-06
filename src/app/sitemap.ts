@@ -3,6 +3,7 @@ import { diagnosticTrees, listBrandApplianceCombos } from "@/data/trees";
 import { absoluteUrl } from "@/lib/seo";
 import { brands } from "@/data/catalog";
 import { errorCodes, getEntryPath } from "@/data/error-codes";
+import { FEATURED_PUBLIC_ROUTES } from "@/lib/metrics";
 
 /** Release date for pages without their own review date. */
 const SITE_UPDATED = new Date("2026-12-05T00:00:00.000Z");
@@ -14,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/brands"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/error-codes"), lastModified: SITE_UPDATED, changeFrequency: "daily", priority: 0.9 },
     { url: absoluteUrl("/fix-or-replace"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/tools"), lastModified: SITE_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/tools/model-finder"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/tools/blink-counter"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/tools/warranty-rights"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.7 },
@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/contact"), lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.4 },
     { url: absoluteUrl("/privacy-policy"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/terms"), lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.3 },
+    ...FEATURED_PUBLIC_ROUTES.map((route) => ({
+      url: absoluteUrl(route.href),
+      lastModified: SITE_UPDATED,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
   ];
 
   const hubs: MetadataRoute.Sitemap = listBrandApplianceCombos().map(({ brand, appliance }) => ({

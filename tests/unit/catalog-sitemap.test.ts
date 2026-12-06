@@ -18,6 +18,8 @@ describe("catalog sitemap", () => {
     expect(paths).toEqual(expect.arrayContaining([
       "/tools/model-finder",
       "/tools/energy-waste",
+      "/emergency",
+      "/tools/triage-helper",
       "/about",
       "/contact",
       "/privacy-policy",

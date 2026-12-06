@@ -4,6 +4,51 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-06
+
+The global UX and trust release adds safer first-response guidance, useful
+on-device tools, source-constrained discovery, and a 10-language offline-ready
+experience while preserving the existing catalog and SQLite deployment.
+
+### Added
+
+- A mobile-first visual refresh, calm market-aware Emergency Mode, and a
+  deterministic symptom helper that returns only existing cited routes and
+  abstains when the catalog cannot support a match.
+- An on-device camera blink counter with cleanup/manual fallback, and Quote
+  Shield with cited code context, itemized quote review, and a polite script.
+- Printable local QR appliance labels, an additive SQLite repair-cost report
+  API with privacy-preserving aggregation, and market-specific official recall
+  search portals that do not imply a recall finding.
+- Modular English, Spanish, French, German, Dutch, Finnish, Simplified Chinese,
+  Arabic, Persian, and Turkish dictionaries; Arabic/Persian RTL; persistent
+  language selection; and an offline PWA with a safe network-first worker.
+- Search, sitemap, canonical, Open Graph, and Twitter coverage for Emergency
+  Mode and the source-constrained helper, including dedicated social images.
+
+### Changed
+
+- Consolidated 17 source-identical catalog groups from 453 to 400 canonical
+  entries while retaining searchable aliases and legacy routes.
+- Preserved English manufacturer wording and cited technical instructions, with
+  a translated-language notice rather than machine-translating safety-critical
+  diagnostic content.
+- Bumped `package.json`, `package-lock.json`, and `SITE_VERSION` to `0.7.0`;
+  refreshed the README release summary and verification counts.
+
+### Verification and guardrails
+
+- `npm run validate:trees` — all 30 trees passed; `npm test` — 455 tests passed
+  across 64 files; `npm run lint` and `npm run typecheck` passed.
+- `npm run build` — passed with 715 prerendered route and image outputs. Local
+  HTTP smoke checks returned 200 for the homepage, featured routes, sitemap,
+  and manifest; canonical, Open Graph, and Twitter tags were checked. The smoke
+  server used an isolated temporary SQLite database.
+- Existing 30 trees, 30 brands, legal/contact and voting APIs, persistent
+  SQLite configuration, `railway.json`, security headers, and strict safety
+  hard-stops remain intact. No paid external APIs or fabricated reviews,
+  recalls, or verification claims were added.
+
 ## [0.6.0] - 2026-12-05
 
 The catalog-discovery release adds a cautious model-number finder, stronger

@@ -4,20 +4,20 @@ Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with m
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma + SQLite · Zod · Vitest + Testing Library**.
 
-> **Project status:** v0.6.0. FaultFlow includes eight appliance categories, 30 listed brands, 453 canonical source-cited error-code guides, and 30 interactive diagnostic trees. The Model Finder provides scoped manufacturer rating-plate guidance and cautious prefix hints; global search covers brand hubs, symptom aliases, and normalized error codes. Route-specific metadata, canonicals, dynamic social images, and sitemap coverage include the catalog and Model Finder. US/UK/EU market preferences, safety-gated Pro handoffs, accessible trust/legal pages, and a validated contact form remain intact. Appliance-passport data stays in browser `localStorage`. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. Existing vote thresholds and SQLite persistence are preserved. **No human sign-offs, review dates, or community vote counts are fabricated.** See `CHANGELOG.md` for release notes.
+> **Project status:** v0.7.0. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. It adds a mobile-first refresh, Emergency Mode, a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** See `CHANGELOG.md` for release notes.
 
 ## Implemented so far
 
 - **3 source-cited seed diagnostic trees** (Bosch washer E18, LG washer UE/uE, Whirlpool dishwasher not draining), each with mandatory safety gates, certainty labels (`confirmed_fault` / `possible_cause`), cost estimates, and pro hard-stops.
-- **Catalog expansion:** 453 canonical source-cited code entries across washers, dishwashers, refrigerators, dryers, ovens/ranges, microwaves, air conditioners/mini-splits, and small appliances. Source-listed aliases and legacy paths remain resolvable. The directory lists 30 brands; actual code/tree coverage varies by brand. Model-series applicability is stated only when the cited source names it; other entries explain their source scope and uncertainty.
+- **Catalog expansion:** 400 canonical source-cited code entries across washers, dishwashers, refrigerators, dryers, ovens/ranges, microwaves, air conditioners/mini-splits, and small appliances. Source-listed aliases and legacy paths remain resolvable. The directory lists 30 brands; actual code/tree coverage varies by brand. Model-series applicability is stated only when the cited source names it; other entries explain their source scope and uncertainty.
 - **Catalog routes:** `/brands` lists brands by region; `/diagnose/[brand]` groups each brand's codes and diagnostic trees; `/error-codes` filters by code, brand, model, symptom, category, region, and severity; `/error-codes/[brand]/[code]` provides a source-cited guide with safe checks, scope notes, and a repair-or-replace link.
-- **Catalog search and SEO:** Ctrl+K indexes all brand hubs, trees, tools, and code entries with cited aliases, model names, and symptom matches. Brand hubs, diagnostic trees, and code guides have page-specific canonicals and Open Graph/Twitter cards backed by generated social images; the sitemap includes every canonical guide.
+- **Catalog search and SEO:** Ctrl+K indexes all brand hubs, trees, tools, Emergency Mode, the source-constrained helper, and code entries with cited aliases, model names, and symptom matches. Brand hubs, diagnostic trees, code guides, and featured helper routes have page-specific canonicals and Open Graph/Twitter cards backed by generated social images; the sitemap includes every canonical guide.
 - **30 safety-gated diagnostic trees** (15 retained from earlier releases plus 15 catalog-expansion trees). Each tree remains validated against the existing graph and safety-gate rules.
 - **Interactive engine:** one focused step per screen with a visible "Step N of about M" progress line, clickable breadcrumb backtracking, reset/start-over, ARIA-live announcements, focus moved to each new step heading, and safety gates enforced in both the UI and the handler.
 - **Site-wide search:** a command-palette style dialog (header button or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) with fuzzy scoring over tools, brand hubs, titles, codes, aliases, and homeowner symptom phrases; ARIA combobox/listbox semantics, keyboard navigation, a focus trap, suggestions, and guided paths when no result matches.
 - **Diagnostics finder** on `/diagnose`: instant text filtering plus brand, appliance and difficulty chips with live result counts and `aria-pressed` states.
 - **Fix-vs-Replace calculator** (`/fix-or-replace`): five-year cost comparison from a repair quote, replacement price, installation, age, expected life and optional energy savings, with a verdict, bar comparison, assumptions and a "how the estimate works" disclosure. Tree pages pass brand/code context without assuming prices; the estimator can apply its scenario to the comparison.
-- **Free homeowner tools** (`/tools`): model-number/rating-plate finder (`/tools/model-finder`), blink-code counter (`/tools/blink-counter`), regional warranty guidance and claim-email helper (`/tools/warranty-rights`), source-scoped repair-quote checker (`/tools/quote-check`), energy estimator (`/tools/energy-waste`), and an appliance passport (`/my-appliances`) with local maintenance reminders and JSON import/export. All tool pages are indexed in Ctrl+K and the sitemap; the calculator retains a quick-apply link to the estimator.
+- **Free homeowner tools** (`/tools`): source-constrained symptom helper (`/tools/triage-helper`), model-number/rating-plate finder (`/tools/model-finder`), blink-code counter (`/tools/blink-counter`), regional warranty guidance (`/tools/warranty-rights`), Quote Shield (`/tools/quote-check`), energy estimator (`/tools/energy-waste`), and a local appliance passport (`/my-appliances`) with maintenance reminders, printable QR labels, and JSON import/export. Quote Shield includes an optional anonymous repair-cost report; `/emergency` provides non-invasive first-response guidance. Tool and emergency routes are indexed in Ctrl+K and the sitemap.
 - **Dark mode:** light/dark/system theme with a pre-paint inline script (no flash), persisted in `localStorage`, exposed through an accessible menu (`menuitemradio`) in the header.
 - **How it works** (`/how-it-works`): methodology, badge meanings, safety policy, confidence thresholds (15/30/100 reports), privacy, limitations and corrections.
 - **Trust and feedback:** `/about`, `/contact`, `/privacy-policy`, and `/terms`, plus a dismissible local-data notice and a rate-limited contact form for content issues, model/code requests, and general feedback.
@@ -25,7 +25,8 @@ Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) ·
 - **Graph validator** (`npm run validate:trees`): broken links, orphans, cycles, dead ends, missing sources, invalid dates/costs, and — fail-safe — any instruction-carrying node reachable without a preceding safety gate.
 - **Voting API** `GET/POST /api/votes`: Zod strict validation, same-origin checks, sliding-window rate limiting, cookie/network dedupe (HTTP 409), honeypot + optional Cloudflare Turnstile, transactional vote + aggregate writes.
 - **Honest statistics:** fix-rate percentages stay hidden below **15 real reports**; Low/Moderate/High confidence bands at 15/30/100; automatic editorial-review flag when >50% of ≥15 reports say "still broken".
-- **SEO & metadata:** canonical URLs, unique route-level Open Graph/Twitter cards and generated images, JSON-LD (WebSite, WebApplication, BreadcrumbList, Article, FAQPage, HowTo where visible steps support it), `sitemap.xml`, `robots.txt`, a web manifest, and an SVG favicon.
+- **SEO & metadata:** canonical URLs, unique route-level Open Graph/Twitter cards and generated images, JSON-LD (WebSite, WebApplication, BreadcrumbList, Article, FAQPage, HowTo where visible steps support it), `sitemap.xml`, `robots.txt`, an installable web manifest, and an SVG favicon. The service worker caches safe same-origin GET guidance network-first with cache fallback and bypasses all APIs and non-GET requests.
+- **Globalization:** build-safe dictionary localization in ten languages, English fallback, persisted language selection, and automatic RTL for Arabic and Persian. English-authored manufacturer directions remain intact and are identified with a translated notice.
 - **Accessibility:** skip link, landmarks, visible focus rings, 44px+ touch targets, `aria-current` navigation, live regions, reduced-motion-safe transitions, and semantic headings.
 - **Security:** env validation with a server-only guard, sensitive-key-redacting structured logger, compatible CSP and production security headers (including host-scoped HSTS), resilient error boundaries, constant-time admin token guard.
 
@@ -72,7 +73,7 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.6.0 release suite passes **345 tests across 50 files**; the production build generated **710 prerendered route and image outputs**.
+Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.7.0 release suite passes **455 tests across 64 files**; the production build generated **715 prerendered route and image outputs**.
 
 ## Project layout
 
@@ -81,11 +82,13 @@ prisma/            schema + migrations (SQLite dev; switch provider for PostgreS
 scripts/           validate-trees.ts CLI
 src/
   app/             routes: /, /diagnose (index, brand/appliance hubs and [slug] trees), /brands,
-                   /error-codes (directory and brand/code guides), /tools (hub and utilities),
+                   /error-codes (directory and brand/code guides), /emergency, /tools (hub and utilities),
+                   /tools/triage-helper,
                    /my-appliances, /fix-or-replace, /how-it-works, /about, /contact,
-                   /privacy-policy, /terms, /api/votes, sitemap, robots, manifest, OG images
+                   /privacy-policy, /terms, /api/votes, /api/repair-costs, sitemap, robots, manifest, OG images
   components/      diagnostic engine + cards, catalog browser, search dialog/trigger/finder, theme toggle,
-                   header/footer, homeowner tools and fix-vs-replace calculator, JSON-LD, print button
+                   header/footer, homeowner tools, i18n dictionaries, PWA registration/offline status,
+                   fix-vs-replace calculator, JSON-LD, print button
   data/trees/      30 safety-gated trees + registry (typed, source-cited)
   data/error-codes/ eight category JSON catalogs + typed search/filter index
   data/            brand/category directory metadata and command-palette index
