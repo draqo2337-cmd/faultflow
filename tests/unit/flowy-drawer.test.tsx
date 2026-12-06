@@ -2,13 +2,18 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FlowyDrawer } from "@/components/mascot/FlowyDrawer";
+import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { triageIndex } from "@/lib/search/triage-index";
 
 const drawerState = vi.hoisted(() => ({
   pathname: "/",
   isOpen: true,
   isEmergencyPage: false,
+  safetyMode: false,
+  mood: "idle",
+  prop: "none",
   setOpen: vi.fn(),
+  toggleSnooze: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => drawerState.pathname }));
@@ -18,7 +23,11 @@ beforeEach(() => {
   drawerState.pathname = "/";
   drawerState.isOpen = true;
   drawerState.isEmergencyPage = false;
+  drawerState.safetyMode = false;
+  drawerState.mood = "idle";
+  drawerState.prop = "none";
   drawerState.setOpen.mockClear();
+  drawerState.toggleSnooze.mockClear();
 });
 
 describe("FlowyDrawer context actions", () => {
@@ -27,6 +36,23 @@ describe("FlowyDrawer context actions", () => {
     const drawer = screen.getByRole("dialog", { name: "Flowy Helper" });
     expect(drawer).toHaveClass("end-0", "text-ink", "w-[min(23rem,calc(100vw-2rem))]", "max-h-[min(75svh,42rem)]");
     expect(drawer).toHaveAttribute("aria-modal", "false");
+  });
+
+  it("shows the mobile avatar and persists a request to rest Flowy", async () => {
+    const user = userEvent.setup();
+    render(<FlowyDrawer />);
+    expect(screen.getByTestId("flowy-helper-drawer").querySelector(".flowy-character")).toHaveClass("h-10", "w-10", "sm:hidden");
+    await user.click(screen.getByRole("button", { name: "Rest Flowy" }));
+    expect(drawerState.setOpen).toHaveBeenCalledWith(false);
+    expect(drawerState.toggleSnooze).toHaveBeenCalledOnce();
+  });
+
+  it("localizes the resume state, triage controls, and route-aware shortcut chips", () => {
+    render(<I18nProvider initialLocale="es"><FlowyDrawer /></I18nProvider>);
+    expect(screen.getByRole("heading", { name: "Asistente Flowy" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Código o síntoma del electrodoméstico" })).toHaveAttribute("placeholder", "p. ej., lavadora LG UE o Bosch E18");
+    expect(screen.getByRole("navigation", { name: "Accesos rápidos" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Contar luces parpadeantes/ })).toHaveAttribute("href", "/tools/blink-counter");
   });
 
   it("explains that a technician brief is available after the diagnostic is complete", async () => {

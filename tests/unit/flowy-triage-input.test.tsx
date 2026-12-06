@@ -39,7 +39,7 @@ describe("Flowy compact source-constrained triage input", () => {
     render(<FlowyTriageInput />);
     await user.type(screen.getByRole("textbox", { name: "Appliance code or symptom" }), "zorp appliance symptom");
     await user.click(screen.getByRole("button", { name: "Find cited matches" }));
-    expect(await screen.findByText(/I couldn’t find a sufficiently supported match/i)).toBeInTheDocument();
+    expect(await screen.findByText(/I couldn't find a sufficiently supported match/i)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Interactive diagnostic/ })).not.toBeInTheDocument();
   });
 });

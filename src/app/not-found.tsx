@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, BookOpen, Home, Wrench } from "lucide-react";
 import { FlowyCharacter } from "@/components/mascot/FlowyCharacter";
 import { FlowyTriageInput } from "@/components/mascot/FlowyTriageInput";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
 import { diagnosticTrees } from "@/data/trees";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 function TangledWiresAndBolts() {
   return (
@@ -28,23 +31,24 @@ function TangledWiresAndBolts() {
 }
 
 export default function NotFound() {
+  const { t } = useI18n();
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
       <section className="overflow-hidden rounded-2xl border border-line bg-canvas shadow-sm">
         <div className="grid items-center gap-5 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(15rem,0.8fr)] sm:p-8">
           <div className="min-w-0">
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">404 · Page not found</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Oops—Flowy unplugged this page!</h1>
-            <p className="mt-3 max-w-xl leading-7 text-ink-soft">The address may have moved, but Flowy can still help you find a verified appliance guide.</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">{t("flowy.notFoundLabel")}</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t("flowy.notFoundTitle")}</h1>
+            <p className="mt-3 max-w-xl leading-7 text-ink-soft">{t("flowy.notFoundDescription")}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover">
-                <Home aria-hidden="true" className="h-4 w-4" /> Home
+                <Home aria-hidden="true" className="h-4 w-4" /> {t("nav.home")}
               </Link>
               <Link href="/error-codes" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-canvas px-4 font-semibold text-ink hover:bg-canvas-muted">
-                <BookOpen aria-hidden="true" className="h-4 w-4" /> Error Codes
+                <BookOpen aria-hidden="true" className="h-4 w-4" /> {t("nav.errorCodes")}
               </Link>
               <Link href="/tools" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-canvas px-4 font-semibold text-ink hover:bg-canvas-muted">
-                <Wrench aria-hidden="true" className="h-4 w-4" /> Tools
+                <Wrench aria-hidden="true" className="h-4 w-4" /> {t("nav.tools")}
               </Link>
             </div>
           </div>
@@ -55,20 +59,20 @@ export default function NotFound() {
         </div>
 
         <div className="border-t border-line bg-canvas-muted/60 p-5 sm:p-8">
-          <h2 className="text-lg font-semibold text-ink">Find a cited answer</h2>
+          <h2 className="text-lg font-semibold text-ink">{t("flowy.notFoundFindAnswer")}</h2>
           <div className="mt-2"><FlowyTriageInput /></div>
-          <div className="mt-4 max-w-xl"><SearchTrigger label="Search all FaultFlow pages" /></div>
+          <div className="mt-4 max-w-xl"><SearchTrigger label={t("flowy.notFoundSearch")} /></div>
         </div>
       </section>
 
       <details className="mt-6 rounded-xl border border-line bg-canvas p-4">
-        <summary className="min-h-11 cursor-pointer font-semibold text-ink">Browse the published diagnostics</summary>
+        <summary className="min-h-11 cursor-pointer font-semibold text-ink">{t("flowy.notFoundBrowse")}</summary>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {diagnosticTrees.map((tree) => (
             <li key={tree.id}>
               <Link href={`/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink hover:border-primary-500 hover:bg-primary-50">
                 <span>{tree.title}</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-600" />
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-600 rtl:rotate-180" />
               </Link>
             </li>
           ))}

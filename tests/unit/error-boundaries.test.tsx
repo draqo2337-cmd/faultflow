@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import ErrorBoundary from "@/app/error";
 import GlobalError from "@/app/global-error";
 import NotFound from "@/app/not-found";
+import { I18nProvider } from "@/lib/i18n/i18n-context";
 
 describe("route recovery pages", () => {
   it("offers a retry and homepage link without rendering the underlying error", async () => {
@@ -35,8 +36,16 @@ describe("route recovery pages", () => {
     expect(screen.getByRole("textbox", { name: "Appliance code or symptom" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Search all FaultFlow pages/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Error Codes" })).toHaveAttribute("href", "/error-codes");
+    expect(screen.getByRole("link", { name: "Error-code library" })).toHaveAttribute("href", "/error-codes");
     expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("href", "/tools");
     expect(screen.getByText("Browse the published diagnostics")).toBeInTheDocument();
+  });
+
+  it("uses the active locale for branded 404 recovery and triage controls", () => {
+    render(<I18nProvider initialLocale="es"><NotFound /></I18nProvider>);
+    expect(screen.getByRole("heading", { name: "¡Vaya! Flowy desenchufó esta página." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Encontrar una respuesta con fuentes" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Código o síntoma del electrodoméstico" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Buscar en todas las páginas de FaultFlow/ })).toBeInTheDocument();
   });
 });

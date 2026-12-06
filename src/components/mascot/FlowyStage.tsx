@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { FlowyCharacter } from "@/components/mascot/FlowyCharacter";
 import { FlowyDrawer } from "@/components/mascot/FlowyDrawer";
 import { useFlowy } from "@/components/mascot/FlowyProvider";
-import { isEmergencyPath, type FlowyMessageKey } from "@/lib/mascot/flowy-state";
+import { useI18n } from "@/lib/i18n/i18n-context";
+import { isEmergencyPath } from "@/lib/mascot/flowy-state";
 import { FLOWY_RESUME_EVENT, FLOWY_RESUME_STORAGE_KEY, readValidatedResumeProgress } from "@/lib/mascot/resume-tracker";
 
 export const FLOWY_WELCOME_SESSION_KEY = "faultflow_flowy_welcomed";
@@ -20,12 +21,6 @@ const TRAVEL_VARIANTS = ["hop", "glide", "warp"] as const;
 const SKITS = ["fridge", "wrench", "antenna"] as const;
 type TravelVariant = (typeof TRAVEL_VARIANTS)[number];
 type SkitKind = (typeof SKITS)[number];
-
-const ENGLISH_COPY: Record<string, string> = {
-  "flowy.intro": "Hi, I'm Flowy! A bit clumsy, sure—but tap me anytime you need a hand.",
-  "flowy.dizzy": "Whoa, dizzy! Let's fix an appliance instead.",
-  "flowy.offline": "No signal? No problem—I work offline!",
-};
 
 function useMediaQuery(query: string): boolean {
   const subscribe = useCallback((listener: () => void) => {
@@ -79,14 +74,10 @@ function SkitScene({ kind }: { kind: SkitKind }) {
   );
 }
 
-function getCopy(messageKey: FlowyMessageKey | null): string | null {
-  if (!messageKey) return null;
-  return ENGLISH_COPY[messageKey] ?? null;
-}
-
 export function FlowyStage() {
   const pathname = usePathname();
   const flowy = useFlowy();
+  const { t } = useI18n();
   const { say, setMood, setOpen } = flowy;
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -96,7 +87,13 @@ export function FlowyStage() {
   const [resumeAvailable, setResumeAvailable] = useState(false);
   const [skit, setSkit] = useState<SkitKind | null>(null);
   const [travel, setTravel] = useState<TravelVariant | null>(null);
+  const [dockOffset, setDockOffset] = useState(0);
+  const [dockObstructed, setDockObstructed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const dockOffsetRef = useRef(0);
+  const restoreFocusAfterWake = useRef(false);
+  const previousSnoozed = useRef<boolean | null>(null);
   const welcomeEvaluated = useRef(false);
   const lastPath = useRef<string | null>(null);
   const drawerPath = useRef<string | null>(null);
@@ -116,7 +113,7 @@ export function FlowyStage() {
   const offlineCompanion = offline && !flowy.safetyMode;
   const mood = offlineCompanion ? "flashlight" : sleepy ? "sleepy" : flowy.mood;
   const prop = offlineCompanion ? "flashlight" : sleepy ? "goggles" : flowy.prop;
-  const speech = getCopy(flowy.messageKey);
+  const speech = flowy.messageKey ? t(flowy.messageKey) : null;
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
   const showSpeech = !offlineCompanion && (welcomeVisible || transientSpeech);
 
@@ -148,6 +145,94 @@ export function FlowyStage() {
       window.removeEventListener("storage", onStorage);
     };
   }, []);
+
+  useEffect(() => {
+    if (!flowy.isReady || isEmergency || isDesktop) {
+      const resetTimer = window.setTimeout(() => {
+        dockOffsetRef.current = 0;
+        setDockOffset(0);
+        setDockObstructed(false);
+      }, 0);
+      return () => window.clearTimeout(resetTimer);
+    }
+
+    let scheduledCheck: number | undefined;
+    const checkDock = () => {
+      const root = rootRef.current;
+      const button = root?.querySelector<HTMLElement>(
+        '[data-testid="flowy-launcher"], [data-testid="flowy-wake-chip"]',
+      );
+      if (!button) return;
+
+      const buttonRect = button.getBoundingClientRect();
+      const width = buttonRect.right - buttonRect.left;
+      const height = buttonRect.bottom - buttonRect.top;
+      if (width <= 0 || height <= 0) return;
+
+      const base = {
+        left: buttonRect.left,
+        right: buttonRect.right,
+        top: buttonRect.top + dockOffsetRef.current,
+        bottom: buttonRect.bottom + dockOffsetRef.current,
+      };
+      const blockers = Array.from(document.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href], [role="button"], footer, [role="dialog"], [data-cookie-banner], [data-testid*="cookie"], [data-testid*="privacy"], [role="region"][aria-label]',
+      )).filter((element) => {
+        if (root?.contains(element)) return false;
+        const styles = window.getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return styles.display !== "none" && styles.visibility !== "hidden"
+          && rect.right > rect.left && rect.bottom > rect.top;
+      }).map((element) => element.getBoundingClientRect());
+
+      let raise = 0;
+      let fits = true;
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        const top = base.top - raise;
+        const bottom = base.bottom - raise;
+        const collisions = blockers.filter((rect) => (
+          base.left < rect.right && base.right > rect.left && top < rect.bottom && bottom > rect.top
+        ));
+        if (collisions.length === 0) break;
+        raise = Math.max(raise, ...collisions.map((rect) => bottom - rect.top + 8));
+        if (base.top - raise < 8 || attempt === 11) {
+          fits = false;
+          break;
+        }
+      }
+
+      const nextOffset = fits ? Math.max(0, Math.ceil(raise)) : 0;
+      if (dockOffsetRef.current !== nextOffset) {
+        dockOffsetRef.current = nextOffset;
+        setDockOffset(nextOffset);
+      }
+      setDockObstructed((current) => current === !fits ? current : !fits);
+    };
+    const scheduleCheck = () => {
+      if (scheduledCheck !== undefined) return;
+      scheduledCheck = window.setTimeout(() => {
+        scheduledCheck = undefined;
+        checkDock();
+      }, 0);
+    };
+
+    scheduleCheck();
+    window.addEventListener("scroll", scheduleCheck, { passive: true });
+    window.addEventListener("resize", scheduleCheck);
+    const observer = new MutationObserver(scheduleCheck);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["dir", "class", "style", "hidden", "aria-hidden"],
+    });
+    return () => {
+      if (scheduledCheck !== undefined) window.clearTimeout(scheduledCheck);
+      window.removeEventListener("scroll", scheduleCheck);
+      window.removeEventListener("resize", scheduleCheck);
+      observer.disconnect();
+    };
+  }, [flowy.isReady, flowy.isSnoozed, isDesktop, isEmergency, pathname]);
 
   useEffect(() => {
     if (!canAnimate || flowy.isOpen || welcomeEvaluated.current) return;
@@ -273,14 +358,63 @@ export function FlowyStage() {
     flowy.setOpen(!flowy.isOpen);
   };
 
-  if (!flowy.isReady || isEmergency || flowy.isSnoozed) return null;
+  useEffect(() => {
+    if (!flowy.isReady) return;
+    if (previousSnoozed.current === null) {
+      previousSnoozed.current = flowy.isSnoozed;
+      return;
+    }
+    if (previousSnoozed.current === flowy.isSnoozed) return;
+    previousSnoozed.current = flowy.isSnoozed;
+    if (flowy.isSnoozed) {
+      document.querySelector<HTMLButtonElement>('[data-testid="flowy-wake-chip"]')?.focus();
+      return;
+    }
+    if (!restoreFocusAfterWake.current) return;
+    restoreFocusAfterWake.current = false;
+    launcherRef.current?.focus();
+  }, [flowy.isReady, flowy.isSnoozed]);
+
+  if (!flowy.isReady || isEmergency) return null;
+
+  if (flowy.isSnoozed) {
+    return (
+      <div
+        ref={rootRef}
+        className="flowy-stage fixed end-4 z-[60] flex flex-col items-end pointer-events-none"
+        style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + 1rem + ${dockOffset}px)`, pointerEvents: "none" }}
+        data-flowy-stage="true"
+        data-flowy-snoozed="true"
+        data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
+      >
+        <button
+          type="button"
+          className="flowy-wake-chip pointer-events-auto inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
+          aria-label={t("flowy.wake")}
+          title={t("flowy.wake")}
+          aria-expanded="false"
+          data-testid="flowy-wake-chip"
+          aria-hidden={dockObstructed || undefined}
+          tabIndex={dockObstructed ? -1 : 0}
+          onClick={() => {
+            restoreFocusAfterWake.current = true;
+            flowy.toggleSnooze();
+          }}
+          style={{ pointerEvents: "auto", ...(dockObstructed ? { visibility: "hidden" } : {}) }}
+        >
+          <FlowyCharacter mood="idle" prop="none" size="sm" decorative className="flowy-wake-character h-10 w-10" />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div
       ref={rootRef}
       className="flowy-stage fixed end-4 z-[60] flex flex-col items-end pointer-events-none"
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)", pointerEvents: "none" }}
+      style={{ bottom: `calc(env(safe-area-inset-bottom, 0px) + 1rem + ${dockOffset}px)`, pointerEvents: "none" }}
       data-flowy-stage="true"
+      data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
       data-travel={travel ?? undefined}
       data-sleepy={sleepy ? "true" : "false"}
     >
@@ -294,7 +428,7 @@ export function FlowyStage() {
           aria-live="polite"
           data-testid="flowy-offline-badge"
         >
-          {ENGLISH_COPY["flowy.offline"]}
+          {t("flowy.offline")}
         </div>
       )}
       {showSpeech && (
@@ -305,12 +439,12 @@ export function FlowyStage() {
           aria-live="polite"
           data-testid={welcomeVisible ? "flowy-welcome" : "flowy-speech"}
         >
-          <p className="min-w-0 flex-1">{welcomeVisible ? speech ?? ENGLISH_COPY["flowy.intro"] : transientSpeech}</p>
+          <p className="min-w-0 flex-1">{welcomeVisible ? speech ?? t("flowy.intro") : transientSpeech}</p>
           {welcomeVisible && (
             <button
               type="button"
               className="-me-1 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-soft hover:bg-canvas-muted"
-              aria-label="Dismiss Flowy's welcome message"
+              aria-label={t("flowy.dismissWelcome")}
               onClick={dismissWelcome}
               style={{ pointerEvents: "auto" }}
             >
@@ -321,15 +455,18 @@ export function FlowyStage() {
       )}
       {sleepy && <span className="flowy-sleepy-zzz" aria-hidden="true">Zzz</span>}
       <button
+        ref={launcherRef}
         type="button"
-        className="flowy-launcher group pointer-events-auto relative inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
-        aria-label="Flowy, appliance repair helper"
+        className="flowy-launcher group pointer-events-auto relative inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500 sm:h-14 sm:w-14"
+        aria-label={t("flowy.launcherLabel")}
         aria-expanded={flowy.isOpen}
         aria-controls="flowy-helper-drawer"
         data-testid="flowy-launcher"
+        aria-hidden={dockObstructed || undefined}
+        tabIndex={dockObstructed ? -1 : 0}
         onClick={handleLauncherClick}
         onPointerEnter={() => flowy.setMood("happy", 800)}
-        style={{ pointerEvents: "auto" }}
+        style={{ pointerEvents: "auto", ...(dockObstructed ? { visibility: "hidden" } : {}) }}
       >
         <FlowyCharacter mood={mood} prop={prop} size="sm" decorative className="flowy-launcher-character" />
         {resumeAvailable && (

@@ -1,12 +1,13 @@
 import { triageIndex } from "@/lib/search/triage-index";
 import { normalizeErrorCode, splitErrorCodeValues } from "@/lib/search/synonyms";
+import type { MessageKey } from "@/lib/i18n/messages/en";
 import type { TriageCodeRecord, TriageIndex, TriageTreeRecord } from "@/lib/search/triage-assistant";
 import type { ApplianceType } from "@/types/diagnostic";
 import type { CatalogAppliance } from "@/types/catalog";
 
 export type FlowyQuickAction =
-  | { kind: "link"; id: string; label: string; href: string }
-  | { kind: "copy-technician-brief"; id: "copy-technician-brief"; label: string };
+  | { kind: "link"; id: string; labelKey: Extract<MessageKey, `flowy.quickAction.${string}`>; href: string }
+  | { kind: "copy-technician-brief"; id: "copy-technician-brief"; labelKey: Extract<MessageKey, `flowy.quickAction.${string}`> };
 
 const TREE_TO_CATALOG_APPLIANCE: Readonly<Partial<Record<ApplianceType, CatalogAppliance>>> = {
   washer: "washing-machine",
@@ -65,16 +66,16 @@ function forErrorCode(record: TriageCodeRecord, index: TriageIndex): FlowyQuickA
     code: record.code,
   });
   const actions: FlowyQuickAction[] = [
-    { kind: "link", id: "quote-code", label: "Check Quote for This Code", href: quoteHref },
+    { kind: "link", id: "quote-code", labelKey: "flowy.quickAction.quoteForCode", href: quoteHref },
     {
       kind: "link",
       id: "fix-or-replace",
-      label: "Fix or Replace Calculator",
+      labelKey: "flowy.quickAction.fixOrReplace",
       href: withQuery("/fix-or-replace", { brand: record.brandLabel, code: record.code }),
     },
   ];
   const linkedTree = treeForCode(record, index);
-  if (linkedTree) actions.push({ kind: "link", id: "guided-check", label: "Start Guided Check", href: linkedTree.href });
+  if (linkedTree) actions.push({ kind: "link", id: "guided-check", labelKey: "flowy.quickAction.guidedCheck", href: linkedTree.href });
   return actions;
 }
 
@@ -84,20 +85,20 @@ function forDiagnostic(tree: TriageTreeRecord): FlowyQuickAction[] {
     {
       kind: "link",
       id: "fair-repair-cost",
-      label: "Check Fair Repair Cost",
+      labelKey: "flowy.quickAction.fairRepairCost",
       href: withQuery("/tools/quote-check", { appliance, brand: tree.brandLabel, code: tree.errorCode }),
     },
-    { kind: "copy-technician-brief", id: "copy-technician-brief", label: "Copy Technician Brief" },
-    { kind: "link", id: "model-finder", label: "Model Finder", href: "/tools/model-finder" },
+    { kind: "copy-technician-brief", id: "copy-technician-brief", labelKey: "flowy.quickAction.copyTechnicianBrief" },
+    { kind: "link", id: "model-finder", labelKey: "flowy.quickAction.modelFinder", href: "/tools/model-finder" },
   ];
 }
 
 export function getFlowyQuickActions(pathname: string, index: TriageIndex = triageIndex): FlowyQuickAction[] {
   if (pathname === "/") {
     return [
-      { kind: "link", id: "blink-counter", label: "Count Blinking LEDs", href: "/tools/blink-counter" },
-      { kind: "link", id: "quote-check", label: "Check a Repair Quote", href: "/tools/quote-check" },
-      { kind: "link", id: "model-finder", label: "Find My Model Number", href: "/tools/model-finder" },
+      { kind: "link", id: "blink-counter", labelKey: "flowy.quickAction.countBlinkingLeds", href: "/tools/blink-counter" },
+      { kind: "link", id: "quote-check", labelKey: "flowy.quickAction.repairQuote", href: "/tools/quote-check" },
+      { kind: "link", id: "model-finder", labelKey: "flowy.quickAction.modelNumber", href: "/tools/model-finder" },
     ];
   }
 
@@ -112,8 +113,8 @@ export function getFlowyQuickActions(pathname: string, index: TriageIndex = tria
   }
 
   return [
-    { kind: "link", id: "find-problem", label: "Find a Problem", href: "/diagnose" },
-    { kind: "link", id: "appliance-passport", label: "My Appliances & QR", href: "/my-appliances" },
-    { kind: "link", id: "emergency-guide", label: "60-Second Emergency", href: "/emergency" },
+    { kind: "link", id: "find-problem", labelKey: "flowy.quickAction.findProblem", href: "/diagnose" },
+    { kind: "link", id: "appliance-passport", labelKey: "flowy.quickAction.appliancesQr", href: "/my-appliances" },
+    { kind: "link", id: "emergency-guide", labelKey: "flowy.quickAction.emergency", href: "/emergency" },
   ];
 }

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePathname } from "next/navigation";
@@ -7,6 +7,7 @@ import { FlowyProvider, useFlowy } from "@/components/mascot/FlowyProvider";
 import { FLOWY_SNOOZE_STORAGE_KEY } from "@/lib/mascot/flowy-state";
 import { diagnosticTrees } from "@/data/trees";
 import { FLOWY_RESUME_STORAGE_KEY, saveResumeProgress } from "@/lib/mascot/resume-tracker";
+import { I18nProvider } from "@/lib/i18n/i18n-context";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
 
@@ -122,8 +123,83 @@ describe("FlowyStage", () => {
     window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
     renderStage();
     advance(FLOWY_SKIT_INTERVAL_MS + 20);
-    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+    expect(document.querySelector("[data-flowy-stage][data-flowy-snoozed='true']")).toBeInTheDocument();
+    expect(screen.getByTestId("flowy-wake-chip")).toBeInTheDocument();
+    expect(screen.queryByTestId("flowy-launcher")).toBeNull();
     expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
+  });
+
+  it("shows a 48px, safe-area-aware wake target and restores keyboard focus after waking", () => {
+    vi.useFakeTimers();
+    window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
+    renderStage();
+    advance(0);
+    const stage = document.querySelector("[data-flowy-stage]");
+    const wakeChip = screen.getByTestId("flowy-wake-chip");
+    expect(stage).toHaveClass("end-4");
+    expect(stage).toHaveStyle({ pointerEvents: "none" });
+    expect(stage?.getAttribute("style")).toContain("env(safe-area-inset-bottom, 0px)");
+    expect(wakeChip).toHaveClass("h-12", "w-12");
+    expect(wakeChip).toHaveStyle({ pointerEvents: "auto" });
+    expect(document.querySelector("[data-flowy-snoozed='true']")).toBeInTheDocument();
+
+    fireEvent.click(wakeChip);
+    const launcher = screen.getByTestId("flowy-launcher");
+    expect(launcher).toHaveFocus();
+    expect(window.localStorage.getItem(FLOWY_SNOOZE_STORAGE_KEY)).toBeNull();
+  });
+
+  it("keeps the mobile launcher 48px, logically docked, and safe-area spaced", () => {
+    vi.useFakeTimers();
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 375 });
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    advance(0);
+    const stage = document.querySelector("[data-flowy-stage]");
+    const launcher = screen.getByTestId("flowy-launcher");
+    expect(stage).toHaveClass("end-4");
+    expect(stage?.className).not.toMatch(/(?:left|right)-/);
+    expect(stage?.getAttribute("style")).toContain("env(safe-area-inset-bottom, 0px)");
+    expect(launcher).toHaveClass("h-12", "w-12");
+  });
+
+  it("raises its mobile dock above a colliding page action instead of covering it", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
+      if (this.dataset.testid === "flowy-launcher") {
+        const style = this.parentElement?.getAttribute("style") ?? "";
+        const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
+        const top = 700 - offset;
+        return { x: 327, y: top, left: 327, top, right: 375, bottom: top + 48, width: 48, height: 48, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.dataset.testid === "overlap-blocker") {
+        return { x: 320, y: 704, left: 320, top: 704, right: 370, bottom: 754, width: 50, height: 50, toJSON: () => ({}) } as DOMRect;
+      }
+      return originalRect.call(this);
+    });
+    render(
+      <FlowyProvider>
+        <button type="button" data-testid="overlap-blocker">Continue diagnosis</button>
+        <FlowyStage />
+      </FlowyProvider>,
+    );
+    advance(1);
+    const stage = document.querySelector("[data-flowy-stage]");
+    expect(stage?.getAttribute("style")).toContain("52px");
+    expect(stage).not.toHaveAttribute("data-flowy-dock-hidden");
+    expect(screen.getByTestId("flowy-launcher").style.visibility).not.toBe("hidden");
+  });
+
+  it.each(["ar", "fa"] as const)("uses logical bottom-left docking for %s RTL without changing the touch target", async (locale) => {
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    render(<I18nProvider initialLocale={locale}><Harness /></I18nProvider>);
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));
+    const stage = document.querySelector("[data-flowy-stage]");
+    expect(stage).toHaveClass("end-4");
+    expect(stage?.className).not.toMatch(/(?:left|right)-/);
+    expect(screen.getByTestId("flowy-launcher")).toHaveClass("h-12", "w-12");
   });
 
   it("cycles through the three pointer-transparent desktop skits on the homepage", () => {
@@ -297,6 +373,15 @@ describe("FlowyStage", () => {
     expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
   });
 
+  it("moves keyboard focus to the persistent wake chip when the drawer is minimized", () => {
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    fireEvent.click(screen.getByTestId("flowy-launcher"));
+    fireEvent.click(screen.getByRole("button", { name: "Rest Flowy" }));
+    expect(screen.getByTestId("flowy-wake-chip")).toHaveFocus();
+    expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
+  });
+
   it("shows a subtle launcher dot and a resume card for a saved registered tree", () => {
     const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
     if (!tree) throw new Error("LG tree missing");
@@ -317,6 +402,7 @@ describe("FlowyStage", () => {
     expect(screen.getByTestId("flowy-resume-card")).toHaveTextContent("Resume your LG");
     const resumeLink = screen.getByRole("link", { name: "Resume diagnosis" });
     expect(resumeLink).toHaveAttribute("href", `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}?resume=1`);
+    expect(resumeLink).toHaveClass("bg-action", "hover:bg-action-hover");
   });
 
   it("hides the resume indicator and card when a saved route no longer matches its diagnostic graph", () => {

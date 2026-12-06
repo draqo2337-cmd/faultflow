@@ -1,3 +1,5 @@
+import type { MessageKey } from "@/lib/i18n/messages/en";
+
 export const FLOWY_MOODS = [
   "idle",
   "happy",
@@ -16,7 +18,7 @@ export const FLOWY_PROPS = ["none", "wrench", "goggles", "flashlight", "magnifie
 export type FlowyProp = (typeof FLOWY_PROPS)[number];
 export type FlowySize = "sm" | "md" | "lg";
 export type QuoteVerdict = "fair" | "high" | "red_flag";
-export type FlowyMessageKey = `flowy.${string}`;
+export type FlowyMessageKey = Extract<MessageKey, `flowy.${string}`>;
 
 export const FLOWY_SNOOZE_STORAGE_KEY = "faultflow_flowy_snoozed";
 

@@ -3,11 +3,11 @@ import { getFlowyQuickActions } from "@/lib/mascot/flowy-quick-actions";
 import { triageIndex } from "@/lib/search/triage-index";
 
 describe("Flowy route-aware quick actions", () => {
-  it("offers the three homepage shortcuts", () => {
-    expect(getFlowyQuickActions("/").map((action) => action.label)).toEqual([
-      "Count Blinking LEDs",
-      "Check a Repair Quote",
-      "Find My Model Number",
+  it("offers the three homepage shortcuts with localized message keys", () => {
+    expect(getFlowyQuickActions("/").map((action) => action.labelKey)).toEqual([
+      "flowy.quickAction.countBlinkingLeds",
+      "flowy.quickAction.repairQuote",
+      "flowy.quickAction.modelNumber",
     ]);
   });
 
@@ -21,6 +21,9 @@ describe("Flowy route-aware quick actions", () => {
     expect(quote?.kind).toBe("link");
     expect(calculator?.kind).toBe("link");
     expect(guided?.kind).toBe("link");
+    expect(quote?.labelKey).toBe("flowy.quickAction.quoteForCode");
+    expect(calculator?.labelKey).toBe("flowy.quickAction.fixOrReplace");
+    expect(guided?.labelKey).toBe("flowy.quickAction.guidedCheck");
     if (quote?.kind !== "link" || calculator?.kind !== "link" || guided?.kind !== "link") throw new Error("expected local route actions");
     const quoteUrl = new URL(quote.href, "https://faultflow.test");
     expect(quoteUrl.pathname).toBe("/tools/quote-check");
@@ -34,10 +37,10 @@ describe("Flowy route-aware quick actions", () => {
   it("tailors diagnostic shortcuts and keeps copy-brief as an explicit action", () => {
     const tree = triageIndex.trees[0];
     const actions = getFlowyQuickActions(tree.href);
-    expect(actions.map((action) => action.label)).toEqual([
-      "Check Fair Repair Cost",
-      "Copy Technician Brief",
-      "Model Finder",
+    expect(actions.map((action) => action.labelKey)).toEqual([
+      "flowy.quickAction.fairRepairCost",
+      "flowy.quickAction.copyTechnicianBrief",
+      "flowy.quickAction.modelFinder",
     ]);
     expect(actions[1]).toMatchObject({ kind: "copy-technician-brief", id: "copy-technician-brief" });
     expect(actions[0]).toMatchObject({ kind: "link", href: expect.stringContaining("/tools/quote-check?") });
@@ -45,10 +48,10 @@ describe("Flowy route-aware quick actions", () => {
 
   it("uses useful generic actions on tools, hubs, and unknown code routes", () => {
     for (const path of ["/tools", "/about", "/error-codes/unknown/fake"]) {
-      expect(getFlowyQuickActions(path).map((action) => action.label)).toEqual([
-        "Find a Problem",
-        "My Appliances & QR",
-        "60-Second Emergency",
+      expect(getFlowyQuickActions(path).map((action) => action.labelKey)).toEqual([
+        "flowy.quickAction.findProblem",
+        "flowy.quickAction.appliancesQr",
+        "flowy.quickAction.emergency",
       ]);
     }
   });
