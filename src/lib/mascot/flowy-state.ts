@@ -1,20 +1,24 @@
 import type { MessageKey } from "@/lib/i18n/messages/en";
+import { FLOWY_EMOTIONS, type FlowyEmotion } from "@/lib/mascot/rig-types";
 
-export const FLOWY_MOODS = [
-  "idle",
-  "happy",
-  "surprised",
-  "serious",
-  "sleepy",
-  "detective",
-  "dizzy",
-  "celebrate",
+export { FLOWY_EMOTIONS };
+export const FLOWY_MOODS = FLOWY_EMOTIONS;
+export type FlowyMood = FlowyEmotion;
+
+export const FLOWY_PROPS = [
+  "none",
+  "wrench",
+  "goggles",
   "flashlight",
+  "magnifier",
+  "sunglasses",
+  "oil_mug",
+  "musical_notes",
+  "gears_bulb",
+  "jetpack",
+  "mini_fridge",
+  "ladder",
 ] as const;
-
-export type FlowyMood = (typeof FLOWY_MOODS)[number];
-
-export const FLOWY_PROPS = ["none", "wrench", "goggles", "flashlight", "magnifier"] as const;
 export type FlowyProp = (typeof FLOWY_PROPS)[number];
 export type FlowySize = "sm" | "md" | "lg";
 export type QuoteVerdict = "fair" | "high" | "red_flag";
@@ -49,6 +53,14 @@ export function defaultPropForMood(mood: FlowyMood): FlowyProp {
       return "wrench";
     case "flashlight":
       return "flashlight";
+    case "serious_safety":
+      return "goggles";
+    case "cool_sunglasses":
+      return "sunglasses";
+    case "thinking":
+      return "gears_bulb";
+    case "excited_jetpack":
+      return "jetpack";
     default:
       return "none";
   }

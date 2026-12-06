@@ -292,6 +292,11 @@ html[data-theme="dark"] .flowy-character {
   transform-origin: center bottom;
 }
 
+.flowy-body-breath {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
 .flowy-antenna {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -303,7 +308,7 @@ html[data-theme="dark"] .flowy-character {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flowy-robot-body {
+  .flowy-body-breath {
     animation: flowy-gentle-breathe 3.8s ease-in-out infinite;
   }
 
@@ -352,7 +357,7 @@ html[data-theme="dark"] .flowy-launcher {
   flex: none;
 }
 
-.flowy-stage[data-flowy-snoozed="true"] .flowy-robot-body,
+.flowy-stage[data-flowy-snoozed="true"] .flowy-body-breath,
 .flowy-stage[data-flowy-snoozed="true"] .flowy-antenna,
 .flowy-stage[data-flowy-snoozed="true"] .flowy-antenna-tip {
   animation: none !important;

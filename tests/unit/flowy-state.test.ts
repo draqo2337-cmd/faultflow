@@ -6,6 +6,10 @@ describe("Flowy state helpers", () => {
     expect(defaultPropForMood("detective")).toBe("magnifier");
     expect(defaultPropForMood("celebrate")).toBe("wrench");
     expect(defaultPropForMood("flashlight")).toBe("flashlight");
+    expect(defaultPropForMood("serious_safety")).toBe("goggles");
+    expect(defaultPropForMood("cool_sunglasses")).toBe("sunglasses");
+    expect(defaultPropForMood("thinking")).toBe("gears_bulb");
+    expect(defaultPropForMood("excited_jetpack")).toBe("jetpack");
     expect(defaultPropForMood("idle")).toBe("none");
     expect(defaultPropForMood("serious")).toBe("none");
   });
