@@ -22,6 +22,7 @@ type SkitKind = (typeof SKITS)[number];
 const ENGLISH_COPY: Record<string, string> = {
   "flowy.intro": "Hi, I'm Flowy! A bit clumsy, sure—but tap me anytime you need a hand.",
   "flowy.dizzy": "Whoa, dizzy! Let's fix an appliance instead.",
+  "flowy.offline": "No signal? No problem—I work offline!",
 };
 
 function useMediaQuery(query: string): boolean {
@@ -89,6 +90,7 @@ export function FlowyStage() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [welcomeVisible, setWelcomeVisible] = useState(false);
   const [sleepy, setSleepy] = useState(false);
+  const [offline, setOffline] = useState(false);
   const [skit, setSkit] = useState<SkitKind | null>(null);
   const [travel, setTravel] = useState<TravelVariant | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,12 +109,25 @@ export function FlowyStage() {
     && !flowy.safetyMode
     && !sleepy
     && (pathname === "/" || pathname === "/tools");
-  const mood = sleepy ? "sleepy" : flowy.mood;
-  const prop = sleepy ? "goggles" : flowy.prop;
+  const offlineCompanion = offline && !flowy.safetyMode;
+  const mood = offlineCompanion ? "flashlight" : sleepy ? "sleepy" : flowy.mood;
+  const prop = offlineCompanion ? "flashlight" : sleepy ? "goggles" : flowy.prop;
   const speech = getCopy(flowy.messageKey);
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
+  const showSpeech = !offlineCompanion && (welcomeVisible || transientSpeech);
 
   const dismissWelcome = useCallback(() => setWelcomeVisible(false), []);
+
+  useEffect(() => {
+    const updateConnection = () => setOffline(!navigator.onLine);
+    updateConnection();
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+    return () => {
+      window.removeEventListener("online", updateConnection);
+      window.removeEventListener("offline", updateConnection);
+    };
+  }, []);
 
   useEffect(() => {
     if (!canAnimate || flowy.isOpen || welcomeEvaluated.current) return;
@@ -237,7 +252,18 @@ export function FlowyStage() {
       data-sleepy={sleepy ? "true" : "false"}
     >
       {skit && canSkit && <SkitScene kind={skit} />}
-      {(welcomeVisible || transientSpeech) && (
+      {offlineCompanion && (
+        <div
+          className="flowy-offline-badge mb-2 max-w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-amber-300 bg-amber-50 px-3 py-2 text-start text-sm font-medium text-amber-950 shadow-lg"
+          style={{ pointerEvents: "none" }}
+          role="status"
+          aria-live="polite"
+          data-testid="flowy-offline-badge"
+        >
+          {ENGLISH_COPY["flowy.offline"]}
+        </div>
+      )}
+      {showSpeech && (
         <div
           className="flowy-welcome mb-2 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-2xl border border-line bg-canvas p-3 text-start text-sm text-ink shadow-lg"
           style={{ pointerEvents: "none" }}

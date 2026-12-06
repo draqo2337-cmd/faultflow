@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronDown, Monitor, Moon, Sun } from "lucide-react";
+import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
 import {
+  getSystemPrefersDark,
   getThemeServerSnapshot,
   getThemeSnapshot,
+  resolveTheme,
   setThemePreference,
   subscribeToTheme,
   THEME_OPTIONS,
@@ -23,6 +26,7 @@ const OPTION_ICONS: Record<ThemePreference, typeof Sun> = {
  * correct before hydration and never causes a mismatch.
  */
 export function ThemeToggle() {
+  const flowy = useFlowyOptional();
   const preference = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -30,6 +34,18 @@ export function ThemeToggle() {
   );
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const chooseTheme = (nextPreference: ThemePreference) => {
+    const currentResolved = document.documentElement.getAttribute("data-theme");
+    const nextResolved = resolveTheme(nextPreference, getSystemPrefersDark());
+    const applyTheme = () => setThemePreference(nextPreference);
+    if (currentResolved === "light" && nextResolved === "dark" && flowy) {
+      flowy.triggerDarkModeReveal(applyTheme);
+    } else {
+      flowy?.cancelDarkModeReveal();
+      applyTheme();
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -78,7 +94,7 @@ export function ThemeToggle() {
                 role="menuitemradio"
                 aria-checked={selected}
                 onClick={() => {
-                  setThemePreference(option.value);
+                  chooseTheme(option.value);
                   setOpen(false);
                 }}
                 className="flex min-h-[44px] w-full items-center gap-2 rounded-md px-3 text-left text-sm text-ink hover:bg-canvas-muted"

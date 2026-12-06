@@ -112,12 +112,20 @@ describe("FaultFlow internationalization", () => {
     localStorage.setItem(LOCALE_STORAGE_KEY, "ar");
     const user = userEvent.setup();
     render(<I18nProvider><LocaleProbe /></I18nProvider>);
-    await waitFor(() => expect(screen.getByTestId("locale")).toHaveTextContent("ar"));
+    await waitFor(() => {
+      expect(screen.getByTestId("locale")).toHaveTextContent("ar");
+      expect(document.documentElement.lang).toBe("ar");
+      expect(document.documentElement.dir).toBe("rtl");
+    });
     expect(document.documentElement.lang).toBe("ar");
     expect(document.documentElement.dir).toBe("rtl");
     expect(screen.getByTestId("title")).toHaveTextContent("أصلح أجهزتك بأمان");
     await user.click(screen.getByRole("button", { name: "Set Persian" }));
-    await waitFor(() => expect(screen.getByTestId("locale")).toHaveTextContent("fa"));
+    await waitFor(() => {
+      expect(screen.getByTestId("locale")).toHaveTextContent("fa");
+      expect(document.documentElement.lang).toBe("fa");
+      expect(document.documentElement.dir).toBe("rtl");
+    });
     expect(localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("fa");
     expect(document.cookie).toContain(`${LOCALE_COOKIE_NAME}=fa`);
     expect(document.documentElement.lang).toBe("fa");

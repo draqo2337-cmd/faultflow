@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePathname } from "next/navigation";
 import { FlowyStage, FLOWY_IDLE_DURATION_MS, FLOWY_POKE_WINDOW_MS, FLOWY_SKIT_INTERVAL_MS, FLOWY_SKIT_VISIBLE_MS, FLOWY_TRAVEL_DURATION_MS, FLOWY_WELCOME_DURATION_MS, FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
@@ -53,6 +54,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
   window.sessionStorage.clear();
   window.localStorage.clear();
 });
@@ -107,6 +109,12 @@ describe("FlowyStage", () => {
     expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
   });
 
+  it("keeps the server-rendered stage free of browser-only offline state", () => {
+    const markup = renderToString(<Harness />);
+    expect(markup).not.toContain("flowy-offline-badge");
+    expect(markup).not.toContain("data-flowy-stage");
+  });
+
   it("does not greet or animate when the persistent snooze preference is active", () => {
     vi.useFakeTimers();
     window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
@@ -150,6 +158,41 @@ describe("FlowyStage", () => {
     renderStage("/about");
     advance(FLOWY_SKIT_INTERVAL_MS + 10);
     expect(document.querySelector("[data-skit]")).toBeNull();
+  });
+
+  it("raises the offline flashlight badge and restores Flowy when connectivity returns", () => {
+    Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    const badge = screen.getByTestId("flowy-offline-badge");
+    expect(badge).toHaveAttribute("role", "status");
+    expect(badge).toHaveTextContent("No signal? No problem—I work offline!");
+    expect(badge).toHaveAttribute("data-testid", "flowy-offline-badge");
+    expect(badge).toHaveStyle({ pointerEvents: "none" });
+    expect(screen.getByTestId("flowy-launcher").querySelector("svg")).toHaveAttribute("data-prop", "flashlight");
+    expect(document.querySelector("[data-flowy-stage]")).toHaveStyle({ pointerEvents: "none" });
+    expect(screen.getByTestId("flowy-launcher")).toHaveStyle({ pointerEvents: "auto" });
+
+    Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
+    act(() => window.dispatchEvent(new Event("online")));
+    expect(screen.queryByTestId("flowy-offline-badge")).toBeNull();
+    expect(screen.getByTestId("flowy-launcher").querySelector("svg")).toHaveAttribute("data-prop", "none");
+  });
+
+  it("removes both connectivity listeners when the stage unmounts", () => {
+    const addListener = vi.spyOn(window, "addEventListener");
+    const removeListener = vi.spyOn(window, "removeEventListener");
+    const view = renderStage();
+    const connectionEvents = new Set(["online", "offline"]);
+    const added = addListener.mock.calls.filter(([eventName]) => connectionEvents.has(eventName));
+    expect(added.map(([eventName]) => eventName).sort()).toEqual(["offline", "online"]);
+
+    view.unmount();
+    for (const [eventName, handler] of added) {
+      expect(removeListener.mock.calls.some(([removedEvent, removedHandler]) => (
+        removedEvent === eventName && removedHandler === handler
+      ))).toBe(true);
+    }
   });
 
   it("sits sleepy after 45 seconds of inactivity and wakes on the next user activity", () => {

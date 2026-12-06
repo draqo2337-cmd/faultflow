@@ -14,17 +14,22 @@ import {
   type QuoteVerdict,
 } from "@/lib/mascot/flowy-state";
 
+export const FLOWY_DARK_REVEAL_DURATION_MS = 750;
+export const FLOWY_DARK_REVEAL_COOLDOWN_MS = 3000;
+
 export interface FlowyContextValue extends FlowyVisualState {
   isSnoozed: boolean;
   isOpen: boolean;
   isReady: boolean;
   isEmergencyPage: boolean;
+  isDarkModeRevealActive: boolean;
   setMood: (mood: FlowyMood, durationMs?: number) => void;
   say: (messageKey: FlowyMessageKey, durationMs?: number) => void;
   triggerCelebration: () => void;
   triggerSafetyMode: (active: boolean) => void;
   triggerQuoteReaction: (verdict: QuoteVerdict) => void;
   triggerDarkModeReveal: (onApplyDark: () => void) => void;
+  cancelDarkModeReveal: () => void;
   toggleSnooze: () => void;
   setOpen: (open: boolean) => void;
 }
@@ -86,6 +91,7 @@ export function FlowyProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [visual, setVisual] = useState<FlowyVisualState>(INITIAL_FLOWY_VISUAL_STATE);
   const [isOpen, setIsOpen] = useState(false);
+  const [isDarkModeRevealActive, setDarkModeRevealActive] = useState(false);
   const [snoozeStore] = useState(createSnoozeStore);
   const isSnoozed = useSyncExternalStore(snoozeStore.subscribe, snoozeStore.getSnapshot, () => false);
   // Server and initial hydration share `false`; the client snapshot becomes true
@@ -97,6 +103,8 @@ export function FlowyProvider({ children }: { children: ReactNode }) {
   );
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const messageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const darkRevealTimer = useRef<number | null>(null);
+  const lastDarkRevealAt = useRef<number | null>(null);
 
   const applyMood = useCallback((mood: FlowyMood, prop: FlowyProp, durationMs?: number) => {
     if (moodTimer.current) clearTimeout(moodTimer.current);
@@ -155,17 +163,52 @@ export function FlowyProvider({ children }: { children: ReactNode }) {
   }, [applyMood, visual.safetyMode]);
 
   const triggerDarkModeReveal = useCallback((onApplyDark: () => void) => {
-    // Phase 3 replaces this immediate, non-blocking fallback with the guarded reveal.
+    const reducedMotion = typeof window !== "undefined"
+      && typeof window.matchMedia === "function"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const now = Date.now();
+    const coolingDown = lastDarkRevealAt.current !== null
+      && now - lastDarkRevealAt.current < FLOWY_DARK_REVEAL_COOLDOWN_MS;
+    if (typeof window === "undefined" || isSnoozed || reducedMotion || coolingDown) {
+      onApplyDark();
+      return;
+    }
+
+    lastDarkRevealAt.current = now;
+    setDarkModeRevealActive(true);
+    applyMood("flashlight", "flashlight", FLOWY_DARK_REVEAL_DURATION_MS);
+    if (darkRevealTimer.current !== null) window.clearTimeout(darkRevealTimer.current);
+    darkRevealTimer.current = window.setTimeout(() => {
+      setDarkModeRevealActive(false);
+      darkRevealTimer.current = null;
+    }, FLOWY_DARK_REVEAL_DURATION_MS);
     onApplyDark();
+  }, [applyMood, isSnoozed]);
+
+  const cancelDarkModeReveal = useCallback(() => {
+    if (darkRevealTimer.current === null) return;
+    window.clearTimeout(darkRevealTimer.current);
+    darkRevealTimer.current = null;
+    setDarkModeRevealActive(false);
+    if (moodTimer.current) clearTimeout(moodTimer.current);
+    moodTimer.current = null;
+    setVisual((current) => ({
+      ...current,
+      mood: current.safetyMode ? "serious" : "idle",
+      prop: current.safetyMode ? "goggles" : "none",
+    }));
   }, []);
 
   const toggleSnooze = useCallback(() => {
-    snoozeStore.set(!isSnoozed);
-  }, [isSnoozed, snoozeStore]);
+    const nextSnoozed = !isSnoozed;
+    if (nextSnoozed) cancelDarkModeReveal();
+    snoozeStore.set(nextSnoozed);
+  }, [cancelDarkModeReveal, isSnoozed, snoozeStore]);
 
   useEffect(() => () => {
     if (moodTimer.current) clearTimeout(moodTimer.current);
     if (messageTimer.current) clearTimeout(messageTimer.current);
+    if (darkRevealTimer.current !== null) window.clearTimeout(darkRevealTimer.current);
   }, []);
 
   const value = useMemo<FlowyContextValue>(() => ({
@@ -173,6 +216,7 @@ export function FlowyProvider({ children }: { children: ReactNode }) {
     isSnoozed,
     isOpen,
     isReady,
+    isDarkModeRevealActive,
     isEmergencyPage: isEmergencyPath(pathname),
     setMood,
     say,
@@ -180,16 +224,21 @@ export function FlowyProvider({ children }: { children: ReactNode }) {
     triggerSafetyMode,
     triggerQuoteReaction,
     triggerDarkModeReveal,
+    cancelDarkModeReveal,
     toggleSnooze,
     setOpen: setIsOpen,
-  }), [visual, isSnoozed, isOpen, isReady, pathname, setMood, say, triggerCelebration,
-    triggerSafetyMode, triggerQuoteReaction, triggerDarkModeReveal, toggleSnooze]);
+  }), [visual, isSnoozed, isOpen, isReady, isDarkModeRevealActive, pathname, setMood, say, triggerCelebration,
+    triggerSafetyMode, triggerQuoteReaction, triggerDarkModeReveal, cancelDarkModeReveal, toggleSnooze]);
 
   return <FlowyContext.Provider value={value}>{children}</FlowyContext.Provider>;
 }
 
+export function useFlowyOptional(): FlowyContextValue | null {
+  return useContext(FlowyContext);
+}
+
 export function useFlowy(): FlowyContextValue {
-  const context = useContext(FlowyContext);
+  const context = useFlowyOptional();
   if (!context) throw new Error("useFlowy must be used within a FlowyProvider");
   return context;
 }
