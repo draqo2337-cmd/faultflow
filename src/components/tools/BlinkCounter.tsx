@@ -12,6 +12,7 @@ import {
   type BlinkCodeBrand,
 } from "@/data/blink-codes";
 import type { CatalogAppliance, ErrorSeverity } from "@/types/catalog";
+import { useI18n } from "@/lib/i18n/i18n-context";
 import {
   BLINK_PAUSE_THRESHOLD_MS,
   createBlinkSession,
@@ -30,6 +31,7 @@ function blinkWord(count: number): string {
 }
 
 export function BlinkCounter() {
+  const { locale, t } = useI18n();
   const [brand, setBrand] = useState<BlinkCodeBrand>("whirlpool");
   const [appliance, setAppliance] = useState<CatalogAppliance>("washing-machine");
   const [indicator, setIndicator] = useState("");
@@ -85,10 +87,10 @@ export function BlinkCounter() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-start">
       <section aria-labelledby="blink-settings-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-        <h2 id="blink-settings-title" className="text-lg font-semibold text-ink">Your appliance</h2>
+        <h2 id="blink-settings-title" className="text-lg font-semibold text-ink">{t("tools.appliance")}</h2>
         <div className="mt-4 space-y-4">
           <label htmlFor="blink-brand" className="block text-sm font-medium text-ink">
-            Brand
+            {t("tools.brand")}
             <select
               id="blink-brand"
               value={brand}
@@ -101,7 +103,7 @@ export function BlinkCounter() {
             </select>
           </label>
           <label htmlFor="blink-appliance" className="block text-sm font-medium text-ink">
-            Appliance
+            {t("tools.applianceType")}
             <select
               id="blink-appliance"
               value={appliance}
@@ -116,7 +118,7 @@ export function BlinkCounter() {
           {indicatorOptions.length > 0 && (
             <div>
               <label htmlFor="blink-indicator" className="block text-sm font-medium text-ink">
-                Indicator in your model manual
+                {t("tools.indicatorLabel")}
               </label>
               <select
                 id="blink-indicator"
@@ -128,9 +130,9 @@ export function BlinkCounter() {
                 }}
                 className="mt-1.5 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-ink"
               >
-                <option value="">Select the exact indicator</option>
+                <option value="">{t("tools.selectIndicator")}</option>
                 {indicatorOptions.map((option) => <option key={option} value={option}>{option}</option>)}
-                <option value="__different__">Different or not listed</option>
+                <option value="__different__">{t("tools.differentIndicator")}</option>
               </select>
               <p id="blink-indicator-help" className="mt-1 text-xs leading-5 text-ink-soft">
                 Some models assign different faults to different LEDs even when the blink count is the same. If your manual names another indicator, do not use a count-only result.
@@ -145,7 +147,7 @@ export function BlinkCounter() {
       </section>
 
       <div className="min-w-0">
-        <div role="tablist" aria-label="Blink detection method" className="mb-3 grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas p-2">
+        <div role="tablist" aria-label={t("tools.detectionMethod")} className="mb-3 grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas p-2">
           <button
             id="blink-manual-tab"
             type="button"
@@ -157,7 +159,7 @@ export function BlinkCounter() {
             onClick={() => setMode("manual")}
             className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${mode === "manual" ? "bg-action text-white" : "text-ink hover:bg-canvas-muted"}`}
           >
-            Tap Manually
+            {t("tools.manualMode")}
           </button>
           <button
             id="camera-blink-tab"
@@ -170,19 +172,19 @@ export function BlinkCounter() {
             onClick={() => setMode("camera")}
             className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${mode === "camera" ? "bg-action text-white" : "text-ink hover:bg-canvas-muted"}`}
           >
-            Scan with Camera
+            {t("tools.cameraMode")}
           </button>
         </div>
         <section id="blink-manual-panel" role="tabpanel" aria-labelledby="blink-manual-tab" tabIndex={0} hidden={mode !== "manual"} className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
         <div className="flex items-center gap-2 text-sm font-semibold text-primary-700">
           <Activity aria-hidden="true" className="h-4 w-4" />
-          Interactive blink counter
+          {t("tools.manualCounter")}
         </div>
         <h2 id="blink-counter-title" className="mt-2 text-2xl font-semibold tracking-tight text-ink">
-          Tap every time the light blinks
+          {t("tools.tapEveryBlink")}
         </h2>
         <p id="blink-counter-help" className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
-          Press once for each flash in a single repeating pattern. A pause longer than 2.5 seconds ends the cycle. You can use a mouse, touch screen, or focus the button and press Space.
+          {t("tools.counterHelp")}
         </p>
 
         <div className="mt-6 rounded-xl border border-line bg-canvas-muted p-4 sm:p-6">
@@ -193,10 +195,10 @@ export function BlinkCounter() {
                   <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-60" />
                   <span className="relative inline-flex h-4 w-4 rounded-full bg-primary-600" />
                 </span>
-                <span className="text-sm font-medium text-primary-700">Listening for the next blink</span>
+                <span className="text-sm font-medium text-primary-700">{t("tools.listening")}</span>
               </>
             ) : (
-              <span className="text-sm text-ink-soft">Ready when the indicator is visible</span>
+              <span className="text-sm text-ink-soft">{t("tools.ready")}</span>
             )}
           </div>
           <p className="text-center font-mono text-5xl font-semibold tabular-nums text-ink" aria-label={`${session.count} blinks counted`}>
@@ -211,7 +213,7 @@ export function BlinkCounter() {
             aria-describedby="blink-counter-help"
             className="mt-5 inline-flex min-h-[72px] w-full items-center justify-center rounded-xl bg-action px-5 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-action-hover active:scale-[0.99] focus-visible:outline-offset-4"
           >
-            Tap every time the light blinks
+            {t("tools.tapEveryBlink")}
           </button>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <p role="status" aria-live="polite" className="min-h-6 text-sm text-ink-soft">
@@ -227,7 +229,7 @@ export function BlinkCounter() {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line bg-canvas px-3 text-sm font-medium text-ink hover:border-primary-500 hover:bg-primary-50"
             >
               <RotateCcw aria-hidden="true" className="h-4 w-4" />
-              Reset counter
+              {t("tools.resetCounter")}
             </button>
           </div>
         </div>
@@ -244,16 +246,17 @@ export function BlinkCounter() {
                     </h3>
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${SEVERITY_STYLES[match.severity].className}`}>
-                    {SEVERITY_STYLES[match.severity].label}
+                    {match.severity === "diy" ? t("tools.routineCheck") : match.severity === "caution" ? t("tools.useCaution") : t("tools.serviceRecommended")}
                   </span>
                 </div>
                 <p className="mt-3 leading-7 text-ink-soft">{match.meaning}</p>
                 <p className="mt-3 rounded-lg bg-canvas-muted p-3 text-sm leading-6 text-ink-soft">
-                  <strong className="text-ink">Model scope:</strong> {match.modelScopeNote}
+                  <strong className="text-ink">{t("tools.modelScope")}:</strong> {match.modelScopeNote}
                 </p>
+                {locale !== "en" && <p className="mt-3 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                   <Link href={match.faultflowHref} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-primary-700 hover:underline">
-                    Open related FaultFlow guide
+                    {t("tools.openGuide")}
                     <ExternalLink aria-hidden="true" className="h-4 w-4" />
                   </Link>
                   <a href={match.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink-soft hover:text-primary-700 hover:underline">
@@ -264,7 +267,7 @@ export function BlinkCounter() {
               </article>
             ) : (
               <div className="rounded-xl border border-line bg-canvas p-5">
-                <h3 className="font-semibold text-ink">No cited code match found</h3>
+                <h3 className="font-semibold text-ink">{t("tools.noCodeMatch")}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-soft">
                   {indicatorOptions.length > 0 && !indicator
                     ? "Select the indicator label from your exact model manual before interpreting this count."
@@ -274,7 +277,7 @@ export function BlinkCounter() {
                   href={`/error-codes?brand=${encodeURIComponent(brand)}&appliance=${encodeURIComponent(appliance)}`}
                   className="mt-3 inline-flex min-h-[44px] items-center font-semibold text-primary-700 hover:underline"
                 >
-                  Browse this brand’s error-code catalog
+                  {t("tools.browseCatalog")}
                 </Link>
               </div>
             )}

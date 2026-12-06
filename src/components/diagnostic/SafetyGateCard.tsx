@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, ShieldCheck } from "lucide-react";
 import type { SafetyGateNode } from "@/types/diagnostic";
 import { getMarketSafetyGuidance } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 interface SafetyGateCardProps {
   node: SafetyGateNode;
@@ -18,6 +19,7 @@ interface SafetyGateCardProps {
  */
 export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
   const { market } = useMarket();
+  const { t } = useI18n();
   const [checkedItems, setCheckedItems] = useState<ReadonlySet<string>>(new Set());
   const requiredItems = node.checklistItems.filter((item) => item.required);
   const allRequiredChecked = requiredItems.every((item) => checkedItems.has(item.id));
@@ -48,7 +50,7 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
         <AlertTriangle aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-safety-700" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-safety-800">
-            Mandatory safety gate
+            {t("diagnostic.safetyGate")}
           </p>
           <h2 id={`${node.id}-title`} tabIndex={-1} className="mt-1 scroll-mt-24 text-xl font-semibold text-ink">
             {node.title}
@@ -57,13 +59,13 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
       </div>
 
       <p className="mt-4 leading-7 text-ink">{node.warningSummary}</p>
-      <p className="mt-3 rounded-md border border-safety-300 bg-canvas p-3 text-sm leading-6 text-ink-soft" aria-label="Regional electrical safety guidance">
+      <p className="mt-3 rounded-md border border-safety-300 bg-canvas p-3 text-sm leading-6 text-ink-soft" aria-label={t("diagnostic.regionalSafety")}>
         {getMarketSafetyGuidance(market)}
       </p>
 
       <fieldset className="mt-5">
         <legend className="text-sm font-semibold text-ink">
-          Confirm each item before continuing
+          {t("diagnostic.confirm")}
         </legend>
         <ul className="mt-3 space-y-2">
           {node.checklistItems.map((item) => (
@@ -78,9 +80,9 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
                 />
                 <span className="flex-1">{item.label}</span>
                 {item.required ? (
-                  <span className="text-xs font-medium text-safety-800">Required</span>
+                  <span className="text-xs font-medium text-safety-800">{t("diagnostic.required")}</span>
                 ) : (
-                  <span className="text-xs text-ink-soft">Optional</span>
+                  <span className="text-xs text-ink-soft">{t("diagnostic.optional")}</span>
                 )}
               </label>
             </li>
@@ -95,12 +97,12 @@ export function SafetyGateCard({ node, onAcknowledge }: SafetyGateCardProps) {
         className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-md bg-safety-action px-5 py-3 font-semibold text-white transition-colors hover:bg-safety-action-hover disabled:cursor-not-allowed disabled:bg-safety-300 disabled:text-safety-900"
       >
         <ShieldCheck aria-hidden="true" className="h-5 w-5" />
-        Continue — safety checks complete
+        {t("diagnostic.continue")}
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </button>
       {!allRequiredChecked && (
         <p role="status" className="mt-3 text-sm text-safety-900">
-          {requiredItems.length - requiredItems.filter((item) => checkedItems.has(item.id)).length} required check(s) remaining.
+          {t("diagnostic.requiredRemaining", { count: requiredItems.length - requiredItems.filter((item) => checkedItems.has(item.id)).length })}
         </p>
       )}
     </article>

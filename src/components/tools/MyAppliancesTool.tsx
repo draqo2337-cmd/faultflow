@@ -18,6 +18,7 @@ import {
   type PassportAppliance,
 } from "@/lib/tools/appliance-passport";
 import type { CatalogAppliance } from "@/types/catalog";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 const INPUT_CLASS = "mt-1.5 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-ink";
 
@@ -85,6 +86,7 @@ function formatDate(value: string): string {
 }
 
 export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
+  const { t } = useI18n();
   const rawSnapshot = useSyncExternalStore(subscribeToPassport, getPassportSnapshot, getServerPassportSnapshot);
   const loaded = useSyncExternalStore(subscribeToPassport, () => true, () => false);
   const storageUnavailable = rawSnapshot === STORAGE_UNAVAILABLE;
@@ -267,12 +269,12 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={handleExport} disabled={invalidStoredData} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-canvas-muted disabled:cursor-not-allowed disabled:opacity-50">
-              <Download aria-hidden="true" className="h-4 w-4" /> Export JSON backup
+              <Download aria-hidden="true" className="h-4 w-4" /> {t("tools.ui.passportExport")}
             </button>
             <label htmlFor="passport-import" className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-canvas-muted">
-              <Upload aria-hidden="true" className="h-4 w-4" /> Import JSON
+              <Upload aria-hidden="true" className="h-4 w-4" /> {t("tools.ui.passportImport")}
             </label>
-            <input id="passport-import" type="file" accept="application/json,.json" onChange={handleImport} className="sr-only" aria-label="Choose an appliance passport JSON backup" />
+            <input id="passport-import" type="file" accept="application/json,.json" onChange={handleImport} className="sr-only" aria-label={t("tools.ui.passportUploadLabel")} />
           </div>
         </div>
         <p className="mt-3 rounded-lg border border-safety-300 bg-safety-50 p-3 text-xs leading-5 text-ink-soft">Import merges appliances by ID: matching IDs are updated and new IDs are added. Export first if you want to preserve a separate copy.</p>
@@ -286,41 +288,41 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
         <section aria-labelledby="appliance-form-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
           <div className="flex items-center gap-2">
             {editingId ? <Pencil aria-hidden="true" className="h-5 w-5 text-primary-700" /> : <Plus aria-hidden="true" className="h-5 w-5 text-primary-700" />}
-            <h2 id="appliance-form-title" className="text-lg font-semibold text-ink">{editingId ? "Edit appliance" : "Add an appliance"}</h2>
+            <h2 id="appliance-form-title" className="text-lg font-semibold text-ink">{editingId ? t("tools.ui.editAppliance") : t("tools.ui.addApplianceHeading")}</h2>
           </div>
           {invalidStoredData && <p className="mt-3 text-sm leading-6 text-ink-soft">To avoid overwriting unreadable saved data, editing is paused until you import a valid backup.</p>}
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <label htmlFor="passport-nickname" className="block text-sm font-medium text-ink">
-              Nickname
+              {t("tools.ui.nickname")}
               <input id="passport-nickname" required maxLength={80} value={draft.nickname} onChange={(event) => handleDraftChange("nickname", event.target.value)} className={INPUT_CLASS} placeholder="Kitchen fridge" disabled={invalidStoredData} />
             </label>
             <label htmlFor="passport-brand" className="block text-sm font-medium text-ink">
-              Brand
+              {t("tools.brand")}
               <select id="passport-brand" required value={draft.brand} onChange={(event) => handleDraftChange("brand", event.target.value)} className={INPUT_CLASS} disabled={invalidStoredData}>
-                <option value="">Choose a brand</option>
+                <option value="">{t("tools.ui.chooseBrand")}</option>
                 {brands.map((brand) => <option key={brand.slug} value={brand.slug}>{brand.name}</option>)}
               </select>
             </label>
             <label htmlFor="passport-type" className="block text-sm font-medium text-ink">
-              Appliance type
+              {t("tools.ui.applianceTypeLabel")}
               <select id="passport-type" required value={draft.applianceType} onChange={(event) => handleDraftChange("applianceType", event.target.value as CatalogAppliance | "")} className={INPUT_CLASS} disabled={invalidStoredData}>
-                <option value="">Choose an appliance type</option>
+                <option value="">{t("tools.ui.chooseApplianceType")}</option>
                 {applianceCategories.map((category) => <option key={category.slug} value={category.slug}>{category.label}</option>)}
               </select>
             </label>
             <label htmlFor="passport-model" className="block text-sm font-medium text-ink">
-              Model number <span className="font-normal text-ink-soft">(optional)</span>
+              {t("tools.ui.modelNumber")} <span className="font-normal text-ink-soft">{t("tools.ui.optional")}</span>
               <input id="passport-model" maxLength={120} value={draft.modelNumber} onChange={(event) => handleDraftChange("modelNumber", event.target.value)} className={INPUT_CLASS} placeholder="Usually on a label or in the manual" disabled={invalidStoredData} />
             </label>
             <label htmlFor="passport-purchase-date" className="block text-sm font-medium text-ink">
-              Purchase date <span className="font-normal text-ink-soft">(optional)</span>
+              {t("tools.ui.purchaseDate")} <span className="font-normal text-ink-soft">{t("tools.ui.optional")}</span>
               <input id="passport-purchase-date" type="date" value={draft.purchaseDate} onChange={(event) => handleDraftChange("purchaseDate", event.target.value)} className={INPUT_CLASS} disabled={invalidStoredData} />
             </label>
             <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={invalidStoredData} className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:bg-canvas-muted disabled:text-ink-soft">
-                <Plus aria-hidden="true" className="h-4 w-4" /> {editingId ? "Save changes" : "Add appliance"}
+                <Plus aria-hidden="true" className="h-4 w-4" /> {editingId ? t("tools.ui.saveChanges") : t("tools.ui.addAppliance")}
               </button>
-              {editingId && <button type="button" onClick={cancelEdit} className="min-h-[48px] rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-canvas-muted">Cancel</button>}
+              {editingId && <button type="button" onClick={cancelEdit} className="min-h-[48px] rounded-md border border-line px-4 text-sm font-semibold text-ink hover:bg-canvas-muted">{t("tools.ui.cancel")}</button>}
             </div>
           </form>
         </section>
@@ -329,7 +331,7 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-primary-700">Your home inventory</p>
-              <h2 id="saved-appliances-title" className="mt-1 text-2xl font-semibold tracking-tight text-ink">Saved appliances</h2>
+              <h2 id="saved-appliances-title" className="mt-1 text-2xl font-semibold tracking-tight text-ink">{t("tools.ui.savedAppliances")}</h2>
             </div>
             <span className="rounded-full bg-canvas-muted px-3 py-1 text-sm text-ink-soft">{appliances.length} saved</span>
           </div>
@@ -358,21 +360,21 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <ApplianceQrSticker appliance={appliance} />
-                      <button type="button" onClick={() => handleEdit(appliance)} aria-label={`Edit ${appliance.nickname}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink hover:bg-canvas-muted">
-                        <Pencil aria-hidden="true" className="h-4 w-4" /> Edit
+                      <button type="button" onClick={() => handleEdit(appliance)} aria-label={`${t("tools.ui.edit")} ${appliance.nickname}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink hover:bg-canvas-muted">
+                        <Pencil aria-hidden="true" className="h-4 w-4" /> {t("tools.ui.edit")}
                       </button>
-                      <button type="button" onClick={() => setConfirmingDeleteId(appliance.id)} aria-label={`Delete ${appliance.nickname}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink hover:border-safety-500 hover:bg-safety-50">
-                        <Trash2 aria-hidden="true" className="h-4 w-4" /> Delete
+                      <button type="button" onClick={() => setConfirmingDeleteId(appliance.id)} aria-label={`${t("tools.ui.delete")} ${appliance.nickname}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink hover:border-safety-500 hover:bg-safety-50">
+                        <Trash2 aria-hidden="true" className="h-4 w-4" /> {t("tools.ui.delete")}
                       </button>
                     </div>
                   </div>
 
                   {confirmingDeleteId === appliance.id && (
-                    <div className="mt-4 rounded-lg border border-safety-300 bg-safety-50 p-3" role="group" aria-label={`Confirm deletion of ${appliance.nickname}`}>
+                    <div className="mt-4 rounded-lg border border-safety-300 bg-safety-50 p-3" role="group" aria-label={t("tools.ui.confirmDeleteAppliance", { name: appliance.nickname })}>
                       <p className="text-sm text-ink">Delete {appliance.nickname} and its maintenance history from this device?</p>
                       <div className="mt-2 flex gap-2">
-                        <button type="button" onClick={() => deleteAppliance(appliance.id)} className="min-h-[44px] rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Delete appliance</button>
-                        <button type="button" onClick={() => setConfirmingDeleteId(null)} className="min-h-[44px] rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink">Keep it</button>
+                        <button type="button" onClick={() => deleteAppliance(appliance.id)} className="min-h-[44px] rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">{t("tools.ui.deleteAppliance")}</button>
+                        <button type="button" onClick={() => setConfirmingDeleteId(null)} className="min-h-[44px] rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink">{t("tools.ui.keepIt")}</button>
                       </div>
                     </div>
                   )}
@@ -409,7 +411,7 @@ export function MyAppliancesTool({ prefill }: MyAppliancesToolProps) {
                               <p className="mt-1 text-xs text-ink-soft">{completedAt ? `Last marked done: ${formatDate(completedAt)}` : "No completion logged yet"}</p>
                             </div>
                             <button type="button" onClick={() => markTaskDone(appliance, task.id)} aria-label={`Mark done: ${task.title} for ${appliance.nickname}`} className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-md border border-line px-3 text-sm font-semibold text-ink hover:border-primary-500 hover:bg-canvas-muted">
-                              <CalendarDays aria-hidden="true" className="h-4 w-4" /> Mark done
+                              <CalendarDays aria-hidden="true" className="h-4 w-4" /> {t("tools.ui.markDone")}
                             </button>
                           </li>
                         );

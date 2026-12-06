@@ -6,6 +6,7 @@ import type { TechnicianBriefAnswer, TechnicianBriefSafetyCheck } from "@/lib/di
 import { SafetyGateCard } from "./SafetyGateCard";
 import { QuestionCard } from "./QuestionCard";
 import { ResolutionCard } from "./ResolutionCard";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 /**
  * Interactive diagnostic engine (client component).
@@ -46,6 +47,7 @@ function computeMaxDepth(tree: DiagnosticTree): number {
 }
 
 export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
+  const { locale, t } = useI18n();
   const [history, setHistory] = useState<string[]>([tree.startNodeId]);
   const [answers, setAnswers] = useState<TechnicianBriefAnswer[]>([]);
   const [safetyChecks, setSafetyChecks] = useState<TechnicianBriefSafetyCheck[]>([]);
@@ -108,7 +110,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
     setHistory([tree.startNodeId]);
     setAnswers([]);
     setSafetyChecks([]);
-    setAnnouncement(`Diagnostic restarted: ${startNode?.title ?? "start"}`);
+    setAnnouncement(`${t("diagnostic.restart")}: ${startNode?.title ?? t("diagnostic.start")}`);
   }
 
   const progressPercent = Math.min(100, Math.round((history.length / maxDepth) * 100));
@@ -116,10 +118,10 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
 
   return (
     <section
-      aria-label="Interactive diagnostic"
+      aria-label={t("diagnostic.interactive")}
       className="rounded-xl border border-line bg-canvas p-4 shadow-sm sm:p-6"
     >
-      <nav aria-label="Diagnostic steps" className="overflow-x-auto">
+      <nav aria-label={t("diagnostic.steps")} className="overflow-x-auto">
         <ol className="flex min-w-max items-center gap-1 text-sm">
           {history.map((historyId, index) => {
             const historyNode = tree.nodes[historyId];
@@ -135,7 +137,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
                 )}
                 {isCurrent ? (
                   <span aria-current="step" className="max-w-[180px] truncate rounded-md bg-primary-50 px-2 py-1 font-medium text-primary-800">
-                    {isFirst ? "Start" : historyNode.title}
+                    {isFirst ? t("diagnostic.start") : historyNode.title}
                   </span>
                 ) : (
                   <button
@@ -144,7 +146,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
                     title={historyNode.title}
                     className="inline-flex min-h-11 max-w-[160px] items-center truncate rounded-md px-2 text-ink-soft underline decoration-line underline-offset-2 hover:text-primary-700"
                   >
-                    {isFirst ? "Start" : historyNode.title}
+                    {isFirst ? t("diagnostic.start") : historyNode.title}
                   </button>
                 )}
               </li>
@@ -155,11 +157,11 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
 
       <div
         role="progressbar"
-        aria-label="Diagnostic progress"
+        aria-label={t("diagnostic.progress")}
         aria-valuemin={1}
         aria-valuemax={maxDepth}
         aria-valuenow={Math.min(history.length, maxDepth)}
-        aria-valuetext={`Step ${history.length} of about ${maxDepth}`}
+        aria-valuetext={t("diagnostic.stepOf", { step: history.length, total: maxDepth })}
         className="mt-3 h-2 w-full overflow-hidden rounded-full bg-canvas-muted"
       >
         <div
@@ -169,7 +171,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
         />
       </div>
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
-        <p aria-hidden="true">{`Step ${history.length} of about ${maxDepth}`}</p>
+        <p aria-hidden="true">{t("diagnostic.stepOf", { step: history.length, total: maxDepth })}</p>
         {history.length > 1 && (
           <div className="flex items-center gap-1">
             <button
@@ -177,14 +179,14 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
               onClick={() => goBackTo(history.length - 2)}
               className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-primary-700 hover:bg-primary-50"
             >
-              Back
+              {t("diagnostic.back")}
             </button>
             <button
               type="button"
               onClick={reset}
               className="inline-flex min-h-11 items-center rounded-md px-3 font-medium text-primary-700 hover:bg-primary-50"
             >
-              Start over
+              {t("diagnostic.restart")}
             </button>
           </div>
         )}
@@ -192,6 +194,12 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
       <p role="status" aria-live="polite" className="sr-only">
         {announcement}
       </p>
+
+      {locale !== "en" && (
+        <p className="mt-4 rounded-md border border-line bg-canvas-muted px-3 py-2 text-xs leading-5 text-ink-soft">
+          {t("technical.sourceLanguageNote")}
+        </p>
+      )}
 
       <div className="mt-5">
         {node?.type === "safety_gate" && (

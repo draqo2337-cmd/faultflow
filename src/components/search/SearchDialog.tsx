@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Clock3, Search, X } from "lucide-react";
 import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
 import { searchTrees, type SearchableItem } from "@/lib/search/trees";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 interface SearchDialogProps {
   trees: readonly SearchableItem[];
@@ -31,6 +32,7 @@ export function SearchDialog({ trees, open, onClose }: SearchDialogProps) {
 
 function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">) {
   const router = useRouter();
+  const { t } = useI18n();
   const dialogId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -128,7 +130,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-primary-600" />
           <h2 id={`${dialogId}-title`} className="sr-only">
-            Search tools, diagnostics, and error codes
+            {t("search.title")}
           </h2>
           <input
             ref={inputRef}
@@ -138,14 +140,14 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             aria-controls={listId}
             aria-autocomplete="list"
             aria-activedescendant={results[activeIndex] ? optionId(activeIndex) : undefined}
-            aria-label="Search tools, diagnostics, and error codes by symptom, brand, model, or code"
+            aria-label={t("search.aria")}
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
               setActiveIndex(0);
             }}
             onKeyDown={onInputKeyDown}
-            placeholder="Search tools, symptoms, brands, or error codes…"
+            placeholder={t("search.placeholder")}
             autoComplete="off"
             spellCheck={false}
             className="min-h-[60px] w-full bg-transparent text-base text-ink placeholder:text-ink-soft"
@@ -153,7 +155,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t("search.close")}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted hover:text-ink"
           >
             <X aria-hidden="true" className="h-5 w-5" />
@@ -162,7 +164,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
 
         {!query && (
           <div className="border-b border-line px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Try searching for</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{t("search.try")}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {SUGGESTED_QUERIES.map((suggestion) => (
                 <button
@@ -183,12 +185,11 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         )}
 
         <p role="status" aria-live="polite" className="px-4 pt-3 text-xs text-ink-soft">
-            {results.length} {results.length === 1 ? "result" : "results"}
-          {query ? ` matching “${query}”` : ""}
+          {results.length} {results.length === 1 ? t("search.result") : t("search.results")}
         </p>
 
         {results.length > 0 ? (
-          <ul id={listId} role="listbox" aria-label="Search results" className="max-h-[46vh] space-y-1 overflow-y-auto p-2">
+            <ul id={listId} role="listbox" aria-label={`${t("search.title")}: ${t("search.results")}`} className="max-h-[46vh] space-y-1 overflow-y-auto p-2">
             {results.map((tree, index) => (
               <li key={tree.id}>
                 <button
@@ -199,7 +200,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                   tabIndex={-1}
                   onMouseMove={() => setActiveIndex(index)}
                   onClick={() => go(tree)}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left ${
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start ${
                     index === activeIndex ? "bg-primary-50" : "hover:bg-canvas-muted"
                   }`}
                 >
@@ -224,14 +225,14 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                     </span>
                     <span className="mt-1 block truncate font-medium text-ink">{tree.title}</span>
                   </span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-600" />
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-600 rtl:rotate-180" />
                 </button>
               </li>
             ))}
           </ul>
         ) : (
           <div className="px-4 py-8 text-center">
-            <p className="text-ink">No tool, brand, diagnostic, or error-code result matches “{query}”.</p>
+            <p className="text-ink">{t("search.noResults")} “{query}”</p>
             <p className="mt-2 text-sm text-ink-soft">
               Try a tool name, model number, brand, symptom, or common code alias. Only published brand hubs, sourced codes, and diagnostic trees are listed.
             </p>
@@ -241,7 +242,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
 
         <div className="flex items-center justify-between gap-4 border-t border-line bg-canvas-muted px-4 py-2.5 text-xs text-ink-soft">
           <span className="hidden sm:inline">↑ ↓ to navigate · Enter to open · Esc to close</span>
-          <span className="sm:hidden">Tap a result to open</span>
+          <span className="sm:hidden">{t("search.openOnTap")}</span>
           <span className="font-medium">{trees.length} searchable records</span>
         </div>
       </div>

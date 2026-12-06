@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, ExternalLink, Info, Mail } from "lucide-react";
 import { applianceCategories } from "@/data/catalog";
+import { useI18n } from "@/lib/i18n/i18n-context";
 import {
   assessWarrantyRights,
   generateWarrantyClaimEmail,
@@ -11,13 +12,6 @@ import {
   type WarrantyFormInput,
   type WarrantyRegion,
 } from "@/lib/tools/warranty-rights";
-
-const REGION_LABELS: Record<WarrantyRegion, string> = {
-  US: "United States (US)",
-  UK: "United Kingdom (UK)",
-  EU: "European Union (EU)",
-  "Asia/Other": "Asia / Other",
-};
 
 const INPUT_CLASS = "mt-1.5 block min-h-[48px] w-full rounded-md border border-line bg-canvas px-3 text-ink";
 
@@ -34,6 +28,7 @@ const INITIAL_FORM: WarrantyFormInput = {
 };
 
 export function WarrantyRightsTool() {
+  const { t } = useI18n();
   const [form, setForm] = useState<WarrantyFormInput>(INITIAL_FORM);
   const [today, setToday] = useState<Date | null>(null);
   const [emailGenerated, setEmailGenerated] = useState(false);
@@ -120,7 +115,7 @@ export function WarrantyRightsTool() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:items-start">
       <section aria-labelledby="warranty-form-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-        <h2 id="warranty-form-title" className="text-lg font-semibold text-ink">Your purchase and appliance</h2>
+        <h2 id="warranty-form-title" className="text-lg font-semibold text-ink">{t("tools.ui.purchaseAppliance")}</h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">A few details help create a region-aware starting point. Do not include payment-card numbers or other sensitive details.</p>
         {hasDiagnosticContext && (
           <p className="mt-3 rounded-lg border border-primary-200 bg-primary-50 p-3 text-xs leading-5 text-primary-900">
@@ -130,7 +125,7 @@ export function WarrantyRightsTool() {
 
         <form onSubmit={handleGenerate} className="mt-5 space-y-4">
           <label htmlFor="warranty-region" className="block text-sm font-medium text-ink">
-            Region
+            {t("tools.ui.region")}
             <select
               id="warranty-region"
               required
@@ -143,14 +138,14 @@ export function WarrantyRightsTool() {
               }}
               className={INPUT_CLASS}
             >
-              <option value="">Choose your region</option>
-              {WARRANTY_REGIONS.map((region) => <option key={region} value={region}>{REGION_LABELS[region]}</option>)}
+              <option value="">{t("tools.ui.chooseRegion")}</option>
+              {WARRANTY_REGIONS.map((region) => <option key={region} value={region}>{region === "US" ? t("tools.ui.regionUS") : region === "UK" ? t("tools.ui.regionUK") : region === "EU" ? t("tools.ui.regionEU") : t("tools.ui.regionAsiaOther")}</option>)}
             </select>
           </label>
 
           {form.region === "UK" && (
             <label htmlFor="uk-nation" className="block text-sm font-medium text-ink">
-              UK nation (for the general time-limit estimate)
+              {t("tools.ui.ukNation")}
               <select
                 id="uk-nation"
                 required
@@ -158,7 +153,7 @@ export function WarrantyRightsTool() {
                 onChange={(event) => update("ukNation", event.target.value as WarrantyFormInput["ukNation"])}
                 className={INPUT_CLASS}
               >
-                <option value="">Choose a nation</option>
+                <option value="">{t("tools.ui.chooseNation")}</option>
                 {UK_NATIONS.map((nation) => <option key={nation} value={nation}>{nation}</option>)}
               </select>
             </label>
@@ -166,7 +161,7 @@ export function WarrantyRightsTool() {
 
           {form.region === "Asia/Other" && (
             <label htmlFor="warranty-country" className="block text-sm font-medium text-ink">
-              Country or territory (optional)
+              {t("tools.ui.countryTerritoryOptional")}
               <input
                 id="warranty-country"
                 value={form.country}
@@ -179,7 +174,7 @@ export function WarrantyRightsTool() {
           )}
 
           <label htmlFor="purchase-date" className="block text-sm font-medium text-ink">
-            Purchase date
+            {t("tools.ui.purchaseDate")}
             <input
               id="purchase-date"
               type="date"
@@ -191,7 +186,7 @@ export function WarrantyRightsTool() {
           </label>
 
           <label htmlFor="warranty-end-date" className="block text-sm font-medium text-ink">
-            Warranty end date, if shown on your paperwork (optional)
+            {t("tools.ui.warrantyEndDate")}
             <input
               id="warranty-end-date"
               type="date"
@@ -203,7 +198,7 @@ export function WarrantyRightsTool() {
           </label>
 
           <label htmlFor="warranty-brand" className="block text-sm font-medium text-ink">
-            Brand
+            {t("tools.brand")}
             <input
               id="warranty-brand"
               required
@@ -216,7 +211,7 @@ export function WarrantyRightsTool() {
           </label>
 
           <label htmlFor="warranty-appliance" className="block text-sm font-medium text-ink">
-            Appliance type
+            {t("tools.ui.applianceTypeLabel")}
             <select
               id="warranty-appliance"
               required
@@ -224,13 +219,13 @@ export function WarrantyRightsTool() {
               onChange={(event) => update("applianceType", event.target.value)}
               className={INPUT_CLASS}
             >
-              <option value="">Choose an appliance type</option>
+              <option value="">{t("tools.ui.chooseApplianceType")}</option>
               {applianceCategories.map((item) => <option key={item.slug} value={item.label}>{item.label}</option>)}
             </select>
           </label>
 
           <label htmlFor="warranty-issue" className="block text-sm font-medium text-ink">
-            Issue summary
+            {t("tools.ui.issueSummary")}
             <textarea
               id="warranty-issue"
               required
@@ -244,7 +239,7 @@ export function WarrantyRightsTool() {
           </label>
 
           <fieldset>
-            <legend className="text-sm font-medium text-ink">Payment method</legend>
+            <legend className="text-sm font-medium text-ink">{t("tools.ui.paymentMethod")}</legend>
             <label className="mt-2 flex min-h-[48px] cursor-pointer items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink">
               <input
                 type="checkbox"
@@ -252,7 +247,7 @@ export function WarrantyRightsTool() {
                 onChange={(event) => update("paidWithCreditCard", event.target.checked)}
                 className="h-5 w-5 shrink-0 accent-primary-600"
               />
-              Paid with a credit card
+              {t("tools.ui.paidCreditCard")}
             </label>
             {form.paidWithCreditCard && (
               <p className="mt-2 rounded-lg border border-primary-200 bg-primary-50 p-3 text-sm leading-6 text-primary-900">
@@ -267,7 +262,7 @@ export function WarrantyRightsTool() {
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover disabled:cursor-not-allowed disabled:bg-canvas-muted disabled:text-ink-soft"
           >
             <Mail aria-hidden="true" className="h-4 w-4" />
-            Generate claim email
+            {t("tools.ui.generateClaimEmail")}
           </button>
         </form>
       </section>
@@ -277,7 +272,7 @@ export function WarrantyRightsTool() {
           <div className="flex items-start gap-3">
             <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary-700" />
             <div>
-              <h2 id="warranty-guidance-title" className="text-lg font-semibold text-ink">Regional starting point</h2>
+              <h2 id="warranty-guidance-title" className="text-lg font-semibold text-ink">{t("tools.ui.regionalPoint")}</h2>
               {assessment ? (
                 <>
                   <p className="mt-3 text-base font-semibold text-ink">{assessment.title}</p>
@@ -312,7 +307,7 @@ export function WarrantyRightsTool() {
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold text-primary-700">
                 <Mail aria-hidden="true" className="h-4 w-4" />
-                Claim email generator
+                {t("tools.ui.emailGenerator")}
               </div>
               <h2 id="claim-email-title" className="mt-2 text-lg font-semibold text-ink">A clear, polite request</h2>
             </div>
@@ -323,7 +318,7 @@ export function WarrantyRightsTool() {
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:border-primary-500 hover:bg-primary-50"
               >
                 {copyStatus.startsWith("Email copied") ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}
-                Copy Email
+                {t("tools.ui.copyEmail")}
               </button>
             )}
           </div>

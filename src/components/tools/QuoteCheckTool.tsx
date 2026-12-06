@@ -29,6 +29,7 @@ import {
   filterQuoteCodeOptions,
 } from "@/lib/tools/quote-shield";
 import { APPLIANCE_CATEGORIES, type CatalogAppliance } from "@/types/catalog";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 const CURRENCIES: { value: RepairCurrency; label: string }[] = [
   { value: "USD", label: "USD — US dollar ($)" },
@@ -75,6 +76,7 @@ const INITIAL_FORM: QuoteForm = {
 };
 
 export function QuoteCheckTool() {
+  const { locale, t } = useI18n();
   const { market, marketReady, marketVersion } = useMarket();
   const [form, setForm] = useState<QuoteForm>(INITIAL_FORM);
   const [entryMode, setEntryMode] = useState<"total" | "itemized">("total");
@@ -241,7 +243,7 @@ export function QuoteCheckTool() {
         className="rounded-xl border border-line bg-canvas p-5 sm:p-6"
       >
         <h2 id="quote-form-title" className="text-lg font-semibold text-ink">
-          Your repair details
+          {t("tools.ui.quoteDetails")}
         </h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">
           Choose the closest match, then enter the written technician quote. The comparison is a guide, not a diagnosis.
@@ -258,14 +260,14 @@ export function QuoteCheckTool() {
 
         <div className="mt-5 space-y-4">
           <label htmlFor="quote-appliance" className="block text-sm font-medium text-ink">
-            Appliance
+            {t("tools.applianceType")}
             <select
               id="quote-appliance"
               value={form.appliance}
               onChange={(event) => update("appliance", event.target.value as CatalogAppliance | "")}
               className={INPUT_CLASS}
             >
-              <option value="">Choose an appliance</option>
+              <option value="">{t("tools.ui.chooseAppliance")}</option>
               {applianceCategories.map((appliance) => (
                 <option key={appliance.slug} value={appliance.slug}>{appliance.label}</option>
               ))}
@@ -273,14 +275,14 @@ export function QuoteCheckTool() {
           </label>
 
           <label htmlFor="quote-fault" className="block text-sm font-medium text-ink">
-            Suspected fault category
+            {t("tools.ui.faultCategory")}
             <select
               id="quote-fault"
               value={form.fault}
               onChange={(event) => update("fault", event.target.value as RepairFaultCategory | "")}
               className={INPUT_CLASS}
             >
-              <option value="">Choose a fault category</option>
+              <option value="">{t("tools.ui.chooseFault")}</option>
               {REPAIR_FAULTS.map((fault) => (
                 <option key={fault.id} value={fault.id}>{fault.label}</option>
               ))}
@@ -288,7 +290,7 @@ export function QuoteCheckTool() {
           </label>
 
           <label htmlFor="quote-currency" className="block text-sm font-medium text-ink">
-            Currency
+            {t("tools.ui.currency")}
             <select
               id="quote-currency"
               value={form.currency}
@@ -306,10 +308,10 @@ export function QuoteCheckTool() {
           )}
 
           <section aria-labelledby="quote-code-title" className="rounded-xl border border-line bg-canvas-muted p-4">
-            <h3 id="quote-code-title" className="font-semibold text-ink">Optional error-code cross-check</h3>
+            <h3 id="quote-code-title" className="font-semibold text-ink">{t("tools.ui.optionalCodeCheck")}</h3>
             <p className="mt-1 text-xs leading-5 text-ink-soft">Select a cited code guide. A code is context, not proof that a particular part has failed.</p>
             <label htmlFor="quote-code-search" className="mt-3 block text-sm font-medium text-ink">
-              Search brand, appliance, or code
+              {t("tools.ui.searchBrandCode")}
               <input
                 id="quote-code-search"
                 type="search"
@@ -320,14 +322,14 @@ export function QuoteCheckTool() {
               />
             </label>
             <label htmlFor="quote-code-select" className="mt-3 block text-sm font-medium text-ink">
-              Cited code guide
+              {t("tools.ui.citedCodeGuide")}
               <select
                 id="quote-code-select"
                 value={selectedCodeId}
                 onChange={(event) => { setSelectedCodeId(event.target.value); setCopyStatus(""); }}
                 className={INPUT_CLASS}
               >
-                <option value="">No code selected</option>
+                <option value="">{t("tools.ui.noCodeSelected")}</option>
                 {pickerCodeOptions.map((option) => {
                   const applianceLabel = applianceCategories.find((item) => item.slug === option.appliance)?.label ?? option.appliance;
                   return <option key={option.id} value={option.id}>{option.brandLabel} {option.code} · {applianceLabel} — {option.title}</option>;
@@ -344,6 +346,7 @@ export function QuoteCheckTool() {
             {selectedCode && (
               <div className="mt-3 rounded-lg border border-line bg-canvas p-3">
                 <p className="text-sm font-semibold text-ink">{selectedCode.brandLabel} {selectedCode.code}: {selectedCode.title}</p>
+                {locale !== "en" && <p className="mt-2 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
                 <p className="mt-1 text-sm leading-6 text-ink-soft">{selectedCode.meaning}</p>
                 <p className="mt-2 text-xs leading-5 text-ink-soft">This guide does not establish which part has failed or prove the quoted repair is wrong.</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
@@ -356,18 +359,18 @@ export function QuoteCheckTool() {
             )}
           </section>
 
-          <div role="group" aria-label="Quote amount entry method" className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas-muted p-2">
+          <div role="group" aria-label={t("tools.ui.quoteEntryMethod")} className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas-muted p-2">
             <button type="button" aria-pressed={entryMode === "total"} onClick={() => setEntryMode("total")} className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold ${entryMode === "total" ? "bg-action text-white" : "text-ink hover:bg-canvas"}`}>
-              Enter one total
+              {t("tools.ui.enterTotal")}
             </button>
             <button type="button" aria-pressed={entryMode === "itemized"} onClick={() => setEntryMode("itemized")} className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold ${entryMode === "itemized" ? "bg-action text-white" : "text-ink hover:bg-canvas"}`}>
-              Itemize quote
+              {t("tools.ui.itemizeQuote")}
             </button>
           </div>
 
           {entryMode === "total" ? (
             <label htmlFor="technician-quote" className="block text-sm font-medium text-ink">
-              Technician&apos;s quote total ({form.currency})
+              {t("tools.ui.technicianQuoteTotal", { currency: form.currency })}
               <input
                 id="technician-quote"
                 type="number"
@@ -387,11 +390,11 @@ export function QuoteCheckTool() {
             </label>
           ) : (
             <section aria-labelledby="quote-line-items-title" className="rounded-xl border border-line bg-canvas-muted p-4">
-              <h3 id="quote-line-items-title" className="font-semibold text-ink">Quote line items</h3>
+              <h3 id="quote-line-items-title" className="font-semibold text-ink">{t("tools.ui.quoteLineItems")}</h3>
               <p className="mt-1 text-xs leading-5 text-ink-soft">Add the written items exactly as shown. The total below is the sum of your entries in {form.currency}.</p>
               <form onSubmit={(event) => { event.preventDefault(); addLineItem(); }} className="mt-3 space-y-3">
                 <label htmlFor="new-quote-line-description" className="block text-sm font-medium text-ink">
-                  Line-item description
+                  {t("tools.ui.lineDescription")}
                   <input id="new-quote-line-description" type="text" maxLength={120} value={newItemDescription} onChange={(event) => setNewItemDescription(event.target.value)} className={INPUT_CLASS} placeholder="For example, Drain pump" />
                 </label>
                 <div className="flex items-end gap-2">
@@ -400,7 +403,7 @@ export function QuoteCheckTool() {
                     <input id="new-quote-line-amount" type="number" inputMode="decimal" min={0} max={100000} step="0.01" value={newItemAmount} onChange={(event) => setNewItemAmount(event.target.value)} className={INPUT_CLASS} placeholder="0.00" />
                   </label>
                   <button type="submit" className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-md bg-action px-3 font-semibold text-white hover:bg-action-hover">
-                    <Plus aria-hidden="true" className="h-4 w-4" /><span className="sr-only sm:not-sr-only">Add item</span>
+                    <Plus aria-hidden="true" className="h-4 w-4" /><span className="sr-only sm:not-sr-only">{t("tools.ui.addItem")}</span>
                   </button>
                 </div>
               </form>
@@ -448,7 +451,7 @@ export function QuoteCheckTool() {
             <Wrench aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-primary-700" />
             <div className="min-w-0">
               <h2 id="quote-result-title" className="text-lg font-semibold text-ink">
-                Quote comparison
+                {t("tools.ui.quoteComparison")}
               </h2>
               {!form.appliance || !form.fault ? (
                 <p className="mt-2 text-sm leading-6 text-ink-soft">
@@ -456,7 +459,7 @@ export function QuoteCheckTool() {
                 </p>
               ) : !benchmark ? (
                 <div className="mt-3 rounded-lg border border-line bg-canvas-muted p-4">
-                  <h3 className="font-semibold text-ink">No reliable benchmark for this selection</h3>
+                  <h3 className="font-semibold text-ink">{t("tools.ui.noBenchmark")}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink-soft">
                     We do not have a comparable published range for this appliance, fault, and currency combination. We will not guess or convert prices from another market. Consider getting two local written quotes and asking whether each includes diagnosis, call-out, parts, labor, and tax.
                   </p>
@@ -490,6 +493,7 @@ export function QuoteCheckTool() {
                   )}
 
                   <div className="mt-4 rounded-lg border border-line bg-canvas-muted p-4">
+                    {locale !== "en" && <p className="mb-2 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">What this range covers</p>
                     <p className="mt-2 text-sm leading-6 text-ink-soft">{benchmark.scopeNote}</p>
                     {benchmark.confidence === "limited" && (
@@ -559,12 +563,12 @@ export function QuoteCheckTool() {
 
         {negotiationScript && (
           <section aria-labelledby="negotiation-script-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-            <h2 id="negotiation-script-title" className="text-lg font-semibold text-ink">Ready-to-use negotiation script</h2>
+            <h2 id="negotiation-script-title" className="text-lg font-semibold text-ink">{t("tools.ui.negotiationScript")}</h2>
             <p className="mt-2 text-sm leading-6 text-ink-soft">A polite request for the written, model-specific reasoning behind the estimate—not an accusation or diagnosis.</p>
-            <label htmlFor="negotiation-script" className="sr-only">Negotiation script</label>
-            <textarea id="negotiation-script" aria-label="Negotiation script" readOnly rows={10} value={negotiationScript} className={`${INPUT_CLASS} resize-y py-3 text-sm leading-6`} />
+            <label htmlFor="negotiation-script" className="sr-only">{t("tools.ui.negotiationScriptLabel")}</label>
+            <textarea id="negotiation-script" aria-label={t("tools.ui.negotiationScriptLabel")} readOnly rows={10} value={negotiationScript} className={`${INPUT_CLASS} resize-y py-3 text-sm leading-6`} />
             <button type="button" onClick={copyNegotiationScript} className="mt-3 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover">
-              <Copy aria-hidden="true" className="h-4 w-4" />Copy script
+              <Copy aria-hidden="true" className="h-4 w-4" />{t("tools.ui.copyScript")}
             </button>
             <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-soft">{copyStatus}</p>
           </section>
@@ -572,7 +576,7 @@ export function QuoteCheckTool() {
 
         <section aria-labelledby="technician-questions-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
           <h2 id="technician-questions-title" className="text-lg font-semibold text-ink">
-            3 smart questions for your technician
+            {t("tools.ui.smartQuestions")}
           </h2>
           {form.fault ? (
             <ol className="mt-3 space-y-3 text-sm leading-6 text-ink-soft">

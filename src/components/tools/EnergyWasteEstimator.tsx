@@ -13,6 +13,7 @@ import {
 } from "@/lib/tools/energy-waste";
 import type { Market } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
+import { useI18n } from "@/lib/i18n/i18n-context";
 
 interface EnergyWasteEstimatorProps {
   onApply?: (monthlySavings: number, currency: EnergyWasteCurrency) => void;
@@ -37,6 +38,7 @@ function formatKwh(value: number): string {
 }
 
 export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
+  const { t } = useI18n();
   const { market, marketReady, marketVersion } = useMarket();
   const [applianceId, setApplianceId] = useState<EnergyWasteApplianceId>("refrigerator");
   const [conditionId, setConditionId] = useState(
@@ -100,10 +102,10 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
       <header className="max-w-3xl">
         <p className="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">
           <Zap aria-hidden="true" className="h-4 w-4" />
-          Energy estimate
+          {t("tools.ui.energyEstimate")}
         </p>
         <h2 id="energy-waste-title" className="mt-3 text-2xl font-semibold tracking-tight text-ink">
-          Hidden Energy Waste
+          {t("tools.ui.hiddenEnergyWaste")}
         </h2>
         <p className="mt-2 text-sm leading-6 text-ink-soft">
           Estimate the extra electricity a fault or older appliance might use. These are planning
@@ -114,7 +116,7 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label htmlFor="energy-appliance" className="block text-sm font-medium text-ink">
-          Appliance type
+          {t("tools.ui.applianceTypeLabel")}
           <select
             id="energy-appliance"
             value={applianceId}
@@ -130,7 +132,7 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
         </label>
 
         <label htmlFor="energy-condition" className="block text-sm font-medium text-ink">
-          Fault / condition
+          {t("tools.ui.faultCondition")}
           <select
             id="energy-condition"
             value={conditionId}
@@ -149,7 +151,7 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
         </label>
 
         <label htmlFor="energy-annual-use" className="block text-sm font-medium text-ink">
-          Annual appliance use (kWh/year)
+          {t("tools.ui.annualUse")}
           <input
             id="energy-annual-use"
             type="number"
@@ -173,7 +175,7 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
 
         <div className="grid grid-cols-2 gap-3">
           <label htmlFor="energy-rate-preset" className="block text-sm font-medium text-ink">
-            Rate preset
+            {t("tools.ui.ratePreset")}
             <select
               id="energy-rate-preset"
               value={ratePresetId}
@@ -189,7 +191,7 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
           </label>
 
           <label htmlFor="energy-rate" className="block text-sm font-medium text-ink">
-            Local rate ({currency}/kWh)
+            {t("tools.ui.localRate", { currency })}
             <input
               id="energy-rate"
               type="number"
@@ -231,22 +233,22 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
 
       <div
         role="region"
-        aria-label="Energy waste estimate"
+        aria-label={t("tools.ui.energyEstimate")}
         aria-live="polite"
         className="mt-5 grid gap-3 sm:grid-cols-3"
       >
         <div className="rounded-lg border border-line bg-canvas-muted p-4">
-          <p className="text-xs uppercase tracking-wide text-ink-soft">Estimated extra use</p>
+          <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.extraUse")}</p>
           <p className="mt-1 text-xl font-semibold text-ink">{formatKwh(estimate.extraKwhPerYear)} kWh</p>
           <p className="text-xs text-ink-soft">per year</p>
         </div>
         <div className="rounded-lg border border-line bg-canvas-muted p-4">
-          <p className="text-xs uppercase tracking-wide text-ink-soft">Estimated cost</p>
+          <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.estimatedCost")}</p>
           <p className="mt-1 text-xl font-semibold text-ink">{formatMoney(estimate.annualCost, currency)}</p>
           <p className="text-xs text-ink-soft">per year</p>
         </div>
         <div className="rounded-lg border border-line bg-canvas-muted p-4">
-          <p className="text-xs uppercase tracking-wide text-ink-soft">5-year energy loss</p>
+          <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.fiveYearLoss")}</p>
           <p className="mt-1 text-xl font-semibold text-ink">{formatMoney(estimate.fiveYearCost, currency)}</p>
           <p className="text-xs text-ink-soft">at this rate, before rate changes</p>
         </div>
@@ -263,11 +265,11 @@ export function EnergyWasteEstimator({ onApply }: EnergyWasteEstimatorProps) {
             }}
             className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           >
-            Apply Energy Savings to Fix-vs-Replace Calculator
+            {t("tools.ui.applyEnergy")}
           </button>
         ) : (
           <Link href="/fix-or-replace" className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-primary-600 px-5 text-sm font-semibold text-white hover:bg-primary-700">
-            Open Fix-vs-Replace Calculator
+            {t("tools.ui.openFixCalculator")}
           </Link>
         )}
         {applied && onApply && (

@@ -6,6 +6,7 @@ import { ArrowRight, Calculator, Info, RotateCcw, ShieldAlert, Wrench } from "lu
 import { EnergyWasteEstimator } from "@/components/tools/EnergyWasteEstimator";
 import { applianceCategories } from "@/data/catalog";
 import { MARKET_CURRENCY } from "@/lib/market/market";
+import { useI18n } from "@/lib/i18n/i18n-context";
 import { useMarket } from "@/lib/market/market-context";
 import {
   calculateFixOrReplace,
@@ -106,6 +107,7 @@ const VERDICT_STYLES: Record<
 };
 
 export function FixOrReplaceCalculator() {
+  const { t } = useI18n();
   const searchParams = useSearchParams();
   const { market, marketReady, marketVersion } = useMarket();
   const isHandoff = searchParams.get("handoff") === "diagnostic";
@@ -205,7 +207,7 @@ export function FixOrReplaceCalculator() {
       <section aria-labelledby="calculator-inputs-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 id="calculator-inputs-title" className="text-lg font-semibold text-ink">
-            Your numbers
+            {t("tools.ui.fixNumbers")}
           </h2>
           <div role="group" aria-label="Currency" className="inline-flex rounded-md border border-line p-0.5">
             {CURRENCIES.map((code) => (
@@ -235,21 +237,21 @@ export function FixOrReplaceCalculator() {
         <div className="mt-5 space-y-5">
           <NumberField
             id="repair-cost"
-            label={`Repair quote (${currency})`}
+            label={t("tools.ui.repairQuote", { currency })}
             hint="The price you were quoted for this specific fault, parts and labour included."
             value={isHandoff && !handoffEntered.repairCost ? "" : input.repairCost}
             onChange={(value) => isHandoff ? updateHandoffNumber("repairCost", value) : update("repairCost", value ?? 0)}
           />
           <NumberField
             id="replacement-cost"
-            label={`New appliance price (${currency})`}
+            label={t("tools.ui.newAppliancePrice", { currency })}
             hint="A like-for-like replacement, before delivery and installation."
             value={isHandoff && !handoffEntered.replacementCost ? "" : input.replacementCost}
             onChange={(value) => isHandoff ? updateHandoffNumber("replacementCost", value) : update("replacementCost", value ?? 0)}
           />
           <NumberField
             id="installation-cost"
-            label={`Delivery / installation (${currency})`}
+            label={t("tools.ui.deliveryInstall", { currency })}
             hint="Connection, levelling, old-machine removal, or disposal."
             value={isHandoff && !handoffEntered.installationCost ? "" : input.installationCost ?? 0}
             onChange={(value) => isHandoff ? updateHandoffNumber("installationCost", value) : update("installationCost", value ?? 0)}
@@ -257,7 +259,7 @@ export function FixOrReplaceCalculator() {
 
           <div>
             <label htmlFor="age-years" className="flex items-center justify-between text-sm font-medium text-ink">
-              <span>Age of the appliance</span>
+              <span>{t("tools.ui.applianceAge")}</span>
               <span className="font-mono text-ink-soft">{isHandoff && !handoffEntered.ageYears ? "Not entered" : `${input.ageYears} yr`}</span>
             </label>
             <input
@@ -278,7 +280,7 @@ export function FixOrReplaceCalculator() {
 
           <div>
             <label htmlFor="expected-life" className="flex items-center justify-between text-sm font-medium text-ink">
-              <span>Expected service life</span>
+              <span>{t("tools.ui.expectedLife")}</span>
               <span className="font-mono text-ink-soft">{isHandoff && !handoffEntered.expectedLifeYears ? "Not entered" : `${input.expectedLifeYears} yr`}</span>
             </label>
             <input
@@ -299,7 +301,7 @@ export function FixOrReplaceCalculator() {
 
           <NumberField
             id="energy-savings"
-            label={`Monthly energy saving from new (${currency})`}
+            label={t("tools.ui.monthlyEnergySaving", { currency })}
             hint={isHandoff ? "Optional. Leave blank to give no energy-saving credit; no savings are assumed." : "Optional. Leave at 0 if you do not want to credit efficiency gains."}
             value={isHandoff && !handoffEntered.monthlyEnergySavings ? "" : input.monthlyEnergySavings ?? 0}
             step={0.01}
@@ -315,7 +317,7 @@ export function FixOrReplaceCalculator() {
             className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-md border border-line px-4 text-sm font-medium text-ink hover:border-primary-500 hover:bg-primary-50"
           >
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
-            Reset example numbers
+            {t("tools.ui.resetExamples")}
           </button>
         )}
       </section>
@@ -323,7 +325,7 @@ export function FixOrReplaceCalculator() {
       <section aria-labelledby="calculator-result-title" aria-live="polite" className="space-y-5">
         {!result || !verdict ? (
           <div className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-            <h2 id="calculator-result-title" className="text-xl font-semibold text-ink">No comparison yet</h2>
+            <h2 id="calculator-result-title" className="text-xl font-semibold text-ink">{t("tools.ui.noComparison")}</h2>
             <p className="mt-3 text-sm leading-6 text-ink-soft">Enter your actual repair quote, like-for-like replacement price, delivery/installation cost, appliance age, and expected service life. These values are not inferred from the diagnostic code.</p>
           </div>
         ) : (
@@ -354,7 +356,7 @@ export function FixOrReplaceCalculator() {
           <div className="mt-5 space-y-3">
             <div>
               <div className="flex items-center justify-between text-sm text-ink">
-                <span>Repair route</span>
+                <span>{t("tools.ui.repairRoute")}</span>
                 <span className="font-mono font-semibold">{money(result.repairTotal)}</span>
               </div>
               <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-canvas/70">
@@ -363,7 +365,7 @@ export function FixOrReplaceCalculator() {
             </div>
             <div>
               <div className="flex items-center justify-between text-sm text-ink">
-                <span>Replace route</span>
+                <span>{t("tools.ui.replaceRoute")}</span>
                 <span className="font-mono font-semibold">{money(result.replaceTotal)}</span>
               </div>
               <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-canvas/70">
@@ -375,21 +377,21 @@ export function FixOrReplaceCalculator() {
 
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-lg border border-line bg-canvas p-4">
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Life left</p>
+            <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.lifeLeft")}</p>
             <p className="mt-1 text-xl font-semibold text-ink">{result.remainingLifeYears} yr</p>
           </div>
           <div className="rounded-lg border border-line bg-canvas p-4">
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Repair vs new</p>
+            <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.repairVsNew")}</p>
             <p className="mt-1 text-xl font-semibold text-ink">{result.repairCostSharePercent}%</p>
           </div>
           <div className="rounded-lg border border-line bg-canvas p-4">
-            <p className="text-xs uppercase tracking-wide text-ink-soft">Annual upkeep</p>
+            <p className="text-xs uppercase tracking-wide text-ink-soft">{t("tools.ui.annualUpkeep")}</p>
             <p className="mt-1 text-xl font-semibold text-ink">{money(result.annualMaintenanceBudget)}</p>
           </div>
         </div>
 
         <div className="rounded-xl border border-line bg-canvas p-5">
-          <h3 className="font-semibold text-ink">Why this result</h3>
+          <h3 className="font-semibold text-ink">{t("tools.ui.whyResult")}</h3>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-ink-soft">
             {result.reasons.map((reason) => (
               <li key={reason} className="flex gap-2">
@@ -399,7 +401,7 @@ export function FixOrReplaceCalculator() {
             ))}
           </ul>
           <details className="mt-4 rounded-lg bg-canvas-muted p-4 text-sm leading-6 text-ink-soft">
-            <summary className="cursor-pointer font-medium text-ink">How the estimate works</summary>
+            <summary className="cursor-pointer font-medium text-ink">{t("tools.ui.howEstimateWorks")}</summary>
             <p className="mt-2">
               The repair route adds your quote, an annual maintenance budget of{" "}
               {money(result.annualMaintenanceBudget)} (higher for older machines), and the energy a

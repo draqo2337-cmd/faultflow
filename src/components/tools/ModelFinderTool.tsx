@@ -9,6 +9,7 @@ import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
 import { decodeModelNumber } from "@/lib/model-number-decoder";
 import { getOfficialRecallPortal } from "@/lib/recalls/official-portals";
 import { useMarket } from "@/lib/market/market-context";
+import { useI18n } from "@/lib/i18n/i18n-context";
 import type { CatalogAppliance } from "@/types/catalog";
 
 export interface ModelFinderCode {
@@ -41,6 +42,7 @@ function errorCodeBrowseHref(brand: string, appliance: CatalogAppliance): string
 }
 
 export function ModelFinderTool({ codes }: Props) {
+  const { locale, t } = useI18n();
   const [modelNumber, setModelNumber] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("");
   const [selectedAppliance, setSelectedAppliance] = useState<CatalogAppliance | "">("");
@@ -88,39 +90,39 @@ export function ModelFinderTool({ codes }: Props) {
   return (
     <div className="space-y-6">
       <section className="rounded-xl border border-line bg-canvas p-5 sm:p-6" aria-labelledby="model-finder-controls">
-        <h2 id="model-finder-controls" className="text-xl font-semibold text-ink">Choose your appliance</h2>
+        <h2 id="model-finder-controls" className="text-xl font-semibold text-ink">{t("tools.ui.chooseApplianceModel")}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-soft">
           Select the appliance and brand, or enter the model number first for a cautious prefix hint. The code suggestions below are brand-and-category matches, not confirmation that a code applies to your exact model.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           <label className="text-sm font-medium text-ink">
-            Appliance type
+            {t("tools.ui.applianceTypeLabel")}
             <select
-              aria-label="Appliance type"
+              aria-label={t("tools.ui.applianceTypeLabel")}
               value={activeAppliance}
               onChange={(event) => setSelectedAppliance(event.target.value as CatalogAppliance | "")}
               className={FIELD_CLASS}
             >
-              <option value="">Choose an appliance</option>
+              <option value="">{t("tools.ui.chooseAppliance")}</option>
               {applianceCategories.map((category) => <option key={category.slug} value={category.slug}>{category.label}</option>)}
             </select>
           </label>
           <label className="text-sm font-medium text-ink">
-            Brand
+            {t("tools.brand")}
             <select
-              aria-label="Brand"
+              aria-label={t("tools.brand")}
               value={activeBrand}
               onChange={(event) => setSelectedBrand(event.target.value)}
               className={FIELD_CLASS}
             >
-              <option value="">Choose a brand</option>
+              <option value="">{t("tools.ui.chooseBrand")}</option>
               {brands.map((brand) => <option key={brand.slug} value={brand.slug}>{brand.name}</option>)}
             </select>
           </label>
           <label className="text-sm font-medium text-ink">
-            Model number <span className="font-normal text-ink-soft">(optional)</span>
+            {t("tools.ui.modelNumber")} <span className="font-normal text-ink-soft">{t("tools.ui.optional")}</span>
             <input
-              aria-label="Model number"
+              aria-label={t("tools.ui.modelNumber")}
               type="text"
               autoComplete="off"
               maxLength={120}
@@ -138,7 +140,7 @@ export function ModelFinderTool({ codes }: Props) {
           <div className="flex items-start gap-3">
             <Search aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary-700" />
             <div className="min-w-0">
-              <h2 id="model-number-hint" className="font-semibold text-ink">Model-prefix hint</h2>
+              <h2 id="model-number-hint" className="font-semibold text-ink">{t("tools.ui.modelPrefixHint")}</h2>
               {guess ? (
                 <>
                   <p className="mt-1 text-sm leading-6 text-ink">
@@ -161,11 +163,12 @@ export function ModelFinderTool({ codes }: Props) {
 
       {activeBrand && activeAppliance ? (
         <section className="rounded-xl border border-line bg-canvas p-5 sm:p-6" aria-labelledby="rating-plate-heading">
-          <h2 id="rating-plate-heading" className="text-xl font-semibold text-ink">Where to look for the rating plate</h2>
+          <h2 id="rating-plate-heading" className="text-xl font-semibold text-ink">{t("tools.ui.ratingPlate")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{brandInfo?.name} · {categoryInfo?.label}</p>
           <DiagnosticDiagram id="rating-plate-locations" highlightAppliance={activeAppliance as CatalogAppliance} />
           {guide ? (
             <div className="mt-4 rounded-lg border border-primary-200 bg-primary-50 p-4">
+              {locale !== "en" && <p className="mb-2 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
               <h3 className="font-semibold text-ink">Manufacturer-published location guidance</h3>
               <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-ink">
                 {guide.locations.map((location) => <li key={location}>{location}</li>)}
@@ -191,7 +194,7 @@ export function ModelFinderTool({ codes }: Props) {
         </section>
       ) : (
         <section className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
-          <h2 className="text-xl font-semibold text-ink">Rating-plate guide</h2>
+          <h2 className="text-xl font-semibold text-ink">{t("tools.ui.ratingPlateGuide")}</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">Choose an appliance and brand to see any sourced location guidance. Label positions vary by model; do not remove covers to look for one.</p>
           <DiagnosticDiagram id="rating-plate-locations" />
         </section>
@@ -248,6 +251,7 @@ export function ModelFinderTool({ codes }: Props) {
 
         <div className="mt-5 border-t border-line pt-4">
           <h3 className="font-semibold text-ink">Source-cited issue references</h3>
+          {issueReferences.length > 0 && locale !== "en" && <p className="mt-2 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
           <p className="mt-1 text-sm leading-6 text-ink-soft">
             Existing FaultFlow error-code guides may describe manufacturer-documented fault patterns for your selection. These references are not recall findings, do not establish how common an issue is, and may not apply to your exact model.
           </p>

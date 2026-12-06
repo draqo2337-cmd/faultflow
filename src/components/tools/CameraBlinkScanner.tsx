@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Camera, CameraOff, CircleHelp, ExternalLink, RotateCcw, ShieldCheck } from "lucide-react";
 import { findBlinkCode, type BlinkCodeBrand } from "@/data/blink-codes";
 import type { CatalogAppliance } from "@/types/catalog";
+import { useI18n } from "@/lib/i18n/i18n-context";
 import {
   CAMERA_SAMPLE_INTERVAL_MS,
   createCameraBlinkState,
@@ -78,6 +79,7 @@ function stopMediaStream(stream: MediaStream): void {
 }
 
 export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptions }: CameraBlinkScannerProps) {
+  const { locale, t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -201,7 +203,7 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
           <Camera aria-hidden="true" className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h3 id="camera-blink-title" className="text-lg font-semibold text-ink">Scan with Camera</h3>
+          <h3 id="camera-blink-title" className="text-lg font-semibold text-ink">{t("tools.ui.scanCamera")}</h3>
           <p id="camera-blink-instructions" className="mt-1 text-sm leading-6 text-ink-soft">
             Aim the circle at the blinking LED for about 10 seconds. Keep the appliance closed and do not touch it while scanning.
           </p>
@@ -214,7 +216,7 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
           {status !== "active" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 px-5 text-center text-white">
               <CameraOff aria-hidden="true" className="h-8 w-8 text-slate-300" />
-              <p className="text-sm leading-6">Camera preview appears here after you start scanning.</p>
+              <p className="text-sm leading-6">{t("tools.ui.cameraPreviewWait")}</p>
             </div>
           )}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -226,13 +228,13 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
         <div className="min-w-0">
           <div className="rounded-xl border border-line bg-canvas-muted p-4">
             <div className="flex items-center justify-between gap-3">
-              <h4 className="font-semibold text-ink">Detected blinks</h4>
+              <h4 className="font-semibold text-ink">{t("tools.ui.detectedBlinks")}</h4>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${status === "active" ? "bg-diy-50 text-diy-900" : "bg-canvas text-ink-soft"}`}>
-                {status === "active" ? "Scanning" : status === "requesting" ? "Connecting" : status === "unsupported" ? "Not supported" : "Ready"}
+                {status === "active" ? t("tools.ui.cameraScanning") : status === "requesting" ? t("tools.ui.cameraConnecting") : status === "unsupported" ? t("tools.ui.cameraUnsupported") : t("tools.ui.cameraReady")}
               </span>
             </div>
             <p className="mt-3 text-center font-mono text-5xl font-semibold tabular-nums text-ink" aria-label={`${count} camera-detected blinks`}>{count}</p>
-            <p className="mt-1 text-center text-sm text-ink-soft">{completedCount === null ? "current cycle" : `last completed cycle: ${completedCount}`}</p>
+            <p className="mt-1 text-center text-sm text-ink-soft">{completedCount === null ? t("tools.ui.currentCycle") : t("tools.ui.lastCycle", { count: completedCount })}</p>
             <div role="img" aria-label="Recent brightness waveform from the camera target" className="mt-4 flex h-14 items-end gap-1 overflow-hidden rounded-md bg-canvas px-2 py-1">
               {detector.samples.slice(-WAVEFORM_SAMPLE_LIMIT).map((sample, index) => (
                 <span key={`${sample.at}-${index}`} aria-hidden="true" className={`min-w-1 flex-1 rounded-sm ${sample.luminance > 180 ? "bg-primary-600" : "bg-primary-300"}`} style={{ height: `${Math.max(4, Math.min(100, Math.round(sample.luminance / 2.55)))}%` }} />
@@ -242,15 +244,15 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
             <div className="mt-3 flex flex-wrap gap-2">
               {status === "active" ? (
                 <button type="button" onClick={stopCamera} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-pro-action px-4 font-semibold text-white hover:bg-pro-action-hover">
-                  <CameraOff aria-hidden="true" className="h-4 w-4" />Stop camera
+                  <CameraOff aria-hidden="true" className="h-4 w-4" />{t("tools.ui.cameraStop")}
                 </button>
               ) : (
                 <button type="button" onClick={startCamera} disabled={status === "requesting"} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover disabled:cursor-wait disabled:opacity-60">
-                  <Camera aria-hidden="true" className="h-4 w-4" />{status === "requesting" ? "Requesting camera…" : status === "stopped" ? "Scan again" : "Start camera"}
+                  <Camera aria-hidden="true" className="h-4 w-4" />{status === "requesting" ? t("tools.ui.cameraRequesting") : status === "stopped" ? t("tools.ui.cameraAgain") : t("tools.ui.cameraStart")}
                 </button>
               )}
               <button type="button" onClick={resetDetector} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-line bg-canvas px-4 font-semibold text-ink hover:bg-canvas-muted">
-                <RotateCcw aria-hidden="true" className="h-4 w-4" />Reset count
+                <RotateCcw aria-hidden="true" className="h-4 w-4" />{t("tools.ui.cameraReset")}
               </button>
             </div>
             {errorMessage && <p role="alert" className="mt-3 rounded-lg border border-safety-400 bg-safety-50 p-3 text-sm leading-5 text-safety-900">{errorMessage}</p>}
@@ -264,18 +266,19 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
             <p role="status" className="rounded-lg border border-safety-300 bg-safety-50 p-4 text-sm leading-6 text-safety-900">Select the indicator from your exact model manual before interpreting this count.</p>
           ) : match ? (
             <article className="rounded-xl border border-line bg-canvas p-5">
-              <div className="flex items-center gap-2 text-sm font-semibold text-primary-700"><ShieldCheck aria-hidden="true" className="h-4 w-4" />Cited blink-code match</div>
+              <div className="flex items-center gap-2 text-sm font-semibold text-primary-700"><ShieldCheck aria-hidden="true" className="h-4 w-4" />{t("tools.ui.citedMatch")}</div>
               <h4 className="mt-2 text-lg font-semibold text-ink">{completedCount} {completedCount === 1 ? "blink" : "blinks"} — {match.code}</h4>
               <p className="mt-2 leading-6 text-ink-soft">{match.meaning}</p>
-              <p className="mt-2 text-sm leading-6 text-ink-soft"><strong className="text-ink">Model scope:</strong> {match.modelScopeNote}</p>
+              <p className="mt-2 text-sm leading-6 text-ink-soft"><strong className="text-ink">{t("tools.modelScope")}:</strong> {match.modelScopeNote}</p>
+              {locale !== "en" && <p className="mt-2 text-xs leading-5 text-ink-soft">{t("technical.sourceLanguageNote")}</p>}
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                <Link href={match.faultflowHref} className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary-700 underline underline-offset-2">Open related FaultFlow guide <ExternalLink aria-hidden="true" className="h-4 w-4" /></Link>
+                <Link href={match.faultflowHref} className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-primary-700 underline underline-offset-2">{t("tools.openGuide")} <ExternalLink aria-hidden="true" className="h-4 w-4" /></Link>
                 <a href={match.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1 font-medium text-primary-700 underline underline-offset-2">{match.source.publisher} source <ExternalLink aria-hidden="true" className="h-4 w-4" /></a>
               </div>
             </article>
           ) : (
             <div className="rounded-xl border border-line bg-canvas p-4">
-              <h4 className="font-semibold text-ink">No cited code match found</h4>
+              <h4 className="font-semibold text-ink">{t("tools.noCodeMatch")}</h4>
               <p className="mt-1 text-sm leading-6 text-ink-soft">FaultFlow has no verified mapping for this blink count on the selected brand and appliance. Check the exact model manual rather than assuming a code.</p>
             </div>
           )}

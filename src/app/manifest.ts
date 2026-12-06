@@ -6,10 +6,16 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_NAME} — Interactive appliance diagnostics`,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
-    start_url: "/",
+    id: "/",
+    start_url: "/?source=pwa",
     display: "standalone",
+    orientation: "any",
     background_color: "#ffffff",
     theme_color: "#2563eb",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+    categories: ["utilities", "lifestyle"],
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
+    ],
   };
 }

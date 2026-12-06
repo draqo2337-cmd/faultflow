@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
+import { TranslatedText } from "@/lib/i18n/i18n-context";
+import type { MessageKey } from "@/lib/i18n/messages/en";
 
-const FOOTER_LINKS = [
-  { href: "/diagnose", label: "Browse diagnostics" },
-  { href: "/fix-or-replace", label: "Fix or replace?" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/contact#contact-form", label: "Report a content issue" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms" },
+const FOOTER_LINKS: readonly { href: string; key: MessageKey }[] = [
+  { href: "/diagnose", key: "footer.browse" },
+  { href: "/fix-or-replace", key: "footer.fixReplace" },
+  { href: "/how-it-works", key: "footer.howItWorks" },
+  { href: "/about", key: "footer.about" },
+  { href: "/contact", key: "footer.contact" },
+  { href: "/contact#contact-form", key: "footer.report" },
+  { href: "/privacy-policy", key: "footer.privacy" },
+  { href: "/terms", key: "footer.terms" },
 ];
 
 /**
@@ -30,11 +32,7 @@ export async function Footer() {
           <div>
             <p className="text-sm font-semibold text-ink">{SITE_NAME}</p>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
-              FaultFlow provides general troubleshooting guidance for informational
-              purposes only and is not professional repair advice. Always follow the
-              manufacturer&rsquo;s safety instructions, and use a licensed
-              professional for gas, sealed refrigerant, or mains-voltage work. Cost
-              figures are technical estimates, not quotes.
+              <TranslatedText id="footer.disclaimer" />
             </p>
           </div>
           <nav aria-label="Footer" className="text-sm">
@@ -42,7 +40,7 @@ export async function Footer() {
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="inline-flex min-h-[44px] items-center text-ink-soft hover:text-primary-700">
-                    {link.label}
+                    <TranslatedText id={link.key} />
                   </Link>
                 </li>
               ))}
@@ -50,10 +48,7 @@ export async function Footer() {
           </nav>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-ink-soft">
-          <p>
-            &copy; {year} {SITE_NAME}. Community fix rates are shown only after a
-            minimum number of deduplicated community reports.
-          </p>
+          <p>&copy; {year} {SITE_NAME}. <TranslatedText id="footer.community" /></p>
         </div>
       </div>
     </footer>

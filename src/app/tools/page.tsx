@@ -15,6 +15,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
+import { TranslatedText } from "@/lib/i18n/i18n-context";
 
 export const metadata: Metadata = {
   title: "Free Appliance Tools and Calculators",
@@ -133,13 +134,13 @@ export default function ToolsPage() {
 
       <header className="mt-6 max-w-3xl">
         <p className="inline-flex items-center rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-800">
-          Free, practical appliance helpers
+          <TranslatedText id="tools.eyebrow" />
         </p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Tools for appliance owners
+          <TranslatedText id="tools.title" />
         </h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Find a useful next step: count a blink pattern, organize model details, prepare warranty questions, compare a repair quote, or estimate the cost of keeping versus replacing an appliance.
+          <TranslatedText id="tools.intro" />
         </p>
       </header>
 
@@ -164,7 +165,7 @@ export default function ToolsPage() {
                   <h2 className="mt-5 text-lg font-semibold text-ink">{tool.title}</h2>
                   <p className="mt-2 flex-1 text-sm leading-6 text-ink-soft">{tool.description}</p>
                   <span className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-700">
-                    Open tool <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    <TranslatedText id="tools.open" /> <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </li>
@@ -174,7 +175,7 @@ export default function ToolsPage() {
       </section>
 
       <aside className="mt-8 rounded-xl border border-safety-300 bg-safety-50 p-4 text-sm leading-6 text-ink-soft">
-        The appliance passport is stored locally in this browser; the other tools use static guidance and on-device calculations. Estimates are educational starting points, not guarantees. Warranty information is not legal advice, and repair prices vary by model and region.
+        <TranslatedText id="tools.privacy" /> Estimates are educational starting points, not guarantees. Warranty information is not legal advice, and repair prices vary by model and region.
       </aside>
     </div>
   );
