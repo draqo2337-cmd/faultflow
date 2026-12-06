@@ -142,7 +142,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
                     type="button"
                     onClick={() => goBackTo(index)}
                     title={historyNode.title}
-                    className="max-w-[160px] truncate rounded-md px-2 py-1 text-ink-soft underline decoration-line underline-offset-2 hover:text-primary-700"
+                    className="inline-flex min-h-11 max-w-[160px] items-center truncate rounded-md px-2 text-ink-soft underline decoration-line underline-offset-2 hover:text-primary-700"
                   >
                     {isFirst ? "Start" : historyNode.title}
                   </button>
@@ -153,23 +153,40 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
         </ol>
       </nav>
 
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-canvas-muted">
+      <div
+        role="progressbar"
+        aria-label="Diagnostic progress"
+        aria-valuemin={1}
+        aria-valuemax={maxDepth}
+        aria-valuenow={Math.min(history.length, maxDepth)}
+        aria-valuetext={`Step ${history.length} of about ${maxDepth}`}
+        className="mt-3 h-2 w-full overflow-hidden rounded-full bg-canvas-muted"
+      >
         <div
           aria-hidden="true"
           className="h-full rounded-full bg-primary-500 transition-all duration-300"
           style={{ width: `${progressPercent}%` }}
         />
       </div>
-      <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-ink-soft">
-        <p>{`Step ${history.length} of about ${maxDepth}`}</p>
+      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">
+        <p aria-hidden="true">{`Step ${history.length} of about ${maxDepth}`}</p>
         {history.length > 1 && (
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-md px-2 py-1 font-medium text-primary-700 hover:bg-primary-50"
-          >
-            Start over
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => goBackTo(history.length - 2)}
+              className="inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-primary-700 hover:bg-primary-50"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex min-h-11 items-center rounded-md px-3 font-medium text-primary-700 hover:bg-primary-50"
+            >
+              Start over
+            </button>
+          </div>
         )}
       </div>
       <p role="status" aria-live="polite" className="sr-only">

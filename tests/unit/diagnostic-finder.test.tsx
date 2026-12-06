@@ -63,6 +63,7 @@ describe("DiagnosticFinder", () => {
     const user = userEvent.setup();
     render(<DiagnosticFinder trees={searchIndex} />);
     const easy = screen.getByRole("button", { name: "Easy" });
+    expect(easy).toHaveClass("min-h-[44px]");
     expect(easy).toHaveAttribute("aria-pressed", "false");
     await user.click(easy);
     expect(easy).toHaveAttribute("aria-pressed", "true");

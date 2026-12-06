@@ -84,7 +84,10 @@ describe("catalog routes", () => {
     expect(search).not.toHaveClass("outline-none");
     await user.type(search, "E61-04");
     expect(screen.getByText(/1 sourced entry matching/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Open code guide" })).toHaveAttribute("href", "/error-codes/siemens/e09");
+    const guideLink = screen.getByRole("link", { name: "Open code guide" });
+    expect(guideLink).toHaveAttribute("href", "/error-codes/siemens/e09");
+    expect(guideLink).toHaveClass("min-h-11");
+    expect(screen.getByRole("link", { name: /Manufacturer source/ })).toHaveClass("min-h-11");
     expect(filterErrorCodes({ query: "E61-04" })).toHaveLength(1);
   });
 

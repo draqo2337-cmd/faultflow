@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock3, FilterX, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, FilterX, Search, ShieldCheck } from "lucide-react";
 import { applianceCategories, brands, diagnosticAppliance } from "@/data/catalog";
 import { filterTrees, type SearchableTree } from "@/lib/search/trees";
 
@@ -26,7 +26,7 @@ function FilterChip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors ${
+      className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors ${
         active
           ? "border-primary-600 bg-primary-600 text-white"
           : "border-line bg-canvas text-ink-soft hover:border-primary-500 hover:text-ink"
@@ -131,7 +131,7 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
           <button
             type="button"
             onClick={clearFilters}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary-700 hover:bg-primary-50"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-2 text-sm font-medium text-primary-700 hover:bg-primary-50"
           >
             <FilterX aria-hidden="true" className="h-4 w-4" />
             Clear filters
@@ -157,19 +157,16 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
                     </span>
                   )}
                 </div>
-                <h3 className="mt-2 font-semibold text-ink">{tree.title}</h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-ink-soft">{tree.summary}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-ink-soft">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock3 aria-hidden="true" className="h-4 w-4" />
-                    {tree.estimatedTimeMinutes} min
-                  </span>
-                  <span className="capitalize">{tree.difficulty}</span>
-                  <span className="inline-flex items-center gap-1.5">
+                <h3 className="mt-2 line-clamp-1 font-semibold text-ink">{tree.title}</h3>
+                <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-5 text-ink-soft">{tree.summary}</p>
+                <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-line pt-2.5">
+                  <span className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold ${tree.hasHumanReview || tree.verificationStatus === "verified" ? "bg-diy-50 text-diy-800" : "bg-safety-50 text-safety-900"}`}>
                     <ShieldCheck aria-hidden="true" className="h-4 w-4" />
                     {tree.hasHumanReview ? "Field-Verified" : tree.verificationStatus === "verified" ? "Manufacturer-Sourced" : "Source check needed"}
                   </span>
-                  <ArrowRight aria-hidden="true" className="ml-auto h-4 w-4 text-primary-600 transition-transform group-hover:translate-x-0.5" />
+                  <span className="inline-flex min-h-10 items-center gap-1 font-semibold text-primary-700">
+                    Open diagnostic <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
               </Link>
             </li>

@@ -1,14 +1,11 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { push, pathname } = vi.hoisted(() => ({
-  push: vi.fn(),
-  pathname: { value: "/diagnose" },
-}));
+const { pathname } = vi.hoisted(() => ({ pathname: { value: "/diagnose" } }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push: vi.fn() }),
   usePathname: () => pathname.value,
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -19,62 +16,90 @@ import { MarketProvider, MARKET_STORAGE_KEY } from "@/lib/market/market-context"
 
 beforeEach(() => {
   pathname.value = "/diagnose";
-  push.mockReset();
   window.localStorage.clear();
+  document.body.style.overflow = "";
 });
 
 describe("Header", () => {
-  it("marks the active navigation item", () => {
+  it("shows the three navigation pillars and links the Find a Problem menu to existing hubs", async () => {
+    const user = userEvent.setup();
     render(<Header trees={searchIndex} />);
-    expect(screen.getByRole("link", { name: "Diagnostics" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "How it works" })).not.toHaveAttribute("aria-current");
-    expect(screen.getByRole("link", { name: "Brands" })).toHaveAttribute("href", "/brands");
-    expect(screen.getByRole("link", { name: "Error codes" })).toHaveAttribute("href", "/error-codes");
+
+    expect(screen.getByText("Find a Problem")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("href", "/tools");
+    expect(screen.getByRole("link", { name: "Emergency safety guidance" })).toHaveAttribute("href", "/how-it-works#safety-title");
+
+    await user.click(screen.getByText("Find a Problem"));
+    const findMenu = screen.getByText("Find a Problem").closest("details");
+    expect(findMenu?.open).toBe(true);
+    expect(within(findMenu as HTMLElement).getByRole("link", { name: "Guided diagnostics" })).toHaveAttribute("href", "/diagnose");
+    expect(within(findMenu as HTMLElement).getByRole("link", { name: "Error-code library" })).toHaveAttribute("href", "/error-codes");
+    expect(within(findMenu as HTMLElement).getByRole("link", { name: "Browse by brand" })).toHaveAttribute("href", "/brands");
   });
 
-  it("marks Tools active on tool routes and the appliance passport", () => {
-    pathname.value = "/tools/blink-counter";
-    const { rerender } = render(<Header trees={searchIndex} />);
-    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("aria-current", "page");
-
-    pathname.value = "/my-appliances";
-    rerender(<Header trees={searchIndex} />);
-    expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("aria-current", "page");
+  it("marks the Find a Problem pillar active on a diagnostic route", () => {
+    pathname.value = "/diagnose/samsung";
+    render(<Header trees={searchIndex} />);
+    expect(screen.getByText("Find a Problem").closest("summary")).toHaveAttribute("aria-current", "page");
   });
 
-  it("opens and closes the search dialog", async () => {
+  it("keeps every existing tool route reachable from the mobile menu", async () => {
+    const user = userEvent.setup();
+    render(<Header trees={searchIndex} />);
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    const menu = screen.getByRole("dialog", { name: "Navigation menu" });
+
+    for (const [label, href] of [
+      ["All tools", "/tools"],
+      ["Blink counter", "/tools/blink-counter"],
+      ["Quote check", "/tools/quote-check"],
+      ["Fix or replace", "/fix-or-replace"],
+      ["Warranty rights", "/tools/warranty-rights"],
+      ["Model finder", "/tools/model-finder"],
+      ["My appliances", "/my-appliances"],
+    ]) {
+      expect(within(menu).getByRole("link", { name: label })).toHaveAttribute("href", href);
+    }
+  });
+
+  it("opens and closes the search dialog from the header and Ctrl+K", async () => {
     const user = userEvent.setup();
     render(<Header trees={searchIndex} />);
 
     await user.click(screen.getByRole("button", { name: "Search tools, diagnostics, and error codes" }));
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toBeInTheDocument();
-
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
     await user.click(screen.getByRole("combobox", { name: /Search tools, diagnostics, and error codes by symptom/ }));
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  });
 
-  it("opens the search dialog with Ctrl+K", async () => {
-    const user = userEvent.setup();
-    render(<Header trees={searchIndex} />);
     await user.keyboard("{Control>}k{/Control}");
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
-  it("toggles the mobile menu", async () => {
+  it("focuses the mobile drawer, traps focus, closes on Escape, and restores focus", async () => {
     const user = userEvent.setup();
     render(<Header trees={searchIndex} />);
 
     const toggle = screen.getByRole("button", { name: "Open menu" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
     await user.click(toggle);
-    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
-    expect(document.getElementById("mobile-nav")).toBeInTheDocument();
+    const menu = screen.getByRole("dialog", { name: "Navigation menu" });
+    const closeButton = within(menu).getByRole("button", { name: "Close menu" });
+    expect(closeButton).toHaveFocus();
+    expect(document.body.style.overflow).toBe("hidden");
+
+    await user.keyboard("{Shift>}{Tab}{/Shift}");
+    const focusable = menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    expect(document.activeElement).toBe(focusable[focusable.length - 1]);
+    await user.keyboard("{Tab}");
+    expect(closeButton).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog", { name: "Navigation menu" })).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("");
+    expect(toggle).toHaveFocus();
   });
 
-  it("persists a selected market and exposes the mobile selector in the menu", async () => {
+  it("opens search from the mobile drawer and keeps its market selector available", async () => {
     const user = userEvent.setup();
     render(<MarketProvider><Header trees={searchIndex} /></MarketProvider>);
 
@@ -83,8 +108,14 @@ describe("Header", () => {
     expect(window.localStorage.getItem(MARKET_STORAGE_KEY)).toBe("UK");
 
     await user.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getAllByLabelText("Market for costs and safety")).toHaveLength(2);
-    expect(screen.getAllByLabelText("Market for costs and safety")[1]).toHaveValue("UK");
+    const menu = screen.getByRole("dialog", { name: "Navigation menu" });
+    const marketSelectors = within(menu).getAllByLabelText("Market for costs and safety");
+    expect(marketSelectors).toHaveLength(1);
+    expect(marketSelectors[0]).toHaveValue("UK");
+
+    await user.click(within(menu).getByRole("button", { name: "Search guides, codes, and symptoms" }));
+    expect(screen.getByRole("dialog", { name: /Search/ })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Navigation menu" })).not.toBeInTheDocument();
   });
 
   it("changes and persists the colour theme", async () => {
@@ -93,7 +124,6 @@ describe("Header", () => {
 
     await user.click(screen.getByRole("button", { name: /Colour theme/ }));
     await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
-
     expect(document.documentElement).toHaveAttribute("data-theme", "dark");
     expect(window.localStorage.getItem("faultflow:theme")).toBe("dark");
 

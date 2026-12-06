@@ -88,6 +88,32 @@ describe("DiagnosticEngine branching", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Rebalance heavy or single items before washing");
   });
 
+  it("exposes step progress and a one-step Back control with thumb-friendly answer targets", async () => {
+    const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
+    if (!tree) throw new Error("LG tree missing");
+    const user = userEvent.setup();
+    render(<DiagnosticEngine tree={tree} />);
+
+    const progress = screen.getByRole("progressbar", { name: "Diagnostic progress" });
+    expect(progress).toHaveAttribute("aria-valuemin", "1");
+    expect(progress).toHaveAttribute("aria-valuenow", "1");
+    expect(progress).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Step 1 of about /));
+
+    const firstNode = tree.nodes[tree.startNodeId];
+    if (firstNode.type !== "question") throw new Error("unexpected start");
+    const firstAnswer = screen.getByRole("button", { name: firstNode.options[0].label });
+    expect(firstAnswer).toHaveClass("min-h-[56px]");
+    await user.click(firstAnswer);
+    expect(progress).toHaveAttribute("aria-valuenow", "2");
+    expect(progress).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Step 2 of about /));
+
+    const back = screen.getByRole("button", { name: "Back" });
+    expect(back).toHaveClass("min-h-11");
+    await user.click(back);
+    expect(progress).toHaveAttribute("aria-valuenow", "1");
+    expect(screen.getByRole("heading", { name: firstNode.title })).toBeInTheDocument();
+  });
+
   it("copies a technician brief with the selected answer, safety check, suspected fault, and parts/tools", async () => {
     const selected = diagnosticTrees
       .flatMap((candidate) => collectTerminalPaths(candidate).map((path) => ({ tree: candidate, path })))

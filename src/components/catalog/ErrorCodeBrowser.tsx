@@ -151,15 +151,15 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
         {visible.map((entry) => <li key={entry.id}>
           <article className="h-full rounded-xl border border-line bg-canvas p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div><p className="font-mono text-sm font-bold text-primary-700">{entry.code}{entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""}</p><h2 className="mt-1 text-lg font-semibold text-ink">{entry.title}</h2></div>
+              <div className="min-w-0"><p className="font-mono text-sm font-bold text-primary-700">{entry.code}{entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""}</p><h2 className="mt-1 line-clamp-1 text-lg font-semibold text-ink">{entry.title}</h2></div>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.severity === "pro_only" ? "bg-pro-100 text-pro-900" : entry.severity === "caution" ? "bg-safety-100 text-safety-900" : "bg-diy-100 text-diy-900"}`}>{entry.severity.replace("_", " ")}</span>
             </div>
             <p className="mt-3 text-sm text-ink-soft">{brandBySlug(entry.brand)?.name ?? entry.brand} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
-            <p className="mt-3 text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
+            <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
             <div className="mt-3"><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-10 items-center rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Open code guide</Link>
-              <a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
+              <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-11 items-center rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Open code guide</Link>
+              <a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
             </div>
           </article>
         </li>)}
