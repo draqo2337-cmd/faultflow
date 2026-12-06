@@ -4,7 +4,7 @@ Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with m
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma + SQLite · Zod · Vitest + Testing Library**.
 
-> **Project status:** v0.7.0. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. It adds a mobile-first refresh, Emergency Mode, a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** See `CHANGELOG.md` for release notes.
+> **Project status:** v0.8.0. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. It adds Flowy, a lightweight multilingual helper with CSS/inline-SVG character effects, a contextual drawer, local source-constrained triage, resumable diagnosis, a dark-mode flashlight reveal, and an obstruction-aware mobile dock. Emergency Mode remains distraction-free; Flowy is hidden there. The mobile-first site also includes a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** See `CHANGELOG.md` for release notes.
 
 ## Implemented so far
 
@@ -28,6 +28,7 @@ Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) ·
 - **SEO & metadata:** canonical URLs, unique route-level Open Graph/Twitter cards and generated images, JSON-LD (WebSite, WebApplication, BreadcrumbList, Article, FAQPage, HowTo where visible steps support it), `sitemap.xml`, `robots.txt`, an installable web manifest, and an SVG favicon. The service worker caches safe same-origin GET guidance network-first with cache fallback and bypasses all APIs and non-GET requests.
 - **Globalization:** build-safe dictionary localization in ten languages, English fallback, persisted language selection, and automatic RTL for Arabic and Persian. English-authored manufacturer directions remain intact and are identified with a translated notice.
 - **Accessibility:** skip link, landmarks, visible focus rings, 44px+ touch targets, `aria-current` navigation, live regions, reduced-motion-safe transitions, and semantic headings.
+- **Flowy helper:** a 10-language repair companion with a local, source-constrained drawer, route shortcuts, validated diagnosis resume, offline status, discreet Rest/Wake control, and RTL-aware, non-blocking mobile placement.
 - **Security:** env validation with a server-only guard, sensitive-key-redacting structured logger, compatible CSP and production security headers (including host-scoped HSTS), resilient error boundaries, constant-time admin token guard.
 
 ## Getting started
@@ -73,7 +74,7 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.7.0 release suite passes **455 tests across 64 files**; the production build generated **715 prerendered route and image outputs**.
+Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.8.0 release suite passes **528 tests across 74 files**; the production build generated **715 prerendered route and image outputs**.
 
 ## Project layout
 

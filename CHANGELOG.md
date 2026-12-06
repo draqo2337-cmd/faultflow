@@ -4,6 +4,30 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-06
+
+The Flowy release adds a lightweight, multilingual repair companion while
+preserving FaultFlow's source-constrained guidance, diagnostic catalog, and
+production data configuration.
+
+### Added
+
+- Flowy, a friendly inline-SVG repair robot with CSS-only idle skits, a once-per-session welcome, a 45-second sleepy mode, route-arrival effects, a five-tap dizzy gag, and contextual tool reactions.
+- A fast Light-to-Dark flashlight reveal, offline PWA flashlight badge, and a source-constrained helper drawer with route-aware actions, local triage results, and validated unfinished-diagnosis resume.
+- A localized branded 404 page, persistent minimize/wake control, compact mobile dock with obstruction-aware positioning, and keyboard/focus support.
+- A 46-key Flowy message namespace in all ten supported locales, including Arabic/Persian RTL placement and localized drawer, triage, action, status, and recovery copy.
+
+### Changed
+
+- Corrected the resume action to use a theme-invariant accessible color pair; polished 48px mobile controls, safe-area spacing, RTL docking, and responsive collision handling.
+- Kept Flowy fully hidden on `/emergency`, pointer-transparent except for explicit controls, reduced-motion-aware, and independent of paid/external assistant APIs or heavy animation libraries.
+
+### Verification and guardrails
+
+- `npm run validate:trees` — all 30 trees passed; `npm test` — 528 tests passed across 74 files; `npm run lint` and `npm run typecheck` passed.
+- `npm run build` — passed with 715 prerendered route and image outputs. Local smoke checks passed for the homepage, diagnostics, a tree, a code guide, Emergency Mode, manifest, sitemap, robots, a valid vote-statistics read, and branded 404; CSP and frame-protection headers were present.
+- The build/smoke database was disposable under `/tmp`; production `/data/prod.db`, SQLite configuration, Railway settings, safety hard-stops, and existing catalog/tools were left unchanged. No error codes, reviews, votes, sources, or recalls were fabricated.
+
 ## [0.7.0] - 2026-12-06
 
 The global UX and trust release adds safer first-response guidance, useful
