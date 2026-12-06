@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  getResolvedThemeServerSnapshot,
+  getResolvedThemeSnapshot,
   getThemeSnapshot,
   readStoredPreference,
   resolveTheme,
@@ -7,6 +9,8 @@ import {
   subscribeToTheme,
   THEME_SCRIPT,
   THEME_STORAGE_KEY,
+  THEME_AUTO_DARK_DONE_SESSION_KEY,
+  THEME_FLOWY_OPT_OUT_STORAGE_KEY,
 } from "@/lib/theme";
 
 afterEach(() => {
@@ -50,5 +54,17 @@ describe("theme preferences", () => {
     expect(THEME_SCRIPT).toContain(THEME_STORAGE_KEY);
     expect(THEME_SCRIPT).toContain("prefers-color-scheme: dark");
     expect(THEME_SCRIPT).toContain('setAttribute("data-theme"');
+    expect(THEME_SCRIPT).toContain(THEME_FLOWY_OPT_OUT_STORAGE_KEY);
+    expect(THEME_SCRIPT).toContain(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    expect(THEME_SCRIPT).toContain("/emergency");
+    expect(THEME_SCRIPT).toContain("prefers-reduced-motion: reduce");
+    expect(THEME_SCRIPT).toContain("faultflow_flowy_snoozed");
+  });
+
+  it("provides hydration-stable resolved-theme snapshots", () => {
+    expect(getResolvedThemeServerSnapshot()).toBe("light");
+    expect(getResolvedThemeSnapshot()).toBe("light");
+    document.documentElement.setAttribute("data-theme", "dark");
+    expect(getResolvedThemeSnapshot()).toBe("dark");
   });
 });

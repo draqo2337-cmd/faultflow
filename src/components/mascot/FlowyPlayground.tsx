@@ -377,6 +377,11 @@ export function FlowyPlayground() {
         previousTime = null;
         return;
       }
+      if (stage.dataset.flowyAutoDark === "flight" || stage.dataset.flowyAutoDark === "tap") {
+        previousTime = null;
+        frameRef.current = window.requestAnimationFrame(runFrame);
+        return;
+      }
       const dt = previousTime === null ? 0 : clampFrameDelta(time - previousTime);
       previousTime = time;
       const pointer = pointerRef.current;

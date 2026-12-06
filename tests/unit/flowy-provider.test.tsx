@@ -29,7 +29,6 @@ function Probe() {
       <button type="button" onClick={() => flowy.triggerQuoteReaction("red_flag")}>red flag</button>
       <button type="button" onClick={() => flowy.triggerQuoteReaction("high")}>high</button>
       <button type="button" onClick={() => flowy.triggerQuoteReaction("fair")}>fair</button>
-      <button type="button" onClick={() => flowy.triggerDarkModeReveal(() => flowy.setMood("flashlight"))}>dark reveal</button>
       <button type="button" onClick={() => flowy.toggleSnooze()}>toggle snooze</button>
       <button type="button" onClick={() => flowy.setOpen(true)}>open drawer</button>
     </section>
@@ -89,14 +88,6 @@ describe("FlowyProvider", () => {
     expect(state()).toMatchObject({ mood: "serious", prop: "none" });
     fireEvent.click(screen.getByRole("button", { name: "fair" }));
     expect(state()).toMatchObject({ mood: "happy", prop: "none" });
-  });
-
-  it("keeps the dark-reveal contract non-blocking via its immediate fallback callback", async () => {
-    mount();
-    await waitFor(() => expect(state().ready).toBe(true));
-    fireEvent.click(screen.getByRole("button", { name: "dark reveal" }));
-    expect(state().mood).toBe("flashlight");
-    expect(state().prop).toBe("flashlight");
   });
 
   it("hydrates and persists snooze preference only in the browser", async () => {

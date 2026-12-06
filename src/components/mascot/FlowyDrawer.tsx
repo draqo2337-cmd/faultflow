@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenCheck, Minimize2, X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -11,6 +11,12 @@ import { triageIndex } from "@/lib/search/triage-index";
 import { getFlowyQuickActions } from "@/lib/mascot/flowy-quick-actions";
 import { FLOWY_RESUME_EVENT, FLOWY_RESUME_STORAGE_KEY, readValidatedResumeProgress, type FlowyResumeProgress } from "@/lib/mascot/resume-tracker";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import {
+  getFlowyThemeOptOutServerSnapshot,
+  isFlowyThemeOptedOut,
+  setFlowyThemeOptOut,
+  subscribeToFlowyThemeOptOut,
+} from "@/lib/theme/theme-ripple";
 
 const DRAWER_ID = "flowy-helper-drawer";
 
@@ -22,6 +28,11 @@ export function FlowyDrawer() {
   const wasOpen = useRef(false);
   const [resume, setResume] = useState<FlowyResumeProgress | null>(null);
   const [actionMessage, setActionMessage] = useState("");
+  const themeOptOut = useSyncExternalStore(
+    subscribeToFlowyThemeOptOut,
+    isFlowyThemeOptedOut,
+    getFlowyThemeOptOutServerSnapshot,
+  );
   const resumeTree = resume ? triageIndex.trees.find((tree) => tree.id === resume.treeId) : undefined;
   const actions = getFlowyQuickActions(pathname);
 
@@ -178,6 +189,19 @@ export function FlowyDrawer() {
           </div>
           {actionMessage && <p role="status" className="mt-2 text-sm text-ink-soft">{actionMessage}</p>}
         </nav>
+        <fieldset className="mt-4 border-t border-line pt-3">
+          <legend className="sr-only">{t("flowy.themePreferences")}</legend>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-1 text-sm font-medium text-ink">
+            <input
+              type="checkbox"
+              checked={themeOptOut}
+              onChange={(event) => setFlowyThemeOptOut(event.currentTarget.checked)}
+              className="h-5 w-5 shrink-0 accent-primary-700"
+              data-testid="flowy-theme-opt-out"
+            />
+            <span>{t("flowy.noThemeTouch")}</span>
+          </label>
+        </fieldset>
       </div>
     </section>
   );

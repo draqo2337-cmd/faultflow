@@ -14,7 +14,6 @@ import { THEME_SCRIPT } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { FlowyProvider } from "@/components/mascot/FlowyProvider";
 import { FlowyPlayground } from "@/components/mascot/FlowyPlayground";
-import { FlowyDarkModeOverlay } from "@/components/mascot/FlowyDarkModeOverlay";
 import { OfflineIndicator } from "@/components/pwa/OfflineIndicator";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
 import "./globals.css";
@@ -101,7 +100,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <PwaRegister />
               </MarketProvider>
               <FlowyPlayground />
-              <FlowyDarkModeOverlay />
             </FlowyProvider>
           </I18nProvider>
         </ConsentProvider>

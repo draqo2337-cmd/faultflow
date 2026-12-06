@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, ChevronDown, Monitor, Moon, Sun } from "lucide-react";
-import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
+import { changeThemeWithRipple, signalFlowyThemeInteraction } from "@/lib/theme/theme-ripple";
 import {
-  getSystemPrefersDark,
   getThemeServerSnapshot,
   getThemeSnapshot,
-  resolveTheme,
-  setThemePreference,
   subscribeToTheme,
   THEME_OPTIONS,
   type ThemePreference,
@@ -26,7 +23,6 @@ const OPTION_ICONS: Record<ThemePreference, typeof Sun> = {
  * correct before hydration and never causes a mismatch.
  */
 export function ThemeToggle() {
-  const flowy = useFlowyOptional();
   const preference = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -36,15 +32,7 @@ export function ThemeToggle() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const chooseTheme = (nextPreference: ThemePreference) => {
-    const currentResolved = document.documentElement.getAttribute("data-theme");
-    const nextResolved = resolveTheme(nextPreference, getSystemPrefersDark());
-    const applyTheme = () => setThemePreference(nextPreference);
-    if (currentResolved === "light" && nextResolved === "dark" && flowy) {
-      flowy.triggerDarkModeReveal(applyTheme);
-    } else {
-      flowy?.cancelDarkModeReveal();
-      applyTheme();
-    }
+    changeThemeWithRipple(nextPreference, "manual");
   };
 
   useEffect(() => {
@@ -67,7 +55,11 @@ export function ThemeToggle() {
     <div ref={containerRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        data-flowy-theme-toggle="true"
+        onClick={() => {
+          signalFlowyThemeInteraction();
+          setOpen((value) => !value);
+        }}
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Colour theme: ${preference}. Change theme`}

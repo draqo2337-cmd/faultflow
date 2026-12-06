@@ -2,12 +2,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-libra
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePathname } from "next/navigation";
-import { FlowyStage, FLOWY_IDLE_DURATION_MS, FLOWY_POKE_WINDOW_MS, FLOWY_SKIT_INTERVAL_MS, FLOWY_SKIT_VISIBLE_MS, FLOWY_TRAVEL_DURATION_MS, FLOWY_WELCOME_DURATION_MS, FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
+import { FlowyStage, FLOWY_AUTO_DARK_DELAY_MS, FLOWY_AUTO_DARK_FLIGHT_DELAY_MS, FLOWY_AUTO_DARK_RIPPLE_MS, FLOWY_AUTO_DARK_TAP_DELAY_MS, FLOWY_IDLE_DURATION_MS, FLOWY_POKE_WINDOW_MS, FLOWY_SKIT_INTERVAL_MS, FLOWY_SKIT_VISIBLE_MS, FLOWY_TRAVEL_DURATION_MS, FLOWY_WELCOME_DURATION_MS, FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
 import { FlowyProvider, useFlowy } from "@/components/mascot/FlowyProvider";
 import { FLOWY_SNOOZE_STORAGE_KEY } from "@/lib/mascot/flowy-state";
 import { diagnosticTrees } from "@/data/trees";
 import { FLOWY_RESUME_STORAGE_KEY, saveResumeProgress } from "@/lib/mascot/resume-tracker";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
+import { changeThemeWithRipple, FLOWY_THEME_INTERACTION_EVENT, markFlowyAutoDarkDone, setFlowyThemeOptOut } from "@/lib/theme/theme-ripple";
+import { THEME_AUTO_DARK_DONE_SESSION_KEY, THEME_FLOWY_OPT_OUT_STORAGE_KEY } from "@/lib/theme";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
 
@@ -16,11 +18,17 @@ function OpenControl() {
   return <button type="button" onClick={() => setOpen(true)}>open drawer state</button>;
 }
 
+function SafetyControl() {
+  const { triggerSafetyMode } = useFlowy();
+  return <button type="button" onClick={() => triggerSafetyMode(true)}>Enable safety mode</button>;
+}
+
 function Harness() {
   return (
     <FlowyProvider>
       <button type="button" data-testid="outside">Outside content</button>
       <OpenControl />
+      <SafetyControl />
       <FlowyStage />
     </FlowyProvider>
   );
@@ -51,6 +59,10 @@ function renderStage(pathname = "/") {
 beforeEach(() => {
   setMedia();
   vi.mocked(usePathname).mockReturnValue("/");
+  window.localStorage.clear();
+  window.sessionStorage.clear();
+  window.sessionStorage.setItem(THEME_AUTO_DARK_DONE_SESSION_KEY, "1");
+  document.documentElement.setAttribute("data-theme", "light");
 });
 
 afterEach(() => {
@@ -60,6 +72,8 @@ afterEach(() => {
   Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
   window.sessionStorage.clear();
   window.localStorage.clear();
+  document.documentElement.setAttribute("data-theme", "light");
+  document.querySelectorAll("[data-theme-ripple]").forEach((node) => node.remove());
 });
 
 describe("FlowyStage", () => {
@@ -263,7 +277,7 @@ describe("FlowyStage", () => {
     Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
     act(() => window.dispatchEvent(new Event("online")));
     expect(screen.queryByTestId("flowy-offline-badge")).toBeNull();
-    expect(screen.getByTestId("flowy-launcher").querySelector("svg")).toHaveAttribute("data-prop", "none");
+    expect(screen.getByTestId("flowy-launcher").querySelector("svg")).toHaveAttribute("data-prop", "sunglasses");
   });
 
   it("removes both connectivity listeners when the stage unmounts", () => {
@@ -463,5 +477,136 @@ describe("FlowyStage", () => {
     fireEvent.click(screen.getByRole("button", { name: "open drawer state" }));
     expect(document.querySelector("[data-flowy-stage]")).toBeNull();
     expect(screen.queryByRole("dialog", { name: "Flowy Helper" })).toBeNull();
+  });
+
+  it("runs the fresh-session auto-dark skit at 4s, flies to the theme control, and finishes the ripple/relief sequence", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    renderStage();
+    advance(0);
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss Flowy's welcome message" }));
+    advance(FLOWY_AUTO_DARK_DELAY_MS - 1);
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+
+    advance(1);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "squint");
+    expect(document.querySelector(".flowy-character")).toHaveAttribute("data-mood", "squint_blinded");
+    advance(FLOWY_AUTO_DARK_FLIGHT_DELAY_MS);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "flight");
+    expect(screen.getByTestId("flowy-launcher")).toHaveAttribute("data-flowy-theme-flight", "true");
+    advance(FLOWY_AUTO_DARK_TAP_DELAY_MS);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "tap");
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    advance(FLOWY_AUTO_DARK_RIPPLE_MS);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "return");
+    expect(screen.getByTestId("flowy-speech")).toHaveTextContent(/Much better!/);
+    advance(FLOWY_AUTO_DARK_RIPPLE_MS);
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+  });
+
+  it("cancels the countdown after any manual theme interaction and never retries in that session", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    renderStage();
+    advance(2_000);
+    act(() => window.dispatchEvent(new Event(FLOWY_THEME_INTERACTION_EVENT)));
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    advance(FLOWY_AUTO_DARK_DELAY_MS + FLOWY_AUTO_DARK_FLIGHT_DELAY_MS + FLOWY_AUTO_DARK_TAP_DELAY_MS);
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+  });
+
+  it("permanently skips the auto-dark skit when theme opt-out is stored or checked during its countdown", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    window.localStorage.setItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY, "1");
+    const initial = renderStage();
+    advance(FLOWY_AUTO_DARK_DELAY_MS + 1_000);
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+    initial.unmount();
+
+    window.localStorage.removeItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY);
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    const view = renderStage();
+    advance(2_000);
+    setFlowyThemeOptOut(true);
+    expect(window.localStorage.getItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY)).toBe("1");
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    advance(FLOWY_AUTO_DARK_DELAY_MS + FLOWY_AUTO_DARK_FLIGHT_DELAY_MS + FLOWY_AUTO_DARK_TAP_DELAY_MS);
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+    view.unmount();
+
+    window.localStorage.removeItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY);
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    const crossTab = renderStage();
+    advance(2_000);
+    window.localStorage.setItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY, "1");
+    act(() => window.dispatchEvent(new StorageEvent("storage", {
+      key: THEME_FLOWY_OPT_OUT_STORAGE_KEY,
+      oldValue: null,
+      newValue: "1",
+      storageArea: window.localStorage,
+    })));
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    advance(FLOWY_AUTO_DARK_DELAY_MS + FLOWY_AUTO_DARK_FLIGHT_DELAY_MS + FLOWY_AUTO_DARK_TAP_DELAY_MS);
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+    crossTab.unmount();
+  });
+
+  it("marks the session complete and does not run the skit in emergency, snoozed, safety, or reduced-motion states", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    renderStage("/emergency");
+    advance(0);
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+
+    cleanup();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
+    renderStage();
+    advance(FLOWY_AUTO_DARK_DELAY_MS + 100);
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+
+    cleanup();
+    window.localStorage.clear();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    setMedia({ reduced: true });
+    renderStage();
+    advance(FLOWY_AUTO_DARK_DELAY_MS + 100);
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+
+    cleanup();
+    setMedia();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    const view = renderStage();
+    advance(0);
+    fireEvent.click(screen.getByRole("button", { name: "Enable safety mode" }));
+    advance(FLOWY_AUTO_DARK_DELAY_MS + 100);
+    expect(window.sessionStorage.getItem(THEME_AUTO_DARK_DONE_SESSION_KEY)).toBe("1");
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    view.unmount();
+  });
+
+  it("reacts to manual Dark-to-Light changes with sunglasses and a single-session quip", () => {
+    vi.useFakeTimers();
+    markFlowyAutoDarkDone();
+    document.documentElement.setAttribute("data-theme", "dark");
+    renderStage();
+    advance(0);
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss Flowy's welcome message" }));
+    expect(window.sessionStorage.getItem("faultflow_session_flowy_sunglasses_done")).toBeNull();
+    act(() => changeThemeWithRipple("light", "manual"));
+    const character = document.querySelector(".flowy-launcher-character");
+    expect(character).toHaveAttribute("data-mood", "cool_sunglasses");
+    expect(character).toHaveAttribute("data-prop", "sunglasses");
+    expect(window.sessionStorage.getItem("faultflow_session_flowy_sunglasses_done")).toBe("1");
+    expect(screen.getByTestId("flowy-speech")).toHaveTextContent("Got it, sunglasses on!");
   });
 });

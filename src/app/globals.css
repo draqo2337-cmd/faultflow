@@ -372,6 +372,22 @@ html[data-theme="dark"] .flowy-launcher {
   pointer-events: none;
 }
 
+.flowy-stage[data-flowy-auto-dark="flight"] .flowy-launcher,
+.flowy-stage[data-flowy-auto-dark="tap"] .flowy-launcher {
+  z-index: 101;
+  transform: translate3d(var(--flowy-theme-flight-x, 0px), var(--flowy-theme-flight-y, -50vh), 0);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flowy-stage[data-flowy-auto-dark="tap"] .flowy-launcher {
+  transform: translate3d(var(--flowy-theme-flight-x, 0px), var(--flowy-theme-flight-y, -50vh), 0) scale(0.94);
+}
+
+.flowy-stage[data-flowy-auto-dark="return"] .flowy-launcher {
+  transform: translate3d(0, 0, 0);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .flowy-stage[data-flowy-behavior="sulking"] .flowy-apology {
   display: flex;
   pointer-events: auto;
@@ -584,175 +600,53 @@ html[data-theme="dark"] .flowy-character[data-mood="flashlight"] .flowy-face-fla
   filter: drop-shadow(0 0 5px rgb(34 211 238 / 64%));
 }
 
-@property --flowy-radial-radius {
+@property --theme-ripple-radius {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-.flowy-dark-mode-overlay {
+html {
+  view-transition-name: root;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  filter: drop-shadow(0 0 7px var(--theme-ripple-edge-color));
+  animation: flowy-theme-view-reveal 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flowy-theme-view-reveal {
+  from { clip-path: circle(0px at var(--theme-ripple-x) var(--theme-ripple-y)); }
+  to { clip-path: circle(var(--theme-ripple-max) at var(--theme-ripple-x) var(--theme-ripple-y)); }
+}
+
+[data-theme-ripple] {
   position: fixed;
   z-index: 100;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
-  isolation: isolate;
+  background: radial-gradient(
+    circle at var(--theme-ripple-x) var(--theme-ripple-y),
+    transparent max(0px, calc(var(--theme-ripple-radius) - 5px)),
+    var(--theme-ripple-edge-color) max(0px, calc(var(--theme-ripple-radius) - 1px)),
+    var(--theme-ripple-edge-color) calc(var(--theme-ripple-radius) + 1px),
+    var(--theme-ripple-old-color) calc(var(--theme-ripple-radius) + 6px)
+  );
+  animation: flowy-theme-ripple 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.flowy-dark-blackout,
-.flowy-dark-radial-reveal {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+@keyframes flowy-theme-ripple {
+  from { --theme-ripple-radius: 0px; }
+  to { --theme-ripple-radius: calc(var(--theme-ripple-max) + 16px); }
 }
 
-.flowy-dark-blackout {
-  z-index: 1;
-  background: #020617;
-}
-
-.flowy-dark-radial-reveal {
-  z-index: 3;
-  opacity: 0;
-  background: radial-gradient(circle at 93% 82%, transparent var(--flowy-radial-radius), rgb(2 6 23 / 96%) calc(var(--flowy-radial-radius) + 1px));
-}
-
-[dir="rtl"] .flowy-dark-radial-reveal {
-  background: radial-gradient(circle at 7% 82%, transparent var(--flowy-radial-radius), rgb(2 6 23 / 96%) calc(var(--flowy-radial-radius) + 1px));
-}
-
-.flowy-dark-scene {
-  position: absolute;
-  z-index: 2;
-  inset-inline: 0;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
-  height: 11rem;
-  pointer-events: none;
-}
-
-.flowy-dark-character {
-  position: absolute;
-  inset-inline-end: 1rem;
-  bottom: 0;
-  width: clamp(4rem, 26vw, 6rem);
-  height: auto;
-  transform: scaleX(-1);
-  filter: drop-shadow(0 0 12px rgb(251 191 36 / 32%));
-}
-
-[dir="rtl"] .flowy-dark-character {
-  transform: none;
-}
-
-.flowy-dark-flashlight-beam {
-  position: absolute;
-  inset-inline-end: 5rem;
-  bottom: 4.5rem;
-  width: min(68vw, 34rem);
-  height: 2.5rem;
-  clip-path: polygon(100% 50%, 0 0, 0 100%);
-  background: linear-gradient(90deg, transparent, rgb(253 230 138 / 72%), rgb(251 191 36 / 20%));
-  opacity: 0;
-  transform: scaleX(0.02);
-  transform-origin: right center;
-}
-
-[dir="rtl"] .flowy-dark-flashlight-beam {
-  clip-path: polygon(0 50%, 100% 0, 100% 100%);
-  background: linear-gradient(270deg, transparent, rgb(253 230 138 / 72%), rgb(251 191 36 / 20%));
-  transform-origin: left center;
-}
-
-.flowy-dark-switch-wrap {
-  position: absolute;
-  inset-inline-start: 26%;
-  bottom: 5.25rem;
-  display: grid;
-  justify-items: center;
-  width: 3rem;
-  pointer-events: none;
-}
-
-.flowy-dark-switch {
-  width: 2.5rem;
-  height: 3.1rem;
-  overflow: visible;
-}
-
-.flowy-dark-switch-click {
-  position: absolute;
-  inset-inline-start: calc(100% + 0.15rem);
-  top: 0.1rem;
-  color: #fef08a;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-shadow: 0 1px 4px #020617;
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .flowy-dark-blackout {
-    animation: flowy-dark-blackout 750ms linear both;
-  }
-
-  .flowy-dark-scene {
-    animation: flowy-dark-scene 750ms ease-out both;
-  }
-
-  .flowy-dark-flashlight-beam {
-    animation: flowy-beam-sweep 290ms cubic-bezier(.2, .8, .2, 1) 150ms both;
-  }
-
-  .flowy-dark-switch-lever {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: flowy-switch-flip 160ms ease-in-out 260ms both;
-  }
-
-  .flowy-dark-switch-click {
-    animation: flowy-switch-click 150ms ease-out 285ms both;
-  }
-
-  .flowy-dark-radial-reveal {
-    animation: flowy-dark-radial-expand 750ms ease-out both;
-  }
-}
-
-@keyframes flowy-dark-blackout {
-  0% { opacity: 0; }
-  18.67% { opacity: .96; }
-  58.67% { opacity: .96; }
-  100% { opacity: 0; }
-}
-
-@keyframes flowy-dark-scene {
-  0%, 18.67% { opacity: 0; transform: translateY(8px) scale(.96); }
-  21% { opacity: 1; transform: translateY(0) scale(1); }
-  56% { opacity: 1; transform: translateY(0) scale(1); }
-  59% { opacity: 0; transform: translateY(-2px) scale(1.02); }
-  100% { opacity: 0; }
-}
-
-@keyframes flowy-beam-sweep {
-  0% { opacity: 0; transform: scaleX(.02); }
-  22% { opacity: .95; }
-  100% { opacity: .7; transform: scaleX(1); }
-}
-
-@keyframes flowy-switch-flip {
-  0%, 20% { transform: rotate(0); }
-  70% { transform: rotate(-26deg); }
-  100% { transform: rotate(-18deg); }
-}
-
-@keyframes flowy-switch-click {
-  0%, 20% { opacity: 0; transform: translateY(2px) scale(.92); }
-  55% { opacity: 1; transform: translateY(-2px) scale(1.04); }
-  100% { opacity: 0; transform: translateY(-4px) scale(1); }
-}
-
-@keyframes flowy-dark-radial-expand {
-  0%, 58.66% { --flowy-radial-radius: 0px; opacity: 0; }
-  59% { --flowy-radial-radius: 0px; opacity: 1; }
-  100% { --flowy-radial-radius: 180vmax; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+  [data-theme-ripple] { display: none; }
 }

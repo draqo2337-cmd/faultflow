@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { FlowyCharacter } from "@/components/mascot/FlowyCharacter";
 import { FlowyDrawer } from "@/components/mascot/FlowyDrawer";
@@ -11,6 +11,19 @@ import { FLOWY_RESUME_EVENT, FLOWY_RESUME_STORAGE_KEY, readValidatedResumeProgre
 import { dispatchFlowyBehavior } from "@/lib/mascot/behavior-events";
 import { nextFlowySkit, type FlowySkitKind } from "@/lib/mascot/behavior-machine";
 import type { FlowyMessageKey } from "@/lib/mascot/flowy-state";
+import { getResolvedThemeServerSnapshot, getResolvedThemeSnapshot, readStoredPreference, subscribeToTheme } from "@/lib/theme";
+import {
+  changeThemeWithRipple,
+  FLOWY_SUNGLASSES_SESSION_KEY,
+  FLOWY_THEME_INTERACTION_EVENT,
+  getThemeRippleOrigin,
+  isFlowyAutoDarkDone,
+  isFlowyThemeOptedOut,
+  markFlowyAutoDarkDone,
+  restoreStoredThemeIfNeeded,
+  subscribeToFlowyThemeOptOut,
+  subscribeToFlowyThemeChanges,
+} from "@/lib/theme/theme-ripple";
 
 export const FLOWY_WELCOME_SESSION_KEY = "faultflow_flowy_welcomed";
 export const FLOWY_WELCOME_DURATION_MS = 5500;
@@ -19,9 +32,14 @@ export const FLOWY_SKIT_INTERVAL_MS = 22_000;
 export const FLOWY_SKIT_VISIBLE_MS = 5600;
 export const FLOWY_TRAVEL_DURATION_MS = 450;
 export const FLOWY_POKE_WINDOW_MS = 2500;
+export const FLOWY_AUTO_DARK_DELAY_MS = 4000;
+export const FLOWY_AUTO_DARK_FLIGHT_DELAY_MS = 650;
+export const FLOWY_AUTO_DARK_TAP_DELAY_MS = 500;
+export const FLOWY_AUTO_DARK_RIPPLE_MS = 450;
 
 const TRAVEL_VARIANTS = ["hop", "glide", "warp"] as const;
 type TravelVariant = (typeof TRAVEL_VARIANTS)[number];
+type AutoDarkStep = "squint" | "flight" | "tap" | "return" | null;
 const SKIT_MESSAGES = {
   fridge: "flowy.fridge",
   spark: "flowy.spark",
@@ -95,6 +113,7 @@ export function FlowyStage() {
   const { say, setMood, setOpen } = flowy;
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const resolvedTheme = useSyncExternalStore(subscribeToTheme, getResolvedThemeSnapshot, getResolvedThemeServerSnapshot);
   const [welcomeVisible, setWelcomeVisible] = useState(false);
   const [sleepy, setSleepy] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -103,6 +122,8 @@ export function FlowyStage() {
   const [travel, setTravel] = useState<TravelVariant | null>(null);
   const [dockOffset, setDockOffset] = useState(0);
   const [dockObstructed, setDockObstructed] = useState(false);
+  const [autoDarkStep, setAutoDarkStep] = useState<AutoDarkStep>(null);
+  const [autoDarkFlight, setAutoDarkFlight] = useState<{ x: number; y: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const dockOffsetRef = useRef(0);
@@ -114,6 +135,8 @@ export function FlowyStage() {
   const travelIndex = useRef(0);
   const taps = useRef<number[]>([]);
   const sleepyRef = useRef(false);
+  const autoDarkOrigin = useRef<{ x: number; y: number } | null>(null);
+  const sunglassesQuipShown = useRef(false);
 
   const isEmergency = flowy.isEmergencyPage || isEmergencyPath(pathname);
   const canAnimate = flowy.isReady && !isEmergency && !flowy.isSnoozed;
@@ -125,8 +148,9 @@ export function FlowyStage() {
     && !sleepy
     && !["grumpy_angry", "poker_face", "blush_forgiven", "thinking", "sleepy"].includes(flowy.mood);
   const offlineCompanion = offline && !flowy.safetyMode;
-  const mood = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.mood : sleepy ? "sleepy" : flowy.mood;
-  const prop = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.prop : sleepy ? "goggles" : flowy.prop;
+  const idleSunglasses = resolvedTheme === "light" && flowy.mood === "idle" && !flowy.safetyMode && !sleepy;
+  const mood = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.mood : sleepy ? "sleepy" : idleSunglasses ? "cool_sunglasses" : flowy.mood;
+  const prop = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.prop : sleepy ? "goggles" : idleSunglasses ? "sunglasses" : flowy.prop;
   const speech = flowy.messageKey ? t(flowy.messageKey) : null;
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
   const showSpeech = !offlineCompanion && (welcomeVisible || transientSpeech);
@@ -143,6 +167,118 @@ export function FlowyStage() {
       window.removeEventListener("offline", updateConnection);
     };
   }, []);
+
+  useEffect(() => {
+    if (isEmergency || flowy.isSnoozed || flowy.safetyMode || prefersReducedMotion) {
+      markFlowyAutoDarkDone();
+    }
+  }, [isEmergency, flowy.isSnoozed, flowy.safetyMode, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!canAnimate || flowy.safetyMode || prefersReducedMotion || isFlowyAutoDarkDone() || isFlowyThemeOptedOut()) return;
+    if (document.documentElement.getAttribute("data-theme") !== "light") return;
+
+    let canceled = false;
+    let active = false;
+    const timers: number[] = [];
+    const schedule = (callback: () => void, delay: number) => {
+      timers.push(window.setTimeout(() => {
+        if (!canceled) callback();
+      }, delay));
+    };
+    const cancel = () => {
+      if (canceled) return;
+      canceled = true;
+      for (const timer of timers) window.clearTimeout(timer);
+      markFlowyAutoDarkDone();
+      setAutoDarkStep(null);
+      setAutoDarkFlight(null);
+      autoDarkOrigin.current = null;
+      if (isFlowyThemeOptedOut()) restoreStoredThemeIfNeeded(readStoredPreference());
+      if (active) setMood("idle");
+    };
+    const onManualInteraction = () => cancel();
+    const onVisibilityChange = () => {
+      if (document.hidden) cancel();
+    };
+
+    window.addEventListener(FLOWY_THEME_INTERACTION_EVENT, onManualInteraction);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    const unsubscribeOptOut = subscribeToFlowyThemeOptOut(() => {
+      if (isFlowyThemeOptedOut()) cancel();
+    });
+    schedule(() => {
+      if (document.hidden || flowy.isEmergencyPage || flowy.isSnoozed || flowy.safetyMode || prefersReducedMotion) {
+        cancel();
+        return;
+      }
+      active = true;
+      setAutoDarkStep("squint");
+      setMood("squint_blinded");
+      say("flowy.tooBright", 1700);
+
+      schedule(() => {
+        const origin = getThemeRippleOrigin();
+        autoDarkOrigin.current = origin;
+        const rect = launcherRef.current?.getBoundingClientRect();
+        setAutoDarkFlight(rect
+          ? { x: origin.x - (rect.left + rect.width / 2), y: origin.y - (rect.top + rect.height / 2) }
+          : { x: 0, y: -Math.max(180, window.innerHeight * 0.55) });
+        setAutoDarkStep("flight");
+        setMood("excited_jetpack");
+
+        schedule(() => {
+          setAutoDarkStep("tap");
+          setMood("excited_jetpack");
+          markFlowyAutoDarkDone();
+          changeThemeWithRipple("dark", "flowy", autoDarkOrigin.current ?? origin);
+
+          schedule(() => {
+            setAutoDarkStep("return");
+            setMood("happy", 1800);
+            say("flowy.autoDarkRelief", 4500);
+            schedule(() => {
+              setAutoDarkStep(null);
+              setAutoDarkFlight(null);
+              autoDarkOrigin.current = null;
+            }, FLOWY_AUTO_DARK_RIPPLE_MS);
+          }, FLOWY_AUTO_DARK_RIPPLE_MS);
+        }, FLOWY_AUTO_DARK_TAP_DELAY_MS);
+      }, FLOWY_AUTO_DARK_FLIGHT_DELAY_MS);
+    }, FLOWY_AUTO_DARK_DELAY_MS);
+
+    return () => {
+      canceled = true;
+      for (const timer of timers) window.clearTimeout(timer);
+      window.removeEventListener(FLOWY_THEME_INTERACTION_EVENT, onManualInteraction);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      unsubscribeOptOut();
+      if (!active) return;
+      setAutoDarkStep(null);
+      setAutoDarkFlight(null);
+      autoDarkOrigin.current = null;
+    };
+  }, [canAnimate, flowy.isEmergencyPage, flowy.isSnoozed, flowy.safetyMode, prefersReducedMotion, say, setMood]);
+
+  useEffect(() => subscribeToFlowyThemeChanges(({ theme, source }) => {
+    if (!canAnimate || flowy.safetyMode || prefersReducedMotion) return;
+    if (theme === "light") {
+      setMood("cool_sunglasses");
+      let showQuip = source === "manual" && !sunglassesQuipShown.current;
+      if (showQuip) {
+        sunglassesQuipShown.current = true;
+        try {
+          showQuip = window.sessionStorage.getItem(FLOWY_SUNGLASSES_SESSION_KEY) !== "1";
+          window.sessionStorage.setItem(FLOWY_SUNGLASSES_SESSION_KEY, "1");
+        } catch {
+          // The ref still limits the quip to one appearance for this mounted page.
+        }
+      }
+      if (showQuip) say("flowy.sunglasses", 2500);
+    } else if (source === "manual") {
+      setMood("happy", 1300);
+    }
+  }), [canAnimate, flowy.safetyMode, prefersReducedMotion, say, setMood]);
 
   useEffect(() => {
     const updateResume = () => {
@@ -460,6 +596,7 @@ export function FlowyStage() {
       data-flowy-behavior="exploring"
       data-flowy-thinking-bulb="false"
       data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
+      data-flowy-auto-dark={autoDarkStep ?? undefined}
       data-travel={travel ?? undefined}
       data-sleepy={sleepy ? "true" : "false"}
     >
@@ -516,13 +653,31 @@ export function FlowyStage() {
         aria-expanded={flowy.isOpen}
         aria-controls="flowy-helper-drawer"
         data-testid="flowy-launcher"
+        data-flowy-theme-flight={autoDarkStep === "flight" || autoDarkStep === "tap" ? "true" : undefined}
         aria-hidden={dockObstructed || undefined}
         tabIndex={dockObstructed ? -1 : 0}
         onClick={handleLauncherClick}
         onPointerEnter={() => flowy.setMood("happy", 800)}
-        style={{ pointerEvents: "auto", ...(dockObstructed ? { visibility: "hidden" } : {}) }}
+        style={{
+          pointerEvents: "auto",
+          ...(autoDarkFlight ? {
+            "--flowy-theme-flight-x": `${autoDarkFlight.x}px`,
+            "--flowy-theme-flight-y": `${autoDarkFlight.y}px`,
+          } as CSSProperties : {}),
+          ...(dockObstructed ? { visibility: "hidden" } : {}),
+        }}
       >
-        <FlowyCharacter mood={mood} prop={prop} size="sm" decorative className="flowy-launcher-character" />
+        <FlowyCharacter
+          mood={mood}
+          prop={prop}
+          pose={autoDarkStep === "squint" ? { armPose: "shield_eyes" }
+            : autoDarkStep === "flight" ? { armPose: "celebrate", legPose: "hover" }
+              : autoDarkStep === "tap" ? { armPose: "tap_button", legPose: "hover" }
+                : undefined}
+          size="sm"
+          decorative
+          className="flowy-launcher-character"
+        />
         {resumeAvailable && (
           <span
             aria-hidden="true"

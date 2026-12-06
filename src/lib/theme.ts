@@ -13,6 +13,8 @@ export type ResolvedTheme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "faultflow:theme";
 export const THEME_ATTRIBUTE = "data-theme";
+export const THEME_FLOWY_OPT_OUT_STORAGE_KEY = "faultflow_flowy_no_theme_touch";
+export const THEME_AUTO_DARK_DONE_SESSION_KEY = "faultflow_session_auto_dark_done";
 
 export const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
   { value: "light", label: "Light" },
@@ -96,6 +98,15 @@ export function getThemeSnapshot(): ThemePreference {
   return readStoredPreference();
 }
 
+export function getResolvedThemeSnapshot(): ResolvedTheme {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.getAttribute(THEME_ATTRIBUTE) === "dark" ? "dark" : "light";
+}
+
+export function getResolvedThemeServerSnapshot(): ResolvedTheme {
+  return "light";
+}
+
 export function getThemeServerSnapshot(): ThemePreference {
   return "system";
 }
@@ -115,9 +126,11 @@ export function setThemePreference(preference: ThemePreference): void {
  * colour-scheme changes and cross-tab preference changes.
  */
 export const THEME_SCRIPT = `(function(){try{
-var k=${JSON.stringify(THEME_STORAGE_KEY)},m=window.matchMedia("(prefers-color-scheme: dark)"),d=document.documentElement;
-function apply(){var p=localStorage.getItem(k);var r=p==="dark"||(p!=="light"&&m.matches)?"dark":"light";d.setAttribute("data-theme",r);d.style.colorScheme=r;}
+var k=${JSON.stringify(THEME_STORAGE_KEY)},o=${JSON.stringify(THEME_FLOWY_OPT_OUT_STORAGE_KEY)},s=${JSON.stringify(THEME_AUTO_DARK_DONE_SESSION_KEY)},m=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null,rm=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null,d=document.documentElement;
+function local(key){try{return window.localStorage.getItem(key);}catch(e){return null;}}
+function session(key){try{return window.sessionStorage.getItem(key);}catch(e){return null;}}
+function apply(){var p=local(k),r=p==="dark"||(p!=="light"&&!!(m&&m.matches))?"dark":"light";var path=location.pathname,e=path==="/emergency"||path.indexOf("/emergency/")===0;var noMotion=!!(rm&&rm.matches),snoozed=local("faultflow_flowy_snoozed")==="true";if(local(o)!=="1"&&session(s)!=="1"&&!e&&!noMotion&&!snoozed)r="light";d.setAttribute("data-theme",r);d.style.colorScheme=r;}
 apply();
-if(m.addEventListener){m.addEventListener("change",apply);}
+if(m&&m.addEventListener){m.addEventListener("change",apply);}
 window.addEventListener("storage",function(e){if(e.key===k||e.key===null)apply();});
 }catch(e){}})();`;

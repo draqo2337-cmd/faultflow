@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FlowyDrawer } from "@/components/mascot/FlowyDrawer";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { triageIndex } from "@/lib/search/triage-index";
+import { THEME_FLOWY_OPT_OUT_STORAGE_KEY } from "@/lib/theme";
 
 const drawerState = vi.hoisted(() => ({
   pathname: "/",
@@ -20,6 +21,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => drawerState.pathname }));
 vi.mock("@/components/mascot/FlowyProvider", () => ({ useFlowy: () => drawerState }));
 
 beforeEach(() => {
+  window.localStorage.clear();
   drawerState.pathname = "/";
   drawerState.isOpen = true;
   drawerState.isEmergencyPage = false;
@@ -53,6 +55,21 @@ describe("FlowyDrawer context actions", () => {
     expect(screen.getByRole("textbox", { name: "Código o síntoma del electrodoméstico" })).toHaveAttribute("placeholder", "p. ej., lavadora LG UE o Bosch E18");
     expect(screen.getByRole("navigation", { name: "Accesos rápidos" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Contar luces parpadeantes/ })).toHaveAttribute("href", "/tools/blink-counter");
+  });
+
+  it("persists the accessible theme opt-out checkbox and localizes its label", async () => {
+    const user = userEvent.setup();
+    render(<FlowyDrawer />);
+    const checkbox = await screen.findByRole("checkbox", { name: "Don't touch the site theme" });
+    expect(checkbox).not.toBeChecked();
+    await user.click(checkbox);
+    expect(checkbox).toBeChecked();
+    expect(window.localStorage.getItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY)).toBe("1");
+    await user.click(checkbox);
+    expect(window.localStorage.getItem(THEME_FLOWY_OPT_OUT_STORAGE_KEY)).toBeNull();
+
+    render(<I18nProvider initialLocale="fa"><FlowyDrawer /></I18nProvider>);
+    expect(await screen.findByRole("checkbox", { name: "دست به تم سایت نزن" })).toBeInTheDocument();
   });
 
   it("explains that a technician brief is available after the diagnostic is complete", async () => {

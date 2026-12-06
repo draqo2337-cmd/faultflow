@@ -234,7 +234,7 @@ describe("FlowyPlayground", () => {
     for (let frame = 0; frame < 66; frame += 1) runFrame(2_000 + frame * 33);
     expect(launcher.querySelector("svg")).toHaveAttribute("data-thinking-bulb", "true");
     fireEvent.focusOut(input);
-    await waitFor(() => expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "idle"));
+    await waitFor(() => expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "cool_sunglasses"));
     input.remove();
   });
 
