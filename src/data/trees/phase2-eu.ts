@@ -912,7 +912,7 @@ export const phase2EuDiagnosticTrees: readonly DiagnosticTree[] = [
       title: "Electrolux / Zanussi Dishwasher i20 / i30 — Drain or Anti-Flood Triage",
       summary: "Both brands' UK support pages identify i20 as a drainage problem and i30 as a possible leak/base-water anti-flood state. Follow external drain checks only for i20; i30 goes to isolation and authorized service.",
       difficulty: "moderate",
-      estimatedTimeMinutes: 15,
+      estimatedTimeMinutes: 20,
       safetyPrerequisites: [
         "Confirm the exact displayed code before any check: i20 and i30 have different meanings in the cited brand guidance.",
         "For i30, stop use and do not restart. Close water and isolate 230V mains only from dry, safely accessible controls.",

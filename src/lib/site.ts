@@ -6,7 +6,3 @@ export const SITE_DESCRIPTION =
 
 /** Keep in sync with package.json — tests/unit/seo.test.tsx enforces it. */
 export const SITE_VERSION = "0.6.0";
-
-/** Public source repository, used for corrections and content feedback. */
-export const REPOSITORY_URL = "https://github.com/draqo2337-cmd/faultflow";
-export const VERIFICATION_TODO_URL = `${REPOSITORY_URL}/blob/master/VERIFICATION_TODO.md`;

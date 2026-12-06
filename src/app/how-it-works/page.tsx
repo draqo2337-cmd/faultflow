@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
-  ExternalLink,
   EyeOff,
   ShieldCheck,
   Sparkles,
@@ -14,7 +13,7 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { SITE_VERSION, VERIFICATION_TODO_URL } from "@/lib/site";
+import { SITE_VERSION } from "@/lib/site";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
 import { socialMetadata } from "@/lib/seo/social";
@@ -22,12 +21,12 @@ import { socialMetadata } from "@/lib/seo/social";
 export const metadata: Metadata = {
   title: "How FaultFlow works",
   description:
-    "The methodology behind FaultFlow: safety gates, source verification, honest community statistics, privacy by default, and what is still pending human review.",
+    "How FaultFlow cites manufacturer documents, records technician sign-off, applies safety gates, and reports community statistics with privacy by default.",
   alternates: { canonical: "/how-it-works" },
   ...socialMetadata({
     path: "/how-it-works",
     title: "How FaultFlow works | FaultFlow",
-    description: "Safety gates, source verification, and honest community statistics — explained.",
+    description: "Manufacturer sources, technician sign-off, safety gates, and community statistics — explained.",
     imagePath: "/how-it-works/opengraph-image",
   }),
 };
@@ -52,14 +51,19 @@ const STEPS = [
 
 const BADGES = [
   {
-    label: "Verified sources",
+    label: "Manufacturer-Sourced",
     className: "bg-diy-100 text-diy-800",
     body: "The linked public manufacturer document was checked for the cited topic. This does not mean a technician has approved the whole tree or every model.",
   },
   {
-    label: "Pending technical review",
+    label: "Field-Verified",
+    className: "bg-primary-100 text-primary-900",
+    body: "Reserved for a tree with a named technician reviewer and a dated field-review record against its stated model scope.",
+  },
+  {
+    label: "Source check needed",
     className: "bg-safety-100 text-safety-900",
-    body: "The tree still needs a technician to compare its advice with exact model documentation. Treat it as a planning aid, not confirmed model-specific guidance.",
+    body: "The linked documentation has not been fully checked for the cited topic. This is not a technician verdict or model-specific approval.",
   },
 ];
 
@@ -122,7 +126,7 @@ export default function HowItWorksPage() {
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
           Across the current tree registry, {metrics.linkedSources} linked source references are available. This counts citation entries, not unique documents; the same source may be cited by more than one tree.
         </p>
-        <dl className="mt-5 grid gap-4 md:grid-cols-2">
+        <dl className="mt-5 grid gap-4 md:grid-cols-3">
           {BADGES.map((badge) => (
             <div key={badge.label} className="rounded-xl border border-line bg-canvas p-5">
               <dt>
@@ -135,11 +139,9 @@ export default function HowItWorksPage() {
           ))}
         </dl>
         <p className="mt-4 text-sm leading-6 text-ink-soft">
-          The full, per-model sign-off checklist lives in the{" "}
-          <a href={VERIFICATION_TODO_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-700 hover:underline">
-            verification TODO <ExternalLink aria-hidden="true" className="inline h-3.5 w-3.5" />
-          </a>
-          . Nothing is promoted to “verified” on the basis of a forum post or a search snippet.
+          If you find an incorrect source, check, or model scope, use the{" "}
+          <Link href="/contact#contact-form" className="font-semibold text-primary-700 hover:underline">on-site report form</Link>.
+          Claims are tied to opened manufacturer documents, not forum posts or search snippets.
         </p>
       </section>
 
@@ -155,8 +157,8 @@ export default function HowItWorksPage() {
             <p className="mt-2 text-sm leading-6 text-ink-soft">Claims are checked against linked public manufacturer documents. The page shows when that check was last made.</p>
           </li>
           <li className="rounded-xl border border-line bg-canvas p-5">
-            <h3 className="font-semibold text-ink">3. Human technician verified</h3>
-            <p className="mt-2 text-sm leading-6 text-ink-soft">Only after a technician checks the advice against exact model documentation can a tree be marked verified. The record must include the reviewer&rsquo;s name and review date.</p>
+            <h3 className="font-semibold text-ink">3. Technician field sign-off</h3>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">A tree can receive the Field-Verified badge only after a named technician checks it against its stated model documentation and a dated review record is added.</p>
           </li>
         </ol>
       </section>
@@ -183,9 +185,8 @@ export default function HowItWorksPage() {
         </h2>
         <p className="mt-2 max-w-3xl leading-7 text-ink-soft">
           At the end of a diagnostic path you can report whether the fix worked and what it cost.
-          Be among the first to report — percentages unlock at {MIN_REPORTS_FOR_STATS} verified
-          community reports. “Verified” means valid, deduplicated submissions; it does not mean human
-          technician verification. Above the threshold the UI also shows a confidence band and flags
+          Percentages unlock at {MIN_REPORTS_FOR_STATS} valid, deduplicated community reports. This
+          reporting threshold is separate from technician sign-off. Above the threshold the UI also shows a confidence band and flags
           any resolution where more than half of owners still report the fault.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">

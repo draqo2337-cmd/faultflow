@@ -28,38 +28,17 @@
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
       "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-f1",
-    "slug": "f1",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "F1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Keypanel problem",
-    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Keypanel problem identified by GE.",
-      "Keypanel replacement may be needed, as stated by GE."
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "F1",
+      "F6",
+      "F7"
     ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "f1",
+      "f6",
+      "f7"
+    ]
   },
   {
     "id": "ge-oven-range-f2-or-f20",
@@ -119,7 +98,13 @@
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
       "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
     },
-    "modelScopeConfidence": "brand_wide_general"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "F4"
+    ],
+    "legacySlugs": [
+      "f4"
+    ]
   },
   {
     "id": "ge-oven-range-f350",
@@ -137,36 +122,6 @@
     "likelyCauses": [
       "Upper cooling-fan circuit issue.",
       "Cooling-fan obstruction."
-    ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-f4",
-    "slug": "f4",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "F4",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Oven sensor fault",
-    "plainEnglishMeaning": "GE says the oven sensor usually needs replacement.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Oven sensor fault/replacement need identified by GE."
     ],
     "safeQuickChecks": [
       "Record the exact displayed code and model number before contacting service.",
@@ -210,99 +165,13 @@
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
       "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-f6",
-    "slug": "f6",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "F6",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Keypanel problem",
-    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Keypanel problem identified by GE.",
-      "Keypanel replacement may be needed, as stated by GE."
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "F8"
     ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-f7",
-    "slug": "f7",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "F7",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Keypanel problem",
-    "plainEnglishMeaning": "The control reports a keypanel problem; GE says the keypanel often needs replacement.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Keypanel problem identified by GE.",
-      "Keypanel replacement may be needed, as stated by GE."
-    ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-f8",
-    "slug": "f8",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "F8",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Electronic-control fault",
-    "plainEnglishMeaning": "GE says the electronic control usually needs replacement.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Electronic-control fault/replacement need identified by GE."
-    ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "f8"
+    ]
   },
   {
     "id": "ge-oven-range-f9",
@@ -332,37 +201,13 @@
       "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
       "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "ge-oven-range-fc",
-    "slug": "fc",
-    "brand": "ge",
-    "region": "American",
-    "appliance": "oven-range",
-    "code": "FC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "GE ranges and wall ovens with electronic oven controls; GE does not enumerate individual series in this guide.",
-    "title": "Door-lock-circuit failure",
-    "plainEnglishMeaning": "A component has failed somewhere in the door-lock circuit.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Failure of a component in the door-lock circuit; GE does not identify which component."
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "FC"
     ],
-    "safeQuickChecks": [
-      "Record the exact displayed code and model number before contacting service.",
-      "If the unit can be safely reset, switch its breaker off for one to two minutes, then restore power; if the fault remains or returns, leave the range/oven off pending service."
-    ],
-    "safetyNote": "GE says a trained service technician should diagnose and correct displayed fault codes. Do not open the appliance or work on internal wiring; if the code recurs, switch the range/oven off at its breaker and arrange service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Range & Wall Oven - Oven Error, Fault or Function Codes",
-      "publisher": "GE Appliances",
-      "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16238",
-      "evidenceNote": "GE lists this exact code and definition in its common range/wall-oven fault-code table. The guide covers electronic-control models but says its list is not exhaustive and gives no individual model-series numbers; its troubleshooting text permits a one-to-two-minute breaker reset and directs technician service for diagnosis."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "fc"
+    ]
   },
   {
     "id": "ge-oven-range-fd",

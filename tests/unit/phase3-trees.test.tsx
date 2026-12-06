@@ -43,7 +43,7 @@ function node(tree: DiagnosticTree, id: string): DiagnosticNode {
 describe("Phase 3 non-washer diagnostic trees", () => {
   it("adds seven sourced trees to the 15-tree baseline and preserves the catalog count", () => {
     expect(diagnosticTrees).toHaveLength(30);
-    expect(errorCodes).toHaveLength(453);
+    expect(errorCodes).toHaveLength(400);
     const added = diagnosticTrees.filter((tree) => phase3TreeIds.includes(tree.id));
     expect(added).toHaveLength(7);
 

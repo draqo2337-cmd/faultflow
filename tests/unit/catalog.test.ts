@@ -10,8 +10,8 @@ const allowedRegions = new Set<string>(["American", "Chinese", "Korean", "Europe
 const allowedSeverities = new Set<string>(["diy", "caution", "pro_only"] satisfies ErrorSeverity[]);
 
 describe("v0.6.0 catalog integrity", () => {
-  it("has at least 440 sourced entries across eight categories and 30 listed brands", () => {
-    expect(errorCodes.length).toBeGreaterThanOrEqual(440);
+  it("has at least 400 canonical sourced entries across eight categories and 30 listed brands", () => {
+    expect(errorCodes.length).toBeGreaterThanOrEqual(400);
     expect(applianceCategories).toHaveLength(8);
     expect(brands).toHaveLength(30);
     expect(new Set(errorCodes.map((entry) => entry.appliance)).size).toBe(8);
@@ -86,6 +86,69 @@ describe("v0.6.0 catalog integrity", () => {
     expect(findErrorCode("samsung", "1-4c")?.id).toBe(samsung?.id);
     expect(findErrorCode("samsung", "5c--washing-machine")?.id).toBe("samsung-washing-machine-5e");
     expect(findErrorCode("lg", "ue--washing-machine--48")?.slug).toBe("ue-lowercase");
+  });
+
+  it("consolidates source-identical groups while preserving every alternate code and former route", () => {
+    const groups = [
+      { brand: "samsung", appliance: "washing-machine", canonical: "4c2", aliases: ["4E2", "CE", "14C2", "nF1"], legacy: "4e2" },
+      { brand: "samsung", appliance: "washing-machine", canonical: "5e", aliases: ["5C", "nd", "SE", "SC", "1 5C"], legacy: "1-5c" },
+      { brand: "samsung", appliance: "washing-machine", canonical: "e2", aliases: ["bE2", "6E2"], legacy: "be2" },
+      { brand: "samsung", appliance: "washing-machine", canonical: "9c1", aliases: ["9C2", "PF", "2E", "9E1", "9E2", "UC", "19C1", "19C2"], legacy: "9c2--washing-machine" },
+      { brand: "samsung", appliance: "washing-machine", canonical: "de", aliases: ["dS", "d5", "FL", "LO", "L0", "dE1", "dE2", "dC1", "dL", "1 dC"], legacy: "ds" },
+      { brand: "samsung", appliance: "washing-machine", canonical: "1e", aliases: ["LE", "1C", "LC", "LC1", "1 1C", "1 LC"], legacy: "le" },
+      { brand: "electrolux", appliance: "washing-machine", canonical: "e10", aliases: ["E11", "C1"], legacy: "e11" },
+      { brand: "electrolux", appliance: "washing-machine", canonical: "e20", aliases: ["E21", "E22", "E23", "E24", "C2"], legacy: "c2" },
+      { brand: "electrolux", appliance: "washing-machine", canonical: "e40", aliases: ["E41"], legacy: "e41" },
+      { brand: "samsung", appliance: "dryer", canonical: "nc", aliases: ["NC1"], legacy: "nc1" },
+      { brand: "samsung", appliance: "dryer", canonical: "tc5", aliases: ["tE5"], legacy: "te5" },
+      { brand: "ge", appliance: "oven-range", canonical: "f0", aliases: ["F1", "F6", "F7"], legacy: "f1" },
+      { brand: "ge", appliance: "oven-range", canonical: "f3", aliases: ["F4"], legacy: "f4" },
+      { brand: "ge", appliance: "oven-range", canonical: "f5", aliases: ["F8"], legacy: "f8" },
+      { brand: "ge", appliance: "oven-range", canonical: "f9", aliases: ["FC"], legacy: "fc" },
+      { brand: "galanz", appliance: "microwave", canonical: "er38", aliases: ["Er39", "Er40"], legacy: "er39" },
+      { brand: "galanz", appliance: "microwave", canonical: "er60", aliases: ["Er61"], legacy: "er61" },
+    ] as const;
+    for (const group of groups) {
+      const entry = errorCodes.find((candidate) => candidate.brand === group.brand
+        && candidate.appliance === group.appliance
+        && candidate.code.replace(/[^A-Za-z0-9]/g, "").toLowerCase() === group.canonical
+      );
+      expect(entry, `${group.brand}/${group.canonical}`).toBeDefined();
+      expect(entry?.aliases).toEqual(expect.arrayContaining([...group.aliases]));
+      expect(findErrorCode(group.brand, group.legacy)?.id).toBe(entry?.id);
+      for (const alias of group.aliases) {
+        expect(filterErrorCodes({ brand: group.brand, appliance: group.appliance, query: alias }).map((match) => match.id), `${group.brand}/${group.appliance}/${alias}`).toContain(entry?.id);
+      }
+    }
+    expect(groups).toHaveLength(17);
+  });
+
+  it("assigns each exact normalized code token to only one entry within its brand and appliance", () => {
+    const owners = new Map<string, string>();
+    for (const entry of errorCodes) {
+      for (const code of [entry.code, ...(entry.aliases ?? [])]) {
+        const token = code.replace(/[^A-Za-z0-9]/g, "");
+        const key = `${entry.brand}/${entry.appliance}/${token}`;
+        const owner = owners.get(key);
+        expect(owner === undefined || owner === entry.id, `${key} belongs to both ${owner} and ${entry.id}`).toBe(true);
+        owners.set(key, entry.id);
+      }
+    }
+  });
+
+  it("keeps reviewed similar-but-distinct code families as separate entries", () => {
+    const exact = (brand: string, appliance: string, code: string) =>
+      errorCodes.find((entry) => entry.brand === brand && entry.appliance === appliance && entry.code === code);
+    const exceptions = [
+      exact("lg", "washing-machine", "UE"), exact("lg", "washing-machine", "uE"),
+      exact("lg", "washing-machine", "dE1"), exact("lg", "washing-machine", "dE2"),
+      exact("samsung", "dryer", "9C1"), exact("samsung", "dryer", "9C2"),
+      exact("lg", "air-conditioner", "CH01"), exact("lg", "air-conditioner", "CH21"),
+      exact("galanz", "small-appliances", "E1"), exact("galanz", "small-appliances", "E2"),
+      exact("galanz", "small-appliances", "E3"),
+    ];
+    expect(exceptions.every(Boolean)).toBe(true);
+    expect(new Set(exceptions.map((entry) => entry?.id)).size).toBe(exceptions.length);
   });
 
   it("assigns each canonical and legacy route to exactly one brand-scoped entry", () => {

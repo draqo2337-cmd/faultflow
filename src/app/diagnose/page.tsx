@@ -77,9 +77,9 @@ export default function DiagnoseIndexPage() {
       <p className="mt-8 flex items-start gap-2 rounded-xl border border-line bg-canvas-muted p-4 text-sm leading-6 text-ink-soft">
         <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-diy-700" />
         <span>
-          Trees marked <strong className="text-ink">Pending review</strong> are structurally validated and
-          source-cited but still awaiting human sign-off against the exact model documentation. They remain
-          useful for planning, but are not presented as confirmed manufacturer guidance.
+          Result badges distinguish checked manufacturer documentation from a recorded technician field
+          sign-off. A source citation does not confirm that a procedure applies to every model; check your
+          exact manual and stop at any professional-only safety boundary.
         </span>
       </p>
     </div>

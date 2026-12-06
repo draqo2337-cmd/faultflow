@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
-import { SITE_NAME, VERIFICATION_TODO_URL } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
 const FOOTER_LINKS = [
   { href: "/diagnose", label: "Browse diagnostics" },
@@ -8,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/contact#contact-form", label: "Report a content issue" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms" },
 ];
@@ -41,21 +41,11 @@ export async function Footer() {
             <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-1">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-[32px] items-center text-ink-soft hover:text-primary-700">
+                  <Link href={link.href} className="inline-flex min-h-[44px] items-center text-ink-soft hover:text-primary-700">
                     {link.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <a
-                  href={VERIFICATION_TODO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[32px] items-center gap-1 text-ink-soft hover:text-primary-700"
-                >
-                  Verification checklist <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-                </a>
-              </li>
             </ul>
           </nav>
         </div>

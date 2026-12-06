@@ -410,69 +410,15 @@
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
     },
-    "modelScopeConfidence": "model_series_cited"
-  },
-  {
-    "id": "galanz-microwave-er39",
-    "slug": "er39",
-    "brand": "galanz",
-    "region": "Chinese",
-    "appliance": "microwave",
-    "code": "Er39",
-    "models": [
-      "GEWWD13S1SV11"
+    "modelScopeConfidence": "model_series_cited",
+    "aliases": [
+      "Er39",
+      "Er40"
     ],
-    "modelSeriesVerified": true,
-    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
-    "title": "Inverter malfunction",
-    "plainEnglishMeaning": "The oven has detected an inverter malfunction.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Inverter malfunction, as identified by the manufacturer's code table."
-    ],
-    "safeQuickChecks": [
-      "Unplug the oven, wait 10 seconds, and reconnect it. If the code does not immediately return, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
-    ],
-    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
-      "publisher": "Galanz Americas Limited Company",
-      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
-      "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    },
-    "modelScopeConfidence": "model_series_cited"
-  },
-  {
-    "id": "galanz-microwave-er40",
-    "slug": "er40",
-    "brand": "galanz",
-    "region": "Chinese",
-    "appliance": "microwave",
-    "code": "Er40",
-    "models": [
-      "GEWWD13S1SV11"
-    ],
-    "modelSeriesVerified": true,
-    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
-    "title": "Inverter malfunction",
-    "plainEnglishMeaning": "The oven has detected an inverter malfunction.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Inverter malfunction, as identified by the manufacturer's code table."
-    ],
-    "safeQuickChecks": [
-      "Unplug the oven, wait 10 seconds, and reconnect it. If the code does not immediately return, try heating a cup of water for 30 seconds. Contact Galanz customer service if the code recurs."
-    ],
-    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
-      "publisher": "Galanz Americas Limited Company",
-      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
-      "evidenceNote": "The manufacturer's Troubleshooting table groups Er38 with Er39 and Er40 under Inverter Malfunction and provides the unplug/reconnect, cup-of-water test, and customer-service guidance. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    },
-    "modelScopeConfidence": "model_series_cited"
+    "legacySlugs": [
+      "er39",
+      "er40"
+    ]
   },
   {
     "id": "galanz-microwave-er60",
@@ -503,38 +449,13 @@
       "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
       "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
     },
-    "modelScopeConfidence": "model_series_cited"
-  },
-  {
-    "id": "galanz-microwave-er61",
-    "slug": "er61",
-    "brand": "galanz",
-    "region": "Chinese",
-    "appliance": "microwave",
-    "code": "Er61",
-    "models": [
-      "GEWWD13S1SV11"
+    "modelScopeConfidence": "model_series_cited",
+    "aliases": [
+      "Er61"
     ],
-    "modelSeriesVerified": true,
-    "modelScopeNote": "Cited source names these model identifiers/series: GEWWD13S1SV11; applicability beyond these models is not established.",
-    "title": "Humidity sensor error",
-    "plainEnglishMeaning": "The oven has detected a humidity-sensor error.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Humidity sensor error; the manual's sensor-cooking instructions give a sensor short circuit or open circuit as examples of a detected error."
-    ],
-    "safeQuickChecks": [
-      "Unplug the oven, wait 10 seconds, reconnect it, and try sensor cooking a cup of water. If the error recurs, contact Galanz customer service at 1-800-562-0738."
-    ],
-    "safetyNote": "Do not operate the oven with the door open or if it is damaged. Do not tamper with its safety interlocks; microwave adjustment or repair must be performed only by qualified service personnel.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Model# GEWWD13S1SV11 - ExpressWave User Manual",
-      "publisher": "Galanz Americas Limited Company",
-      "url": "https://www.galanz.com/us/wp-content/uploads/2020/10/GEWWD13S1SV11-User-Manual.pdf",
-      "evidenceNote": "The Troubleshooting table groups Er60 and Er61 under Humidity Sensor Error and describes the reset/sensor-cook test. Sensor-cooking instructions state that a sensor short circuit or open circuit is an example of an error. The manual names model GEWWD13S1SV11; evidence is limited to this model, not other Galanz microwaves."
-    },
-    "modelScopeConfidence": "model_series_cited"
+    "legacySlugs": [
+      "er61"
+    ]
   },
   {
     "brand": "aeg",

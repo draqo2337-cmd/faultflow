@@ -20,6 +20,8 @@ describe("DiagnosticFinder", () => {
     render(<DiagnosticFinder trees={searchIndex} />);
     expect(statusText()).toMatch(/30 of 30/);
     expect(screen.getByRole("heading", { name: /Bosch Washer E18/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Pending review|Pending technical review/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Manufacturer-Sourced|Source check needed|Field-Verified/).length).toBeGreaterThan(0);
   });
 
   it("offers every listed brand and appliance category, including zero-result filters", async () => {

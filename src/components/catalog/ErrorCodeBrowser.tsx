@@ -6,6 +6,7 @@ import { Search, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
 import { findSymptomSynonym, normalizeErrorCode, normalizeSearchPhrase } from "@/lib/search/synonyms";
 import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
+import { ModelScopeBadge } from "@/components/catalog/ModelScopeBadge";
 import type { ErrorCodeEntry } from "@/types/catalog";
 
 interface Props {
@@ -155,7 +156,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
             </div>
             <p className="mt-3 text-sm text-ink-soft">{brandBySlug(entry.brand)?.name ?? entry.brand} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
             <p className="mt-3 text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
-            <p className="mt-3 text-xs leading-5 text-ink-soft">{entry.modelSeriesVerified && entry.models.length ? `Verified model series: ${entry.models.join(", ")}` : `Model scope: ${entry.modelScopeNote}`}</p>
+            <div className="mt-3"><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-10 items-center rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Open code guide</Link>
               <a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>

@@ -2,12 +2,14 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import BrandsPage from "@/app/brands/page";
+import DiagnoseIndexPage from "@/app/diagnose/page";
 import BrandHubPage, { generateStaticParams as brandParams } from "@/app/diagnose/[brand]/page";
 import ErrorCodesPage, { metadata as errorCodesMetadata } from "@/app/error-codes/page";
 import ErrorCodePage, { generateMetadata as codeMetadata, generateStaticParams as codeParams } from "@/app/error-codes/[brand]/[code]/page";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
 import { errorCodes, filterErrorCodes, findErrorCode } from "@/data/error-codes";
-import { applianceCategories, brands } from "@/data/catalog";
+import { brands } from "@/data/catalog";
+import { getSiteMetrics } from "@/lib/metrics";
 
 describe("catalog routes", () => {
   it("renders a market-grouped brand directory with working hub paths", () => {
@@ -47,9 +49,32 @@ describe("catalog routes", () => {
     const page = ErrorCodesPage({ searchParams: Promise.resolve({ appliance: "washing-machine" }) });
     expect(page).toBeDefined();
     expect(errorCodesMetadata.alternates).toEqual(expect.objectContaining({ canonical: "/error-codes" }));
-    render(page);
+    const { container } = render(page);
     expect(screen.getByRole("link", { name: "Where is my model number?" })).toHaveAttribute("href", "/tools/model-finder");
-    expect(screen.getByText(`${errorCodes.length} catalog entries · ${applianceCategories.length} appliance categories · ${brands.length} brands listed`)).toBeInTheDocument();
+    const metrics = getSiteMetrics();
+    expect(screen.getByText(`${metrics.errorCodeEntries} catalog entries · ${metrics.categoriesCovered} appliance categories · ${metrics.brandsListed} brands listed`)).toBeInTheDocument();
+    const structuredData = [...container.querySelectorAll('script[type="application/ld+json"]')]
+      .map((script) => JSON.parse(script.textContent ?? "{}") as { "@type"?: string; numberOfItems?: number });
+    expect(structuredData.find((item) => item["@type"] === "CollectionPage")?.numberOfItems).toBe(metrics.errorCodeEntries);
+  });
+
+  it("shows every listed brand in the directory, diagnosis facets, and error-code selector", () => {
+    const directory = render(<BrandsPage />);
+    const directoryHrefs = new Set([...directory.container.querySelectorAll("a")].map((link) => link.getAttribute("href")));
+    for (const brand of brands) expect(directoryHrefs.has(`/diagnose/${brand.slug}`), brand.slug).toBe(true);
+    directory.unmount();
+
+    const diagnosis = render(<DiagnoseIndexPage />);
+    for (const brand of brands) {
+      expect(within(diagnosis.container).getByRole("link", { name: new RegExp(`^${brand.name}$`) }), brand.slug).toHaveAttribute("href", `/diagnose/${brand.slug}`);
+    }
+    diagnosis.unmount();
+
+    const catalog = render(<ErrorCodeBrowser entries={errorCodes} />);
+    const brandSelect = within(catalog.container).getByLabelText("Brand");
+    for (const brand of brands) {
+      expect(within(brandSelect).getByRole("option", { name: new RegExp(`^${brand.name}$`) }), brand.slug).toBeInTheDocument();
+    }
   });
 
   it("filters the directory by source-listed alias and shows the dedicated code guide", async () => {
@@ -83,6 +108,14 @@ describe("catalog routes", () => {
     expect(sortedView.getAllByRole("article")[0]?.textContent).toContain("Samsung");
   });
 
+  it("keeps model scope concise on summary cards", () => {
+    const entry = findErrorCode("samsung", "4c2");
+    expect(entry).toBeDefined();
+    render(<ErrorCodeBrowser entries={[entry!]} />);
+    expect(screen.getByText("General brand guidance")).toBeInTheDocument();
+    expect(screen.queryByText(/^Model scope:/i)).not.toBeInTheDocument();
+  });
+
   it("paginates the catalog and announces the current page", async () => {
     const user = userEvent.setup();
     render(<ErrorCodeBrowser entries={errorCodes} />);
@@ -95,6 +128,11 @@ describe("catalog routes", () => {
     const params = await codeParams();
     expect(new Set(params.map(({ brand, code }) => `${brand}/${code}`)).size).toBe(params.length);
     expect(params.filter(({ brand, code }) => findErrorCode(brand, code)?.slug === code)).toHaveLength(errorCodes.length);
+    for (const entry of errorCodes) {
+      for (const code of [entry.slug, ...(entry.legacySlugs ?? [])]) {
+        expect(params, `${entry.brand}/${code}`).toContainEqual({ brand: entry.brand, code });
+      }
+    }
     expect(params).toContainEqual({ brand: "samsung", code: "4e" });
     expect(await codeMetadata({ params: Promise.resolve({ brand: "samsung", code: "4e" }) })).toEqual(
       expect.objectContaining({ alternates: expect.objectContaining({ canonical: "/error-codes/samsung/4c" }) }),

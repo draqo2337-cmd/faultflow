@@ -223,7 +223,7 @@ export function BlinkCounter() {
               </article>
             ) : (
               <div className="rounded-xl border border-line bg-canvas p-5">
-                <h3 className="font-semibold text-ink">No source-verified match found</h3>
+                <h3 className="font-semibold text-ink">No cited code match found</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-soft">
                   {indicatorOptions.length > 0 && !indicator
                     ? "Select the indicator label from your exact model manual before interpreting this count."

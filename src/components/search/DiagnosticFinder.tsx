@@ -167,7 +167,7 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
                   <span className="capitalize">{tree.difficulty}</span>
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck aria-hidden="true" className="h-4 w-4" />
-                    {tree.verificationStatus === "verified" ? "Verified sources" : "Pending review"}
+                    {tree.hasHumanReview ? "Field-Verified" : tree.verificationStatus === "verified" ? "Manufacturer-Sourced" : "Source check needed"}
                   </span>
                   <ArrowRight aria-hidden="true" className="ml-auto h-4 w-4 text-primary-600 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -179,7 +179,7 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
         <div className="mt-4 rounded-xl border border-dashed border-line bg-canvas-muted p-8 text-center">
           <p className="font-semibold text-ink">No published tree matches those filters.</p>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
-            Only source-verified trees are listed. Clear the filters to see everything currently covered.
+            Clear the filters to see all {trees.length} listed trees. Their badges distinguish checked manufacturer sources from recorded technician sign-off.
           </p>
           <button
             type="button"

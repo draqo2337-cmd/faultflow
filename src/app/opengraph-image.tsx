@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "FaultFlow — source-verified interactive appliance diagnostics";
+export const alt = "FaultFlow — source-cited appliance diagnostics across eight categories";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,8 +55,8 @@ export default function OpengraphImage() {
             <div>Decide with confidence.</div>
           </div>
           <div style={{ fontSize: 28, color: "#a8b6ca", maxWidth: 900, lineHeight: 1.4 }}>
-            Source-verified Yes/No diagnostic trees for washing machines and dishwashers — with
-            mandatory safety gates and honest community fix data.
+            Source-cited diagnostics for washers, dishwashers, refrigerators, dryers, ovens, microwaves,
+            air conditioners, and small appliances — with safety gates and honest community data.
           </div>
         </div>
 

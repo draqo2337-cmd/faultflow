@@ -57,7 +57,7 @@ const toolSearchIndex: readonly SearchableTool[] = [
     id: "blink-code-counter",
     href: "/tools/blink-counter",
     title: "Appliance LED blink-code counter",
-    summary: "Count repeating indicator-light flashes and check for a source-verified match.",
+    summary: "Count repeating indicator-light flashes and check for a match in cited manufacturer references.",
     symptomKeywords: ["blink", "blinks", "flashes", "led", "light pattern", "blink counter"],
   },
   {

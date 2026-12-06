@@ -173,40 +173,15 @@
       "title": "Samsung Tumble Dryer error codes - what do they mean?",
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
-      "evidenceNote": "The table groups NC/NC1 as Check filter and calls it a lint-filter problem, directing users to inspect the filter assembly; model series are not stated."
+      "evidenceNote": "The table groups NC/NC1 as Check filter and calls it a lint-filter problem, directing users to inspect the filter assembly; model series are not stated. Samsung lists NC1 alongside NC for a lint-filter problem and advises checking the filter assembly; no series are named."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-dryer-nc1",
-    "slug": "nc1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "dryer",
-    "code": "NC1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
-    "title": "Lint-filter problem",
-    "plainEnglishMeaning": "The dryer reports a lint-filter problem; Samsung directs the user to check the lint-filter assembly.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Lint is obstructing the filter",
-      "The lint-filter assembly has a problem"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "NC1"
     ],
-    "safeQuickChecks": [
-      "Remove and clean the lint filter",
-      "Check that the filter assembly is seated as shown in the model manual"
-    ],
-    "safetyNote": "Clean only user-removable filters as described in the manual. Do not reach into a powered dryer or dismantle the filter housing.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung Tumble Dryer error codes - what do they mean?",
-      "publisher": "Samsung UK",
-      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
-      "evidenceNote": "Samsung lists NC1 alongside NC for a lint-filter problem and advises checking the filter assembly; no series are named."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "nc1"
+    ]
   },
   {
     "id": "samsung-dryer-5c",
@@ -316,42 +291,15 @@
       "title": "Samsung Tumble Dryer error codes - what do they mean?",
       "publisher": "Samsung UK",
       "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
-      "evidenceNote": "Samsung groups tC5/tE5 as a compressor-temperature sensor problem and lists restart, lint-screen and vent checks."
+      "evidenceNote": "Samsung groups tC5/tE5 as a compressor-temperature sensor problem and lists restart, lint-screen and vent checks. The UK page lists tE5 alongside tC5 as a compressor-temperature sensor problem and gives identical checks."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-dryer-te5",
-    "slug": "te5",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "dryer",
-    "code": "tE5",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung tumble dryer models covered by the UK regional information-code guide; series not enumerated",
-    "title": "Compressor-temperature sensor problem",
-    "plainEnglishMeaning": "Samsung identifies a compressor-temperature sensor problem and recommends a brief restart plus checks for lint and restricted venting.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Compressor-temperature sensor problem",
-      "Lint screen is clogged",
-      "Vent system is restricted"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "tE5"
     ],
-    "safeQuickChecks": [
-      "Wait two to three minutes and restart as Samsung directs",
-      "Clean the user-removable lint screen",
-      "Check accessible venting for restriction"
-    ],
-    "safetyNote": "Do not access the compressor or internal sensors. If the code remains after the stated user checks, contact Samsung service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung Tumble Dryer error codes - what do they mean?",
-      "publisher": "Samsung UK",
-      "url": "https://www.samsung.com/uk/support/home-appliances/check-the-information-codes-of-the-dryer/",
-      "evidenceNote": "The UK page lists tE5 alongside tC5 as a compressor-temperature sensor problem and gives identical checks."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "te5"
+    ]
   },
   {
     "id": "samsung-dryer-ts",

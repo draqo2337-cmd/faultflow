@@ -27,7 +27,9 @@ export default function ContactPage() {
         Submissions are saved in FaultFlow&rsquo;s application database for review. Email is optional; no automatic email is sent and a reply is not guaranteed. Do not include serial numbers, passwords, addresses, or other sensitive information. See the <Link href="/privacy-policy" className="font-semibold text-primary-700 underline underline-offset-2">privacy policy</Link> for data requests and details.
       </div>
 
-      <ContactForm />
+      <section id="contact-form" aria-label="Contact form">
+        <ContactForm />
+      </section>
     </article>
   );
 }

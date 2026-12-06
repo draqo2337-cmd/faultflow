@@ -9,12 +9,12 @@ import { socialMetadata } from "@/lib/seo/social";
 export const metadata: Metadata = {
   title: "Appliance LED Blink-Code Counter",
   description:
-    "Count a repeating appliance indicator-light pattern and check it against FaultFlow’s source-verified blink-code references.",
+    "Count a repeating appliance indicator-light pattern and compare it with cited manufacturer blink-code references.",
   alternates: { canonical: "/tools/blink-counter" },
   ...socialMetadata({
     path: "/tools/blink-counter",
     title: "Appliance LED Blink-Code Counter | FaultFlow",
-    description: "Count an appliance LED pattern and look for a source-verified fault-code match.",
+    description: "Count an appliance LED pattern and look for a cited manufacturer-code match.",
     imagePath: "/tools/blink-counter/opengraph-image",
   }),
 };
@@ -57,7 +57,7 @@ export default function BlinkCounterPage() {
           Count an appliance blink code
         </h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Some appliances communicate through a repeating indicator-light pattern instead of a display. Count one tap per flash; after a quiet pause, FaultFlow checks whether a source-verified match is available for the selected brand and appliance.
+          Some appliances communicate through a repeating indicator-light pattern instead of a display. Count one tap per flash; after a quiet pause, FaultFlow checks whether a matching code is listed in the cited manufacturer references for the selected brand and appliance.
         </p>
       </header>
 

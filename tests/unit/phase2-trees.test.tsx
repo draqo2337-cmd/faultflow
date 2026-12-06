@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import DiagnosticTreePage, { generateStaticParams as treeParams } from "@/app/diagnose/[brand]/[appliance]/[slug]/page";
+import { SourceVerificationPanel } from "@/components/diagnostic/SourceVerificationPanel";
 import ErrorCodePage from "@/app/error-codes/[brand]/[code]/page";
 import { errorCodes, findErrorCode, getEntryPath } from "@/data/error-codes";
 import { diagnosticTrees, getTree, getTreesForBrandAppliance, listBrandApplianceCombos } from "@/data/trees";
@@ -40,7 +41,7 @@ describe("Phase 2 EU/UK diagnostic trees", () => {
     expect(diagnosticTrees).toHaveLength(30);
     const phase2Trees = diagnosticTrees.filter((tree) => phase2TreeIds.includes(tree.id));
     expect(phase2Trees).toHaveLength(8);
-    expect(errorCodes).toHaveLength(453);
+    expect(errorCodes).toHaveLength(400);
 
     for (const tree of phase2Trees) {
       expect(tree.sources.length, tree.id).toBeGreaterThan(0);
@@ -54,6 +55,16 @@ describe("Phase 2 EU/UK diagnostic trees", () => {
         }
       }
     }
+  });
+
+  it("labels source evidence without implying technical review or technician sign-off", () => {
+    const tree = getTree("miele", "washer", "f11-drainage");
+    expect(tree).toBeDefined();
+    render(<SourceVerificationPanel tree={tree!} />);
+    expect(screen.getAllByText("Manufacturer-Sourced").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Source check needed")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Pending review|Pending technical review|Verified sources/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("Field-Verified")).not.toBeInTheDocument();
   });
 
   it("exposes each manufacturer/model alias while retaining a single canonical tree URL", async () => {

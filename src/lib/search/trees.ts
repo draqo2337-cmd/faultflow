@@ -29,6 +29,7 @@ export interface SearchableTree extends SearchableBase {
   difficulty: DiagnosticTree["difficulty"];
   estimatedTimeMinutes: number;
   verificationStatus: DiagnosticTree["verificationStatus"];
+  hasHumanReview?: boolean;
 }
 
 export interface SearchableTool extends SearchableBase {
@@ -196,5 +197,6 @@ export function toSearchableTree(
     difficulty: tree.difficulty,
     estimatedTimeMinutes: tree.estimatedTimeMinutes,
     verificationStatus: tree.verificationStatus,
+    hasHumanReview: Boolean(tree.humanReview),
   };
 }

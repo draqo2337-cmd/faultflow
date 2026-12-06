@@ -104,7 +104,7 @@ export default async function BrandApplianceHubPage({ params }: HubPageProps) {
               <div className="mt-4 flex flex-wrap gap-3 text-sm text-ink-soft">
                 <span className="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" className="h-4 w-4" />{tree.estimatedTimeMinutes} min typical</span>
                 <span className="capitalize">{tree.difficulty}</span>
-                <span>{tree.verificationStatus === "verified" ? "Verified" : "Pending technical review"}</span>
+                <span>{tree.humanReview ? "Field-Verified" : tree.verificationStatus === "verified" ? "Manufacturer-Sourced" : "Source check needed"}</span>
               </div>
             </Link>
           </li>

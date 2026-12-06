@@ -49,7 +49,7 @@ describe("BlinkCounter", () => {
     expect(screen.getByRole("status")).toHaveTextContent("No blinks counted yet.");
   });
 
-  it("shows an honest empty state when no source-verified mapping exists", () => {
+  it("shows an honest empty state when no cited mapping exists", () => {
     vi.useFakeTimers();
     render(<BlinkCounter />);
     const applianceSelect = screen.getByLabelText("Appliance");
@@ -65,7 +65,7 @@ describe("BlinkCounter", () => {
     for (let index = 0; index < missingCount!; index += 1) fireEvent.click(tapButton);
     act(() => vi.advanceTimersByTime(2_501));
 
-    expect(screen.getByRole("heading", { name: /no source-verified match found/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /no cited code match found/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /browse this brand’s error-code catalog/i })).toHaveAttribute(
       "href",
       "/error-codes?brand=whirlpool&appliance=microwave",

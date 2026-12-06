@@ -12,7 +12,7 @@ describe("catalog site metrics", () => {
     ).length;
     expect(getSiteMetrics()).toMatchObject({
       interactiveTrees: 30,
-      errorCodeEntries: 453,
+      errorCodeEntries: 400,
       brandsListed: 30,
       categoriesCovered: coveredCategories,
     });

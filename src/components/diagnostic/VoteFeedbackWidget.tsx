@@ -109,7 +109,12 @@ export function VoteFeedbackWidget({ treeId, nodeId }: VoteFeedbackWidgetProps) 
         {loading && <span className="inline-flex items-center gap-2 text-ink-soft"><LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />Loading community reports…</span>}
         {!loading && loadError && <span className="text-ink-soft">Community reports are temporarily unavailable. You can still share your result.</span>}
         {!loading && stats && !stats.hasSufficientData && (
-          <span className="text-ink-soft">Be among the first to report — percentages unlock at {MIN_REPORTS_FOR_STATS} verified community reports (currently {stats.totalReports}). “Verified” means valid, deduplicated submissions, not technician-verified repairs.</span>
+          <span className="text-ink-soft">
+            {stats.totalReports === 0
+              ? "No community reports yet — be the first to share if this worked."
+              : `${stats.totalReports} community report${stats.totalReports === 1 ? "" : "s"} so far.`}{" "}
+            Percentages unlock at {MIN_REPORTS_FOR_STATS} valid, deduplicated community reports.
+          </span>
         )}
         {!loading && stats?.hasSufficientData && (
           <span className="text-ink">

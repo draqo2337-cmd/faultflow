@@ -69,166 +69,21 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 4C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
+      "evidenceNote": "The guide lists 4C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections. The guide lists 4E2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections. The guide lists CE under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections. The guide lists 14C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections. The guide lists nF1 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-4e2",
-    "slug": "4e2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "4E2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Hot/cold supply connection error",
-    "plainEnglishMeaning": "The cold-water supply is being detected as extremely hot, commonly because the hot and cold supply hoses are crossed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Hot and cold supply hoses are swapped",
-      "Supply hoses are connected to the wrong inlets"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "4E2",
+      "CE",
+      "14C2",
+      "nF1"
     ],
-    "safeQuickChecks": [
-      "Check that blue/cold hose is connected to the cold inlet and red/hot to hot",
-      "Correct hose connections only with the water valves closed"
-    ],
-    "safetyNote": "Close supply valves before moving hoses. Do not open the washer cabinet or attempt electrical diagnosis.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 4E2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-ce",
-    "slug": "ce",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "CE",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Hot/cold supply connection error",
-    "plainEnglishMeaning": "The cold-water supply is being detected as extremely hot, commonly because the hot and cold supply hoses are crossed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Hot and cold supply hoses are swapped",
-      "Supply hoses are connected to the wrong inlets"
-    ],
-    "safeQuickChecks": [
-      "Check that blue/cold hose is connected to the cold inlet and red/hot to hot",
-      "Correct hose connections only with the water valves closed"
-    ],
-    "safetyNote": "Close supply valves before moving hoses. Do not open the washer cabinet or attempt electrical diagnosis.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists CE under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-14c2",
-    "slug": "14c2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "14C2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Hot/cold supply connection error",
-    "plainEnglishMeaning": "The cold-water supply is being detected as extremely hot, commonly because the hot and cold supply hoses are crossed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Hot and cold supply hoses are swapped",
-      "Supply hoses are connected to the wrong inlets"
-    ],
-    "safeQuickChecks": [
-      "Check that blue/cold hose is connected to the cold inlet and red/hot to hot",
-      "Correct hose connections only with the water valves closed"
-    ],
-    "safetyNote": "Close supply valves before moving hoses. Do not open the washer cabinet or attempt electrical diagnosis.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 14C2 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-nf1",
-    "slug": "nf1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "nF1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Hot/cold supply connection error",
-    "plainEnglishMeaning": "The cold-water supply is being detected as extremely hot, commonly because the hot and cold supply hoses are crossed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Hot and cold supply hoses are swapped",
-      "Supply hoses are connected to the wrong inlets"
-    ],
-    "safeQuickChecks": [
-      "Check that blue/cold hose is connected to the cold inlet and red/hot to hot",
-      "Correct hose connections only with the water valves closed"
-    ],
-    "safetyNote": "Close supply valves before moving hoses. Do not open the washer cabinet or attempt electrical diagnosis.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists nF1 under “Hot/cold error,” explaining that cold supply is extremely hot due to crossed hoses and directing the user to match hot/cold connections."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-nd",
-    "slug": "nd",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "nd",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "No-drain error",
-    "plainEnglishMeaning": "Water is not draining from the washer at the correct speed or at all.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain-pump filter is blocked",
-      "Drain hose is kinked, clogged or incorrectly installed",
-      "Household drain is restricted"
-    ],
-    "safeQuickChecks": [
-      "Check that the drain hose is not kinked and is installed at the correct height for the model",
-      "If the manual provides a user-accessible pump filter, drain residual water into a shallow container and clear lint/debris",
-      "Stop if water is hot, leaking, or the filter cannot be accessed as described in the manual"
-    ],
-    "safetyNote": "Unplug the washer before opening an access/filter area. Water can spill; use towels and a shallow dish, and do not force a locked door or dismantle the pump.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists nd under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "4e2",
+      "ce",
+      "14c2",
+      "nf1"
+    ]
   },
   {
     "id": "samsung-washing-machine-5e",
@@ -259,114 +114,23 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "Samsung UK support presents 5E and 5C as paired washing-machine drainage codes. This shared entry preserves the guide's checks and model-scope caveat."
+      "evidenceNote": "The U.S. guide lists nd under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work. Samsung UK support presents 5E and 5C as paired washing-machine drainage codes. This shared entry preserves the guide's checks and model-scope caveat. The U.S. guide lists SE under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work. The U.S. guide lists SC under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work. The U.S. guide lists 1 5C under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
     },
     "aliases": [
-      "5C"
+      "nd",
+      "5C",
+      "SE",
+      "SC",
+      "1 5C"
     ],
     "legacySlugs": [
+      "nd",
       "5e--washing-machine",
-      "5c--washing-machine"
+      "5c--washing-machine",
+      "se",
+      "sc",
+      "1-5c"
     ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-se",
-    "slug": "se",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "SE",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "No-drain error",
-    "plainEnglishMeaning": "Water is not draining from the washer at the correct speed or at all.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain-pump filter is blocked",
-      "Drain hose is kinked, clogged or incorrectly installed",
-      "Household drain is restricted"
-    ],
-    "safeQuickChecks": [
-      "Check that the drain hose is not kinked and is installed at the correct height for the model",
-      "If the manual provides a user-accessible pump filter, drain residual water into a shallow container and clear lint/debris",
-      "Stop if water is hot, leaking, or the filter cannot be accessed as described in the manual"
-    ],
-    "safetyNote": "Unplug the washer before opening an access/filter area. Water can spill; use towels and a shallow dish, and do not force a locked door or dismantle the pump.",
-    "linkedTreeSlug": "samsung-washer-5e-drain-error",
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists SE under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-sc",
-    "slug": "sc",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "SC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "No-drain error",
-    "plainEnglishMeaning": "Water is not draining from the washer at the correct speed or at all.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain-pump filter is blocked",
-      "Drain hose is kinked, clogged or incorrectly installed",
-      "Household drain is restricted"
-    ],
-    "safeQuickChecks": [
-      "Check that the drain hose is not kinked and is installed at the correct height for the model",
-      "If the manual provides a user-accessible pump filter, drain residual water into a shallow container and clear lint/debris",
-      "Stop if water is hot, leaking, or the filter cannot be accessed as described in the manual"
-    ],
-    "safetyNote": "Unplug the washer before opening an access/filter area. Water can spill; use towels and a shallow dish, and do not force a locked door or dismantle the pump.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists SC under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-1-5c",
-    "slug": "1-5c",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "1 5C",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "No-drain error",
-    "plainEnglishMeaning": "Water is not draining from the washer at the correct speed or at all.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain-pump filter is blocked",
-      "Drain hose is kinked, clogged or incorrectly installed",
-      "Household drain is restricted"
-    ],
-    "safeQuickChecks": [
-      "Check that the drain hose is not kinked and is installed at the correct height for the model",
-      "If the manual provides a user-accessible pump filter, drain residual water into a shallow container and clear lint/debris",
-      "Stop if water is hot, leaking, or the filter cannot be accessed as described in the manual"
-    ],
-    "safetyNote": "Unplug the washer before opening an access/filter area. Water can spill; use towels and a shallow dish, and do not force a locked door or dismantle the pump.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The U.S. guide lists 1 5C under “No drain error” and defines the condition as water not draining at the correct speed or at all. For 5E/5C variants, Samsung UK’s direct companion source https://www.samsung.com/uk/support/home-appliances/how-to-resolve-a-5e-or-5c-error-code-on-a-washing-machine/ provides filter/hose checks and says to switch off and unplug before hose work."
-    },
     "modelScopeConfidence": "brand_wide_general"
   },
   {
@@ -396,71 +160,17 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide explicitly includes E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
+      "evidenceNote": "The guide explicitly includes E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service. The guide explicitly includes bE2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service. The guide explicitly includes 6E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-be2",
-    "slug": "be2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "bE2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Jammed-button error",
-    "plainEnglishMeaning": "A control-panel button is detected as stuck or continuously pressed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "A button is physically stuck or obstructed",
-      "Moisture, residue or damage is affecting a control button"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "bE2",
+      "6E2"
     ],
-    "safeQuickChecks": [
-      "Power the washer off and check whether any button is visibly stuck",
-      "Gently press/release each button; do not pry or use liquids"
-    ],
-    "safetyNote": "Do not open the control panel or attempt electrical repair. If a button is damaged or the code returns, arrange authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide explicitly includes bE2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-6e2",
-    "slug": "6e2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "6E2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Jammed-button error",
-    "plainEnglishMeaning": "A control-panel button is detected as stuck or continuously pressed.",
-    "severity": "diy",
-    "likelyCauses": [
-      "A button is physically stuck or obstructed",
-      "Moisture, residue or damage is affecting a control button"
-    ],
-    "safeQuickChecks": [
-      "Power the washer off and check whether any button is visibly stuck",
-      "Gently press/release each button; do not pry or use liquids"
-    ],
-    "safetyNote": "Do not open the control panel or attempt electrical repair. If a button is damaged or the code returns, arrange authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide explicitly includes 6E2 in its jammed-button group and advises powering off and working each button gently; damaged/recurring faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "be2",
+      "6e2"
+    ]
   },
   {
     "id": "samsung-washing-machine-9c1",
@@ -490,437 +200,33 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 9C1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
+      "evidenceNote": "The guide lists 9C1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 9C2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists PF in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 2E in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 9E1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 9E2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists UC in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 19C1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord. The guide lists 19C2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
     },
     "legacySlugs": [
-      "9c1--washing-machine"
+      "9c1--washing-machine",
+      "9c2-washing-machine",
+      "9c2--washing-machine",
+      "pf",
+      "2e",
+      "9e1",
+      "9e1--washing-machine",
+      "9e2",
+      "9e2--washing-machine",
+      "uc",
+      "19c1",
+      "19c2"
     ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-9c2",
-    "slug": "9c2-washing-machine",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "9C2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 9C2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "legacySlugs": [
-      "9c2--washing-machine"
-    ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-pf",
-    "slug": "pf",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "PF",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists PF in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-2e",
-    "slug": "2e",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "2E",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 2E in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-9e1",
-    "slug": "9e1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "9E1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 9E1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "legacySlugs": [
-      "9e1--washing-machine"
-    ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-9e2",
-    "slug": "9e2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "9E2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 9E2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "legacySlugs": [
-      "9e2--washing-machine"
-    ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-uc",
-    "slug": "uc",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "UC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists UC in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-19c1",
-    "slug": "19c1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "19C1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 19C1 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-19c2",
-    "slug": "19c2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "19C2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Voltage / power-supply irregularity",
-    "plainEnglishMeaning": "The washer detects an irregularity in the electrical supply; PF may follow a power outage, unplugging or breaker trip.",
-    "severity": "pro_only",
-    "likelyCauses": [
-      "Power supply was interrupted or is unstable",
-      "Washer shares an unsuitable circuit or uses an extension cord",
-      "Household circuit breaker has tripped"
-    ],
-    "safeQuickChecks": [
-      "Check whether there was a recent outage or tripped breaker",
-      "Confirm the washer is plugged directly into a suitable dedicated outlet, not an extension cord"
-    ],
-    "safetyNote": "Do not inspect wiring, outlet internals or the washer control board. If the code repeats, isolate the washer safely and contact a qualified electrician or authorized service.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 19C2 in its voltage-error group, describes irregular incoming current/power interruption, and says to use a dedicated circuit without an extension cord."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-ds",
-    "slug": "ds",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "dS",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dS in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-d5",
-    "slug": "d5",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "d5",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists d5 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-fl",
-    "slug": "fl",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "FL",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists FL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-lo",
-    "slug": "lo",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "LO",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists LO in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-l0",
-    "slug": "l0",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "L0",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists L0 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "9C2",
+      "PF",
+      "2E",
+      "9E1",
+      "9E2",
+      "UC",
+      "19C1",
+      "19C2"
+    ]
   },
   {
     "id": "samsung-washing-machine-de",
@@ -950,172 +256,34 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dE in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
+      "evidenceNote": "The guide lists dS in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists d5 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists FL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists LO in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists L0 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists dE in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists dE1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists dE2 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists dC1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists dL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service. The guide lists 1 dC in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
     },
     "legacySlugs": [
-      "de--washing-machine"
+      "ds",
+      "d5",
+      "fl",
+      "lo",
+      "l0",
+      "de--washing-machine",
+      "de1",
+      "de2",
+      "dc1",
+      "dl",
+      "1-dc"
     ],
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-de1",
-    "slug": "de1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "dE1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dE1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-de2",
-    "slug": "de2",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "dE2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dE2 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-dc1",
-    "slug": "dc1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "dC1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dC1 in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-dl",
-    "slug": "dl",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "dL",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists dL in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-1-dc",
-    "slug": "1-dc",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "1 dC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Door not detected closed and locked",
-    "plainEnglishMeaning": "The washer does not detect the door as closed and locked.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/latch is not fully secured",
-      "Laundry or another object is caught in the door",
-      "Latch or door is damaged"
-    ],
-    "safeQuickChecks": [
-      "Check that no laundry is trapped and close the door firmly",
-      "Check that the latch is seated without forcing it"
-    ],
-    "safetyNote": "Never force the door or defeat the interlock. Do not reach into a moving or water-filled washer; seek service if the latch is damaged or the error remains.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 1 dC in its door-error alias group and recommends checking the latch, trapped laundry and correct closure; damaged latches require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "dS",
+      "d5",
+      "FL",
+      "LO",
+      "L0",
+      "dE1",
+      "dE2",
+      "dC1",
+      "dL",
+      "1 dC"
+    ]
   },
   {
     "id": "samsung-washing-machine-dc",
@@ -1180,207 +348,25 @@
       "title": "Samsung washing machine information and error codes",
       "publisher": "Samsung Support",
       "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 1E in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
+      "evidenceNote": "The guide lists 1E in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists LE in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists LC1 in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists 1 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service. The guide lists 1 LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-le",
-    "slug": "le",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "LE",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "LE",
+      "1C",
+      "LC",
+      "LC1",
+      "1 1C",
+      "1 LC"
     ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists LE in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-1c",
-    "slug": "1c",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "1C",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
-    ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-lc",
-    "slug": "lc",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "LC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
-    ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-lc1",
-    "slug": "lc1",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "LC1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
-    ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists LC1 in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-1-1c",
-    "slug": "1-1c",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "1 1C",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
-    ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 1 1C in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "samsung-washing-machine-1-lc",
-    "slug": "1-lc",
-    "brand": "samsung",
-    "region": "Korean",
-    "appliance": "washing-machine",
-    "code": "1 LC",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Samsung washing machines covered by the U.S. support guide (specific model series not enumerated; verify model manual)",
-    "title": "Water-level / leakage detection error",
-    "plainEnglishMeaning": "Moisture is detected where it should not be, or the water-level sensor may have a problem.",
-    "severity": "caution",
-    "likelyCauses": [
-      "A water leak or moisture is present",
-      "Supply or drain hose is kinked or leaking",
-      "Excess detergent has caused suds"
-    ],
-    "safeQuickChecks": [
-      "Look for visible water around hoses and the washer without moving the appliance",
-      "Check accessible supply/drain hoses for kinks",
-      "If safe, run an empty cycle without detergent and observe for suds or a leak"
-    ],
-    "safetyNote": "If water is near electrical parts, stop using the washer and disconnect power only if safe to do so. Do not remove the back panel; call service for leaks or recurring codes.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Samsung washing machine information and error codes",
-      "publisher": "Samsung Support",
-      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10000997/",
-      "evidenceNote": "The guide lists 1 LC in the water-level/leakage group and suggests checking for leaks, kinked hoses and excess suds; persistent faults require service."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "le",
+      "1c",
+      "lc",
+      "lc1",
+      "1-1c",
+      "1-lc"
+    ]
   },
   {
     "id": "lg-washing-machine-ie",
@@ -2354,75 +1340,17 @@
       "title": "Washing Machine Error E10, E11 or C1? How to Fix Water Supply & Drain Issues",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
-      "evidenceNote": "The article explicitly groups E10 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
+      "evidenceNote": "The article explicitly groups E10 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks. The article explicitly groups E11 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks. The article explicitly groups C1 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e11",
-    "slug": "e11",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E11",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Water-flow error",
-    "plainEnglishMeaning": "The washer detects a water-flow problem: it may not fill, may fill too slowly, or may have a drainage problem.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Water tap is closed or water pressure is low",
-      "Inlet filters/hoses are blocked or kinked",
-      "Drain hose position or pump/filter causes drainage difficulty"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "E11",
+      "C1"
     ],
-    "safeQuickChecks": [
-      "Open the tap and check household pressure",
-      "With water off, clean accessible inlet filters and straighten hoses",
-      "Check drain hose insertion and height against the model manual"
-    ],
-    "safetyNote": "Turn off water before removing the inlet hose. Unplug before cleaning a pump filter; contact service for a persistent valve, sensor or pump fault.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Error E10, E11 or C1? How to Fix Water Supply & Drain Issues",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
-      "evidenceNote": "The article explicitly groups E11 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-c1",
-    "slug": "c1",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "C1",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Water-flow error",
-    "plainEnglishMeaning": "The washer detects a water-flow problem: it may not fill, may fill too slowly, or may have a drainage problem.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Water tap is closed or water pressure is low",
-      "Inlet filters/hoses are blocked or kinked",
-      "Drain hose position or pump/filter causes drainage difficulty"
-    ],
-    "safeQuickChecks": [
-      "Open the tap and check household pressure",
-      "With water off, clean accessible inlet filters and straighten hoses",
-      "Check drain hose insertion and height against the model manual"
-    ],
-    "safetyNote": "Turn off water before removing the inlet hose. Unplug before cleaning a pump filter; contact service for a persistent valve, sensor or pump fault.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Error E10, E11 or C1? How to Fix Water Supply & Drain Issues",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash",
-      "evidenceNote": "The article explicitly groups C1 as water-flow trouble spanning insufficient/slow fill or drainage, and supplies tap, pressure, filter, hose and drain-installation checks."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "e11",
+      "c1"
+    ]
   },
   {
     "id": "electrolux-washing-machine-e20",
@@ -2453,174 +1381,23 @@
       "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists E20 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
+      "evidenceNote": "The article explicitly lists E20 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam. The article explicitly lists E21 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam. The article explicitly lists E22 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam. The article explicitly lists E23 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam. The article explicitly lists E24 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam. The article explicitly lists C2 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e21",
-    "slug": "e21",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E21",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Drainage error",
-    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain filter/pump is blocked",
-      "Drain hose is kinked, restricted or installed at an incorrect height",
-      "Excess detergent foam interferes with drainage/level detection"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "E21",
+      "E22",
+      "E23",
+      "E24",
+      "C2"
     ],
-    "safeQuickChecks": [
-      "Check hose position and height against the exact manual",
-      "Clean the user-accessible pump/filter and remove lint",
-      "Check that the sink trap or household drain is not blocked"
-    ],
-    "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists E21 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e22",
-    "slug": "e22",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E22",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Drainage error",
-    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain filter/pump is blocked",
-      "Drain hose is kinked, restricted or installed at an incorrect height",
-      "Excess detergent foam interferes with drainage/level detection"
-    ],
-    "safeQuickChecks": [
-      "Check hose position and height against the exact manual",
-      "Clean the user-accessible pump/filter and remove lint",
-      "Check that the sink trap or household drain is not blocked"
-    ],
-    "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists E22 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e23",
-    "slug": "e23",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E23",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Drainage error",
-    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain filter/pump is blocked",
-      "Drain hose is kinked, restricted or installed at an incorrect height",
-      "Excess detergent foam interferes with drainage/level detection"
-    ],
-    "safeQuickChecks": [
-      "Check hose position and height against the exact manual",
-      "Clean the user-accessible pump/filter and remove lint",
-      "Check that the sink trap or household drain is not blocked"
-    ],
-    "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists E23 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e24",
-    "slug": "e24",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E24",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Drainage error",
-    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain filter/pump is blocked",
-      "Drain hose is kinked, restricted or installed at an incorrect height",
-      "Excess detergent foam interferes with drainage/level detection"
-    ],
-    "safeQuickChecks": [
-      "Check hose position and height against the exact manual",
-      "Clean the user-accessible pump/filter and remove lint",
-      "Check that the sink trap or household drain is not blocked"
-    ],
-    "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists E24 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-c2",
-    "slug": "c2",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "C2",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Drainage error",
-    "plainEnglishMeaning": "The washer cannot drain water within the expected time; water may remain in the drum.",
-    "severity": "caution",
-    "likelyCauses": [
-      "Drain filter/pump is blocked",
-      "Drain hose is kinked, restricted or installed at an incorrect height",
-      "Excess detergent foam interferes with drainage/level detection"
-    ],
-    "safeQuickChecks": [
-      "Check hose position and height against the exact manual",
-      "Clean the user-accessible pump/filter and remove lint",
-      "Check that the sink trap or household drain is not blocked"
-    ],
-    "safetyNote": "Unplug before cleaning a filter and be prepared for residual water; hot wash water may scald. Do not open sealed pump parts; seek service if the fault persists.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Not Draining Water – Error Code E20 or E21",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes",
-      "evidenceNote": "The article explicitly lists C2 as drainage-related for front-load, top-load and washer-dryer models; it recommends checking hose installation, filter/pump, external drain and detergent foam."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "e21",
+      "e22",
+      "e23",
+      "e24",
+      "c2"
+    ]
   },
   {
     "id": "electrolux-washing-machine-e40",
@@ -2650,41 +1427,15 @@
       "title": "Washing Machine Error Code E40, E41 (4 Beeps / 4 Flashes): Causes & Fixes",
       "publisher": "Electrolux UK Support",
       "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e40",
-      "evidenceNote": "The article defines E40 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks."
+      "evidenceNote": "The article defines E40 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks. The article defines E41 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks."
     },
-    "modelScopeConfidence": "brand_wide_general"
-  },
-  {
-    "id": "electrolux-washing-machine-e41",
-    "slug": "e41",
-    "brand": "electrolux",
-    "region": "European",
-    "appliance": "washing-machine",
-    "code": "E41",
-    "models": [],
-    "modelSeriesVerified": false,
-    "modelScopeNote": "Electrolux UK washing machines covered by the support article (front-load, top-load and washer-dryer where stated; exact series not enumerated)",
-    "title": "Door/lid closure or lock-detection error",
-    "plainEnglishMeaning": "The washer does not detect the door or lid as properly closed and secured.",
-    "severity": "diy",
-    "likelyCauses": [
-      "Door/lid is not fully closed",
-      "Laundry is caught between the seal and glass",
-      "Load is too large or door lock is faulty"
+    "modelScopeConfidence": "brand_wide_general",
+    "aliases": [
+      "E41"
     ],
-    "safeQuickChecks": [
-      "Close the door until it clicks and remove trapped laundry",
-      "Reduce an oversized load and retry once"
-    ],
-    "safetyNote": "Do not force the door or defeat the safety lock; if the door closes but code persists, contact an authorized service center.",
-    "linkedTreeSlug": null,
-    "source": {
-      "title": "Washing Machine Error Code E40, E41 (4 Beeps / 4 Flashes): Causes & Fixes",
-      "publisher": "Electrolux UK Support",
-      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e40",
-      "evidenceNote": "The article defines E41 as door/lid not properly closed or detected and lists closure, trapped laundry, overload and child-lock checks."
-    },
-    "modelScopeConfidence": "brand_wide_general"
+    "legacySlugs": [
+      "e41"
+    ]
   },
   {
     "id": "speed-queen-washing-machine-er-do",

@@ -194,7 +194,7 @@ export default function Home() {
           <Link href="/how-it-works" className="font-semibold text-primary-700 hover:underline">
             Read the full methodology
           </Link>{" "}
-          — including what is still pending human review.
+          — including how source citations and technician sign-off are recorded.
         </p>
       </section>
     </div>

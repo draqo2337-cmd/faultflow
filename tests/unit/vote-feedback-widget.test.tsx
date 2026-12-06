@@ -41,8 +41,22 @@ beforeEach(() => {
 describe("VoteFeedbackWidget", () => {
   it("shows the threshold message while the sample is too small", async () => {
     await renderWidget();
-    expect(screen.getByText(new RegExp(`Be among the first to report.*${MIN_REPORTS_FOR_STATS} verified community reports`, "i"))).toBeInTheDocument();
-    expect(screen.getByText(/valid, deduplicated submissions, not technician-verified repairs/i)).toBeInTheDocument();
+    expect(screen.getByText(/No community reports yet — be the first to share if this worked/i)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${MIN_REPORTS_FOR_STATS} valid, deduplicated community reports`, "i"))).toBeInTheDocument();
+    expect(screen.queryByText(/reported fixed/i)).not.toBeInTheDocument();
+  });
+
+  it("uses singular and plural live report copy without exposing a percentage below threshold", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(statsPayload({ totalReports: 1 }))));
+    await renderWidget();
+    expect(screen.getByText(/1 community report so far/i)).toBeInTheDocument();
+    expect(screen.queryByText(/reported fixed/i)).not.toBeInTheDocument();
+  });
+
+  it("shows a plural live count for a nonzero sample below the threshold", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(statsPayload({ totalReports: 3 }))));
+    await renderWidget();
+    expect(screen.getByText(/3 community reports so far/i)).toBeInTheDocument();
     expect(screen.queryByText(/reported fixed/i)).not.toBeInTheDocument();
   });
 
