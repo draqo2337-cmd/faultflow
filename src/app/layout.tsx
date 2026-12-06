@@ -13,7 +13,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { FlowyProvider } from "@/components/mascot/FlowyProvider";
-import { FlowyStage } from "@/components/mascot/FlowyStage";
+import { FlowyPlayground } from "@/components/mascot/FlowyPlayground";
 import { FlowyDarkModeOverlay } from "@/components/mascot/FlowyDarkModeOverlay";
 import { OfflineIndicator } from "@/components/pwa/OfflineIndicator";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <JsonLd data={webApplicationJsonLd()} />
                 <PwaRegister />
               </MarketProvider>
-              <FlowyStage />
+              <FlowyPlayground />
               <FlowyDarkModeOverlay />
             </FlowyProvider>
           </I18nProvider>

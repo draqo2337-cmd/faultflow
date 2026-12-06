@@ -250,6 +250,7 @@ export const zh: Partial<Record<MessageKey, string>> = {
 
   // Flowy assistant, stage, and branded 404 copy.
   "flowy.intro": "嗨，我是 Flowy！我有点笨手笨脚，不过需要帮忙时随时点我。",
+  "flowy.dragged": "喂！把我放下来！",
   "flowy.dizzy": "哎呀，晕了！我们还是来修家电吧。",
   "flowy.offline": "没信号？没关系，我离线也能用！",
   "flowy.celebrationThanks": "谢谢你告诉我！你的解决方法也许能帮到别人。",

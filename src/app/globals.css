@@ -343,8 +343,14 @@ html[data-theme="dark"] .flowy-character {
   isolation: isolate;
 }
 
+.flowy-playground {
+  pointer-events: none;
+  contain: layout style;
+}
+
 .flowy-launcher {
   cursor: pointer;
+  touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
 

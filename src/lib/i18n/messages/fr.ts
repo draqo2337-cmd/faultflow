@@ -250,6 +250,7 @@ export const fr: Partial<Record<MessageKey, string>> = {
 
   // Flowy assistant, stage, and branded 404 copy.
   "flowy.intro": "Salut, moi c’est Flowy ! Un peu maladroit, c’est vrai… mais appuyez sur moi dès que vous avez besoin d’un coup de main.",
+  "flowy.dragged": "Hé ! Reposez-moi !",
   "flowy.dizzy": "Ouh là, j’ai la tête qui tourne ! Et si on réparait plutôt un appareil ?",
   "flowy.offline": "Pas de réseau ? Aucun souci : je fonctionne hors ligne !",
   "flowy.celebrationThanks": "Merci de me l’avoir signalé ! Votre réparation pourrait aussi aider quelqu’un d’autre.",

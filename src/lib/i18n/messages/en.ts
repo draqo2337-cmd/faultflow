@@ -332,6 +332,7 @@ export const en = {
   "tools.ui.negotiationScriptLabel": "Negotiation script",
 
   "flowy.intro": "Hi, I'm Flowy! A bit clumsy, sure—but tap me anytime you need a hand.",
+  "flowy.dragged": "Hey! Put me down!",
   "flowy.dizzy": "Whoa, dizzy! Let's fix an appliance instead.",
   "flowy.offline": "No signal? No problem—I work offline!",
   "flowy.celebrationThanks": "Thanks for letting me know—your fix may help someone else, too.",

@@ -250,6 +250,7 @@ export const tr: Partial<Record<MessageKey, string>> = {
 
   // Flowy assistant, stage, and branded 404 copy.
   "flowy.intro": "Merhaba, ben Flowy! Biraz sakarım, kabul; yardıma ihtiyacın olduğunda bana dokunman yeter.",
+  "flowy.dragged": "Hey! Beni yere indir!",
   "flowy.dizzy": "Başım döndü! Onun yerine bir cihazı onaralım.",
   "flowy.offline": "Sinyal yok mu? Sorun değil, çevrimdışı da çalışırım!",
   "flowy.celebrationThanks": "Haber verdiğin için teşekkürler. Bulduğun çözüm başkasına da yardımcı olabilir.",
