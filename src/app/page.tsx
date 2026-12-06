@@ -35,8 +35,8 @@ const QUICK_ACTIONS = [
   },
   {
     href: "/tools/quote-check",
-    title: "Review a repair quote",
-    description: "Compare line items with repair benchmarks",
+    title: "Open Quote Shield",
+    description: "Review itemized repairs against cited guides",
     icon: Calculator,
     tone: "border-line bg-canvas text-ink hover:border-primary-500 hover:bg-primary-50",
   },

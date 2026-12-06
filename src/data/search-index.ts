@@ -78,10 +78,10 @@ const toolSearchIndex: readonly SearchableTool[] = [
   },
   {
     kind: "tool",
-    id: "repair-quote-check",
+    id: "quote-shield",
     href: "/tools/quote-check",
-    title: "Appliance repair quote checker",
-    summary: "Compare a repair quote with cited guide ranges and get questions for your technician.",
+    title: "Appliance repair Quote Shield",
+    summary: "Review itemized repair estimates with cited guide ranges, source-backed code context, and a polite clarification script.",
     symptomKeywords: ["repair quote", "cost", "technician", "overcharged", "price check", "second opinion"],
   },
   {

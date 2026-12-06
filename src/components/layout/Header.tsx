@@ -22,7 +22,7 @@ const TOOLS_LINKS = [
   { href: "/tools", label: "All tools" },
   { href: "/tools/triage-helper", label: "Symptom helper" },
   { href: "/tools/blink-counter", label: "Blink counter" },
-  { href: "/tools/quote-check", label: "Quote check" },
+  { href: "/tools/quote-check", label: "Quote Shield" },
   { href: "/fix-or-replace", label: "Fix or replace" },
   { href: "/tools/warranty-rights", label: "Warranty rights" },
   { href: "/tools/model-finder", label: "Model finder" },

@@ -49,6 +49,23 @@ describe("BlinkCounter", () => {
     expect(screen.getByRole("status")).toHaveTextContent("No blinks counted yet.");
   });
 
+  it("supports arrow-key selection between the manual and camera tabs without requesting permission", async () => {
+    const user = userEvent.setup();
+    render(<BlinkCounter />);
+    const manualTab = screen.getByRole("tab", { name: "Tap Manually" });
+    const cameraTab = screen.getByRole("tab", { name: "Scan with Camera" });
+
+    expect(manualTab).toHaveAttribute("tabindex", "0");
+    expect(cameraTab).toHaveAttribute("tabindex", "-1");
+    manualTab.focus();
+    await user.keyboard("{ArrowRight}");
+
+    expect(cameraTab).toHaveAttribute("aria-selected", "true");
+    expect(cameraTab).toHaveFocus();
+    expect(screen.getByRole("tabpanel", { name: "Scan with Camera" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start camera" })).toBeInTheDocument();
+  });
+
   it("shows an honest empty state when no cited mapping exists", () => {
     vi.useFakeTimers();
     render(<BlinkCounter />);

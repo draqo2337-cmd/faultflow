@@ -12,7 +12,7 @@ describe("production security headers", () => {
     expect(headers["X-Content-Type-Options"]).toBe("nosniff");
     expect(headers["X-Frame-Options"]).toBe("DENY");
     expect(headers["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
-    expect(headers["Permissions-Policy"]).toBe("camera=(), microphone=(), geolocation=(), payment=()");
+    expect(headers["Permissions-Policy"]).toBe("camera=(self), microphone=(), geolocation=(), payment=()");
     expect(headers["Content-Security-Policy"]).toContain("script-src 'self' 'unsafe-inline'");
     expect(headers["Content-Security-Policy"]).not.toContain("'unsafe-eval'");
     expect(headers["Content-Security-Policy"]).toContain("frame-ancestors 'none'");

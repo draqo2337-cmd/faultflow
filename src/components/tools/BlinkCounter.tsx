@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Activity, ExternalLink, Info, RotateCcw } from "lucide-react";
+import { CameraBlinkScanner } from "@/components/tools/CameraBlinkScanner";
 import {
   blinkCodeApplianceOptions,
   blinkCodeBrandOptions,
@@ -33,6 +34,7 @@ export function BlinkCounter() {
   const [appliance, setAppliance] = useState<CatalogAppliance>("washing-machine");
   const [indicator, setIndicator] = useState("");
   const [session, setSession] = useState(createBlinkSession);
+  const [mode, setMode] = useState<"manual" | "camera">("manual");
 
   useEffect(() => {
     if (session.count === 0) return;
@@ -68,6 +70,16 @@ export function BlinkCounter() {
     setAppliance(value as CatalogAppliance);
     setIndicator("");
     resetCounter();
+  }
+
+  function handleModeKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    let nextMode: "manual" | "camera" | undefined;
+    if (event.key === "ArrowRight" || event.key === "End") nextMode = "camera";
+    if (event.key === "ArrowLeft" || event.key === "Home") nextMode = "manual";
+    if (!nextMode) return;
+    event.preventDefault();
+    setMode(nextMode);
+    document.getElementById(nextMode === "manual" ? "blink-manual-tab" : "camera-blink-tab")?.focus();
   }
 
   return (
@@ -132,7 +144,36 @@ export function BlinkCounter() {
         </p>
       </section>
 
-      <section aria-labelledby="blink-counter-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+      <div className="min-w-0">
+        <div role="tablist" aria-label="Blink detection method" className="mb-3 grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas p-2">
+          <button
+            id="blink-manual-tab"
+            type="button"
+            role="tab"
+            aria-selected={mode === "manual"}
+            aria-controls="blink-manual-panel"
+            tabIndex={mode === "manual" ? 0 : -1}
+            onKeyDown={handleModeKeyDown}
+            onClick={() => setMode("manual")}
+            className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${mode === "manual" ? "bg-action text-white" : "text-ink hover:bg-canvas-muted"}`}
+          >
+            Tap Manually
+          </button>
+          <button
+            id="camera-blink-tab"
+            type="button"
+            role="tab"
+            aria-selected={mode === "camera"}
+            aria-controls="camera-blink-panel"
+            tabIndex={mode === "camera" ? 0 : -1}
+            onKeyDown={handleModeKeyDown}
+            onClick={() => setMode("camera")}
+            className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${mode === "camera" ? "bg-action text-white" : "text-ink hover:bg-canvas-muted"}`}
+          >
+            Scan with Camera
+          </button>
+        </div>
+        <section id="blink-manual-panel" role="tabpanel" aria-labelledby="blink-manual-tab" tabIndex={0} hidden={mode !== "manual"} className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
         <div className="flex items-center gap-2 text-sm font-semibold text-primary-700">
           <Activity aria-hidden="true" className="h-4 w-4" />
           Interactive blink counter
@@ -240,6 +281,18 @@ export function BlinkCounter() {
           </div>
         )}
       </section>
+        <div id="camera-blink-panel" role="tabpanel" aria-labelledby="camera-blink-tab" tabIndex={0} hidden={mode !== "camera"}>
+          {mode === "camera" && (
+            <CameraBlinkScanner
+              key={`${brand}-${appliance}-${indicator}`}
+              brand={brand}
+              appliance={appliance}
+              indicator={indicator}
+              indicatorOptions={indicatorOptions}
+            />
+          )}
+        </div>
+      </div>
     </div>
   );
 }

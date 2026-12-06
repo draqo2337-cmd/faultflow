@@ -77,7 +77,7 @@ describe("QuoteCheckTool", () => {
 
     await user.selectOptions(screen.getByLabelText("Currency"), "GBP");
     expect(quote).toHaveValue(null);
-    expect(screen.getByRole("status")).toHaveTextContent(/re-enter your quote.*not converted/i);
+    expect(screen.getByText(/Currency changed\. Re-enter your quote.*not converted/i)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Compare repair vs. replacement/ })).not.toBeInTheDocument();
   });
 
@@ -91,6 +91,14 @@ describe("QuoteCheckTool", () => {
     expect(screen.getByLabelText("Suspected fault category")).toHaveFocus();
     await user.tab();
     expect(screen.getByLabelText("Currency")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText("Search brand, appliance, or code")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText("Cited code guide")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Enter one total" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Itemize quote" })).toHaveFocus();
     await user.tab();
     expect(screen.getByLabelText(/Technician's quote/)).toHaveFocus();
     await user.keyboard("250");

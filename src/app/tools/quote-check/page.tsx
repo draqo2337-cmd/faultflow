@@ -7,15 +7,15 @@ import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
-  title: "Appliance Repair Quote Checker",
+  title: "Appliance Repair Quote Shield",
   description:
-    "Compare an appliance repair quote with sourced, region-specific guide ranges and prepare questions for your technician.",
+    "Review an appliance repair estimate against cited regional price guides and selected source-backed error-code context.",
   alternates: { canonical: "/tools/quote-check" },
   ...socialMetadata({
     path: "/tools/quote-check",
-    title: "Appliance Repair Quote Checker | FaultFlow",
+    title: "Quote Shield: Appliance Repair Estimate Review | FaultFlow",
     description:
-      "Review sourced repair-cost guides, scope notes, and three questions to ask before approving appliance work.",
+      "Compare itemized repair estimates with sourced price guides, cited error-code context, and a copy-ready clarification script.",
     imagePath: "/tools/quote-check/opengraph-image",
   }),
 };
@@ -26,14 +26,14 @@ export default function QuoteCheckPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Repair quote check", path: "/tools/quote-check" },
+          { name: "Quote Shield", path: "/tools/quote-check" },
         ])}
       />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          name: "FaultFlow Appliance Repair Quote Checker",
+          name: "FaultFlow Quote Shield",
           url: absoluteUrl("/tools/quote-check"),
           applicationCategory: "UtilitiesApplication",
           operatingSystem: "Any",
@@ -55,10 +55,10 @@ export default function QuoteCheckPage() {
           Free, on-device guide
         </p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Check an appliance repair quote
+          Review a repair quote with Quote Shield
         </h1>
         <p className="mt-3 leading-7 text-ink-soft">
-          Compare a technician&apos;s quote with a cited guide for the selected appliance, fault, and currency. See what each source includes, and get practical questions to ask before approving work.
+          Compare a technician&apos;s quote with the existing cited guide for your appliance, fault, and market. Add line items, optionally select a cited error code, and prepare a polite request for model-specific evidence; a code alone never proves which part has failed.
         </p>
       </header>
 

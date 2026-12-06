@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, ExternalLink, Info, Wrench } from "lucide-react";
+import { AlertTriangle, ArrowRight, Copy, ExternalLink, Info, Plus, Trash2, Wrench } from "lucide-react";
 import { applianceCategories } from "@/data/catalog";
 import {
   BENCHMARKED_APPLIANCE_FAULT_PAIRS,
@@ -21,6 +21,12 @@ import {
   parseQuoteAmount,
   type QuoteVerdict,
 } from "@/lib/tools/quote-check";
+import {
+  analyzeQuoteLineItems,
+  buildNegotiationScript,
+  buildQuoteCodeOptions,
+  filterQuoteCodeOptions,
+} from "@/lib/tools/quote-shield";
 import { APPLIANCE_CATEGORIES, type CatalogAppliance } from "@/types/catalog";
 
 const CURRENCIES: { value: RepairCurrency; label: string }[] = [
@@ -54,6 +60,12 @@ interface QuoteForm {
   quote: string;
 }
 
+interface QuoteLineItemInput {
+  id: number;
+  description: string;
+  amount: string;
+}
+
 const INITIAL_FORM: QuoteForm = {
   appliance: "",
   fault: "",
@@ -64,10 +76,48 @@ const INITIAL_FORM: QuoteForm = {
 export function QuoteCheckTool() {
   const { market, marketReady, marketVersion } = useMarket();
   const [form, setForm] = useState<QuoteForm>(INITIAL_FORM);
+  const [entryMode, setEntryMode] = useState<"total" | "itemized">("total");
+  const [lineItems, setLineItems] = useState<QuoteLineItemInput[]>([]);
+  const [newItemDescription, setNewItemDescription] = useState("");
+  const [newItemAmount, setNewItemAmount] = useState("");
+  const [lineItemError, setLineItemError] = useState("");
+  const [codeSearch, setCodeSearch] = useState("");
+  const [selectedCodeId, setSelectedCodeId] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+  const nextLineItemId = useRef(1);
+  const quoteCodeOptions = useMemo(() => buildQuoteCodeOptions(), []);
+  const filteredCodeOptions = useMemo(
+    () => filterQuoteCodeOptions(quoteCodeOptions, codeSearch).slice(0, 30),
+    [quoteCodeOptions, codeSearch],
+  );
+  const selectedCode = quoteCodeOptions.find((option) => option.id === selectedCodeId);
+  const pickerCodeOptions = useMemo(() => {
+    if (!selectedCode || filteredCodeOptions.some((option) => option.id === selectedCode.id)) return filteredCodeOptions;
+    return [selectedCode, ...filteredCodeOptions].slice(0, 30);
+  }, [filteredCodeOptions, selectedCode]);
   const [currencyNotice, setCurrencyNotice] = useState("");
   const [diagnosticContext, setDiagnosticContext] = useState({ brand: "", code: "" });
   const [sourceCurrency, setSourceCurrency] = useState<RepairCurrency | null>(null);
   const quoteValue = parseQuoteAmount(form.quote);
+  const parsedLineItemAmounts = lineItems.map((item) => parseQuoteAmount(item.amount));
+  const itemizedItemsValid = lineItems.every((item) => item.description.trim().length > 0 && item.description.trim().length <= 120);
+  const itemizedTotal = lineItems.length > 0 && itemizedItemsValid && parsedLineItemAmounts.every((amount) => amount !== undefined && amount <= 100_000)
+    ? Math.round(parsedLineItemAmounts.reduce<number>((total, amount) => total + (amount ?? 0), 0) * 100) / 100
+    : undefined;
+  const comparisonQuoteValue = entryMode === "itemized" ? itemizedTotal : quoteValue;
+  const mismatchAnalysis = useMemo(
+    () => analyzeQuoteLineItems(selectedCode, entryMode === "itemized" ? lineItems : []),
+    [selectedCode, entryMode, lineItems],
+  );
+  const negotiationItems = entryMode === "itemized"
+    ? lineItems.flatMap((item) => {
+      const amount = parseQuoteAmount(item.amount);
+      return amount === undefined ? [] : [{ description: item.description, amount }];
+    })
+    : [];
+  const negotiationScript = comparisonQuoteValue === undefined
+    ? ""
+    : buildNegotiationScript(selectedCode, negotiationItems, form.currency, comparisonQuoteValue);
 
   const benchmark = useMemo(
     () => form.appliance && form.fault
@@ -77,8 +127,8 @@ export function QuoteCheckTool() {
   );
 
   const evaluation = useMemo(
-    () => (benchmark && quoteValue !== undefined ? evaluateRepairQuote(quoteValue, benchmark) : undefined),
-    [benchmark, quoteValue],
+    () => (benchmark && comparisonQuoteValue !== undefined ? evaluateRepairQuote(comparisonQuoteValue, benchmark) : undefined),
+    [benchmark, comparisonQuoteValue],
   );
 
   useEffect(() => {
@@ -117,7 +167,11 @@ export function QuoteCheckTool() {
         ? previous
         : { ...previous, currency, quote: marketVersion > 0 ? "" : previous.quote });
       if (marketVersion > 0) {
-        setCurrencyNotice("Market changed. The currency follows your market; any previous quote was cleared and not converted.");
+        setLineItems([]);
+        setNewItemDescription("");
+        setNewItemAmount("");
+        setLineItemError("");
+        setCurrencyNotice("Market changed. Currency follows your market; previous quote amounts were cleared and not converted.");
       }
     });
     return () => { cancelled = true; };
@@ -129,11 +183,54 @@ export function QuoteCheckTool() {
 
   function changeCurrency(currency: RepairCurrency): void {
     setForm((previous) => ({ ...previous, currency, quote: "" }));
-    setCurrencyNotice("Currency changed. Re-enter your quote in the new currency; amounts are not converted.");
+    setLineItems([]);
+    setNewItemDescription("");
+    setNewItemAmount("");
+    setLineItemError("");
+    setCurrencyNotice("Currency changed. Re-enter your quote and line items in the new currency; amounts are not converted.");
   }
 
-  const fixOrReplaceHref = quoteValue !== undefined
-    ? buildFixOrReplaceHref(quoteValue, form.currency)
+  function addLineItem(): void {
+    const description = newItemDescription.trim();
+    const amount = parseQuoteAmount(newItemAmount);
+    if (!description || description.length > 120) {
+      setLineItemError("Enter a line-item description between 1 and 120 characters.");
+      return;
+    }
+    if (amount === undefined || amount > 100_000) {
+      setLineItemError("Enter a line-item amount from 0 to 100,000 in the selected currency.");
+      return;
+    }
+    setLineItems((previous) => [...previous, { id: nextLineItemId.current++, description, amount: String(amount) }]);
+    setNewItemDescription("");
+    setNewItemAmount("");
+    setLineItemError("");
+    setCopyStatus("");
+  }
+
+  function updateLineItem(id: number, key: "description" | "amount", value: string): void {
+    setLineItems((previous) => previous.map((item) => item.id === id ? { ...item, [key]: value } : item));
+    setCopyStatus("");
+  }
+
+  function removeLineItem(id: number): void {
+    setLineItems((previous) => previous.filter((item) => item.id !== id));
+    setCopyStatus("");
+  }
+
+  async function copyNegotiationScript(): Promise<void> {
+    if (!negotiationScript) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+      await navigator.clipboard.writeText(negotiationScript);
+      setCopyStatus("Negotiation script copied.");
+    } catch {
+      setCopyStatus("Copy is unavailable in this browser. Select the script text and copy it manually.");
+    }
+  }
+
+  const fixOrReplaceHref = comparisonQuoteValue !== undefined
+    ? buildFixOrReplaceHref(comparisonQuoteValue, form.currency)
     : undefined;
 
   return (
@@ -207,25 +304,135 @@ export function QuoteCheckTool() {
             <p role="status" className="text-xs leading-5 text-ink-soft">{currencyNotice}</p>
           )}
 
-          <label htmlFor="technician-quote" className="block text-sm font-medium text-ink">
-            Technician&apos;s quote ({form.currency})
-            <input
-              id="technician-quote"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              max={100000}
-              step="0.01"
-              value={form.quote}
-              onChange={(event) => update("quote", event.target.value)}
-              aria-describedby="quote-input-hint"
-              className={INPUT_CLASS}
-              placeholder="Enter the quoted amount"
-            />
-            <span id="quote-input-hint" className="mt-1 block text-xs font-normal leading-5 text-ink-soft">
-              Enter a non-negative amount in the selected currency. Do not convert it yourself.
-            </span>
-          </label>
+          <section aria-labelledby="quote-code-title" className="rounded-xl border border-line bg-canvas-muted p-4">
+            <h3 id="quote-code-title" className="font-semibold text-ink">Optional error-code cross-check</h3>
+            <p className="mt-1 text-xs leading-5 text-ink-soft">Select a cited code guide. A code is context, not proof that a particular part has failed.</p>
+            <label htmlFor="quote-code-search" className="mt-3 block text-sm font-medium text-ink">
+              Search brand, appliance, or code
+              <input
+                id="quote-code-search"
+                type="search"
+                value={codeSearch}
+                onChange={(event) => setCodeSearch(event.target.value)}
+                placeholder="For example, Bosch E18 or LG dryer d80"
+                className={INPUT_CLASS}
+              />
+            </label>
+            <label htmlFor="quote-code-select" className="mt-3 block text-sm font-medium text-ink">
+              Cited code guide
+              <select
+                id="quote-code-select"
+                value={selectedCodeId}
+                onChange={(event) => { setSelectedCodeId(event.target.value); setCopyStatus(""); }}
+                className={INPUT_CLASS}
+              >
+                <option value="">No code selected</option>
+                {pickerCodeOptions.map((option) => {
+                  const applianceLabel = applianceCategories.find((item) => item.slug === option.appliance)?.label ?? option.appliance;
+                  return <option key={option.id} value={option.id}>{option.brandLabel} {option.code} · {applianceLabel} — {option.title}</option>;
+                })}
+              </select>
+            </label>
+            <p role="status" aria-live="polite" className="mt-2 text-xs leading-5 text-ink-soft">
+              {filteredCodeOptions.length === 0
+                ? "No cited codes match this search. Try a shorter brand or code query."
+                : filteredCodeOptions.length === 30
+                  ? "Showing up to 30 sourced matches; refine the search to find a specific code."
+                  : `${filteredCodeOptions.length} source-backed code guide${filteredCodeOptions.length === 1 ? "" : "s"} available.`}
+            </p>
+            {selectedCode && (
+              <div className="mt-3 rounded-lg border border-line bg-canvas p-3">
+                <p className="text-sm font-semibold text-ink">{selectedCode.brandLabel} {selectedCode.code}: {selectedCode.title}</p>
+                <p className="mt-1 text-sm leading-6 text-ink-soft">{selectedCode.meaning}</p>
+                <p className="mt-2 text-xs leading-5 text-ink-soft">This guide does not establish which part has failed or prove the quoted repair is wrong.</p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                  <Link href={selectedCode.href} className="inline-flex min-h-[44px] items-center font-semibold text-primary-700 underline underline-offset-2">Open FaultFlow guide</Link>
+                  {selectedCode.sources.slice(0, 3).map((source) => (
+                    <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-primary-700 underline underline-offset-2">{source.publisher} source</a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div role="group" aria-label="Quote amount entry method" className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-canvas-muted p-2">
+            <button type="button" aria-pressed={entryMode === "total"} onClick={() => setEntryMode("total")} className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold ${entryMode === "total" ? "bg-action text-white" : "text-ink hover:bg-canvas"}`}>
+              Enter one total
+            </button>
+            <button type="button" aria-pressed={entryMode === "itemized"} onClick={() => setEntryMode("itemized")} className={`min-h-[48px] rounded-lg px-3 text-sm font-semibold ${entryMode === "itemized" ? "bg-action text-white" : "text-ink hover:bg-canvas"}`}>
+              Itemize quote
+            </button>
+          </div>
+
+          {entryMode === "total" ? (
+            <label htmlFor="technician-quote" className="block text-sm font-medium text-ink">
+              Technician&apos;s quote total ({form.currency})
+              <input
+                id="technician-quote"
+                type="number"
+                inputMode="decimal"
+                min={0}
+                max={100000}
+                step="0.01"
+                value={form.quote}
+                onChange={(event) => update("quote", event.target.value)}
+                aria-describedby="quote-input-hint"
+                className={INPUT_CLASS}
+                placeholder="Enter the quoted amount"
+              />
+              <span id="quote-input-hint" className="mt-1 block text-xs font-normal leading-5 text-ink-soft">
+                Enter a non-negative amount in the selected currency. Do not convert it yourself.
+              </span>
+            </label>
+          ) : (
+            <section aria-labelledby="quote-line-items-title" className="rounded-xl border border-line bg-canvas-muted p-4">
+              <h3 id="quote-line-items-title" className="font-semibold text-ink">Quote line items</h3>
+              <p className="mt-1 text-xs leading-5 text-ink-soft">Add the written items exactly as shown. The total below is the sum of your entries in {form.currency}.</p>
+              <form onSubmit={(event) => { event.preventDefault(); addLineItem(); }} className="mt-3 space-y-3">
+                <label htmlFor="new-quote-line-description" className="block text-sm font-medium text-ink">
+                  Line-item description
+                  <input id="new-quote-line-description" type="text" maxLength={120} value={newItemDescription} onChange={(event) => setNewItemDescription(event.target.value)} className={INPUT_CLASS} placeholder="For example, Drain pump" />
+                </label>
+                <div className="flex items-end gap-2">
+                  <label htmlFor="new-quote-line-amount" className="block min-w-0 flex-1 text-sm font-medium text-ink">
+                    Amount ({form.currency})
+                    <input id="new-quote-line-amount" type="number" inputMode="decimal" min={0} max={100000} step="0.01" value={newItemAmount} onChange={(event) => setNewItemAmount(event.target.value)} className={INPUT_CLASS} placeholder="0.00" />
+                  </label>
+                  <button type="submit" className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-md bg-action px-3 font-semibold text-white hover:bg-action-hover">
+                    <Plus aria-hidden="true" className="h-4 w-4" /><span className="sr-only sm:not-sr-only">Add item</span>
+                  </button>
+                </div>
+              </form>
+              {lineItemError && <p role="alert" className="mt-3 text-sm leading-5 text-safety-900">{lineItemError}</p>}
+              {lineItems.length > 0 && (
+                <ul aria-label="Quote line items" className="mt-4 space-y-3">
+                  {lineItems.map((item, index) => (
+                    <li key={item.id} className="rounded-lg border border-line bg-canvas p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Item {index + 1}</p>
+                        <button type="button" onClick={() => removeLineItem(item.id)} aria-label={`Remove ${item.description || `item ${index + 1}`}`} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-pro-700 hover:bg-pro-50">
+                          <Trash2 aria-hidden="true" className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <label htmlFor={`quote-line-description-${item.id}`} className="mt-1 block text-sm font-medium text-ink">
+                        Description
+                        <input id={`quote-line-description-${item.id}`} type="text" maxLength={120} value={item.description} onChange={(event) => updateLineItem(item.id, "description", event.target.value)} className={INPUT_CLASS} />
+                      </label>
+                      <label htmlFor={`quote-line-amount-${item.id}`} className="mt-3 block text-sm font-medium text-ink">
+                        Amount ({form.currency})
+                        <input id={`quote-line-amount-${item.id}`} type="number" inputMode="decimal" min={0} max={100000} step="0.01" value={item.amount} onChange={(event) => updateLineItem(item.id, "amount", event.target.value)} className={INPUT_CLASS} />
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p role="status" aria-live="polite" className="mt-4 rounded-lg border border-line bg-canvas p-3 text-sm font-semibold text-ink">
+                {itemizedTotal === undefined
+                  ? "Add at least one item with a description and a valid amount to calculate the total."
+                  : `Itemized total: ${formatQuote(itemizedTotal, form.currency)}`}
+              </p>
+            </section>
+          )}
         </div>
       </section>
 
@@ -275,7 +482,9 @@ export function QuoteCheckTool() {
                     </div>
                   ) : (
                     <p className="mt-3 text-sm leading-6 text-ink-soft">
-                      Enter the quote to compare it with this guide. The source reports a typical range, not a guaranteed price.
+                      {entryMode === "itemized"
+                        ? "Add one or more valid line items to compare their total with this guide. The source reports a typical range, not a guaranteed price."
+                        : "Enter the quote to compare it with this guide. The source reports a typical range, not a guaranteed price."}
                     </p>
                   )}
 
@@ -317,6 +526,38 @@ export function QuoteCheckTool() {
             </div>
           </div>
         </section>
+
+        {entryMode === "itemized" && lineItems.length > 0 && (
+          <section aria-labelledby="quote-mismatch-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+            <h2 id="quote-mismatch-title" className="text-lg font-semibold text-ink">Code-vs-quote cross-check</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">These are narrow prompts based on the selected cited guide, not a diagnosis or a finding that the technician is wrong.</p>
+            <p role="status" className={`mt-3 rounded-lg border p-3 text-sm leading-6 ${mismatchAnalysis.flags.length > 0 ? "border-safety-500 bg-safety-50 text-safety-900" : "border-line bg-canvas-muted text-ink-soft"}`}>
+              {mismatchAnalysis.message}
+            </p>
+            {mismatchAnalysis.flags.length > 0 && (
+              <ul className="mt-3 space-y-3">
+                {mismatchAnalysis.flags.map((flag, index) => (
+                  <li key={`${flag.description}-${index}`} role="alert" className="rounded-lg border-l-4 border-safety-600 bg-safety-50 p-4 text-sm leading-6 text-safety-900">
+                    <strong>Ask about “{flag.description}”:</strong> {flag.message}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {negotiationScript && (
+          <section aria-labelledby="negotiation-script-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
+            <h2 id="negotiation-script-title" className="text-lg font-semibold text-ink">Ready-to-use negotiation script</h2>
+            <p className="mt-2 text-sm leading-6 text-ink-soft">A polite request for the written, model-specific reasoning behind the estimate—not an accusation or diagnosis.</p>
+            <label htmlFor="negotiation-script" className="sr-only">Negotiation script</label>
+            <textarea id="negotiation-script" aria-label="Negotiation script" readOnly rows={10} value={negotiationScript} className={`${INPUT_CLASS} resize-y py-3 text-sm leading-6`} />
+            <button type="button" onClick={copyNegotiationScript} className="mt-3 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover">
+              <Copy aria-hidden="true" className="h-4 w-4" />Copy script
+            </button>
+            <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-ink-soft">{copyStatus}</p>
+          </section>
+        )}
 
         <section aria-labelledby="technician-questions-title" className="rounded-xl border border-line bg-canvas p-5 sm:p-6">
           <h2 id="technician-questions-title" className="text-lg font-semibold text-ink">

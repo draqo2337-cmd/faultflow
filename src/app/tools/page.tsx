@@ -68,8 +68,8 @@ const TOOL_CARDS: readonly ToolCard[] = [
   },
   {
     href: "/tools/quote-check",
-    title: "Repair quote reality check",
-    description: "Compare a technician's quote with cited guide ranges, see the scope notes, and prepare questions to ask.",
+    title: "Quote Shield",
+    description: "Review itemized repair estimates against cited price guides and optional source-backed error-code context.",
     category: "Cost guide",
     icon: CircleDollarSign,
   },

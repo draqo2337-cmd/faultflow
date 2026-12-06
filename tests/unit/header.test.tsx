@@ -53,7 +53,7 @@ describe("Header", () => {
       ["All tools", "/tools"],
       ["Symptom helper", "/tools/triage-helper"],
       ["Blink counter", "/tools/blink-counter"],
-      ["Quote check", "/tools/quote-check"],
+      ["Quote Shield", "/tools/quote-check"],
       ["Fix or replace", "/fix-or-replace"],
       ["Warranty rights", "/tools/warranty-rights"],
       ["Model finder", "/tools/model-finder"],
