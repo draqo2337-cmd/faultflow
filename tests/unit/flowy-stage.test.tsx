@@ -1,0 +1,230 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePathname } from "next/navigation";
+import { FlowyStage, FLOWY_IDLE_DURATION_MS, FLOWY_POKE_WINDOW_MS, FLOWY_SKIT_INTERVAL_MS, FLOWY_SKIT_VISIBLE_MS, FLOWY_TRAVEL_DURATION_MS, FLOWY_WELCOME_DURATION_MS, FLOWY_WELCOME_SESSION_KEY } from "@/components/mascot/FlowyStage";
+import { FlowyProvider, useFlowy } from "@/components/mascot/FlowyProvider";
+import { FLOWY_SNOOZE_STORAGE_KEY } from "@/lib/mascot/flowy-state";
+
+vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
+
+function OpenControl() {
+  const { setOpen } = useFlowy();
+  return <button type="button" onClick={() => setOpen(true)}>open drawer state</button>;
+}
+
+function Harness() {
+  return (
+    <FlowyProvider>
+      <button type="button" data-testid="outside">Outside content</button>
+      <OpenControl />
+      <FlowyStage />
+    </FlowyProvider>
+  );
+}
+
+function setMedia({ desktop = false, reduced = false }: { desktop?: boolean; reduced?: boolean } = {}) {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query.includes("min-width") ? desktop : query.includes("prefers-reduced-motion") ? reduced : false,
+    media: query,
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  } as unknown as MediaQueryList));
+}
+
+function advance(ms: number) {
+  act(() => vi.advanceTimersByTime(ms));
+}
+
+function renderStage(pathname = "/") {
+  vi.mocked(usePathname).mockReturnValue(pathname);
+  return render(<Harness />);
+}
+
+beforeEach(() => {
+  setMedia();
+  vi.mocked(usePathname).mockReturnValue("/");
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  window.sessionStorage.clear();
+  window.localStorage.clear();
+});
+
+describe("FlowyStage", () => {
+  it("shows the warm first-visit bubble once per session and respects dismissal across routes", () => {
+    vi.useFakeTimers();
+    const view = renderStage("/");
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toHaveTextContent("Hi, I'm Flowy! A bit clumsy, sure—but tap me anytime you need a hand.");
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss Flowy's welcome message" }));
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+    vi.mocked(usePathname).mockReturnValue("/tools");
+    view.rerender(<Harness />);
+    advance(1);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+  });
+
+  it("auto-dismisses the first-visit bubble after exactly 5.5 seconds", () => {
+    vi.useFakeTimers();
+    renderStage();
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    advance(FLOWY_WELCOME_DURATION_MS - 1);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    advance(1);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+  });
+
+  it("dismisses the welcome bubble on outside click or scroll", () => {
+    vi.useFakeTimers();
+    const view = renderStage();
+    advance(0);
+    fireEvent.click(screen.getByTestId("outside"));
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+
+    window.sessionStorage.clear();
+    view.unmount();
+    renderStage();
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    fireEvent.scroll(window);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+  });
+
+  it("renders no stage and does not mark a welcome on emergency routes", () => {
+    vi.useFakeTimers();
+    renderStage("/emergency/water-leak");
+    advance(10);
+    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
+  });
+
+  it("does not greet or animate when the persistent snooze preference is active", () => {
+    vi.useFakeTimers();
+    window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
+    renderStage();
+    advance(FLOWY_SKIT_INTERVAL_MS + 20);
+    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
+  });
+
+  it("cycles through the three pointer-transparent desktop skits on the homepage", () => {
+    vi.useFakeTimers();
+    setMedia({ desktop: true });
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage("/");
+    advance(FLOWY_SKIT_INTERVAL_MS);
+    expect(document.querySelector('[data-skit="fridge"]')).toBeInTheDocument();
+    expect(document.querySelector('[data-skit="fridge"]')).toHaveStyle({ pointerEvents: "none" });
+    const stage = document.querySelector("[data-flowy-stage]");
+    const launcher = screen.getByRole("button", { name: "Flowy, appliance repair helper" });
+    expect(stage).toHaveStyle({ pointerEvents: "none" });
+    expect(launcher).toHaveStyle({ pointerEvents: "auto" });
+
+    advance(FLOWY_SKIT_VISIBLE_MS);
+    expect(document.querySelector("[data-skit]")).toBeNull();
+    advance(FLOWY_SKIT_INTERVAL_MS - FLOWY_SKIT_VISIBLE_MS);
+    expect(document.querySelector('[data-skit="wrench"]')).toBeInTheDocument();
+    fireEvent.pointerMove(window);
+    advance(FLOWY_SKIT_INTERVAL_MS);
+    expect(document.querySelector('[data-skit="antenna"]')).toBeInTheDocument();
+  });
+
+  it("keeps wide skits off mobile and non-hub routes", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    const mobileView = renderStage("/");
+    advance(FLOWY_SKIT_INTERVAL_MS + 10);
+    expect(document.querySelector("[data-skit]")).toBeNull();
+
+    mobileView.unmount();
+    setMedia({ desktop: true });
+    renderStage("/about");
+    advance(FLOWY_SKIT_INTERVAL_MS + 10);
+    expect(document.querySelector("[data-skit]")).toBeNull();
+  });
+
+  it("sits sleepy after 45 seconds of inactivity and wakes on the next user activity", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    advance(FLOWY_IDLE_DURATION_MS - 1);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeNull();
+    advance(1);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeInTheDocument();
+    expect(screen.getByText("Zzz")).toBeInTheDocument();
+    expect(document.querySelector(".flowy-face-sleepy")).toBeInTheDocument();
+    fireEvent.pointerMove(window);
+    expect(document.querySelector('[data-sleepy="false"]')).toBeInTheDocument();
+    expect(document.querySelector("svg.flowy-character")).toHaveAttribute("data-mood", "surprised");
+  });
+
+  it("resets the inactivity timer when the user interacts before the idle threshold", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    advance(FLOWY_IDLE_DURATION_MS - 5000);
+    fireEvent.keyDown(window, { key: "Tab" });
+    advance(FLOWY_IDLE_DURATION_MS - 1);
+    expect(document.querySelector('[data-sleepy="true"]')).toBeNull();
+  });
+
+  it("cycles through hop, glide, and warp route arrivals in 450ms", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    const view = renderStage("/");
+    for (const [destination, expected] of [["/tools", "hop"], ["/about", "glide"], ["/brands", "warp"]] as const) {
+      vi.mocked(usePathname).mockReturnValue(destination);
+      view.rerender(<Harness />);
+      advance(0);
+      expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-travel", expected);
+      advance(FLOWY_TRAVEL_DURATION_MS);
+      expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-travel");
+    }
+  });
+
+  it("suppresses skits and route travel when reduced motion is preferred", () => {
+    vi.useFakeTimers();
+    setMedia({ desktop: true, reduced: true });
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    const view = renderStage("/");
+    vi.mocked(usePathname).mockReturnValue("/tools");
+    view.rerender(<Harness />);
+    advance(FLOWY_SKIT_INTERVAL_MS + FLOWY_TRAVEL_DURATION_MS + 10);
+    expect(document.querySelector("[data-skit]")).toBeNull();
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-travel");
+  });
+
+  it("triggers the dizzy gag on five taps within 2.5 seconds, but not across an expired window", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    renderStage();
+    const launcher = screen.getByRole("button", { name: "Flowy, appliance repair helper" });
+    for (let tap = 0; tap < 3; tap += 1) fireEvent.click(launcher);
+    advance(FLOWY_POKE_WINDOW_MS + 1);
+    fireEvent.click(launcher);
+    fireEvent.click(launcher);
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "happy");
+    advance(FLOWY_POKE_WINDOW_MS + 1);
+    for (let tap = 0; tap < 5; tap += 1) fireEvent.click(launcher);
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "dizzy");
+    expect(screen.getByText("Whoa, dizzy! Let's fix an appliance instead.")).toBeInTheDocument();
+  });
+
+  it("keeps the launcher keyboard-focusable and lights its face on pointer hover", () => {
+    renderStage();
+    const launcher = screen.getByRole("button", { name: "Flowy, appliance repair helper" });
+    launcher.focus();
+    expect(document.activeElement).toBe(launcher);
+    fireEvent.pointerEnter(launcher);
+    expect(launcher.querySelector("svg")).toHaveAttribute("data-mood", "happy");
+  });
+});
