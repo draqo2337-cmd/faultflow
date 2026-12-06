@@ -52,10 +52,10 @@ describe("Phase 1 homepage redesign", () => {
     expect(screen.queryByText(/reports to unlock percentages/i)).not.toBeInTheDocument();
   });
 
-  it("links quick actions to existing safety, blink-counter, and quote-check experiences", () => {
+  it("links quick actions to Emergency Mode, blink-counter, and quote-check experiences", () => {
     render(<Home />);
     const actions = screen.getByRole("navigation", { name: "Quick actions" });
-    expect(within(actions).getByRole("link", { name: /Safety before diagnosis/ })).toHaveAttribute("href", "/how-it-works#safety-title");
+    expect(within(actions).getByRole("link", { name: /60-Second Emergency Mode/ })).toHaveAttribute("href", "/emergency");
     expect(within(actions).getByRole("link", { name: /Count LED blinks/ })).toHaveAttribute("href", "/tools/blink-counter");
     expect(within(actions).getByRole("link", { name: /Review a repair quote/ })).toHaveAttribute("href", "/tools/quote-check");
     for (const link of within(actions).getAllByRole("link")) expect(link).toHaveClass("min-h-[72px]");

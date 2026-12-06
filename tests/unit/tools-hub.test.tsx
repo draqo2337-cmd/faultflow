@@ -10,6 +10,7 @@ describe("Tools hub", () => {
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs).toEqual(
       expect.arrayContaining([
+        "/tools/triage-helper",
         "/tools/model-finder",
         "/tools/blink-counter",
         "/tools/warranty-rights",

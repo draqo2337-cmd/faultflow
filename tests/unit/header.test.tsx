@@ -27,7 +27,7 @@ describe("Header", () => {
 
     expect(screen.getByText("Find a Problem")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Tools" })).toHaveAttribute("href", "/tools");
-    expect(screen.getByRole("link", { name: "Emergency safety guidance" })).toHaveAttribute("href", "/how-it-works#safety-title");
+    expect(screen.getByRole("link", { name: "Emergency safety guidance" })).toHaveAttribute("href", "/emergency");
 
     await user.click(screen.getByText("Find a Problem"));
     const findMenu = screen.getByText("Find a Problem").closest("details");
@@ -51,12 +51,14 @@ describe("Header", () => {
 
     for (const [label, href] of [
       ["All tools", "/tools"],
+      ["Symptom helper", "/tools/triage-helper"],
       ["Blink counter", "/tools/blink-counter"],
       ["Quote check", "/tools/quote-check"],
       ["Fix or replace", "/fix-or-replace"],
       ["Warranty rights", "/tools/warranty-rights"],
       ["Model finder", "/tools/model-finder"],
       ["My appliances", "/my-appliances"],
+      ["Emergency safety guidance", "/emergency"],
     ]) {
       expect(within(menu).getByRole("link", { name: label })).toHaveAttribute("href", href);
     }

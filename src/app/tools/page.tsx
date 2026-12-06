@@ -19,12 +19,12 @@ import { socialMetadata } from "@/lib/seo/social";
 export const metadata: Metadata = {
   title: "Free Appliance Tools and Calculators",
   description:
-    "Browse FaultFlow's free appliance tools: model-number finder, blink-code counter, warranty email helper, repair quote checker, local appliance passport, and cost calculators.",
+    "Browse FaultFlow's free appliance tools: source-constrained symptom helper, model-number finder, blink-code counter, warranty email helper, repair quote checker, and cost calculators.",
   alternates: { canonical: "/tools" },
   ...socialMetadata({
     path: "/tools",
     title: "Free Appliance Tools and Calculators | FaultFlow",
-    description: "Practical helpers for finding appliance model numbers, checking fault codes, preparing warranty questions, reviewing repair quotes, and comparing energy or replacement costs.",
+    description: "Practical helpers for matching symptoms to cited appliance sources, finding model numbers, checking fault codes, preparing warranty questions, and reviewing repair quotes.",
     imagePath: "/tools/opengraph-image",
   }),
 };
@@ -38,6 +38,13 @@ interface ToolCard {
 }
 
 const TOOL_CARDS: readonly ToolCard[] = [
+  {
+    href: "/tools/triage-helper",
+    title: "Source-constrained symptom helper",
+    description: "Describe a fault in everyday language and match only existing cited codes and interactive diagnostics; it abstains rather than guessing.",
+    category: "Cited fault helper",
+    icon: Search,
+  },
   {
     href: "/tools/model-finder",
     title: "Model number and rating-plate finder",

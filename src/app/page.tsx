@@ -10,17 +10,19 @@ import {
   Sparkles,
 } from "lucide-react";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
+import { SourceConstrainedHelper } from "@/components/search/SourceConstrainedHelper";
 import { ApplianceIcon } from "@/components/home/ApplianceIcon";
 import { applianceCategories } from "@/data/catalog";
 import { APPLIANCE_DISPLAY, BRAND_DISPLAY, diagnosticTrees } from "@/data/trees";
 import { getSiteMetrics } from "@/lib/metrics";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
+import { triageIndex } from "@/lib/search/triage-index";
 
 const QUICK_ACTIONS = [
   {
-    href: "/how-it-works#safety-title",
-    title: "Safety before diagnosis",
-    description: "Urgent warning signs and when to stop",
+    href: "/emergency",
+    title: "60-Second Emergency Mode",
+    description: "Immediate safety steps for urgent hazards",
     icon: ShieldAlert,
     tone: "border-pro-300 bg-pro-50 text-pro-900 hover:bg-pro-100",
   },
@@ -120,6 +122,10 @@ export default function Home() {
           <li><strong className="text-ink">{metrics.linkedSources}</strong> <span className="text-ink-soft">cited tree references</span></li>
         </ul>
       </section>
+
+      <div className="mt-7">
+        <SourceConstrainedHelper index={triageIndex} />
+      </div>
 
       <section aria-labelledby="seed-trees-title" className="mt-11 sm:mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">

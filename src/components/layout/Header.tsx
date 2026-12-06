@@ -20,6 +20,7 @@ const FIND_LINKS = [
 
 const TOOLS_LINKS = [
   { href: "/tools", label: "All tools" },
+  { href: "/tools/triage-helper", label: "Symptom helper" },
   { href: "/tools/blink-counter", label: "Blink counter" },
   { href: "/tools/quote-check", label: "Quote check" },
   { href: "/fix-or-replace", label: "Fix or replace" },
@@ -28,9 +29,7 @@ const TOOLS_LINKS = [
   { href: "/my-appliances", label: "My appliances" },
 ];
 
-// Phase 2 adds the dedicated /emergency route; until then, keep this pillar
-// connected to the existing, source-conscious safety guidance rather than a dead link.
-const EMERGENCY_HREF = "/how-it-works#safety-title";
+const EMERGENCY_HREF = "/emergency";
 
 function findIsActive(pathname: string): boolean {
   return ["/diagnose", "/error-codes", "/brands"].some((href) => pathname === href || pathname.startsWith(`${href}/`));

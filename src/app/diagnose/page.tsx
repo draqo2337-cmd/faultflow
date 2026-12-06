@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import { DiagnosticFinder } from "@/components/search/DiagnosticFinder";
+import { SourceConstrainedHelper } from "@/components/search/SourceConstrainedHelper";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { searchIndex } from "@/data/search-index";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -10,6 +11,7 @@ import { errorCodes } from "@/data/error-codes";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
 import { socialMetadata } from "@/lib/seo/social";
+import { triageIndex } from "@/lib/search/triage-index";
 
 export const metadata: Metadata = {
   title: "Browse appliance diagnostics",
@@ -53,6 +55,10 @@ export default function DiagnoseIndexPage() {
           Search step-by-step troubleshooting by error code, brand, or symptom. Listed catalog coverage is not a promise that every model is included. We show a safety checklist before any check that could expose you to internal hazards.
         </p>
       </header>
+
+      <div className="mt-6">
+        <SourceConstrainedHelper index={triageIndex} />
+      </div>
 
       <p className="mt-4 text-sm">
         <Link href="/tools/model-finder" className="font-semibold text-primary-700 hover:underline">Where is my model number?</Link>

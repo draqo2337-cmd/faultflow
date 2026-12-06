@@ -64,6 +64,10 @@
   --color-pro-800: #991b1b;
   --color-pro-900: #7f1d1d;
 
+  /* Emergency actions stay deep red in both themes so white labels retain contrast. */
+  --color-pro-action: #b91c1c;
+  --color-pro-action-hover: #991b1b;
+
   /* Solid action colours — identical in light and dark, always paired with white text. */
   --color-action: #2563eb;
   --color-action-hover: #1d4ed8;
