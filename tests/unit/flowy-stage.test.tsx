@@ -13,6 +13,8 @@ import { THEME_AUTO_DARK_DONE_SESSION_KEY, THEME_FLOWY_OPT_OUT_STORAGE_KEY } fro
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
 
+let originalScrollYDescriptor: PropertyDescriptor | undefined;
+
 function OpenControl() {
   const { setOpen } = useFlowy();
   return <button type="button" onClick={() => setOpen(true)}>open drawer state</button>;
@@ -57,6 +59,7 @@ function renderStage(pathname = "/") {
 }
 
 beforeEach(() => {
+  originalScrollYDescriptor = Object.getOwnPropertyDescriptor(window, "scrollY");
   setMedia();
   vi.mocked(usePathname).mockReturnValue("/");
   window.localStorage.clear();
@@ -69,6 +72,8 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  if (originalScrollYDescriptor) Object.defineProperty(window, "scrollY", originalScrollYDescriptor);
+  else Reflect.deleteProperty(window, "scrollY");
   Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
   window.sessionStorage.clear();
   window.localStorage.clear();
@@ -143,7 +148,7 @@ describe("FlowyStage", () => {
     expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
   });
 
-  it("shows a 48px, safe-area-aware wake target and restores keyboard focus after waking", () => {
+  it("shows a 56px, safe-area-aware wake target and restores keyboard focus after waking", () => {
     vi.useFakeTimers();
     window.localStorage.setItem(FLOWY_SNOOZE_STORAGE_KEY, "true");
     renderStage();
@@ -153,7 +158,7 @@ describe("FlowyStage", () => {
     expect(stage).toHaveClass("end-4");
     expect(stage).toHaveStyle({ pointerEvents: "none" });
     expect(stage?.getAttribute("style")).toContain("env(safe-area-inset-bottom, 0px)");
-    expect(wakeChip).toHaveClass("h-12", "w-12");
+    expect(wakeChip).toHaveClass("h-14", "w-14");
     expect(wakeChip).toHaveStyle({ pointerEvents: "auto" });
     expect(document.querySelector("[data-flowy-snoozed='true']")).toBeInTheDocument();
 
@@ -163,7 +168,7 @@ describe("FlowyStage", () => {
     expect(window.localStorage.getItem(FLOWY_SNOOZE_STORAGE_KEY)).toBeNull();
   });
 
-  it("keeps the mobile launcher 48px, logically docked, and safe-area spaced", () => {
+  it("keeps the mobile launcher 56px, logically docked, and safe-area spaced", () => {
     vi.useFakeTimers();
     Object.defineProperty(window, "innerWidth", { configurable: true, value: 375 });
     window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
@@ -174,22 +179,27 @@ describe("FlowyStage", () => {
     expect(stage).toHaveClass("end-4");
     expect(stage?.className).not.toMatch(/(?:left|right)-/);
     expect(stage?.getAttribute("style")).toContain("env(safe-area-inset-bottom, 0px)");
-    expect(launcher).toHaveClass("h-12", "w-12");
+    expect(launcher).toHaveClass("h-14", "w-14");
   });
 
-  it("raises its mobile dock above a colliding page action instead of covering it", () => {
+  it("raises the mobile dock when its speech bubble—not just the launcher—collides with a page action", async () => {
     vi.useFakeTimers();
-    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
     const originalRect = HTMLElement.prototype.getBoundingClientRect;
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
       if (this.dataset.testid === "flowy-launcher") {
         const style = this.parentElement?.getAttribute("style") ?? "";
         const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
         const top = 700 - offset;
-        return { x: 327, y: top, left: 327, top, right: 375, bottom: top + 48, width: 48, height: 48, toJSON: () => ({}) } as DOMRect;
+        return { x: 319, y: top, left: 319, top, right: 375, bottom: top + 56, width: 56, height: 56, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.classList.contains("flowy-welcome")) {
+        const style = this.parentElement?.getAttribute("style") ?? "";
+        const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
+        const top = 630 - offset;
+        return { x: 160, y: top, left: 160, top, right: 375, bottom: top + 60, width: 215, height: 60, toJSON: () => ({}) } as DOMRect;
       }
       if (this.dataset.testid === "overlap-blocker") {
-        return { x: 320, y: 704, left: 320, top: 704, right: 370, bottom: 754, width: 50, height: 50, toJSON: () => ({}) } as DOMRect;
+        return { x: 150, y: 635, left: 150, top: 635, right: 370, bottom: 660, width: 220, height: 25, toJSON: () => ({}) } as DOMRect;
       }
       return originalRect.call(this);
     });
@@ -199,9 +209,11 @@ describe("FlowyStage", () => {
         <FlowyStage />
       </FlowyProvider>,
     );
-    advance(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
     const stage = document.querySelector("[data-flowy-stage]");
-    expect(stage?.getAttribute("style")).toContain("52px");
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    expect(stage?.getAttribute("style")).toContain("129px");
     expect(stage).not.toHaveAttribute("data-flowy-dock-hidden");
     expect(screen.getByTestId("flowy-launcher").style.visibility).not.toBe("hidden");
   });
@@ -213,7 +225,7 @@ describe("FlowyStage", () => {
     const stage = document.querySelector("[data-flowy-stage]");
     expect(stage).toHaveClass("end-4");
     expect(stage?.className).not.toMatch(/(?:left|right)-/);
-    expect(screen.getByTestId("flowy-launcher")).toHaveClass("h-12", "w-12");
+    expect(screen.getByTestId("flowy-launcher")).toHaveClass("h-14", "w-14");
   });
 
   it("cycles through all five localized pointer-transparent desktop skits on desktop routes", () => {
@@ -224,7 +236,7 @@ describe("FlowyStage", () => {
     const stage = document.querySelector("[data-flowy-stage]");
     expect(stage).toHaveStyle({ pointerEvents: "none" });
     const expected = [
-      ["fridge", "That fridge looks nervous!"],
+      ["fridge", "Oops... meant to do that!"],
       ["spark", "Got you—oh, there you go!"],
       ["oil", "A little tune-up break."],
       ["music", "This is my favorite beat!"],
@@ -240,7 +252,10 @@ describe("FlowyStage", () => {
       const skit = document.querySelector(`[data-skit="${kind}"]`);
       expect(skit).toBeInTheDocument();
       expect(skit).toHaveStyle({ pointerEvents: "none" });
-      expect(screen.getByTestId("flowy-speech")).toHaveTextContent(quip);
+      const speech = screen.getByTestId("flowy-speech");
+      expect(speech).toHaveTextContent(quip);
+      expect(speech).not.toHaveAttribute("role", "status");
+      expect(speech).not.toHaveAttribute("aria-live");
       advance(FLOWY_SKIT_VISIBLE_MS);
       expect(document.querySelector("[data-skit]")).toBeNull();
     }
@@ -259,6 +274,45 @@ describe("FlowyStage", () => {
     advance(FLOWY_SKIT_INTERVAL_MS + 10);
     expect(document.querySelector("[data-skit]")).toBeNull();
     emergencyView.unmount();
+  });
+
+  it("reacts to fast scrolling with jetpack takeoff and landing, and clears timers on unmount", () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const view = renderStage();
+
+    advance(20);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 120 });
+    fireEvent.scroll(window);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-scroll", "jetpack");
+    expect(screen.getByTestId("flowy-speech")).toHaveTextContent("Wheee! Fast scrolling!");
+    expect(screen.getByTestId("flowy-speech")).not.toHaveAttribute("aria-live");
+
+    advance(160);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-scroll", "landing");
+    advance(300);
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-scroll");
+
+    view.unmount();
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const cleanupView = renderStage();
+    advance(20);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 120 });
+    fireEvent.scroll(window);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-scroll", "jetpack");
+    cleanupView.unmount();
+    advance(500);
+    expect(document.querySelector("[data-flowy-stage]")).toBeNull();
+
+    setMedia({ reduced: true });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const reducedView = renderStage();
+    advance(20);
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 120 });
+    fireEvent.scroll(window);
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-scroll");
+    reducedView.unmount();
   });
 
   it("raises the offline flashlight badge and restores Flowy when connectivity returns", () => {

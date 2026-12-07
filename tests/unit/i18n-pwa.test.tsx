@@ -93,6 +93,19 @@ describe("FaultFlow internationalization", () => {
     }
   });
 
+  it("includes the localized Flowy drag/pat hint and Phase 5 reaction copy in every locale", () => {
+    const phaseFiveKeys = ["flowy.mascotHint", "flowy.jetpack", "flowy.fridgeSlip"] as const satisfies MessageKey[];
+    for (const locale of LOCALES) {
+      const dictionary = DICTIONARIES[locale.code];
+      for (const key of phaseFiveKeys) {
+        expect(dictionary[key]?.trim().length, `${locale.code}.${key}`).toBeGreaterThan(0);
+      }
+    }
+    expect(en["flowy.mascotHint"]).toContain("drag me around");
+    expect(en["flowy.jetpack"]).toBe("Wheee! Fast scrolling!");
+    expect(en["flowy.fridgeSlip"]).toBe("Oops... meant to do that!");
+  });
+
   it("falls back to English when a locale message is missing and interpolates values safely", () => {
     const spanish = DICTIONARIES.es;
     const saved = spanish["home.title"];

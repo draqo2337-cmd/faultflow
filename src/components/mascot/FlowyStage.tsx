@@ -41,7 +41,7 @@ const TRAVEL_VARIANTS = ["hop", "glide", "warp"] as const;
 type TravelVariant = (typeof TRAVEL_VARIANTS)[number];
 type AutoDarkStep = "squint" | "flight" | "tap" | "return" | null;
 const SKIT_MESSAGES = {
-  fridge: "flowy.fridge",
+  fridge: "flowy.fridgeSlip",
   spark: "flowy.spark",
   oil: "flowy.oil",
   music: "flowy.music",
@@ -124,6 +124,7 @@ export function FlowyStage() {
   const [dockObstructed, setDockObstructed] = useState(false);
   const [autoDarkStep, setAutoDarkStep] = useState<AutoDarkStep>(null);
   const [autoDarkFlight, setAutoDarkFlight] = useState<{ x: number; y: number } | null>(null);
+  const [scrollJetpack, setScrollJetpack] = useState<"jetpack" | "landing" | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const dockOffsetRef = useRef(0);
@@ -137,6 +138,7 @@ export function FlowyStage() {
   const sleepyRef = useRef(false);
   const autoDarkOrigin = useRef<{ x: number; y: number } | null>(null);
   const sunglassesQuipShown = useRef(false);
+  const scrollJetpackActive = useRef(false);
 
   const isEmergency = flowy.isEmergencyPage || isEmergencyPath(pathname);
   const canAnimate = flowy.isReady && !isEmergency && !flowy.isSnoozed;
@@ -281,6 +283,50 @@ export function FlowyStage() {
   }), [canAnimate, flowy.safetyMode, prefersReducedMotion, say, setMood]);
 
   useEffect(() => {
+    if (!canAnimate || flowy.safetyMode || prefersReducedMotion || sleepy || flowy.isOpen || autoDarkStep) return;
+
+    let previousY = window.scrollY;
+    let previousAt = performance.now();
+    let settleTimer: number | undefined;
+    let landingTimer: number | undefined;
+    const onScroll = () => {
+      const now = performance.now();
+      const currentY = window.scrollY;
+      const speed = Math.abs(currentY - previousY) / Math.max(16, now - previousAt) * 1000;
+      previousY = currentY;
+      previousAt = now;
+      if (speed <= 900) return;
+
+      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
+      if (landingTimer !== undefined) window.clearTimeout(landingTimer);
+      if (!scrollJetpackActive.current) {
+        scrollJetpackActive.current = true;
+        setMood("excited_jetpack", 1400);
+        say("flowy.jetpack", 1200);
+      }
+      setScrollJetpack("jetpack");
+      settleTimer = window.setTimeout(() => {
+        setScrollJetpack("landing");
+        landingTimer = window.setTimeout(() => {
+          scrollJetpackActive.current = false;
+          setScrollJetpack(null);
+        }, 300);
+      }, 160);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
+      if (landingTimer !== undefined) window.clearTimeout(landingTimer);
+      if (scrollJetpackActive.current) {
+        scrollJetpackActive.current = false;
+        setScrollJetpack(null);
+      }
+    };
+  }, [autoDarkStep, canAnimate, flowy.isOpen, flowy.safetyMode, prefersReducedMotion, say, setMood, sleepy]);
+
+  useEffect(() => {
     const updateResume = () => {
       setResumeAvailable(Boolean(readValidatedResumeProgress()));
     };
@@ -309,7 +355,8 @@ export function FlowyStage() {
     let scheduledCheck: number | undefined;
     const checkDock = () => {
       const root = rootRef.current;
-      const button = root?.querySelector<HTMLElement>(
+      if (!root) return;
+      const button = root.querySelector<HTMLElement>(
         '[data-testid="flowy-launcher"], [data-testid="flowy-wake-chip"]',
       );
       if (!button) return;
@@ -319,11 +366,14 @@ export function FlowyStage() {
       const height = buttonRect.bottom - buttonRect.top;
       if (width <= 0 || height <= 0) return;
 
+      const visibleStackRects = [buttonRect, ...Array.from(root.querySelectorAll<HTMLElement>(
+        ".flowy-welcome, .flowy-offline-badge",
+      )).map((element) => element.getBoundingClientRect())];
       const base = {
-        left: buttonRect.left,
-        right: buttonRect.right,
-        top: buttonRect.top + dockOffsetRef.current,
-        bottom: buttonRect.bottom + dockOffsetRef.current,
+        left: Math.min(...visibleStackRects.map((rect) => rect.left)),
+        right: Math.max(...visibleStackRects.map((rect) => rect.right)),
+        top: Math.min(...visibleStackRects.map((rect) => rect.top)) + dockOffsetRef.current,
+        bottom: Math.max(...visibleStackRects.map((rect) => rect.bottom)) + dockOffsetRef.current,
       };
       const blockers = Array.from(document.querySelectorAll<HTMLElement>(
         'button:not([disabled]), a[href], [role="button"], footer, [role="dialog"], [data-cookie-banner], [data-testid*="cookie"], [data-testid*="privacy"], [role="region"][aria-label]',
@@ -334,7 +384,6 @@ export function FlowyStage() {
         return styles.display !== "none" && styles.visibility !== "hidden"
           && rect.right > rect.left && rect.bottom > rect.top;
       }).map((element) => element.getBoundingClientRect());
-
       let raise = 0;
       let fits = true;
       for (let attempt = 0; attempt < 12; attempt += 1) {
@@ -382,7 +431,7 @@ export function FlowyStage() {
       window.removeEventListener("resize", scheduleCheck);
       observer.disconnect();
     };
-  }, [flowy.isReady, flowy.isSnoozed, isDesktop, isEmergency, pathname]);
+  }, [flowy.isReady, flowy.isSnoozed, flowy.isOpen, isDesktop, isEmergency, pathname, showSpeech, skit, offline]);
 
   useEffect(() => {
     if (!canAnimate || flowy.isOpen || welcomeEvaluated.current) return;
@@ -568,7 +617,7 @@ export function FlowyStage() {
       >
         <button
           type="button"
-          className="flowy-wake-chip pointer-events-auto inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
+        className="flowy-wake-chip pointer-events-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
           aria-label={t("flowy.wake")}
           title={t("flowy.wake")}
           aria-expanded="false"
@@ -597,6 +646,7 @@ export function FlowyStage() {
       data-flowy-thinking-bulb="false"
       data-flowy-dock-hidden={dockObstructed ? "true" : undefined}
       data-flowy-auto-dark={autoDarkStep ?? undefined}
+      data-flowy-scroll={scrollJetpack ?? undefined}
       data-travel={travel ?? undefined}
       data-sleepy={sleepy ? "true" : "false"}
     >
@@ -617,8 +667,6 @@ export function FlowyStage() {
         <div
           className="flowy-welcome mb-2 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-2xl border border-line bg-canvas p-3 text-start text-sm text-ink shadow-lg"
           style={{ pointerEvents: "none" }}
-          role="status"
-          aria-live="polite"
           data-testid={welcomeVisible ? "flowy-welcome" : "flowy-speech"}
         >
           <p className="min-w-0 flex-1">{welcomeVisible ? speech ?? t("flowy.intro") : transientSpeech}</p>
@@ -648,7 +696,7 @@ export function FlowyStage() {
       <button
         ref={launcherRef}
         type="button"
-        className="flowy-launcher group pointer-events-auto relative inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500 sm:h-14 sm:w-14"
+        className="flowy-launcher group pointer-events-auto relative inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-slate-800 bg-white shadow-lg transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500"
         aria-label={t("flowy.launcherLabel")}
         aria-expanded={flowy.isOpen}
         aria-controls="flowy-helper-drawer"

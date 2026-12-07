@@ -52,6 +52,7 @@ describe("FlowyDrawer context actions", () => {
   it("localizes the resume state, triage controls, and route-aware shortcut chips", () => {
     render(<I18nProvider initialLocale="es"><FlowyDrawer /></I18nProvider>);
     expect(screen.getByRole("heading", { name: "Asistente Flowy" })).toBeInTheDocument();
+    expect(screen.getByText("Consejo: puedes arrastrarme o acariciarme suavemente la cabeza.")).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Código o síntoma del electrodoméstico" })).toHaveAttribute("placeholder", "p. ej., lavadora LG UE o Bosch E18");
     expect(screen.getByRole("navigation", { name: "Accesos rápidos" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Contar luces parpadeantes/ })).toHaveAttribute("href", "/tools/blink-counter");
@@ -70,6 +71,7 @@ describe("FlowyDrawer context actions", () => {
 
     render(<I18nProvider initialLocale="fa"><FlowyDrawer /></I18nProvider>);
     expect(await screen.findByRole("checkbox", { name: "دست به تم سایت نزن" })).toBeInTheDocument();
+    expect(screen.getByText("نکته: می‌توانی من را جابه‌جا کنی یا آرام روی سرم دست بکشی.")).toBeInTheDocument();
   });
 
   it("explains that a technician brief is available after the diagnostic is complete", async () => {

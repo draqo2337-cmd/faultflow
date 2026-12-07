@@ -115,6 +115,7 @@ export function FlowyDrawer() {
           <div className="min-w-0">
             <h2 id="flowy-drawer-title" className="text-base font-semibold">{t("flowy.helperTitle")}</h2>
             <p id="flowy-drawer-description" className="mt-0.5 text-xs leading-5 text-ink-soft">{t("flowy.helperDescription")}</p>
+            <p className="mt-1 text-xs leading-4 text-ink-soft">{t("flowy.mascotHint")}</p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">

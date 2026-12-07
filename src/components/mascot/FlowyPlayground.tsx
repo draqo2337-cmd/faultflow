@@ -377,7 +377,12 @@ export function FlowyPlayground() {
         previousTime = null;
         return;
       }
-      if (stage.dataset.flowyAutoDark === "flight" || stage.dataset.flowyAutoDark === "tap") {
+      if (
+        stage.dataset.flowyAutoDark === "flight"
+        || stage.dataset.flowyAutoDark === "tap"
+        || stage.dataset.flowyScroll === "jetpack"
+        || stage.dataset.flowyScroll === "landing"
+      ) {
         previousTime = null;
         frameRef.current = window.requestAnimationFrame(runFrame);
         return;

@@ -245,7 +245,7 @@ describe("FlowyPlayground", () => {
     expect(rafRequestCount).toBe(0);
     const stage = document.querySelector<HTMLElement>("[data-flowy-stage]");
     const launcher = screen.getByTestId("flowy-launcher");
-    expect(launcher).toHaveClass("h-12", "w-12");
+    expect(launcher).toHaveClass("h-14", "w-14");
     expect(document.querySelector("[data-flowy-stage]")).toHaveClass("end-4");
 
     fireEvent.pointerDown(launcher, { pointerId: 21, isPrimary: true, button: 0, pointerType: "touch", clientX: 315, clientY: 620 });
