@@ -4,6 +4,32 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-06
+
+The Flowy Alive Engine release adds a glossy articulated companion with more
+expressive reactions, careful theme choreography, and lower-interruption mobile
+and accessibility behavior while preserving the v0.8.0 catalog and tools.
+
+### Added
+
+- A 2.5D articulated inline-SVG Flowy rig with independent limbs and facial
+  features, drag/toss physics, grumpy-to-forgiven head-pat behavior, thinking
+  and idle poses, pointer tracking, and desktop mini-fridge/ladder skits.
+- Toggle-origin 450ms circular theme ripples, native View Transitions with a
+  radial fallback, and a 4-second once-per-session auto-dark skit with a
+  persistent "Don't touch the site theme" opt-out.
+- Fast-scroll jetpack takeoff and landing, a localized drawer drag/pat hint,
+  56px mobile touch targets, and localized Phase 5 Flowy copy in all ten locales.
+
+### Changed
+
+- Removed the previous dark-mode flashlight overlay; the flashlight remains an
+  offline PWA companion only. Flowy's autonomous speech is no longer exposed as
+  a live region, avoiding screen-reader announcements during decorative skits.
+- Mobile collision avoidance now measures the launcher together with its speech
+  and offline badges. Reduced-motion users remain docked without physics, skits,
+  fast-scroll flight, or theme ripple animation.
+
 ## [0.8.0] - 2026-12-06
 
 The Flowy release adds a lightweight, multilingual repair companion while

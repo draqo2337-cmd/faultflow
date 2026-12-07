@@ -5,4 +5,4 @@ export const SITE_DESCRIPTION =
   "Source-cited appliance codes, safety-gated diagnostics, and free on-device tools for repair quotes, warranty questions, and replacement decisions.";
 
 /** Keep in sync with package.json — tests/unit/seo.test.tsx enforces it. */
-export const SITE_VERSION = "0.8.0";
+export const SITE_VERSION = "0.9.0";
