@@ -6,6 +6,7 @@ import { Camera, CameraOff, CircleHelp, ExternalLink, RotateCcw, ShieldCheck } f
 import { findBlinkCode, type BlinkCodeBrand } from "@/data/blink-codes";
 import type { CatalogAppliance } from "@/types/catalog";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 import {
   CAMERA_SAMPLE_INTERVAL_MS,
   createCameraBlinkState,
@@ -19,6 +20,7 @@ interface CameraBlinkScannerProps {
   appliance: CatalogAppliance;
   indicator: string;
   indicatorOptions: readonly string[];
+  trackingKey: string;
 }
 
 type CameraStatus = "idle" | "requesting" | "active" | "stopped" | "unsupported";
@@ -78,7 +80,7 @@ function stopMediaStream(stream: MediaStream): void {
   }
 }
 
-export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptions }: CameraBlinkScannerProps) {
+export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptions, trackingKey }: CameraBlinkScannerProps) {
   const { locale, t } = useI18n();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -105,6 +107,12 @@ export function CameraBlinkScanner({ brand, appliance, indicator, indicatorOptio
   }, []);
 
   useEffect(() => () => cleanupCamera(), [cleanupCamera]);
+
+  useEffect(() => {
+    if (detector.completedCount !== null) {
+      trackGoogleAdsEvent("blink_counter_used", trackingKey);
+    }
+  }, [detector.completedCount, trackingKey]);
 
   const match = detector.completedCount === null || (indicatorOptions.length > 0 && !indicator)
     ? undefined

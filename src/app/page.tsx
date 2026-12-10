@@ -18,7 +18,6 @@ import { applianceCategories } from "@/data/catalog";
 import { APPLIANCE_DISPLAY, BRAND_DISPLAY, diagnosticTrees } from "@/data/trees";
 import { getSiteMetrics } from "@/lib/metrics";
 import { MIN_REPORTS_FOR_STATS } from "@/lib/diagnostics/stats";
-import { triageIndex } from "@/lib/search/triage-index";
 
 const QUICK_ACTIONS = [
   {
@@ -137,7 +136,7 @@ export default function Home() {
       </section>
 
       <div className="mt-7">
-        <SourceConstrainedHelper index={triageIndex} />
+        <SourceConstrainedHelper />
       </div>
 
       <section aria-labelledby="seed-trees-title" className="mt-11 sm:mt-14">

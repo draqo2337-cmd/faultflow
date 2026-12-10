@@ -3,20 +3,23 @@ export type SecurityHeader = { key: string; value: string };
 export function buildSecurityHeaders({
   development,
   production,
-  analyticsEnabled,
 }: {
   development: boolean;
   production: boolean;
-  analyticsEnabled: boolean;
 }): SecurityHeader[] {
-  const analyticsOrigin = analyticsEnabled ? " https://plausible.io" : "";
+  const googleScriptOrigins = " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com";
+  const googleImageOrigins = " https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com";
+  const googleConnectOrigins = " https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com https://ad.doubleclick.net";
+  const googleFrameOrigins = " https://www.googletagmanager.com https://www.googleadservices.com";
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}${analyticsOrigin}`,
+    "script-src 'self' 'unsafe-inline'",
+    `script-src-elem 'self' 'unsafe-inline'${googleScriptOrigins}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    `img-src 'self' data: blob:${googleImageOrigins}`,
     "font-src 'self'",
-    `connect-src 'self'${development ? " ws: wss:" : ""}${analyticsOrigin}`,
+    `connect-src 'self'${development ? " ws: wss:" : ""}${googleConnectOrigins}`,
+    `frame-src 'self'${googleFrameOrigins}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

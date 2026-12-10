@@ -317,4 +317,28 @@ export const nl: Partial<Record<MessageKey, string>> = {
   "flowy.music": "Dit is mijn favoriete beat!",
   "flowy.juggle": "Met moersleutels jongleren? Geen probleem!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Je privacykeuzes',
+  "privacy.noticeBody": 'FaultFlow kan optionele Google Ads-conversiemeting gebruiken. De Google-tag wordt pas geladen nadat je toestemming geeft. De tag verstuurt alleen vaste gebeurtenisnamen, nooit de URL of zoekopdracht van de pagina die je bekijkt, apparaatgegevens of foutcodes, zoekopdrachten, offertebedragen, contactgegevens of namen van noodscenario’s.',
+  "privacy.policyAnalyticsTitle": 'Google Ads-meting',
+  "privacy.policyAnalyticsBody": 'De Google Ads-tag wordt alleen geladen als FaultFlow een ingestelde ID heeft en je uitdrukkelijk toestemming geeft voor optionele meting. De tag verstuurt uitsluitend de vijf vaste gebeurtenisnamen hieronder; gebeurtenisaanroepen bevatten geen parameters. Google ontvangt de hoofd-URL van de site als vaste configuratie, niet de URL of zoekopdracht van de pagina die je bekijkt. De tag verstuurt nooit modelnummers, foutcodes, zoektermen, offertebedragen, contactgegevens of namen van noodscenario’s. Gebeurtenissen worden geblokkeerd op de contactpagina.',
+  "privacy.policyEventNames": 'Toegestane gebeurtenisnamen',
+  "privacy.policyWithdrawalBody": 'Je kunt je toestemming op elk moment wijzigen of intrekken via Privacyinstellingen in de voettekst. Schakel optionele meting uit en sla je keuze op. De toestemming voor de tag wordt bijgewerkt en toekomstige gebeurtenissen worden geblokkeerd.',
+  "privacy.acceptOptional": 'Optionele meting toestaan',
+  "privacy.rejectOptional": 'Optionele meting weigeren',
+  "privacy.manage": 'Keuzes beheren',
+  "privacy.settingsTitle": 'Privacyinstellingen',
+  "privacy.optionalMeasurement": 'Optionele Google Ads-conversiemeting toestaan',
+  "privacy.ccpaOptOut": 'Mijn persoonsgegevens niet verkopen of delen',
+  "privacy.save": 'Keuzes opslaan',
+  "privacy.close": 'Sluiten',
+  "privacy.settingsLink": 'Privacyinstellingen',
+  "privacy.saved": 'Je privacykeuzes zijn opgeslagen.',
+  "privacy.choiceUnset": 'Geen keuze vastgelegd',
+  "privacy.choiceGranted": 'Optionele meting toegestaan',
+  "privacy.choiceDenied": 'Optionele meting geweigerd',
+  "footer.privacySettings": 'Privacyinstellingen',
+
+  "tools.ui.submitQuote": 'Offerte vergelijken',
 };

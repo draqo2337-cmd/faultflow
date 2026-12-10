@@ -4,6 +4,34 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-10
+
+This update reduces work on key mobile routes and adds optional, consent-gated
+Google Ads measurement with parameter-free conversion events.
+
+### Added
+
+- Added a configurable `NEXT_PUBLIC_GOOGLE_ADS_ID`; when unset or empty, the
+  Google Ads module is a no-op. The tag loads with `afterInteractive` only after
+  explicit optional-measurement consent.
+- Added deduplicated `diagnostic_tree_completed`, `quote_check_submitted`,
+  `error_code_viewed`, `blink_counter_used`, and `emergency_guide_opened` events.
+  Event payloads contain only the approved event name, and events are suppressed
+  on `/contact`.
+- Added persistent privacy-settings access, explicit allow/reject controls,
+  consent revocation, localized labels in all ten supported languages, and
+  updated privacy-policy disclosures.
+
+### Changed
+
+- Reduced client data passed to the `/error-codes` route and deferred the
+  non-critical search, Flowy playground, and Quote Shield code catalog until
+  needed; retained cited guides, SEO output, and interactive behavior.
+- Removed the legacy automatic pageview script so optional measurement does not
+  send current-page URLs or unapproved pageview events.
+- Added only explicit Google Tag/Ads origins to the required CSP directives,
+  preserved same-origin frames, and removed the development `unsafe-eval` source.
+
 ## [0.9.0] - 2026-12-06
 
 The Flowy Alive Engine release adds a glossy articulated companion with more

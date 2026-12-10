@@ -317,4 +317,28 @@ export const fr: Partial<Record<MessageKey, string>> = {
   "flowy.music": "C’est mon rythme préféré !",
   "flowy.juggle": "Jongler avec des clés, facile !",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Vos choix de confidentialité',
+  "privacy.noticeBody": 'FaultFlow peut utiliser la mesure facultative des conversions Google Ads. La balise Google ne se charge qu’après votre accord. Elle envoie uniquement des noms d’événements fixes, jamais l’URL de la page consultée ni sa requête, les données de l’appareil ou les codes d’erreur, les recherches, les montants de devis, les coordonnées ou les noms de situations d’urgence.',
+  "privacy.policyAnalyticsTitle": 'Mesure Google Ads',
+  "privacy.policyAnalyticsBody": 'La balise Google Ads ne se charge que si FaultFlow dispose d’un ID configuré et si vous autorisez explicitement la mesure facultative. Elle envoie uniquement les cinq noms d’événements fixes ci-dessous ; les appels ne comportent aucun paramètre. Google reçoit la racine du site comme emplacement de configuration fixe, et non l’URL ou la requête de la page consultée. La balise n’envoie jamais de numéro de modèle, de code d’erreur, de terme de recherche, de montant de devis, de coordonnée ni de nom de situation d’urgence. Les événements sont bloqués sur la page Contact.',
+  "privacy.policyEventNames": 'Noms des événements autorisés',
+  "privacy.policyWithdrawalBody": 'Vous pouvez modifier ou retirer votre consentement à tout moment dans les paramètres de confidentialité du pied de page. Désactivez la mesure facultative et enregistrez. Le consentement de la balise est mis à jour et les événements suivants sont bloqués.',
+  "privacy.acceptOptional": 'Autoriser la mesure facultative',
+  "privacy.rejectOptional": 'Refuser la mesure facultative',
+  "privacy.manage": 'Gérer les choix',
+  "privacy.settingsTitle": 'Paramètres de confidentialité',
+  "privacy.optionalMeasurement": 'Autoriser la mesure facultative des conversions Google Ads',
+  "privacy.ccpaOptOut": 'Ne pas vendre ni partager mes informations personnelles',
+  "privacy.save": 'Enregistrer les choix',
+  "privacy.close": 'Fermer',
+  "privacy.settingsLink": 'Paramètres de confidentialité',
+  "privacy.saved": 'Vos choix de confidentialité sont enregistrés.',
+  "privacy.choiceUnset": 'Aucun choix enregistré',
+  "privacy.choiceGranted": 'Mesure facultative autorisée',
+  "privacy.choiceDenied": 'Mesure facultative refusée',
+  "footer.privacySettings": 'Paramètres de confidentialité',
+
+  "tools.ui.submitQuote": 'Comparer le devis',
 };

@@ -96,6 +96,26 @@ describe("FlowyStage", () => {
     expect(screen.queryByTestId("flowy-welcome")).toBeNull();
   });
 
+  it.each(["/error-codes", "/diagnose", "/tools/quote-check"])("defers the first-visit bubble on mobile %s until a non-critical route", (route) => {
+    vi.useFakeTimers();
+    window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
+    const view = renderStage(route);
+    advance(0);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+    expect(screen.queryByTestId("flowy-speech")).toBeNull();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
+    advance(FLOWY_AUTO_DARK_DELAY_MS);
+    expect(document.querySelector("[data-flowy-stage]")).not.toHaveAttribute("data-flowy-auto-dark");
+
+    vi.mocked(usePathname).mockReturnValue("/about");
+    view.rerender(<Harness />);
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBe("true");
+    advance(FLOWY_AUTO_DARK_DELAY_MS);
+    expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "squint");
+  });
+
   it("auto-dismisses the first-visit bubble after exactly 5.5 seconds", () => {
     vi.useFakeTimers();
     renderStage();
@@ -216,6 +236,40 @@ describe("FlowyStage", () => {
     expect(stage?.getAttribute("style")).toContain("129px");
     expect(stage).not.toHaveAttribute("data-flowy-dock-hidden");
     expect(screen.getByTestId("flowy-launcher").style.visibility).not.toBe("hidden");
+  });
+
+  it("moves the mobile dock clear of form controls such as selects and text inputs", async () => {
+    vi.useFakeTimers();
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
+      if (this.dataset.testid === "flowy-launcher") {
+        const style = this.parentElement?.getAttribute("style") ?? "";
+        const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
+        const top = 700 - offset;
+        return { x: 319, y: top, left: 319, top, right: 375, bottom: top + 56, width: 56, height: 56, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.classList.contains("flowy-welcome")) {
+        const style = this.parentElement?.getAttribute("style") ?? "";
+        const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
+        const top = 630 - offset;
+        return { x: 160, y: top, left: 160, top, right: 375, bottom: top + 60, width: 215, height: 60, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.dataset.testid === "form-control-blocker") {
+        return { x: 40, y: 635, left: 40, top: 635, right: 350, bottom: 660, width: 310, height: 25, toJSON: () => ({}) } as DOMRect;
+      }
+      return originalRect.call(this);
+    });
+    render(
+      <FlowyProvider>
+        <select data-testid="form-control-blocker"><option>Choose a brand</option></select>
+        <FlowyStage />
+      </FlowyProvider>,
+    );
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+
+    expect(document.querySelector("[data-flowy-stage]")?.getAttribute("style")).toContain("129px");
+    expect(screen.getByTestId("flowy-welcome")).not.toHaveStyle({ visibility: "hidden" });
   });
 
   it.each(["ar", "fa"] as const)("uses logical bottom-left docking for %s RTL without changing the touch target", async (locale) => {

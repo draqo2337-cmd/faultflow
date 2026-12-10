@@ -4,7 +4,7 @@ Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with m
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma + SQLite · Zod · Vitest + Testing Library**.
 
-> **Project status:** v0.9.0. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. Flowy is now a glossy, articulated inline-SVG companion with ref-driven drag/toss physics, grumpy-to-forgiven head pats, a contextual source-constrained drawer, and resumable diagnosis. Theme changes use toggle-origin circular ripples with a once-per-session auto-dark skit and persistent opt-out; the compact 56px mobile dock avoids colliding with its full speech stack, and decorative speech does not spam screen readers. Emergency Mode remains distraction-free; Flowy is hidden there. The mobile-first site also includes a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** See `CHANGELOG.md` for release notes.
+> **Project status:** v0.9.1. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. Flowy is now a glossy, articulated inline-SVG companion with ref-driven drag/toss physics, grumpy-to-forgiven head pats, a contextual source-constrained drawer, and resumable diagnosis. Theme changes use toggle-origin circular ripples with a once-per-session auto-dark skit and persistent opt-out; the compact 56px mobile dock avoids colliding with its full speech stack, and decorative speech does not spam screen readers. Emergency Mode remains distraction-free; Flowy is hidden there. The mobile-first site also includes a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** The v0.9.1 update reduces client payloads on `/error-codes`, `/diagnose`, and `/tools/quote-check`, defers non-critical code, and adds consent-gated, deduplicated Google Ads events with no event parameters, current-page URLs, or user-entered data and no events on `/contact`. Consent is denied by default and can be revoked from the persistent privacy settings. See `CHANGELOG.md` for release notes.
 
 ## Implemented so far
 
@@ -57,7 +57,7 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional | Public Turnstile widget key. |
 | `ADMIN_API_TOKEN` | Optional | Token for future admin/moderation routes (constant-time compared). |
 | `NEXT_PUBLIC_ADS_ENABLED` | Optional | Display ads stay **disabled** (`false`) until production approval. |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | Optional | Privacy-first analytics domain; no script loads when unset. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Optional | Google Ads measurement ID; tag and events require explicit optional-measurement consent. |
 
 `.env.local`, `.env`, and all local SQLite `.db` files are gitignored — **never commit real secrets.**
 
@@ -74,7 +74,7 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a dedicated `prisma/test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.9.0 release suite passes **574 tests across 77 files**. The production build and HTTP smoke checks are performed as part of the release verification.
+Tests apply the **real migrations** to a disposable `/tmp/faultflow-v0.9.1-test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.9.1 release suite passes **604 tests across 81 files**. The production build and HTTP smoke checks are performed as part of the release verification.
 
 ## Project layout
 

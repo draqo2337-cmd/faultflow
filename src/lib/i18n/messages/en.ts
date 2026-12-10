@@ -398,6 +398,30 @@ export const en = {
   "flowy.oil": "A little tune-up break.",
   "flowy.music": "This is my favorite beat!",
   "flowy.juggle": "Wrench juggling—no problem!",
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Your privacy choices',
+  "privacy.noticeBody": 'FaultFlow can use optional Google Ads conversion measurement. The Google tag loads only after you allow it. It sends fixed event names only—never the page you are viewing or its query string, appliance or error codes, searches, quote amounts, contact details, or emergency scenario names.',
+  "privacy.policyAnalyticsTitle": 'Google Ads measurement',
+  "privacy.policyAnalyticsBody": 'The Google Ads tag loads only when FaultFlow has a configured ID and you explicitly allow optional measurement. It sends only the five fixed event names below; event calls have no parameters. Google receives the site root as fixed configuration metadata, not the URL or query string of the page you are viewing. It never sends model numbers, error codes, search terms, quote amounts, contact details, or emergency scenario names. Events are blocked on the contact page.',
+  "privacy.policyEventNames": 'Approved event names',
+  "privacy.policyWithdrawalBody": 'You can change or withdraw consent at any time in Privacy settings in the footer. Turn off optional measurement and save. The tag’s consent state updates, and future events are blocked.',
+  "privacy.acceptOptional": 'Allow optional measurement',
+  "privacy.rejectOptional": 'Reject optional measurement',
+  "privacy.manage": 'Manage choices',
+  "privacy.settingsTitle": 'Privacy settings',
+  "privacy.optionalMeasurement": 'Allow optional Google Ads conversion measurement',
+  "privacy.ccpaOptOut": 'Do not sell or share my personal information',
+  "privacy.save": 'Save choices',
+  "privacy.close": 'Close',
+  "privacy.settingsLink": 'Privacy settings',
+  "privacy.saved": 'Privacy choices saved.',
+  "privacy.choiceUnset": 'No choice recorded',
+  "privacy.choiceGranted": 'Optional measurement allowed',
+  "privacy.choiceDenied": 'Optional measurement rejected',
+  "footer.privacySettings": 'Privacy settings',
+
+  "tools.ui.submitQuote": 'Compare quote',
 } as const;
 
 export type MessageKey = keyof typeof en;

@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
 import { ErrorCodeNoScriptFallback } from "@/components/catalog/ErrorCodeNoScriptFallback";
 import { errorCodes } from "@/data/error-codes";
+import { makeErrorCodeBrowserEntries } from "@/lib/catalog/error-code-browser";
 import { FixOrReplaceNoScriptFallback } from "@/components/tools/FixOrReplaceNoScriptFallback";
+
+const browserEntries = makeErrorCodeBrowserEntries(errorCodes);
 
 describe("error-code directory no-JavaScript fallback", () => {
   it("emits a first page of source-cited code guides as server-rendered HTML", () => {
@@ -20,12 +23,12 @@ describe("error-code directory no-JavaScript fallback", () => {
   });
 
   it("finds code spellings with spaces and punctuation", () => {
-    render(<ErrorCodeBrowser entries={errorCodes} initialQuery="f 11" />);
+    render(<ErrorCodeBrowser entries={browserEntries} initialQuery="f 11" />);
     expect(screen.getAllByText("F11").length).toBeGreaterThan(0);
   });
 
   it("shows the guided fallback when a code query has no results", () => {
-    render(<ErrorCodeBrowser entries={errorCodes} initialQuery="faultflow-unknown-482" />);
+    render(<ErrorCodeBrowser entries={browserEntries} initialQuery="faultflow-unknown-482" />);
     expect(screen.getByRole("heading", { name: "No matching codes" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Count the blinking lights/i })).toHaveAttribute("href", "/tools/blink-counter");
     expect(screen.getByRole("link", { name: "Symptoms" })).toHaveAttribute("href", "/diagnose");

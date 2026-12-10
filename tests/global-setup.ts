@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { assertDisposableTestDatabase, DISPOSABLE_TEST_DATABASE_URL } from "./test-database";
 
 /**
  * Apply the real migrations to a dedicated SQLite file before any API test
@@ -10,9 +11,10 @@ import { resolve } from "node:path";
 export default function globalSetup(): void {
   const prismaCli = resolve(process.cwd(), "node_modules", "prisma", "build", "index.js");
   const prismaClientDir = resolve(process.cwd(), "node_modules", ".prisma", "client");
+  assertDisposableTestDatabase(DISPOSABLE_TEST_DATABASE_URL);
   const env = {
     ...process.env,
-    DATABASE_URL: "file:./test.db",
+    DATABASE_URL: DISPOSABLE_TEST_DATABASE_URL,
     PRISMA_HIDE_UPDATE_MESSAGE: "1",
   };
   execFileSync(process.execPath, [prismaCli, "migrate", "deploy"], { env, stdio: "inherit" });

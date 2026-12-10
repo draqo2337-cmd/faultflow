@@ -9,6 +9,7 @@ import { ResolutionCard } from "./ResolutionCard";
 import { useI18n } from "@/lib/i18n/i18n-context";
 import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
 import { clearResumeProgress, readResumeProgressForTree, saveResumeProgress } from "@/lib/mascot/resume-tracker";
+import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 
 /**
  * Interactive diagnostic engine (client component).
@@ -91,6 +92,11 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
     }
     if (history.length > 1) saveResumeProgress(tree, history, answers, safetyChecks);
   }, [answers, history, isAtResolution, safetyChecks, tree]);
+
+  useEffect(() => {
+    if (!isAtResolution || !node) return;
+    trackGoogleAdsEvent("diagnostic_tree_completed", `${tree.id}:${node.id}`);
+  }, [isAtResolution, node, tree.id]);
 
   useEffect(() => {
     if (history.length <= 1) return;

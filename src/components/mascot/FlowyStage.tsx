@@ -141,6 +141,14 @@ export function FlowyStage() {
   const scrollJetpackActive = useRef(false);
 
   const isEmergency = flowy.isEmergencyPage || isEmergencyPath(pathname);
+  const isPrimaryMobileLanding = !isDesktop && (
+    pathname === "/error-codes"
+    || pathname.startsWith("/error-codes/")
+    || pathname === "/diagnose"
+    || pathname.startsWith("/diagnose/")
+    || pathname === "/tools/quote-check"
+  );
+  const deferMobileWelcome = isPrimaryMobileLanding;
   const canAnimate = flowy.isReady && !isEmergency && !flowy.isSnoozed;
   const canSkit = canAnimate
     && isDesktop
@@ -155,7 +163,7 @@ export function FlowyStage() {
   const prop = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.prop : sleepy ? "goggles" : idleSunglasses ? "sunglasses" : flowy.prop;
   const speech = flowy.messageKey ? t(flowy.messageKey) : null;
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
-  const showSpeech = !offlineCompanion && (welcomeVisible || transientSpeech);
+  const showSpeech = !offlineCompanion && !isPrimaryMobileLanding && (welcomeVisible || transientSpeech);
 
   const dismissWelcome = useCallback(() => setWelcomeVisible(false), []);
 
@@ -177,7 +185,7 @@ export function FlowyStage() {
   }, [isEmergency, flowy.isSnoozed, flowy.safetyMode, prefersReducedMotion]);
 
   useEffect(() => {
-    if (!canAnimate || flowy.safetyMode || prefersReducedMotion || isFlowyAutoDarkDone() || isFlowyThemeOptedOut()) return;
+    if (!canAnimate || flowy.safetyMode || prefersReducedMotion || isPrimaryMobileLanding || isFlowyAutoDarkDone() || isFlowyThemeOptedOut()) return;
     if (document.documentElement.getAttribute("data-theme") !== "light") return;
 
     let canceled = false;
@@ -260,7 +268,7 @@ export function FlowyStage() {
       setAutoDarkFlight(null);
       autoDarkOrigin.current = null;
     };
-  }, [canAnimate, flowy.isEmergencyPage, flowy.isSnoozed, flowy.safetyMode, prefersReducedMotion, say, setMood]);
+  }, [canAnimate, flowy.isEmergencyPage, flowy.isSnoozed, flowy.safetyMode, isPrimaryMobileLanding, prefersReducedMotion, say, setMood]);
 
   useEffect(() => subscribeToFlowyThemeChanges(({ theme, source }) => {
     if (!canAnimate || flowy.safetyMode || prefersReducedMotion) return;
@@ -376,7 +384,7 @@ export function FlowyStage() {
         bottom: Math.max(...visibleStackRects.map((rect) => rect.bottom)) + dockOffsetRef.current,
       };
       const blockers = Array.from(document.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), a[href], [role="button"], footer, [role="dialog"], [data-cookie-banner], [data-testid*="cookie"], [data-testid*="privacy"], [role="region"][aria-label]',
+        'button:not([disabled]), a[href], input:not([type="hidden"]), select, textarea, [role="button"], footer, [role="dialog"], [data-cookie-banner], [data-testid*="cookie"], [data-testid*="privacy"], [role="region"][aria-label]',
       )).filter((element) => {
         if (root?.contains(element)) return false;
         const styles = window.getComputedStyle(element);
@@ -434,7 +442,7 @@ export function FlowyStage() {
   }, [flowy.isReady, flowy.isSnoozed, flowy.isOpen, isDesktop, isEmergency, pathname, showSpeech, skit, offline]);
 
   useEffect(() => {
-    if (!canAnimate || flowy.isOpen || welcomeEvaluated.current) return;
+    if (!canAnimate || flowy.isOpen || welcomeEvaluated.current || deferMobileWelcome) return;
     welcomeEvaluated.current = true;
     try {
       if (window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY) === "true") return;
@@ -447,7 +455,7 @@ export function FlowyStage() {
       say("flowy.intro", FLOWY_WELCOME_DURATION_MS);
     }, 0);
     return () => window.clearTimeout(showTimer);
-  }, [canAnimate, flowy.isOpen, say]);
+  }, [canAnimate, deferMobileWelcome, flowy.isOpen, pathname, say]);
 
   useEffect(() => {
     if (!welcomeVisible) return;
@@ -666,7 +674,8 @@ export function FlowyStage() {
       {showSpeech && (
         <div
           className="flowy-welcome mb-2 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-2xl border border-line bg-canvas p-3 text-start text-sm text-ink shadow-lg"
-          style={{ pointerEvents: "none" }}
+          style={{ pointerEvents: "none", ...(dockObstructed ? { visibility: "hidden" } : {}) }}
+          aria-hidden={dockObstructed || undefined}
           data-testid={welcomeVisible ? "flowy-welcome" : "flowy-speech"}
         >
           <p className="min-w-0 flex-1">{welcomeVisible ? speech ?? t("flowy.intro") : transientSpeech}</p>

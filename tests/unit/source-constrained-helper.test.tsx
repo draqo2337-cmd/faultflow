@@ -13,13 +13,13 @@ import DiagnoseIndexPage from "@/app/diagnose/page";
 import ToolsPage from "@/app/tools/page";
 import TriageHelperPage, { metadata as triageHelperMetadata } from "@/app/tools/triage-helper/page";
 import { SourceConstrainedHelper } from "@/components/search/SourceConstrainedHelper";
-import { triageIndex } from "@/lib/search/triage-index";
 
 async function searchFor(query: string) {
   const user = userEvent.setup();
-  render(<SourceConstrainedHelper index={triageIndex} />);
+  render(<SourceConstrainedHelper />);
   await user.type(screen.getByRole("searchbox", { name: "What is the appliance doing?" }), query);
   await user.click(screen.getByRole("button", { name: /Find sourced matches/i }));
+  await screen.findByText("Your description");
   return user;
 }
 
@@ -65,6 +65,17 @@ describe("SourceConstrainedHelper", () => {
     render(<TriageHelperPage />);
     expect(screen.getByRole("heading", { level: 1, name: /Describe the fault in your own words/i })).toBeInTheDocument();
     expect(screen.getByRole("searchbox", { name: "What is the appliance doing?" })).toBeInTheDocument();
+  });
+
+  it("does not start loading records for an empty or too-short query", async () => {
+    const user = userEvent.setup();
+    render(<SourceConstrainedHelper />);
+    const input = screen.getByRole("searchbox", { name: "What is the appliance doing?" });
+    const submit = screen.getByRole("button", { name: /Find sourced matches/i });
+    expect(submit).toBeDisabled();
+    await user.type(input, "ab");
+    expect(submit).toBeDisabled();
+    expect(screen.queryByText("Your description")).not.toBeInTheDocument();
   });
 
   it("lists the dedicated helper from the tools hub", () => {

@@ -317,4 +317,28 @@ export const ar: Partial<Record<MessageKey, string>> = {
   "flowy.music": "هذا إيقاعي المفضل!",
   "flowy.juggle": "أقذف مفاتيح الربط وألتقطها؟ لا مشكلة!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'خيارات الخصوصية',
+  "privacy.noticeBody": 'قد يستخدم FaultFlow قياس تحويلات Google Ads الاختياري. لا يتم تحميل علامة Google إلا بعد موافقتك. ولا ترسل إلا أسماء أحداث ثابتة، ولا ترسل مطلقًا عنوان الصفحة التي تزورها أو استعلامها أو بيانات الجهاز أو رموز الأعطال أو عمليات البحث أو مبالغ عروض الأسعار أو بيانات الاتصال أو أسماء حالات الطوارئ.',
+  "privacy.policyAnalyticsTitle": 'قياس Google Ads',
+  "privacy.policyAnalyticsBody": 'لا يتم تحميل علامة Google Ads إلا إذا ضبط FaultFlow معرّفًا ووافقت صراحةً على القياس الاختياري. ولا ترسل إلا أسماء الأحداث الثابتة الخمسة أدناه؛ ولا تتضمن استدعاءات الأحداث معاملات. يتلقى Google جذر الموقع بوصفه بيانات إعداد ثابتة، وليس عنوان الصفحة التي تزورها أو استعلامها. ولا ترسل العلامة مطلقًا أرقام الطرازات أو رموز الأعطال أو عبارات البحث أو مبالغ عروض الأسعار أو بيانات الاتصال أو أسماء حالات الطوارئ. وتُحظر الأحداث في صفحة الاتصال.',
+  "privacy.policyEventNames": 'أسماء الأحداث المسموح بها',
+  "privacy.policyWithdrawalBody": 'يمكنك تغيير موافقتك أو سحبها في أي وقت من إعدادات الخصوصية في تذييل الصفحة. أوقف القياس الاختياري واحفظ اختيارك. يتم تحديث حالة موافقة العلامة وتُحظر الأحداث اللاحقة.',
+  "privacy.acceptOptional": 'السماح بالقياس الاختياري',
+  "privacy.rejectOptional": 'رفض القياس الاختياري',
+  "privacy.manage": 'إدارة الخيارات',
+  "privacy.settingsTitle": 'إعدادات الخصوصية',
+  "privacy.optionalMeasurement": 'السماح بقياس تحويلات Google Ads الاختياري',
+  "privacy.ccpaOptOut": 'عدم بيع معلوماتي الشخصية أو مشاركتها',
+  "privacy.save": 'حفظ الخيارات',
+  "privacy.close": 'إغلاق',
+  "privacy.settingsLink": 'إعدادات الخصوصية',
+  "privacy.saved": 'تم حفظ خيارات الخصوصية.',
+  "privacy.choiceUnset": 'لم يتم تسجيل أي خيار',
+  "privacy.choiceGranted": 'تم السماح بالقياس الاختياري',
+  "privacy.choiceDenied": 'تم رفض القياس الاختياري',
+  "footer.privacySettings": 'إعدادات الخصوصية',
+
+  "tools.ui.submitQuote": 'مقارنة عرض السعر',
 };

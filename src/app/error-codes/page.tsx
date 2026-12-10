@@ -8,6 +8,7 @@ import { errorCodes } from "@/data/error-codes";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
 import { getSiteMetrics } from "@/lib/metrics";
+import { makeErrorCodeBrowserEntries } from "@/lib/catalog/error-code-browser";
 
 export const metadata: Metadata = {
   title: "Appliance Error Code Lookup",
@@ -47,5 +48,5 @@ export default function ErrorCodesPage({ searchParams }: Props) {
 
 async function ErrorCodeResults({ searchParams }: Props) {
   const params = await searchParams;
-  return <ErrorCodeBrowser entries={errorCodes} initialQuery={params.q ?? ""} initialAppliance={params.appliance ?? "all"} initialBrand={params.brand ?? "all"} initialRegion={params.region ?? "all"} initialSeverity={params.severity ?? "all"} initialHasTree={params.tree ?? "all"} initialSort={params.sort ?? "relevance"} />;
+  return <ErrorCodeBrowser entries={makeErrorCodeBrowserEntries(errorCodes)} initialQuery={params.q ?? ""} initialAppliance={params.appliance ?? "all"} initialBrand={params.brand ?? "all"} initialRegion={params.region ?? "all"} initialSeverity={params.severity ?? "all"} initialHasTree={params.tree ?? "all"} initialSort={params.sort ?? "relevance"} />;
 }

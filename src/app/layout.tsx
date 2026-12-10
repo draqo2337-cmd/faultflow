@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ConsentProvider, PrivacyAnalytics } from "@/lib/privacy/consent-context";
+import { ConsentProvider } from "@/lib/privacy/consent-context";
 import { MarketProvider } from "@/lib/market/market-context";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PrivacyNotice } from "@/components/layout/PrivacyNotice";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { globalSearchIndex } from "@/data/search-index";
 import { getSiteUrl } from "@/lib/env";
 import { webApplicationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { I18nProvider } from "@/lib/i18n/i18n-context";
 import { FlowyProvider } from "@/components/mascot/FlowyProvider";
-import { FlowyPlayground } from "@/components/mascot/FlowyPlayground";
+import { DeferredFlowyPlayground } from "@/components/mascot/DeferredFlowyPlayground";
 import { OfflineIndicator } from "@/components/pwa/OfflineIndicator";
 import { PwaRegister } from "@/components/pwa/PwaRegister";
+import { GoogleAdsTag } from "@/components/layout/GoogleAdsTag";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -74,6 +75,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        <Script id="faultflow-google-consent-default" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} window.gtag = gtag; gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 }); gtag('set', 'ads_data_redaction', true); gtag('js', new Date());`}
+        </Script>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
@@ -87,19 +91,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 >
                   Skip to main content
                 </a>
-                <Header trees={globalSearchIndex} />
+                <Header />
                 <OfflineIndicator />
                 <PrivacyNotice />
                 <main id="main-content" className="flex-1">
                   {children}
                 </main>
                 <Footer />
-                <PrivacyAnalytics />
+                <GoogleAdsTag />
                 <JsonLd data={webSiteJsonLd()} />
                 <JsonLd data={webApplicationJsonLd()} />
                 <PwaRegister />
               </MarketProvider>
-              <FlowyPlayground />
+              <DeferredFlowyPlayground />
             </FlowyProvider>
           </I18nProvider>
         </ConsentProvider>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { socialMetadata } from "@/lib/seo/social";
+import { PrivacyMeasurementDisclosure } from "@/components/layout/PrivacyMeasurementDisclosure";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -19,7 +20,7 @@ export default function PrivacyPolicyPage() {
       <header>
         <p className="text-sm font-semibold text-primary-700">Privacy</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-ink-soft">Last updated: December 6, 2026</p>
+        <p className="mt-3 text-sm text-ink-soft">Last updated: December 10, 2026</p>
         <p className="mt-4 max-w-3xl leading-7 text-ink-soft">This policy explains the information FaultFlow processes when you browse the site, submit a community report, or use the contact form. FaultFlow does not require an account.</p>
       </header>
 
@@ -42,13 +43,10 @@ export default function PrivacyPolicyPage() {
         <section aria-labelledby="privacy-local-storage">
           <h2 id="privacy-local-storage" className="text-xl font-semibold text-ink">Browser storage and localStorage</h2>
           <p className="mt-2">FaultFlow uses browser localStorage for your display theme, selected market, consent/preferences state, the dismissal of this notice, and (if you use My Appliances) appliance nicknames, brand, appliance type, model number, purchase date, and maintenance-task dates. My Appliances data stays in that browser unless you choose to export it; it is not sent to FaultFlow by using that tool. Browser storage is device-specific and can be cleared in your browser settings.</p>
-          <p className="mt-2">The privacy notice dismissal is stored under <code className="rounded bg-canvas-muted px-1">faultflow:privacy-notice-dismissed:v1</code>. Theme, market, and appliance records are kept under separate FaultFlow keys. The vote cookie described above is a cookie, not localStorage.</p>
+          <p className="mt-2">The privacy notice dismissal is stored under <code className="rounded bg-canvas-muted px-1">faultflow:privacy-notice-dismissed:v1</code>. Your optional measurement choice is stored under <code className="rounded bg-canvas-muted px-1">faultflow:consent:v1</code>. Theme, market, and appliance records are kept under separate FaultFlow keys. The vote cookie described above is a cookie, not localStorage.</p>
         </section>
 
-        <section aria-labelledby="privacy-analytics">
-          <h2 id="privacy-analytics" className="text-xl font-semibold text-ink">Analytics and advertising</h2>
-          <p className="mt-2">Advertising is disabled by default. No analytics script loads unless the site operator configures an analytics domain. When configured, FaultFlow loads Plausible&rsquo;s cookieless, aggregate analytics script; it is not used to build advertising profiles. The deployment operator and hosting provider may process technical logs needed to operate and protect the service.</p>
-        </section>
+        <PrivacyMeasurementDisclosure />
 
         <section aria-labelledby="privacy-contact">
           <h2 id="privacy-contact" className="text-xl font-semibold text-ink">Contact messages</h2>

@@ -317,4 +317,28 @@ export const fi: Partial<Record<MessageKey, string>> = {
   "flowy.music": "Tämä on lempibiittini!",
   "flowy.juggle": "Jakoavainten jongleeraus sujuu kyllä!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Tietosuoja-asetuksesi',
+  "privacy.noticeBody": 'FaultFlow voi käyttää valinnaista Google Ads -konversiomittausta. Google-tunniste latautuu vasta, kun annat siihen luvan. Se lähettää vain kiinteitä tapahtumanimiä, ei koskaan katsomasi sivun URL-osoitetta tai kyselyä, laitteen tietoja tai virhekoodeja, hakuja, tarjoushintoja, yhteystietoja tai hätätilanteiden nimiä.',
+  "privacy.policyAnalyticsTitle": 'Google Ads -mittaus',
+  "privacy.policyAnalyticsBody": 'Google Ads -tunniste latautuu vain, jos FaultFlowiin on määritetty tunniste-ID ja annat nimenomaisen luvan valinnaiseen mittaukseen. Se lähettää vain alla olevat viisi kiinteää tapahtumanimeä; tapahtumakutsuissa ei ole parametreja. Google saa kiinteänä määritystietona sivuston juuriosoitteen, ei katsomasi sivun URL-osoitetta tai kyselyä. Tunniste ei koskaan lähetä mallinumeroita, virhekoodeja, hakutermejä, tarjoushintoja, yhteystietoja tai hätätilanteiden nimiä. Tapahtumat estetään yhteydenottosivulla.',
+  "privacy.policyEventNames": 'Sallitut tapahtumanimet',
+  "privacy.policyWithdrawalBody": 'Voit muuttaa tai perua suostumuksesi milloin tahansa alatunnisteen Tietosuoja-asetuksissa. Poista valinnaisen mittauksen lupa ja tallenna valinta. Tunnisteen suostumustila päivittyy, ja tulevat tapahtumat estetään.',
+  "privacy.acceptOptional": 'Salli valinnainen mittaus',
+  "privacy.rejectOptional": 'Hylkää valinnainen mittaus',
+  "privacy.manage": 'Hallitse valintoja',
+  "privacy.settingsTitle": 'Tietosuoja-asetukset',
+  "privacy.optionalMeasurement": 'Salli valinnainen Google Ads -konversiomittaus',
+  "privacy.ccpaOptOut": 'Älä myy tai jaa henkilötietojani',
+  "privacy.save": 'Tallenna valinnat',
+  "privacy.close": 'Sulje',
+  "privacy.settingsLink": 'Tietosuoja-asetukset',
+  "privacy.saved": 'Tietosuoja-asetukset tallennettiin.',
+  "privacy.choiceUnset": 'Valintaa ei ole tallennettu',
+  "privacy.choiceGranted": 'Valinnainen mittaus sallittu',
+  "privacy.choiceDenied": 'Valinnainen mittaus hylätty',
+  "footer.privacySettings": 'Tietosuoja-asetukset',
+
+  "tools.ui.submitQuote": 'Vertaa tarjousta',
 };

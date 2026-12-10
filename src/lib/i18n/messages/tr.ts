@@ -317,4 +317,28 @@ export const tr: Partial<Record<MessageKey, string>> = {
   "flowy.music": "Bu benim en sevdiğim ritim!",
   "flowy.juggle": "İngiliz anahtarı jonglörlüğü mü? Sorun değil!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Gizlilik tercihleriniz',
+  "privacy.noticeBody": 'FaultFlow isteğe bağlı Google Ads dönüşüm ölçümü kullanabilir. Google etiketi yalnızca izin verdiğinizde yüklenir. Yalnızca sabit etkinlik adları gönderilir; görüntülediğiniz sayfanın URL’si veya sorgusu, cihaz bilgileri ya da hata kodları, aramalar, teklif tutarları, iletişim bilgileri veya acil durum adları gönderilmez.',
+  "privacy.policyAnalyticsTitle": 'Google Ads ölçümü',
+  "privacy.policyAnalyticsBody": 'Google Ads etiketi yalnızca FaultFlow’da bir kimlik yapılandırılmışsa ve isteğe bağlı ölçüme açıkça izin verirseniz yüklenir. Aşağıdaki beş sabit etkinlik adını gönderir; etkinlik çağrılarında parametre bulunmaz. Google sabit yapılandırma bilgisi olarak sitenin kök adresini alır, görüntülediğiniz sayfanın URL’sini veya sorgusunu almaz. Model numaraları, hata kodları, arama terimleri, teklif tutarları, iletişim bilgileri ya da acil durum adları hiçbir zaman gönderilmez. İletişim sayfasında etkinlikler engellenir.',
+  "privacy.policyEventNames": 'İzin verilen etkinlik adları',
+  "privacy.policyWithdrawalBody": 'Onayınızı istediğiniz zaman altbilgideki Gizlilik ayarlarından değiştirebilir veya geri çekebilirsiniz. İsteğe bağlı ölçümü kapatıp kaydedin. Etiketin onay durumu güncellenir ve sonraki etkinlikler engellenir.',
+  "privacy.acceptOptional": 'İsteğe bağlı ölçüme izin ver',
+  "privacy.rejectOptional": 'İsteğe bağlı ölçümü reddet',
+  "privacy.manage": 'Tercihleri yönet',
+  "privacy.settingsTitle": 'Gizlilik ayarları',
+  "privacy.optionalMeasurement": 'İsteğe bağlı Google Ads dönüşüm ölçümüne izin ver',
+  "privacy.ccpaOptOut": 'Kişisel bilgilerimi satmayın veya paylaşmayın',
+  "privacy.save": 'Tercihleri kaydet',
+  "privacy.close": 'Kapat',
+  "privacy.settingsLink": 'Gizlilik ayarları',
+  "privacy.saved": 'Gizlilik tercihleriniz kaydedildi.',
+  "privacy.choiceUnset": 'Henüz tercih kaydedilmedi',
+  "privacy.choiceGranted": 'İsteğe bağlı ölçüme izin verildi',
+  "privacy.choiceDenied": 'İsteğe bağlı ölçüm reddedildi',
+  "footer.privacySettings": 'Gizlilik ayarları',
+
+  "tools.ui.submitQuote": 'Teklifi karşılaştır',
 };

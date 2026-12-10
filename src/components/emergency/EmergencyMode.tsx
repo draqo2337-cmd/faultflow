@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Flame, House, ShieldAlert, TriangleAlert, Waves, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -9,6 +9,7 @@ import { MARKET_LABEL } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
 import { useI18n } from "@/lib/i18n/i18n-context";
 import type { MessageKey } from "@/lib/i18n/messages/en";
+import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 
 const SCENARIO_ICONS: Record<EmergencyScenarioId, LucideIcon> = {
   "water-leak": Waves,
@@ -18,12 +19,18 @@ const SCENARIO_ICONS: Record<EmergencyScenarioId, LucideIcon> = {
 };
 
 export function EmergencyMode() {
+  const trackingKey = useId();
   const { market, marketReady } = useMarket();
   const { t } = useI18n();
   const [selectedId, setSelectedId] = useState<EmergencyScenarioId | null>(null);
   const selected = EMERGENCY_SCENARIOS.find((scenario) => scenario.id === selectedId);
   const contact = selected ? getEmergencyContact(market, selected.id) : undefined;
   const emergencyText = (scenario: EmergencyScenarioId, part: string) => t(`emergency.${scenario}.${part}` as MessageKey);
+
+  useEffect(() => {
+    if (!selectedId || !selected || !contact || !marketReady) return;
+    trackGoogleAdsEvent("emergency_guide_opened", `${trackingKey}:${selectedId}`);
+  }, [contact, marketReady, selected, selectedId, trackingKey]);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">

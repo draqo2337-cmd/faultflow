@@ -31,8 +31,8 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_ADS_ENABLED: z.enum(["true", "false"]).default("false"),
   /** Dev-only ad layout wireframes; requires NODE_ENV=development. */
   NEXT_PUBLIC_SHOW_AD_WIREFRAMES: z.enum(["true", "false"]).default("false"),
-  /** Privacy-first analytics domain (e.g. Plausible). Empty = no script loads. */
-  NEXT_PUBLIC_ANALYTICS_DOMAIN: z.string().min(1).optional(),
+  /** Optional Google Ads conversion ID. Empty or unset disables Google Tag. */
+  NEXT_PUBLIC_GOOGLE_ADS_ID: z.string().optional().transform((value) => value?.trim() || undefined),
   /** Turnstile site key (public by design; only needed when Turnstile is enabled). */
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
 });
@@ -83,7 +83,7 @@ export function getPublicEnv(): PublicEnv {
       NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
       NEXT_PUBLIC_ADS_ENABLED: process.env.NEXT_PUBLIC_ADS_ENABLED,
       NEXT_PUBLIC_SHOW_AD_WIREFRAMES: process.env.NEXT_PUBLIC_SHOW_AD_WIREFRAMES,
-      NEXT_PUBLIC_ANALYTICS_DOMAIN: process.env.NEXT_PUBLIC_ANALYTICS_DOMAIN,
+      NEXT_PUBLIC_GOOGLE_ADS_ID: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID,
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
     });
     if (!parsed.success) {

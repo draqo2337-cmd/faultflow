@@ -29,6 +29,18 @@ describe("QuoteCheckTool", () => {
     expect(screen.getByText(/Published benchmarks cover .* appliance\/fault combinations/)).toBeInTheDocument();
   });
 
+  it("defers the optional cited-code catalog until its search field is focused", async () => {
+    const user = userEvent.setup();
+    render(<QuoteCheckTool />);
+    const codeSelect = screen.getByLabelText("Cited code guide");
+    expect(within(codeSelect).getAllByRole("option")).toHaveLength(1);
+
+    const search = screen.getByLabelText("Search brand, appliance, or code");
+    await user.click(search);
+    await user.type(search, "Bosch E18");
+    expect(await screen.findByRole("option", { name: /Bosch E18/i })).toBeInTheDocument();
+  });
+
   it("uses the saved market currency without converting an entered quote", async () => {
     window.localStorage.setItem(MARKET_STORAGE_KEY, "UK");
     render(<MarketProvider><QuoteCheckTool /></MarketProvider>);

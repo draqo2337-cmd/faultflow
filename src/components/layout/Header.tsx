@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, ShieldAlert, Wrench, X } from "lucide-react";
-import { SearchDialog } from "@/components/search/SearchDialog";
 import { OPEN_SEARCH_EVENT } from "@/components/search/SearchTrigger";
 import type { SearchableItem } from "@/lib/search/trees";
 import { MARKET_CURRENCY_LABEL, MARKET_LABEL, MARKETS } from "@/lib/market/market";
@@ -32,6 +31,10 @@ const TOOLS_LINKS = [
 ];
 
 const EMERGENCY_HREF = "/emergency";
+
+const DeferredSearchDialog = lazy(() =>
+  import("@/components/search/SearchDialog").then((module) => ({ default: module.SearchDialog })),
+);
 
 function findIsActive(pathname: string): boolean {
   return ["/diagnose", "/error-codes", "/brands"].some((href) => pathname === href || pathname.startsWith(`${href}/`));
@@ -71,24 +74,44 @@ function MarketSelect({ id, market, setMarket, mobile = false }: {
 }
 
 /** Shared site header with accessible navigation pillars, search, and a focus-managed mobile drawer. */
-export function Header({ trees }: { trees: readonly SearchableItem[] }) {
+export function Header() {
   const pathname = usePathname();
   const { market, setMarket } = useMarket();
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTrees, setSearchTrees] = useState<readonly SearchableItem[] | null>(null);
+  const [searchLoadFailed, setSearchLoadFailed] = useState(false);
+  const searchLoadRef = useRef<Promise<readonly SearchableItem[]> | null>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const openSearch = useCallback(() => {
+    setMenuOpen(false);
+    setSearchOpen(true);
+    setSearchLoadFailed(false);
+    if (searchTrees || searchLoadRef.current) return;
+    searchLoadRef.current = import("@/data/search-index")
+      .then(({ globalSearchIndex }) => {
+        setSearchTrees(globalSearchIndex);
+        return globalSearchIndex;
+      })
+      .catch(() => {
+        searchLoadRef.current = null;
+        setSearchLoadFailed(true);
+        return [];
+      });
+  }, [searchTrees]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent): void {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearchOpen(true);
+        openSearch();
       }
     }
     function onOpenSearch(): void {
-      setSearchOpen(true);
+      openSearch();
     }
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
@@ -96,7 +119,7 @@ export function Header({ trees }: { trees: readonly SearchableItem[] }) {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
     };
-  }, []);
+  }, [openSearch]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -134,9 +157,10 @@ export function Header({ trees }: { trees: readonly SearchableItem[] }) {
     };
   }, [menuOpen]);
 
-  function openSearch(): void {
-    setMenuOpen(false);
-    setSearchOpen(true);
+  function retrySearchLoad(): void {
+    searchLoadRef.current = null;
+    setSearchLoadFailed(false);
+    openSearch();
   }
 
   function closeMenu(): void {
@@ -266,7 +290,20 @@ export function Header({ trees }: { trees: readonly SearchableItem[] }) {
         </div>
       )}
 
-      <SearchDialog trees={trees} open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && !searchTrees && (
+        <div role="status" aria-live="polite" aria-busy={!searchLoadFailed} className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl border border-line bg-canvas p-4 text-sm text-ink shadow-xl">
+          <span>{searchLoadFailed ? "Search could not be loaded." : "Loading search…"}</span>
+          {searchLoadFailed && <button type="button" onClick={retrySearchLoad} className="min-h-11 rounded-md px-3 font-semibold text-primary-700">Try again</button>}
+          <button type="button" onClick={() => setSearchOpen(false)} aria-label={t("search.close")} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted">
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+      )}
+      {searchOpen && searchTrees && (
+        <Suspense fallback={<p role="status" aria-live="polite" className="fixed inset-x-4 top-20 z-50 mx-auto max-w-xl rounded-xl border border-line bg-canvas p-4 text-sm text-ink shadow-xl">Loading search…</p>}>
+          <DeferredSearchDialog trees={searchTrees} open onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </header>
   );
 }

@@ -33,7 +33,7 @@ describe("Quote Shield component", () => {
 
     await user.type(screen.getByLabelText("Search brand, appliance, or code"), "Bosch E18");
     const codePicker = screen.getByLabelText("Cited code guide");
-    const option = within(codePicker).getByRole("option", { name: /Bosch E18.*washing machine/i });
+    const option = await within(codePicker).findByRole("option", { name: /Bosch E18.*washing machine/i });
     await user.selectOptions(codePicker, (option as HTMLOptionElement).value);
 
     expect(screen.getByText(/This guide does not establish which part has failed/)).toBeInTheDocument();
@@ -50,7 +50,7 @@ describe("Quote Shield component", () => {
     const user = userEvent.setup();
     render(<QuoteCheckTool />);
     await user.type(screen.getByLabelText("Search brand, appliance, or code"), "not-a-real-code-xyz");
-    expect(screen.getByText(/No cited codes match this search/)).toBeInTheDocument();
+    expect(await screen.findByText(/No cited codes match this search/)).toBeInTheDocument();
     expect(within(screen.getByLabelText("Cited code guide")).getAllByRole("option")).toHaveLength(1);
   });
 
@@ -96,7 +96,7 @@ describe("Quote Shield component", () => {
     await chooseDrainBenchmark(user);
     await user.type(screen.getByLabelText("Search brand, appliance, or code"), "Bosch E18");
     const codePicker = screen.getByLabelText("Cited code guide");
-    const codeOption = within(codePicker).getByRole("option", { name: /Bosch E18.*washing machine/i });
+    const codeOption = await within(codePicker).findByRole("option", { name: /Bosch E18.*washing machine/i });
     await user.selectOptions(codePicker, (codeOption as HTMLOptionElement).value);
     await user.click(screen.getByRole("button", { name: "Itemize quote" }));
     await addItem(user, "Main Control Board", "480");
@@ -119,7 +119,7 @@ describe("Quote Shield component", () => {
 
     await user.type(screen.getByLabelText("Search brand, appliance, or code"), "Bosch E18");
     const codePicker = screen.getByLabelText("Cited code guide");
-    const codeOption = within(codePicker).getByRole("option", { name: /Bosch E18.*washing machine/i });
+    const codeOption = await within(codePicker).findByRole("option", { name: /Bosch E18.*washing machine/i });
     await user.selectOptions(codePicker, (codeOption as HTMLOptionElement).value);
     await user.clear(screen.getByLabelText("Description"));
     await user.type(screen.getByLabelText("Description"), "Thermostat replacement");

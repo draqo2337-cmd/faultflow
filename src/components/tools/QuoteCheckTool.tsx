@@ -25,12 +25,13 @@ import {
 import {
   analyzeQuoteLineItems,
   buildNegotiationScript,
-  buildQuoteCodeOptions,
   filterQuoteCodeOptions,
 } from "@/lib/tools/quote-shield";
+import type { QuoteCodeOption } from "@/lib/tools/quote-shield";
 import { APPLIANCE_CATEGORIES, type CatalogAppliance } from "@/types/catalog";
 import { useI18n } from "@/lib/i18n/i18n-context";
 import { useFlowyOptional } from "@/components/mascot/FlowyProvider";
+import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 
 const CURRENCIES: { value: RepairCurrency; label: string }[] = [
   { value: "USD", label: "USD — US dollar ($)" },
@@ -90,9 +91,14 @@ export function QuoteCheckTool() {
   const [lineItemError, setLineItemError] = useState("");
   const [codeSearch, setCodeSearch] = useState("");
   const [selectedCodeId, setSelectedCodeId] = useState("");
+  const [quoteCodeOptions, setQuoteCodeOptions] = useState<readonly QuoteCodeOption[]>([]);
+  const [codeOptionsLoaded, setCodeOptionsLoaded] = useState(false);
+  const [codeOptionsLoading, setCodeOptionsLoading] = useState(false);
+  const [codeOptionsFailed, setCodeOptionsFailed] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
   const nextLineItemId = useRef(1);
-  const quoteCodeOptions = useMemo(() => buildQuoteCodeOptions(), []);
+  const quoteSubmissionSequence = useRef(0);
+  const codeOptionsLoadRef = useRef<Promise<readonly QuoteCodeOption[]> | null>(null);
   const filteredCodeOptions = useMemo(
     () => filterQuoteCodeOptions(quoteCodeOptions, codeSearch).slice(0, 30),
     [quoteCodeOptions, codeSearch],
@@ -205,6 +211,12 @@ export function QuoteCheckTool() {
     setForm((previous) => ({ ...previous, [key]: value }));
   }
 
+  function submitQuoteCheck(): void {
+    if (!form.appliance || !form.fault || comparisonQuoteValue === undefined) return;
+    quoteSubmissionSequence.current += 1;
+    trackGoogleAdsEvent("quote_check_submitted", String(quoteSubmissionSequence.current));
+  }
+
   function changeCurrency(currency: RepairCurrency): void {
     setForm((previous) => ({ ...previous, currency, quote: "" }));
     setLineItems([]);
@@ -256,6 +268,25 @@ export function QuoteCheckTool() {
   const fixOrReplaceHref = comparisonQuoteValue !== undefined
     ? buildFixOrReplaceHref(comparisonQuoteValue, form.currency)
     : undefined;
+
+  function loadQuoteCodeOptions(): void {
+    if (codeOptionsLoaded || codeOptionsLoading || codeOptionsLoadRef.current) return;
+    setCodeOptionsLoading(true);
+    codeOptionsLoadRef.current = import("@/lib/tools/quote-code-picker")
+      .then(({ buildQuoteCodeOptions }) => {
+        const options = buildQuoteCodeOptions();
+        setQuoteCodeOptions(options);
+        setCodeOptionsLoaded(true);
+        setCodeOptionsFailed(false);
+        return options;
+      })
+      .catch(() => {
+        codeOptionsLoadRef.current = null;
+        setCodeOptionsFailed(true);
+        return [];
+      })
+      .finally(() => setCodeOptionsLoading(false));
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,390px)_minmax(0,1fr)] lg:items-start">
@@ -337,6 +368,7 @@ export function QuoteCheckTool() {
                 id="quote-code-search"
                 type="search"
                 value={codeSearch}
+                onFocus={loadQuoteCodeOptions}
                 onChange={(event) => setCodeSearch(event.target.value)}
                 placeholder="For example, Bosch E18 or LG dryer d80"
                 className={INPUT_CLASS}
@@ -347,6 +379,7 @@ export function QuoteCheckTool() {
               <select
                 id="quote-code-select"
                 value={selectedCodeId}
+                onFocus={loadQuoteCodeOptions}
                 onChange={(event) => { setSelectedCodeId(event.target.value); setCopyStatus(""); }}
                 className={INPUT_CLASS}
               >
@@ -358,7 +391,13 @@ export function QuoteCheckTool() {
               </select>
             </label>
             <p role="status" aria-live="polite" className="mt-2 text-xs leading-5 text-ink-soft">
-              {filteredCodeOptions.length === 0
+              {!codeOptionsLoaded
+                ? codeOptionsLoading
+                  ? "Loading source-backed code guides…"
+                  : codeOptionsFailed
+                    ? "Code guides could not be loaded. Focus the search field to retry."
+                    : "Focus the search field to load source-backed code guides."
+                : filteredCodeOptions.length === 0
                 ? "No cited codes match this search. Try a shorter brand or code query."
                 : filteredCodeOptions.length === 30
                   ? "Showing up to 30 sourced matches; refine the search to find a specific code."
@@ -459,6 +498,14 @@ export function QuoteCheckTool() {
             </section>
           )}
         </div>
+        <button
+          type="button"
+          onClick={submitQuoteCheck}
+          disabled={!form.appliance || !form.fault || comparisonQuoteValue === undefined}
+          className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-action px-4 text-sm font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700 disabled:cursor-not-allowed disabled:opacity-55"
+        >
+          {t("tools.ui.submitQuote")}
+        </button>
       </section>
 
       <div className="space-y-5">

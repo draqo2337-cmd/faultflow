@@ -5,7 +5,6 @@ import { SourceConstrainedHelper } from "@/components/search/SourceConstrainedHe
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
-import { triageIndex } from "@/lib/search/triage-index";
 
 export const metadata: Metadata = {
   title: "Source-Constrained Appliance Helper",
@@ -36,7 +35,7 @@ export default function TriageHelperPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Describe the fault in your own words</h1>
         <p className="mt-3 leading-7 text-ink-soft">We match only cited information already in FaultFlow. If the available sources do not support a match, we will say so rather than invent a diagnosis.</p>
       </header>
-      <SourceConstrainedHelper index={triageIndex} />
+      <SourceConstrainedHelper />
     </div>
   );
 }

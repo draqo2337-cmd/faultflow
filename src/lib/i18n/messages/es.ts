@@ -317,4 +317,28 @@ export const es: Partial<Record<MessageKey, string>> = {
   "flowy.music": "¡Este es mi ritmo favorito!",
   "flowy.juggle": "¡Hacer malabares con llaves inglesas no es problema!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Tus opciones de privacidad',
+  "privacy.noticeBody": 'FaultFlow puede usar medición opcional de conversiones de Google Ads. La etiqueta de Google solo se carga si la permites. Solo envía nombres de eventos fijos; nunca la dirección de la página que estás viendo ni su consulta, datos del aparato o códigos de error, búsquedas, importes de presupuestos, datos de contacto ni nombres de situaciones de emergencia.',
+  "privacy.policyAnalyticsTitle": 'Medición de Google Ads',
+  "privacy.policyAnalyticsBody": 'La etiqueta de Google Ads solo se carga si FaultFlow tiene un ID configurado y permites expresamente la medición opcional. Envía únicamente los cinco nombres de evento fijos que aparecen abajo; las llamadas no incluyen parámetros. Google recibe la raíz del sitio como ubicación fija de configuración, no la dirección ni la consulta de la página que visitas. Nunca envía números de modelo, códigos de error, términos de búsqueda, importes de presupuestos, datos de contacto ni nombres de situaciones de emergencia. Los eventos se bloquean en la página de contacto.',
+  "privacy.policyEventNames": 'Nombres de eventos permitidos',
+  "privacy.policyWithdrawalBody": 'Puedes cambiar o retirar tu consentimiento en cualquier momento desde Configuración de privacidad en el pie de página. Desactiva la medición opcional y guarda. Se actualiza el estado de consentimiento de la etiqueta y se bloquean los eventos futuros.',
+  "privacy.acceptOptional": 'Permitir medición opcional',
+  "privacy.rejectOptional": 'Rechazar medición opcional',
+  "privacy.manage": 'Gestionar opciones',
+  "privacy.settingsTitle": 'Configuración de privacidad',
+  "privacy.optionalMeasurement": 'Permitir medición opcional de conversiones de Google Ads',
+  "privacy.ccpaOptOut": 'No vender ni compartir mi información personal',
+  "privacy.save": 'Guardar opciones',
+  "privacy.close": 'Cerrar',
+  "privacy.settingsLink": 'Configuración de privacidad',
+  "privacy.saved": 'Se guardaron tus opciones de privacidad.',
+  "privacy.choiceUnset": 'No se ha registrado ninguna opción',
+  "privacy.choiceGranted": 'Medición opcional permitida',
+  "privacy.choiceDenied": 'Medición opcional rechazada',
+  "footer.privacySettings": 'Configuración de privacidad',
+
+  "tools.ui.submitQuote": 'Comparar presupuesto',
 };

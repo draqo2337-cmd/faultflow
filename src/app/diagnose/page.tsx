@@ -11,7 +11,6 @@ import { errorCodes } from "@/data/error-codes";
 import { SiteMetricsSummary } from "@/components/layout/SiteMetricsSummary";
 import { getSiteMetrics } from "@/lib/metrics";
 import { socialMetadata } from "@/lib/seo/social";
-import { triageIndex } from "@/lib/search/triage-index";
 
 export const metadata: Metadata = {
   title: "Browse appliance diagnostics",
@@ -57,7 +56,7 @@ export default function DiagnoseIndexPage() {
       </header>
 
       <div className="mt-6">
-        <SourceConstrainedHelper index={triageIndex} />
+        <SourceConstrainedHelper />
       </div>
 
       <p className="mt-4 text-sm">

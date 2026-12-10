@@ -317,4 +317,28 @@ export const de: Partial<Record<MessageKey, string>> = {
   "flowy.music": "Das ist mein Lieblingsbeat!",
   "flowy.juggle": "Mit Schraubenschlüsseln jonglieren? Kein Problem!",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": 'Ihre Datenschutzeinstellungen',
+  "privacy.noticeBody": 'FaultFlow kann eine optionale Google-Ads-Conversionmessung verwenden. Das Google-Tag wird erst nach Ihrer Zustimmung geladen. Es sendet nur feste Ereignisnamen, niemals die URL oder Suchanfrage der aktuellen Seite, Gerätedaten oder Fehlercodes, Suchbegriffe, Angebotsbeträge, Kontaktdaten oder Namen von Notfallszenarien.',
+  "privacy.policyAnalyticsTitle": 'Google-Ads-Messung',
+  "privacy.policyAnalyticsBody": 'Das Google-Ads-Tag wird nur geladen, wenn für FaultFlow eine ID eingerichtet ist und Sie der optionalen Messung ausdrücklich zustimmen. Es sendet nur die fünf unten aufgeführten festen Ereignisnamen; Ereignisaufrufe enthalten keine Parameter. Google erhält die Website-Wurzel als feste Konfigurationsangabe, nicht die URL oder Suchanfrage der aktuell geöffneten Seite. Das Tag sendet niemals Modellnummern, Fehlercodes, Suchbegriffe, Angebotsbeträge, Kontaktdaten oder Namen von Notfallszenarien. Auf der Kontaktseite werden Ereignisse blockiert.',
+  "privacy.policyEventNames": 'Zulässige Ereignisnamen',
+  "privacy.policyWithdrawalBody": 'Sie können Ihre Zustimmung jederzeit über die Datenschutzeinstellungen in der Fußzeile ändern oder widerrufen. Deaktivieren Sie die optionale Messung und speichern Sie. Der Zustimmungsstatus des Tags wird aktualisiert und weitere Ereignisse werden blockiert.',
+  "privacy.acceptOptional": 'Optionale Messung erlauben',
+  "privacy.rejectOptional": 'Optionale Messung ablehnen',
+  "privacy.manage": 'Einstellungen verwalten',
+  "privacy.settingsTitle": 'Datenschutzeinstellungen',
+  "privacy.optionalMeasurement": 'Optionale Google-Ads-Conversionmessung erlauben',
+  "privacy.ccpaOptOut": 'Meine personenbezogenen Daten nicht verkaufen oder weitergeben',
+  "privacy.save": 'Einstellungen speichern',
+  "privacy.close": 'Schließen',
+  "privacy.settingsLink": 'Datenschutzeinstellungen',
+  "privacy.saved": 'Ihre Datenschutzeinstellungen wurden gespeichert.',
+  "privacy.choiceUnset": 'Keine Auswahl gespeichert',
+  "privacy.choiceGranted": 'Optionale Messung erlaubt',
+  "privacy.choiceDenied": 'Optionale Messung abgelehnt',
+  "footer.privacySettings": 'Datenschutzeinstellungen',
+
+  "tools.ui.submitQuote": 'Angebot vergleichen',
 };

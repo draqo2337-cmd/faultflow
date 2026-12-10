@@ -11,6 +11,7 @@ import { diagnosticTrees } from "@/data/trees";
 import { absoluteUrl, breadcrumbJsonLd, howToJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
 import type { ErrorCodeEntry } from "@/types/catalog";
+import { ErrorCodeViewEvent } from "@/components/analytics/ErrorCodeViewEvent";
 
 type Props = { params: Promise<{ brand: string; code: string }> };
 
@@ -78,6 +79,7 @@ export default async function ErrorCodePage({ params }: Props) {
     .slice(0, 4);
 
   return <article className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+    <ErrorCodeViewEvent eventKey={`${entry.brand}:${entry.slug}`} />
     <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Error codes", path: "/error-codes" }, { name: label, path: `/diagnose/${entry.brand}` }, { name: entry.code, path: canonical }])} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: title, description: entry.plainEnglishMeaning, mainEntityOfPage: absoluteUrl(canonical), author: { "@type": "Organization", name: "FaultFlow" }, publisher: { "@type": "Organization", name: "FaultFlow" }, citation: entry.source.url }} />
     {entry.safeQuickChecks.length > 0 && <JsonLd data={howToJsonLd({

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, BookOpenCheck, Search, ShieldCheck } from "lucide-react";
-import { analyzeTriageQuery, type TriageIndex, type TriageResult } from "@/lib/search/triage-assistant";
+import type { TriageResult } from "@/lib/search/triage-assistant";
 
 const RISK_LABELS: Record<TriageResult["risks"][number], string> = {
   water: "Possible active water hazard",
@@ -12,15 +12,33 @@ const RISK_LABELS: Record<TriageResult["risks"][number], string> = {
   electrical: "Possible electrical hazard",
 };
 
-export function SourceConstrainedHelper({ index }: { index: TriageIndex }) {
+export function SourceConstrainedHelper() {
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<TriageResult | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const requestIdRef = useRef(0);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const submitted = query.trim();
-    if (submitted.length < 3) return;
-    setResult(analyzeTriageQuery(submitted, index));
+    if (submitted.length < 3 || isLoading) return;
+
+    const requestId = ++requestIdRef.current;
+    setIsLoading(true);
+    setLoadFailed(false);
+    setResult(null);
+    try {
+      const [{ triageIndex }, { analyzeTriageQuery }] = await Promise.all([
+        import("@/lib/search/triage-index"),
+        import("@/lib/search/triage-assistant"),
+      ]);
+      if (requestId === requestIdRef.current) setResult(analyzeTriageQuery(submitted, triageIndex));
+    } catch {
+      if (requestId === requestIdRef.current) setLoadFailed(true);
+    } finally {
+      if (requestId === requestIdRef.current) setIsLoading(false);
+    }
   }
 
   return (
@@ -38,7 +56,7 @@ export function SourceConstrainedHelper({ index }: { index: TriageIndex }) {
         </div>
       </div>
 
-      <form onSubmit={submit} className="mt-5">
+      <form onSubmit={submit} className="mt-5" aria-busy={isLoading}>
         <label htmlFor="triage-query" className="mb-2 block text-sm font-semibold text-ink">What is the appliance doing?</label>
         <div className="flex flex-col gap-2 sm:flex-row">
           <input
@@ -53,11 +71,12 @@ export function SourceConstrainedHelper({ index }: { index: TriageIndex }) {
             autoComplete="off"
             className="min-h-[52px] min-w-0 flex-1 rounded-lg border border-line bg-canvas px-4 text-base text-ink placeholder:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           />
-          <button type="submit" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-action px-5 font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
-            <Search aria-hidden="true" className="h-5 w-5" />Find sourced matches
+          <button type="submit" disabled={isLoading || query.trim().length < 3} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-action px-5 font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-70">
+            <Search aria-hidden="true" className="h-5 w-5" />{isLoading ? "Loading cited records…" : "Find sourced matches"}
           </button>
         </div>
         <p className="mt-2 text-xs leading-5 text-ink-soft">No cloud AI or generated repair instructions. Matching runs against FaultFlow’s existing cited code and diagnostic records.</p>
+        {loadFailed && <p role="alert" className="mt-2 text-sm text-pro-800">The cited records could not be loaded. Please try again.</p>}
       </form>
 
       {result && (

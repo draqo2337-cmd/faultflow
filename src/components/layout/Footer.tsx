@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
 import { TranslatedText } from "@/lib/i18n/i18n-context";
+import { PrivacySettingsButton } from "@/components/layout/PrivacySettingsButton";
 import type { MessageKey } from "@/lib/i18n/messages/en";
 
 const FOOTER_LINKS: readonly { href: string; key: MessageKey }[] = [
@@ -44,6 +45,7 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
+              <li><PrivacySettingsButton /></li>
             </ul>
           </nav>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import { Activity, ExternalLink, Info, RotateCcw } from "lucide-react";
 import { CameraBlinkScanner } from "@/components/tools/CameraBlinkScanner";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/data/blink-codes";
 import type { CatalogAppliance, ErrorSeverity } from "@/types/catalog";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 import {
   BLINK_PAUSE_THRESHOLD_MS,
   createBlinkSession,
@@ -32,6 +33,7 @@ function blinkWord(count: number): string {
 
 export function BlinkCounter() {
   const { locale, t } = useI18n();
+  const trackingKey = useId();
   const [brand, setBrand] = useState<BlinkCodeBrand>("whirlpool");
   const [appliance, setAppliance] = useState<CatalogAppliance>("washing-machine");
   const [indicator, setIndicator] = useState("");
@@ -209,7 +211,10 @@ export function BlinkCounter() {
           </p>
           <button
             type="button"
-            onClick={() => setSession((current) => recordBlink(current, Date.now()))}
+            onClick={() => {
+              trackGoogleAdsEvent("blink_counter_used", trackingKey);
+              setSession((current) => recordBlink(current, Date.now()));
+            }}
             aria-describedby="blink-counter-help"
             className="mt-5 inline-flex min-h-[72px] w-full items-center justify-center rounded-xl bg-action px-5 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-action-hover active:scale-[0.99] focus-visible:outline-offset-4"
           >
@@ -292,6 +297,7 @@ export function BlinkCounter() {
               appliance={appliance}
               indicator={indicator}
               indicatorOptions={indicatorOptions}
+              trackingKey={trackingKey}
             />
           )}
         </div>

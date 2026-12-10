@@ -317,4 +317,28 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "flowy.music": "这是我最喜欢的节奏！",
   "flowy.juggle": "抛接扳手？小菜一碟！",
 
+
+  // Privacy and consent controls.
+  "privacy.noticeTitle": '您的隐私选择',
+  "privacy.noticeBody": 'FaultFlow 可使用可选的 Google Ads 转化衡量功能。只有在您允许后才会加载 Google 代码。它只发送固定的事件名称，绝不发送您正在访问的页面网址或查询内容、设备信息或错误代码、搜索内容、报价金额、联系信息或紧急情境名称。',
+  "privacy.policyAnalyticsTitle": 'Google Ads 衡量',
+  "privacy.policyAnalyticsBody": '只有在 FaultFlow 配置了 ID 且您明确允许可选衡量时，才会加载 Google Ads 代码。它只发送下方列出的五个固定事件名称；事件调用不带参数。Google 收到的固定配置位置是网站根地址，而不是您正在访问的页面网址或查询内容。它绝不会发送型号、错误代码、搜索词、报价金额、联系信息或紧急情境名称。联系页面会阻止这些事件。',
+  "privacy.policyEventNames": '允许的事件名称',
+  "privacy.policyWithdrawalBody": '您可以随时在页脚的“隐私设置”中更改或撤回同意。关闭可选衡量并保存。代码的同意状态会随之更新，后续事件将被阻止。',
+  "privacy.acceptOptional": '允许可选衡量',
+  "privacy.rejectOptional": '拒绝可选衡量',
+  "privacy.manage": '管理选择',
+  "privacy.settingsTitle": '隐私设置',
+  "privacy.optionalMeasurement": '允许可选的 Google Ads 转化衡量',
+  "privacy.ccpaOptOut": '不出售或共享我的个人信息',
+  "privacy.save": '保存选择',
+  "privacy.close": '关闭',
+  "privacy.settingsLink": '隐私设置',
+  "privacy.saved": '隐私选择已保存。',
+  "privacy.choiceUnset": '尚未记录选择',
+  "privacy.choiceGranted": '已允许可选衡量',
+  "privacy.choiceDenied": '已拒绝可选衡量',
+  "footer.privacySettings": '隐私设置',
+
+  "tools.ui.submitQuote": '比较报价',
 };

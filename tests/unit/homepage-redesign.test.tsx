@@ -12,7 +12,6 @@ import Home from "@/app/page";
 import HowItWorksPage from "@/app/how-it-works/page";
 import { Header } from "@/components/layout/Header";
 import { applianceCategories } from "@/data/catalog";
-import { searchIndex } from "@/data/search-index";
 import { getSiteMetrics } from "@/lib/metrics";
 
 describe("Phase 1 homepage redesign", () => {
@@ -32,12 +31,12 @@ describe("Phase 1 homepage redesign", () => {
 
   it("shows a real full-width mobile search control and opens the shared guide finder", async () => {
     const user = userEvent.setup();
-    render(<><Header trees={searchIndex} /><Home /></>);
+    render(<><Header /><Home /></>);
     const search = screen.getByRole("button", { name: /Search an error code, symptom, brand, or model/ });
     expect(search).toHaveClass("min-h-[56px]", "w-full");
 
     await user.click(search);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("keeps the above-the-fold trust points concise and reports live catalog metrics", () => {

@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Search, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { applianceCategories, brandBySlug, brands } from "@/data/catalog";
+import { applianceCategories, brands } from "@/data/catalog";
 import { findSymptomSynonym, normalizeErrorCode, normalizeSearchPhrase } from "@/lib/search/synonyms";
 import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
 import { ModelScopeBadge } from "@/components/catalog/ModelScopeBadge";
-import type { ErrorCodeEntry } from "@/types/catalog";
+import type { ErrorCodeBrowserEntry } from "@/lib/catalog/error-code-browser";
 
 interface Props {
-  entries: readonly ErrorCodeEntry[];
+  entries: readonly ErrorCodeBrowserEntry[];
   initialQuery?: string;
   initialAppliance?: string;
   initialBrand?: string;
@@ -21,6 +21,14 @@ interface Props {
 }
 const PAGE_SIZE = 25;
 
+function normalizeRelevanceText(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function normalizedCodeValues(entry: ErrorCodeBrowserEntry): string[] {
+  return [entry.code, ...entry.aliases].map(normalizeErrorCode);
+}
+
 export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance = "all", initialBrand = "all", initialRegion = "all", initialSeverity = "all", initialHasTree = "all", initialSort = "relevance" }: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [brand, setBrand] = useState(initialBrand);
@@ -30,38 +38,33 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
   const [hasTree, setHasTree] = useState(["all", "yes", "no"].includes(initialHasTree) ? initialHasTree : "all");
   const [sort, setSort] = useState(["relevance", "code", "brand"].includes(initialSort) ? initialSort : "relevance");
   const [page, setPage] = useState(1);
+  const deferredQuery = useDeferredValue(query);
 
   const matches = useMemo(() => {
-    const q = query.trim();
+    const q = deferredQuery.trim();
     const normalizedQuery = normalizeSearchPhrase(q);
     const compactQuery = normalizeErrorCode(q);
-    const hasExactCodeMatch = q !== "" && entries.some((entry) =>
-      [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery),
-    );
+    const hasExactCodeMatch = q !== "" && entries.some((entry) => normalizedCodeValues(entry).includes(compactQuery));
     const synonym = findSymptomSynonym(q);
     return entries.filter((entry) => {
       if (brand !== "all" && entry.brand !== brand) return false;
       if (appliance !== "all" && entry.appliance !== appliance) return false;
       if (region !== "all" && entry.region !== region) return false;
       if (severity !== "all" && entry.severity !== severity) return false;
-      if (hasTree === "yes" && !entry.linkedTreeSlug) return false;
-      if (hasTree === "no" && entry.linkedTreeSlug) return false;
+      if (hasTree === "yes" && !entry.hasLinkedTree) return false;
+      if (hasTree === "no" && entry.hasLinkedTree) return false;
       if (hasExactCodeMatch) {
-        return [entry.code, ...(entry.aliases ?? [])].some((code) => normalizeErrorCode(code) === compactQuery);
+        return normalizedCodeValues(entry).includes(compactQuery);
       }
-      const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
-      const searchable = normalizeSearchPhrase([entry.code, ...(entry.aliases ?? []), entry.title, entry.plainEnglishMeaning, brandName, entry.brand,
-        entry.region, entry.appliance, ...entry.models, ...entry.likelyCauses, ...entry.safeQuickChecks,
-        entry.modelScopeNote].join(" "));
       if (synonym) {
         const targetCodes = new Set(synonym.codes.map(normalizeErrorCode));
-        return [entry.code, ...(entry.aliases ?? [])].some((code) => targetCodes.has(normalizeErrorCode(code)))
-          || synonym.keywords.some((keyword) => searchable.includes(normalizeSearchPhrase(keyword)));
+        return normalizedCodeValues(entry).some((code) => targetCodes.has(code))
+          || synonym.keywords.some((keyword) => entry.searchText.includes(normalizeSearchPhrase(keyword)));
       }
       if (!normalizedQuery) return true;
-      return normalizedQuery.split(/\s+/).filter(Boolean).every((token) => searchable.includes(token));
+      return normalizedQuery.split(/\s+/).filter(Boolean).every((token) => entry.searchText.includes(token));
     });
-  }, [entries, query, brand, appliance, region, severity, hasTree]);
+  }, [entries, deferredQuery, brand, appliance, region, severity, hasTree]);
 
   const sortedMatches = useMemo(() => {
     const result = [...matches];
@@ -70,27 +73,25 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
         || a.brand.localeCompare(b.brand));
     }
     if (sort === "brand") {
-      return result.sort((a, b) => (brandBySlug(a.brand)?.name ?? a.brand).localeCompare(brandBySlug(b.brand)?.name ?? b.brand)
+      return result.sort((a, b) => a.brandLabel.localeCompare(b.brandLabel)
         || a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: "base" }));
     }
-    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const normalizedQuery = normalize(query);
+    const normalizedQuery = normalizeRelevanceText(deferredQuery);
     if (!normalizedQuery) return result;
     const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
-    const rank = (entry: ErrorCodeEntry) => {
-      const codeValues = [entry.code, ...(entry.aliases ?? [])].map(normalize);
+    const rank = (entry: ErrorCodeBrowserEntry) => {
+      const codeValues = [entry.code, ...entry.aliases].map(normalizeRelevanceText);
+      const title = normalizeRelevanceText(entry.title);
+      const brandLabel = normalizeRelevanceText(entry.brandLabel);
       if (codeValues.includes(normalizedQuery)) return 10000;
       if (codeValues.some((code) => code.startsWith(normalizedQuery))) return 5000;
-      const brandName = brandBySlug(entry.brand)?.name ?? entry.brand;
-      const title = normalize(entry.title);
-      const meaning = normalize([entry.plainEnglishMeaning, ...entry.likelyCauses, ...entry.safeQuickChecks].join(" "));
       return tokens.reduce((score, token) => score + (codeValues.some((code) => code.includes(token)) ? 100
         : title.includes(token) ? 40
-          : normalize(brandName).includes(token) ? 20
-            : meaning.includes(token) ? 10 : 0), 0);
+          : brandLabel.includes(token) ? 20
+            : entry.searchText.includes(token) ? 10 : 0), 0);
     };
     return result.sort((a, b) => rank(b) - rank(a));
-  }, [matches, sort, query]);
+  }, [matches, sort, deferredQuery]);
 
   const pageCount = Math.max(1, Math.ceil(sortedMatches.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -101,7 +102,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
   }
 
   return (
-    <section aria-label="Error-code catalog">
+    <section aria-label="Error-code catalog" aria-busy={query !== deferredQuery}>
       <div className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className="sm:col-span-2 lg:col-span-1">
           <span className="sr-only">Search codes, brands, models, symptoms</span>
@@ -143,7 +144,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-soft" aria-live="polite">
-        <p>{sortedMatches.length} sourced {sortedMatches.length === 1 ? "entry" : "entries"}{query ? ` matching “${query}”` : ""}</p>
+        <p>{sortedMatches.length} sourced {sortedMatches.length === 1 ? "entry" : "entries"}{deferredQuery ? ` matching “${deferredQuery}”` : ""}</p>
         {sortedMatches.length > PAGE_SIZE && <p>Page {safePage} of {pageCount}</p>}
       </div>
 
@@ -154,12 +155,12 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
               <div className="min-w-0"><p className="font-mono text-sm font-bold text-primary-700">{entry.code}{entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""}</p><h2 className="mt-1 line-clamp-1 text-lg font-semibold text-ink">{entry.title}</h2></div>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.severity === "pro_only" ? "bg-pro-100 text-pro-900" : entry.severity === "caution" ? "bg-safety-100 text-safety-900" : "bg-diy-100 text-diy-900"}`}>{entry.severity.replace("_", " ")}</span>
             </div>
-            <p className="mt-3 text-sm text-ink-soft">{brandBySlug(entry.brand)?.name ?? entry.brand} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
+            <p className="mt-3 text-sm text-ink-soft">{entry.brandLabel} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
             <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
             <div className="mt-3"><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-11 items-center rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Open code guide</Link>
-              <a href={entry.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
+              <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
             </div>
           </article>
         </li>)}

@@ -10,6 +10,9 @@ import { ErrorCodeBrowser } from "@/components/catalog/ErrorCodeBrowser";
 import { errorCodes, filterErrorCodes, findErrorCode } from "@/data/error-codes";
 import { brands } from "@/data/catalog";
 import { getSiteMetrics } from "@/lib/metrics";
+import { makeErrorCodeBrowserEntries } from "@/lib/catalog/error-code-browser";
+
+const browserEntries = makeErrorCodeBrowserEntries(errorCodes);
 
 describe("catalog routes", () => {
   it("renders a market-grouped brand directory with working hub paths", () => {
@@ -70,7 +73,7 @@ describe("catalog routes", () => {
     }
     diagnosis.unmount();
 
-    const catalog = render(<ErrorCodeBrowser entries={errorCodes} />);
+    const catalog = render(<ErrorCodeBrowser entries={browserEntries} />);
     const brandSelect = within(catalog.container).getByLabelText("Brand");
     for (const brand of brands) {
       expect(within(brandSelect).getByRole("option", { name: new RegExp(`^${brand.name}$`) }), brand.slug).toBeInTheDocument();
@@ -79,7 +82,7 @@ describe("catalog routes", () => {
 
   it("filters the directory by source-listed alias and shows the dedicated code guide", async () => {
     const user = userEvent.setup();
-    render(<ErrorCodeBrowser entries={errorCodes} />);
+    render(<ErrorCodeBrowser entries={browserEntries} />);
     const search = screen.getByLabelText("Search codes, brands, models, symptoms");
     expect(search).not.toHaveClass("outline-none");
     await user.type(search, "E61-04");
@@ -97,7 +100,7 @@ describe("catalog routes", () => {
     const noTreeEntry = errorCodes.find((entry) => !entry.linkedTreeSlug);
     expect(treeEntry).toBeDefined();
     expect(noTreeEntry).toBeDefined();
-    render(<ErrorCodeBrowser entries={[noTreeEntry!, treeEntry!]} />);
+    render(<ErrorCodeBrowser entries={makeErrorCodeBrowserEntries([noTreeEntry!, treeEntry!])} />);
     await user.selectOptions(screen.getByLabelText("Interactive tree"), "yes");
     expect(screen.getByText(/1 sourced entry/i)).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText("Interactive tree"), "no");
@@ -105,7 +108,7 @@ describe("catalog routes", () => {
 
     const fourC = errorCodes.find((entry) => entry.brand === "samsung" && entry.slug === "4c");
     const f20 = errorCodes.find((entry) => entry.brand === "whirlpool" && entry.slug === "f20");
-    const sortedView = render(<ErrorCodeBrowser entries={[f20!, fourC!]} initialSort="code" />);
+    const sortedView = render(<ErrorCodeBrowser entries={makeErrorCodeBrowserEntries([f20!, fourC!])} initialSort="code" />);
     expect(sortedView.getAllByRole("article")[0]?.textContent).toContain("4C");
     await user.selectOptions(within(sortedView.container).getByLabelText("Sort by"), "brand");
     expect(sortedView.getAllByRole("article")[0]?.textContent).toContain("Samsung");
@@ -114,14 +117,23 @@ describe("catalog routes", () => {
   it("keeps model scope concise on summary cards", () => {
     const entry = findErrorCode("samsung", "4c2");
     expect(entry).toBeDefined();
-    render(<ErrorCodeBrowser entries={[entry!]} />);
+    render(<ErrorCodeBrowser entries={makeErrorCodeBrowserEntries([entry!])} />);
     expect(screen.getByText("General brand guidance")).toBeInTheDocument();
     expect(screen.queryByText(/^Model scope:/i)).not.toBeInTheDocument();
   });
 
+  it("keeps the browser projection materially smaller than full canonical records", () => {
+    expect(browserEntries).toHaveLength(400);
+    const projectedBytes = Buffer.byteLength(JSON.stringify(browserEntries));
+    const canonicalBytes = Buffer.byteLength(JSON.stringify(errorCodes));
+    expect(projectedBytes).toBeLessThan(canonicalBytes * 0.75);
+    expect(browserEntries[0]).not.toHaveProperty("safeQuickChecks");
+    expect(browserEntries[0]).toHaveProperty("sourceUrl");
+  });
+
   it("paginates the catalog and announces the current page", async () => {
     const user = userEvent.setup();
-    render(<ErrorCodeBrowser entries={errorCodes} />);
+    render(<ErrorCodeBrowser entries={browserEntries} />);
     expect(screen.getByText(/Page 1 of/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Next/ }));
     expect(screen.getByText(/Page 2 of/)).toBeInTheDocument();

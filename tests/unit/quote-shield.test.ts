@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   analyzeQuoteLineItems,
   buildNegotiationScript,
-  buildQuoteCodeOptions,
   filterQuoteCodeOptions,
   findQuoteCodeOption,
   normalizeQuoteCodeSearchText,
 } from "@/lib/tools/quote-shield";
+import { buildQuoteCodeOptions } from "@/lib/tools/quote-code-picker";
 
 describe("quote shield code options", () => {
   const options = buildQuoteCodeOptions();

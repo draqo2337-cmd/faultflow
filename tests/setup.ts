@@ -1,13 +1,16 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
+import { assertDisposableTestDatabase, DISPOSABLE_TEST_DATABASE_URL } from "./test-database";
 
 // These values are test-only. global-setup.ts applies the same SQLite URL to
 // the real migrations before test modules import the Prisma singleton.
+assertDisposableTestDatabase(DISPOSABLE_TEST_DATABASE_URL);
 Object.assign(process.env, {
   NODE_ENV: "test",
-  DATABASE_URL: "file:./test.db",
+  DATABASE_URL: DISPOSABLE_TEST_DATABASE_URL,
   VOTE_HASH_SALT: "faultflow-test-only-salt-32-characters",
+  NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-TEST000000",
 });
 delete process.env.TURNSTILE_SECRET_KEY;
 
