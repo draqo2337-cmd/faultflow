@@ -1,13 +1,13 @@
 {
   "name": "faultflow",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "npx prisma migrate deploy && next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "validate:trees": "tsx scripts/validate-trees.ts",
     "test": "vitest run",
     "test:watch": "vitest",

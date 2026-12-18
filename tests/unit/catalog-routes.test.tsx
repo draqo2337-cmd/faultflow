@@ -94,6 +94,17 @@ describe("catalog routes", () => {
     expect(filterErrorCodes({ query: "E61-04" })).toHaveLength(1);
   });
 
+  it("uses a scan-friendly result list while keeping scope badges and manufacturer evidence visible", () => {
+    const entry = findErrorCode("samsung", "4c2");
+    expect(entry).toBeDefined();
+    const { container } = render(<ErrorCodeBrowser entries={makeErrorCodeBrowserEntries([entry!])} />);
+    const resultList = container.querySelector("section[aria-label='Error-code catalog'] > ul");
+    expect(resultList).toHaveClass("divide-y", "border-y");
+    expect(within(resultList as HTMLElement).getByRole("article")).not.toHaveClass("rounded-xl");
+    expect(within(resultList as HTMLElement).getByText("General brand guidance")).toBeInTheDocument();
+    expect(within(resultList as HTMLElement).getByRole("link", { name: /Manufacturer source/ })).toHaveAttribute("href", entry!.source.url);
+  });
+
   it("filters by tree availability and sorts code entries by code", async () => {
     const user = userEvent.setup();
     const treeEntry = errorCodes.find((entry) => entry.linkedTreeSlug);
@@ -137,6 +148,15 @@ describe("catalog routes", () => {
     expect(screen.getByText(/Page 1 of/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Next/ }));
     expect(screen.getByText(/Page 2 of/)).toBeInTheDocument();
+  });
+
+  it("mirrors catalog pagination chevrons in RTL", () => {
+    const { container } = render(<div dir="rtl"><ErrorCodeBrowser entries={browserEntries} /></div>);
+    const previous = screen.getByRole("button", { name: /Previous/ });
+    const next = screen.getByRole("button", { name: /Next/ });
+    expect(previous.querySelector("svg")).toHaveClass("rtl:rotate-180");
+    expect(next.querySelector("svg")).toHaveClass("rtl:rotate-180");
+    expect(container.querySelector("[dir='rtl']")).toBeInTheDocument();
   });
 
   it("statically enumerates unique canonical pages and legacy redirects for source-cited codes", async () => {

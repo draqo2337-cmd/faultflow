@@ -103,7 +103,7 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
 
   return (
     <section aria-label="Error-code catalog" aria-busy={query !== deferredQuery}>
-      <div className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 border-y border-line bg-canvas py-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className="sm:col-span-2 lg:col-span-1">
           <span className="sr-only">Search codes, brands, models, symptoms</span>
           <span className="flex min-h-11 items-center gap-2 rounded-md border border-line px-3">
@@ -148,28 +148,31 @@ export function ErrorCodeBrowser({ entries, initialQuery = "", initialAppliance 
         {sortedMatches.length > PAGE_SIZE && <p>Page {safePage} of {pageCount}</p>}
       </div>
 
-      {visible.length ? <ul className="mt-3 grid gap-3 lg:grid-cols-2">
+      {visible.length ? <ul className="mt-3 divide-y divide-line border-y border-line">
         {visible.map((entry) => <li key={entry.id}>
-          <article className="h-full rounded-xl border border-line bg-canvas p-5">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="min-w-0"><p className="font-mono text-sm font-bold text-primary-700">{entry.code}{entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""}</p><h2 className="mt-1 line-clamp-1 text-lg font-semibold text-ink">{entry.title}</h2></div>
-              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.severity === "pro_only" ? "bg-pro-100 text-pro-900" : entry.severity === "caution" ? "bg-safety-100 text-safety-900" : "bg-diy-100 text-diy-900"}`}>{entry.severity.replace("_", " ")}</span>
+          <article className="grid min-w-0 gap-3 py-4 sm:px-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-6">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="font-mono text-sm font-bold text-primary-800">{entry.code}{entry.aliases?.length ? ` (also ${entry.aliases.join(", ")})` : ""}</p>
+                <span className={`rounded-sm px-2 py-1 text-xs font-semibold ${entry.severity === "pro_only" ? "bg-pro-100 text-pro-900" : entry.severity === "caution" ? "bg-safety-100 text-safety-900" : "bg-diy-100 text-diy-900"}`}>{entry.severity.replace("_", " ")}</span>
+              </div>
+              <h2 className="mt-1 text-lg font-semibold text-ink">{entry.title}</h2>
+              <p className="mt-1 text-sm text-ink-soft">{entry.brandLabel} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
+              <div className="mt-2"><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
             </div>
-            <p className="mt-3 text-sm text-ink-soft">{entry.brandLabel} · {entry.region} · {entry.appliance.replaceAll("-", " ")}</p>
-            <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink">{entry.plainEnglishMeaning}</p>
-            <div className="mt-3"><ModelScopeBadge confidence={entry.modelScopeConfidence} /></div>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-11 items-center rounded-md bg-action px-3 text-sm font-semibold text-white hover:bg-action-hover">Open code guide</Link>
-              <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-sm text-primary-700 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 ps-8 text-sm lg:ps-0">
+              <Link href={`/error-codes/${entry.brand}/${entry.slug}`} className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline decoration-primary-300 underline-offset-4 hover:decoration-primary-800">Open code guide</Link>
+              <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ink-soft hover:text-primary-800 hover:underline">Manufacturer source <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></a>
             </div>
           </article>
         </li>)}
-      </ul> : <div className="mt-4 rounded-xl border border-line bg-canvas p-6 sm:p-8"><div className="text-center"><h2 className="font-semibold text-ink">No matching codes</h2><p className="mt-2 text-sm text-ink-soft">Try another brand, category, code alias, model or symptom.</p></div><ZeroResultPaths /></div>}
+      </ul> : <div className="mt-4 border-y border-line bg-canvas py-6 sm:py-8"><div className="text-center"><h2 className="font-semibold text-ink">No matching codes</h2><p className="mt-2 text-sm text-ink-soft">Try another brand, category, code alias, model or symptom.</p></div><ZeroResultPaths /></div>}
 
       {pageCount > 1 && <nav aria-label="Error-code pages" className="mt-6 flex items-center justify-center gap-3">
-        <button type="button" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-sm text-ink disabled:opacity-50"><ChevronLeft aria-hidden="true" className="h-4 w-4" />Previous</button>
+        <button type="button" disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-sm text-ink disabled:opacity-50"><ChevronLeft aria-hidden="true" className="h-4 w-4 rtl:rotate-180" />Previous</button>
         <span className="text-sm text-ink-soft">{safePage} / {pageCount}</span>
-        <button type="button" disabled={safePage >= pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-sm text-ink disabled:opacity-50">Next<ChevronRight aria-hidden="true" className="h-4 w-4" /></button>
+        <button type="button" disabled={safePage >= pageCount} onClick={() => setPage((p) => Math.min(pageCount, p + 1))} className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-sm text-ink disabled:opacity-50">Next<ChevronRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" /></button>
       </nav>}
     </section>
   );

@@ -78,6 +78,18 @@ describe("DiagnosticEngine branching", () => {
     expect(screen.getByRole("heading", { name: firstNode.title })).toBeInTheDocument();
   });
 
+  it("mirrors the diagnostic breadcrumb chevron in RTL", async () => {
+    const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
+    if (!tree) throw new Error("LG tree missing");
+    const user = userEvent.setup();
+    const { container } = render(<div dir="rtl"><DiagnosticEngine tree={tree} /></div>);
+    const firstNode = tree.nodes[tree.startNodeId];
+    if (firstNode.type !== "question") throw new Error("unexpected start");
+
+    await user.click(screen.getByRole("button", { name: firstNode.options[0].label }));
+    expect(container.querySelector("nav ol svg")).toHaveClass("rtl:rotate-180");
+  });
+
   it("announces step changes to assistive technology", async () => {
     const tree = diagnosticTrees.find((candidate) => candidate.id === "lg-washer-ue");
     if (!tree) throw new Error("LG tree missing");
@@ -96,6 +108,10 @@ describe("DiagnosticEngine branching", () => {
     render(<DiagnosticEngine tree={tree} />);
 
     const progress = screen.getByRole("progressbar", { name: "Diagnostic progress" });
+    const progressFill = progress.querySelector<HTMLElement>("[aria-hidden='true']");
+    expect(progressFill).not.toBeNull();
+    const initialScale = Number(progressFill?.style.transform.match(/scaleX\(([\d.]+)\)/)?.[1]);
+    expect(initialScale).toBeGreaterThan(0);
     expect(progress).toHaveAttribute("aria-valuemin", "1");
     expect(progress).toHaveAttribute("aria-valuenow", "1");
     expect(progress).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Step 1 of about /));
@@ -105,6 +121,8 @@ describe("DiagnosticEngine branching", () => {
     const firstAnswer = screen.getByRole("button", { name: firstNode.options[0].label });
     expect(firstAnswer).toHaveClass("min-h-[56px]");
     await user.click(firstAnswer);
+    const nextScale = Number(progressFill?.style.transform.match(/scaleX\(([\d.]+)\)/)?.[1]);
+    expect(nextScale).toBeGreaterThan(initialScale);
     expect(progress).toHaveAttribute("aria-valuenow", "2");
     expect(progress).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Step 2 of about /));
 

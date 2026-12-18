@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import type { DiagnosticTree, QuestionOption } from "@/types/diagnostic";
 import type { TechnicianBriefAnswer, TechnicianBriefSafetyCheck } from "@/lib/diagnostics/technician-brief";
 import { SafetyGateCard } from "./SafetyGateCard";
@@ -160,7 +161,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
   return (
     <section
       aria-label={t("diagnostic.interactive")}
-      className="rounded-xl border border-line bg-canvas p-4 shadow-sm sm:p-6"
+      className="border-y border-line bg-canvas py-4 sm:py-6"
     >
       <nav aria-label={t("diagnostic.steps")} className="overflow-x-auto">
         <ol className="flex min-w-max items-center gap-1 text-sm">
@@ -173,7 +174,7 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
               <li key={`${historyId}-${index}`} className="flex items-center gap-1">
                 {index > 0 && (
                   <span aria-hidden="true" className="text-ink-soft">
-                    →
+                    <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
                   </span>
                 )}
                 {isCurrent ? (
@@ -207,8 +208,8 @@ export function DiagnosticEngine({ tree }: { tree: DiagnosticTree }) {
       >
         <div
           aria-hidden="true"
-          className="h-full rounded-full bg-primary-500 transition-all duration-300"
-          style={{ width: `${progressPercent}%` }}
+          className="h-full w-full origin-left rounded-full bg-primary-500 transition-transform duration-300 motion-reduce:transition-none rtl:origin-right"
+          style={{ transform: `scaleX(${progressPercent / 100})` }}
         />
       </div>
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-soft">

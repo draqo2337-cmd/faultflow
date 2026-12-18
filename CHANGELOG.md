@@ -4,6 +4,26 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2] - 2026-12-18
+
+This visual redesign makes FaultFlow's catalog and tools easier to scan while
+keeping the existing safety, sourcing, localization, and privacy behavior.
+
+### Changed
+
+- Reworked the homepage around a direct appliance index, a clear search entry,
+  real catalog counts, and a separate path to Emergency Mode.
+- Replaced repeated tool and diagnostic result cards with compact, readable lists;
+  restyled code guides to foreground model applicability, safe checks, and sources.
+- Added Bricolage Grotesque for display headings, made the shared header solid,
+  and completed keyboard navigation for the logically aligned theme menu.
+- Deferred Flowy's first-visit bubble on the homepage so it cannot cover the
+  introduction; it remains available on a quieter route. Mirrored diagnostic
+  breadcrumbs and catalog pagination arrows for RTL readers.
+- Kept diagnostic trees, code search and pagination, source links, consent-gated
+  ads measurement, ten locales, reduced-motion support, and Flowy's emergency
+  exclusion intact.
+
 ## [0.9.1] - 2026-12-10
 
 This update reduces work on key mobile routes and adds optional, consent-gated

@@ -84,7 +84,7 @@ afterEach(() => {
 describe("FlowyStage", () => {
   it("shows the warm first-visit bubble once per session and respects dismissal across routes", () => {
     vi.useFakeTimers();
-    const view = renderStage("/");
+    const view = renderStage("/about");
     advance(0);
     expect(screen.getByTestId("flowy-welcome")).toHaveTextContent("Hi, I'm Flowy! A bit clumsy, sure—but tap me anytime you need a hand.");
     expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBe("true");
@@ -116,9 +116,44 @@ describe("FlowyStage", () => {
     expect(document.querySelector("[data-flowy-stage]")).toHaveAttribute("data-flowy-auto-dark", "squint");
   });
 
+  it.each([
+    { desktop: false, label: "mobile" },
+    { desktop: true, label: "desktop" },
+  ])("defers the homepage welcome bubble on $label until a quieter route", ({ desktop }) => {
+    vi.useFakeTimers();
+    setMedia({ desktop });
+    const view = renderStage("/");
+    advance(0);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+    expect(screen.queryByTestId("flowy-speech")).toBeNull();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBeNull();
+
+    vi.mocked(usePathname).mockReturnValue("/about");
+    view.rerender(<Harness />);
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+    expect(window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY)).toBe("true");
+  });
+
+  it("does not resurrect an active welcome after visiting a deferred route", () => {
+    vi.useFakeTimers();
+    const view = renderStage("/about");
+    advance(0);
+    expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
+
+    vi.mocked(usePathname).mockReturnValue("/tools/quote-check");
+    view.rerender(<Harness />);
+    advance(0);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+
+    vi.mocked(usePathname).mockReturnValue("/about");
+    view.rerender(<Harness />);
+    expect(screen.queryByTestId("flowy-welcome")).toBeNull();
+  });
+
   it("auto-dismisses the first-visit bubble after exactly 5.5 seconds", () => {
     vi.useFakeTimers();
-    renderStage();
+    renderStage("/about");
     advance(0);
     expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
     advance(FLOWY_WELCOME_DURATION_MS - 1);
@@ -129,14 +164,14 @@ describe("FlowyStage", () => {
 
   it("dismisses the welcome bubble on outside click or scroll", () => {
     vi.useFakeTimers();
-    const view = renderStage();
+    const view = renderStage("/about");
     advance(0);
     fireEvent.click(screen.getByTestId("outside"));
     expect(screen.queryByTestId("flowy-welcome")).toBeNull();
 
     window.sessionStorage.clear();
     view.unmount();
-    renderStage();
+    renderStage("/about");
     advance(0);
     expect(screen.getByTestId("flowy-welcome")).toBeInTheDocument();
     fireEvent.scroll(window);
@@ -204,6 +239,7 @@ describe("FlowyStage", () => {
 
   it("raises the mobile dock when its speech bubble—not just the launcher—collides with a page action", async () => {
     vi.useFakeTimers();
+    vi.mocked(usePathname).mockReturnValue("/about");
     const originalRect = HTMLElement.prototype.getBoundingClientRect;
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
       if (this.dataset.testid === "flowy-launcher") {
@@ -240,6 +276,7 @@ describe("FlowyStage", () => {
 
   it("moves the mobile dock clear of form controls such as selects and text inputs", async () => {
     vi.useFakeTimers();
+    vi.mocked(usePathname).mockReturnValue("/about");
     const originalRect = HTMLElement.prototype.getBoundingClientRect;
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
       if (this.dataset.testid === "flowy-launcher") {
@@ -590,7 +627,7 @@ describe("FlowyStage", () => {
   it("runs the fresh-session auto-dark skit at 4s, flies to the theme control, and finishes the ripple/relief sequence", () => {
     vi.useFakeTimers();
     window.sessionStorage.removeItem(THEME_AUTO_DARK_DONE_SESSION_KEY);
-    renderStage();
+    renderStage("/about");
     advance(0);
     fireEvent.click(screen.getByRole("button", { name: "Dismiss Flowy's welcome message" }));
     advance(FLOWY_AUTO_DARK_DELAY_MS - 1);
@@ -706,7 +743,7 @@ describe("FlowyStage", () => {
     vi.useFakeTimers();
     markFlowyAutoDarkDone();
     document.documentElement.setAttribute("data-theme", "dark");
-    renderStage();
+    renderStage("/about");
     advance(0);
     fireEvent.click(screen.getByRole("button", { name: "Dismiss Flowy's welcome message" }));
     expect(window.sessionStorage.getItem("faultflow_session_flowy_sunglasses_done")).toBeNull();

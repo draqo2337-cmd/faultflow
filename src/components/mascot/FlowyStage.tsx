@@ -148,7 +148,8 @@ export function FlowyStage() {
     || pathname.startsWith("/diagnose/")
     || pathname === "/tools/quote-check"
   );
-  const deferMobileWelcome = isPrimaryMobileLanding;
+  // Keep the fixed welcome bubble off the content-dense homepage; the launcher remains available.
+  const deferWelcome = isPrimaryMobileLanding || pathname === "/";
   const canAnimate = flowy.isReady && !isEmergency && !flowy.isSnoozed;
   const canSkit = canAnimate
     && isDesktop
@@ -163,7 +164,8 @@ export function FlowyStage() {
   const prop = offlineCompanion ? "flashlight" : flowy.safetyMode ? flowy.prop : sleepy ? "goggles" : idleSunglasses ? "sunglasses" : flowy.prop;
   const speech = flowy.messageKey ? t(flowy.messageKey) : null;
   const transientSpeech = flowy.messageKey === "flowy.intro" || flowy.isOpen ? null : speech;
-  const showSpeech = !offlineCompanion && !isPrimaryMobileLanding && (welcomeVisible || transientSpeech);
+  const showWelcome = welcomeVisible && !deferWelcome;
+  const showSpeech = !offlineCompanion && !isPrimaryMobileLanding && (showWelcome || transientSpeech);
 
   const dismissWelcome = useCallback(() => setWelcomeVisible(false), []);
 
@@ -442,7 +444,7 @@ export function FlowyStage() {
   }, [flowy.isReady, flowy.isSnoozed, flowy.isOpen, isDesktop, isEmergency, pathname, showSpeech, skit, offline]);
 
   useEffect(() => {
-    if (!canAnimate || flowy.isOpen || welcomeEvaluated.current || deferMobileWelcome) return;
+    if (!canAnimate || flowy.isOpen || welcomeEvaluated.current || deferWelcome) return;
     welcomeEvaluated.current = true;
     try {
       if (window.sessionStorage.getItem(FLOWY_WELCOME_SESSION_KEY) === "true") return;
@@ -455,7 +457,13 @@ export function FlowyStage() {
       say("flowy.intro", FLOWY_WELCOME_DURATION_MS);
     }, 0);
     return () => window.clearTimeout(showTimer);
-  }, [canAnimate, deferMobileWelcome, flowy.isOpen, pathname, say]);
+  }, [canAnimate, deferWelcome, flowy.isOpen, pathname, say]);
+
+  useEffect(() => {
+    if (deferWelcome && welcomeVisible) {
+      window.setTimeout(dismissWelcome, 0);
+    }
+  }, [deferWelcome, dismissWelcome, welcomeVisible]);
 
   useEffect(() => {
     if (!welcomeVisible) return;
@@ -676,10 +684,10 @@ export function FlowyStage() {
           className="flowy-welcome mb-2 flex max-w-[min(18rem,calc(100vw-2rem))] items-start gap-2 rounded-2xl border border-line bg-canvas p-3 text-start text-sm text-ink shadow-lg"
           style={{ pointerEvents: "none", ...(dockObstructed ? { visibility: "hidden" } : {}) }}
           aria-hidden={dockObstructed || undefined}
-          data-testid={welcomeVisible ? "flowy-welcome" : "flowy-speech"}
+          data-testid={showWelcome ? "flowy-welcome" : "flowy-speech"}
         >
-          <p className="min-w-0 flex-1">{welcomeVisible ? speech ?? t("flowy.intro") : transientSpeech}</p>
-          {welcomeVisible && (
+          <p className="min-w-0 flex-1">{showWelcome ? speech ?? t("flowy.intro") : transientSpeech}</p>
+          {showWelcome && (
             <button
               type="button"
               className="-me-1 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-soft hover:bg-canvas-muted"
