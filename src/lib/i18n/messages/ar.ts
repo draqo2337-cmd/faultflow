@@ -103,7 +103,7 @@ export const ar: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "ميكروويف",
   "home.category.airConditioner": "مكيّف هواء ومكيّف منفصل",
   "home.category.smallAppliances": "جهاز منزلي صغير",
-  "home.metricFree": "مجاني وبلا إعلانات",
+  "home.metricFree": "مجانًا؛ لا تظهر إعلانات على الصفحات",
   "home.treeIntro": "اختر العطل الذي يناسب جهازك. تبقى ضوابط السلامة وملاحظات المصادر ظاهرة في كل مسار.",
   "home.openGuide": "افتح الدليل",
   "home.trustSafety": "السلامة أولًا",

@@ -20,6 +20,7 @@
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
 
   --color-canvas: #ffffff;
   --color-canvas-muted: #f8fafc;
@@ -91,6 +92,13 @@
 
   body {
     @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   :focus-visible {
@@ -687,4 +695,28 @@ html {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root) { animation: none; }
   [data-theme-ripple] { display: none; }
+}
+
+.search-results-scrollbar {
+  scrollbar-color: #64748b transparent;
+  scrollbar-width: thin;
+}
+
+.search-results-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #64748b;
+  background-clip: padding-box;
+}
+
+html[data-theme="dark"] .search-results-scrollbar {
+  scrollbar-color: #64748b #111a2e;
+}
+
+html[data-theme="dark"] .search-results-scrollbar::-webkit-scrollbar-track {
+  background: #111a2e;
 }

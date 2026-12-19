@@ -11,6 +11,7 @@ import {
 } from "@/data/trees";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { socialMetadata } from "@/lib/seo/social";
+import { getSourceCoverage, getSourceCoverageAccessibleLabel, getSourceCoverageLabel, SOURCE_COVERAGE_EXPLANATION } from "@/lib/diagnostics/provenance";
 import type { ApplianceType } from "@/types/diagnostic";
 
 interface HubParams {
@@ -104,7 +105,12 @@ export default async function BrandApplianceHubPage({ params }: HubPageProps) {
               <div className="mt-4 flex flex-wrap gap-3 text-sm text-ink-soft">
                 <span className="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" className="h-4 w-4" />{tree.estimatedTimeMinutes} min typical</span>
                 <span className="capitalize">{tree.difficulty}</span>
-                <span>{tree.humanReview ? "Field-Verified" : tree.verificationStatus === "verified" ? "Manufacturer-Sourced" : "Source check needed"}</span>
+                <span
+                  title={tree.humanReview ? undefined : SOURCE_COVERAGE_EXPLANATION}
+                  aria-label={tree.humanReview ? undefined : getSourceCoverageAccessibleLabel(getSourceCoverage(tree.sources))}
+                >
+                  {tree.humanReview ? "Field-Verified · named review" : getSourceCoverageLabel(getSourceCoverage(tree.sources))}
+                </span>
               </div>
             </Link>
           </li>

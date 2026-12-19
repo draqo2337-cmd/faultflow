@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronRight, ShieldCheck } from "lucide-react";
 import { DiagnosticFinder } from "@/components/search/DiagnosticFinder";
 import { SourceConstrainedHelper } from "@/components/search/SourceConstrainedHelper";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -73,8 +73,9 @@ export default function DiagnoseIndexPage() {
             return <li key={category.slug}><Link href={`/error-codes?appliance=${category.slug}`} className="flex min-h-12 items-center justify-between rounded-lg border border-line bg-canvas px-3 text-sm hover:border-primary-500"><span className="font-medium text-ink">{category.plural}</span><span className="text-ink-soft">{count}</span></Link></li>;
           })}
         </ul>
-        <h2 className="mt-5 text-sm font-semibold text-ink">Browse by brand</h2>
-        <div className="mt-2 flex flex-wrap gap-2">{brands.map((brand) => <Link key={brand.slug} href={`/diagnose/${brand.slug}`} className="rounded-full border border-line px-3 py-1.5 text-xs text-ink-soft hover:border-primary-500 hover:text-primary-700">{brand.name}</Link>)}</div>
+        <p className="mt-4 text-sm text-ink-soft">
+          Browse all {brands.length} manufacturers in the <Link href="/brands" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary-700 underline underline-offset-2">brand directory <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:rotate-180" /></Link>.
+        </p>
       </section>
 
       <div className="mt-7"><DiagnosticFinder trees={searchIndex} /></div>
@@ -82,9 +83,9 @@ export default function DiagnoseIndexPage() {
       <p className="mt-8 flex items-start gap-2 rounded-xl border border-line bg-canvas-muted p-4 text-sm leading-6 text-ink-soft">
         <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-diy-700" />
         <span>
-          Result badges distinguish checked manufacturer documentation from a recorded technician field
-          sign-off. A source citation does not confirm that a procedure applies to every model; check your
-          exact manual and stop at any professional-only safety boundary.
+          Source counts show how many cited documents were checked against primary documentation. A
+          named technician review appears only when one is recorded. Sources may not cover every model;
+          check your exact manual and stop at any professional-only safety boundary.
         </span>
       </p>
     </div>

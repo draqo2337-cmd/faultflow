@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { Flame, House, ShieldAlert, TriangleAlert, Waves, Zap } from "lucide-react";
+import { Flame, ShieldAlert, TriangleAlert, Waves, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { EMERGENCY_SCENARIOS, getEmergencyContact, type EmergencyScenarioId } from "@/lib/emergency/scenarios";
 import { MARKET_LABEL } from "@/lib/market/market";
@@ -13,8 +13,8 @@ import { trackGoogleAdsEvent } from "@/lib/analytics/google-ads";
 
 const SCENARIO_ICONS: Record<EmergencyScenarioId, LucideIcon> = {
   "water-leak": Waves,
-  "smoke-fire": Flame,
-  "gas-smell": House,
+  "smoke-fire": TriangleAlert,
+  "gas-smell": Flame,
   "electrical-risk": Zap,
 };
 

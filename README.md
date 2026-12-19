@@ -4,7 +4,15 @@ Mobile-first, interactive **Yes/No troubleshooting** for home appliances, with m
 
 Built with **Next.js 16 (App Router, Cache Components) · TypeScript (strict) · Tailwind CSS 4 · Prisma + SQLite · Zod · Vitest + Testing Library**.
 
-> **Project status:** v0.9.1. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. Flowy is now a glossy, articulated inline-SVG companion with ref-driven drag/toss physics, grumpy-to-forgiven head pats, a contextual source-constrained drawer, and resumable diagnosis. Theme changes use toggle-origin circular ripples with a once-per-session auto-dark skit and persistent opt-out; the compact 56px mobile dock avoids colliding with its full speech stack, and decorative speech does not spam screen readers. Emergency Mode remains distraction-free; Flowy is hidden there. The mobile-first site also includes a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** The v0.9.1 update reduces client payloads on `/error-codes`, `/diagnose`, and `/tools/quote-check`, defers non-critical code, and adds consent-gated, deduplicated Google Ads events with no event parameters, current-page URLs, or user-entered data and no events on `/contact`. Consent is denied by default and can be revoked from the persistent privacy settings. See `CHANGELOG.md` for release notes.
+> **Project status:** v0.9.3. FaultFlow includes eight appliance categories, 30 listed brands, 400 canonical source-cited error-code guides (with reviewed aliases preserved), and 30 interactive diagnostic trees. Flowy is a glossy, articulated inline-SVG companion with ref-driven drag/toss physics, grumpy-to-forgiven head pats, a contextual source-constrained drawer, and resumable diagnosis. Theme changes use toggle-origin circular ripples with a once-per-session auto-dark skit and persistent opt-out; the compact 56px mobile dock is collision-aware, and decorative speech does not spam screen readers. Emergency Mode remains distraction-free; Flowy is hidden there. The mobile-first site also includes a source-constrained symptom helper, on-device Blink Counter, Quote Shield, printable appliance QR labels, privacy-conscious cost reports, official recall-search links, and an offline-ready PWA. Ten languages are supported (`en`, `es`, `fr`, `de`, `nl`, `fi`, `zh`, `ar`, `fa`, `tr`), with Arabic/Persian RTL; cited manufacturer wording remains unchanged. Existing market preferences, safety-gated Pro handoffs, legal/contact pages, voting behavior, and SQLite persistence remain intact. Diagnostic content remains `needs_review` pending human sign-off — see `VERIFICATION_TODO.md`. **No human sign-offs, review dates, recalls, or community vote counts are fabricated.** Google Ads events remain consent-gated, parameter-free, and suppressed on `/contact`; consent is denied by default and can be revoked from persistent privacy settings. See `CHANGELOG.md` for release notes.
+
+## v0.9.3 interface refactor
+
+The v0.9.3 pass tightens header dismissal rules, makes the Ctrl+K fallback and loaded search share a modal interaction contract, and initializes light/dark themes before first paint. Verification labels now show checked/total source counts only where those data exist; the duplicate brand-chip row becomes a single directory link, and only duplicate Bosch E18 sidebar checklist text was removed. Privacy wording, tool and hazard icons, and small-screen interaction states were refined without changing diagnostic logic, safety gates, source meaning, consent behavior, or URLs.
+
+## v0.9.2 interface update
+
+The v0.9.2 redesign uses a direct appliance index on the homepage, quieter tool and diagnostic lists, and code guides that foreground model scope, safe checks, and manufacturer evidence. Bricolage Grotesque supplies display headings, while the shared header is now solid and menu/progress alignment follows RTL direction. Existing routes, safety gates, ten-language support, reduced-motion behavior, ad consent controls, and Flowy's Emergency Mode exclusion remain in place.
 
 ## Implemented so far
 
@@ -68,13 +76,13 @@ Copy `.env.example` to `.env.local` (gitignored) and set:
 | `npm run dev` | Start the dev server |
 | `npm run build` / `npm start` | Production build / serve |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc --noEmit` (strict; run `npm run build` first on a fresh clone so `.next/types` exists) |
+| `npm run typecheck` | Generates Next.js route types, then runs strict `tsc --noEmit` (works from a clean clone) |
 | `npm run validate:trees` | Graph-integrity validation of all diagnostic trees |
 | `npm test` / `npm run test:watch` | Vitest unit + component + real-SQLite API tests |
 | `npm run db:migrate` | `prisma migrate dev` |
 | `npm run db:generate` | Regenerate the Prisma client |
 
-Tests apply the **real migrations** to a disposable `/tmp/faultflow-v0.9.1-test.db` (never your dev/prod database), then exercise the actual route handlers and components. The v0.9.1 release suite passes **604 tests across 81 files**. The production build and HTTP smoke checks are performed as part of the release verification.
+Tests apply the **real migrations** to disposable SQLite databases under `/tmp` (never your dev/prod database), then exercise the actual route handlers and components. The v0.9.3 release suite passes **623 tests across 83 files**. Its production build generated **715 static pages**; responsive, accessibility, and HTTP smoke checks are recorded in the release progress report.
 
 ## Project layout
 

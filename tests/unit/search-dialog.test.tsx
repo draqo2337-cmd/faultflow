@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useState } from "react";
 
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
 
@@ -26,6 +27,74 @@ describe("SearchDialog", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog.closest("header")).toBeNull();
     expect(document.body).toContainElement(dialog);
+  });
+
+  it("locks background scroll, compensates for the scrollbar, and restores inert state and focus", async () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
+    Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, value: 1008 });
+    document.body.style.overflow = "clip";
+    document.body.style.paddingRight = "6px";
+    const alreadyInert = document.createElement("aside");
+    alreadyInert.setAttribute("inert", "");
+    document.body.append(alreadyInert);
+
+    function SearchHost() {
+      const [open, setOpen] = useState(false);
+      return <><button type="button" onClick={() => setOpen(true)}>Open search test</button><SearchDialog trees={globalSearchIndex} open={open} onClose={() => setOpen(false)} /></>;
+    }
+
+    const user = userEvent.setup();
+    const { unmount } = render(<SearchHost />);
+    const opener = screen.getByRole("button", { name: "Open search test" });
+    const appRoot = opener.parentElement as HTMLElement;
+    await user.click(opener);
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.parentElement).toHaveClass("z-[100]");
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.body.style.paddingRight).toBe("22px");
+    expect(appRoot).toHaveAttribute("inert");
+    expect(alreadyInert).toHaveAttribute("inert");
+    await waitFor(() => expect(screen.getByRole("combobox")).toHaveFocus());
+
+    await user.click(screen.getByRole("button", { name: "Close search" }));
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(document.body.style.overflow).toBe("clip");
+    expect(document.body.style.paddingRight).toBe("6px");
+    expect(appRoot).not.toHaveAttribute("inert");
+    expect(alreadyInert).toHaveAttribute("inert");
+    unmount();
+    alreadyInert.remove();
+    document.body.style.overflow = "";
+    document.body.style.paddingRight = "";
+  });
+
+  it("compensates on the logical left side and restores prior padding in RTL", async () => {
+    document.documentElement.dir = "rtl";
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
+    Object.defineProperty(document.documentElement, "clientWidth", { configurable: true, value: 1008 });
+    document.body.style.paddingLeft = "4px";
+    document.body.style.paddingRight = "8px";
+
+    function SearchHost() {
+      const [open, setOpen] = useState(false);
+      return <><button type="button" onClick={() => setOpen(true)}>Open RTL search test</button><SearchDialog trees={globalSearchIndex} open={open} onClose={() => setOpen(false)} /></>;
+    }
+
+    const user = userEvent.setup();
+    const { unmount } = render(<SearchHost />);
+    const opener = screen.getByRole("button", { name: "Open RTL search test" });
+    await user.click(opener);
+    await screen.findByRole("dialog");
+    expect(document.body.style.paddingLeft).toBe("20px");
+    expect(document.body.style.paddingRight).toBe("8px");
+    await user.click(screen.getByRole("button", { name: "Close search" }));
+    await waitFor(() => expect(opener).toHaveFocus());
+    expect(document.body.style.paddingLeft).toBe("4px");
+    expect(document.body.style.paddingRight).toBe("8px");
+    unmount();
+    document.documentElement.dir = "ltr";
+    document.body.style.paddingLeft = "";
+    document.body.style.paddingRight = "";
   });
 
   it("lists diagnostic and code results and opens the selected tree", async () => {
@@ -59,6 +128,15 @@ describe("SearchDialog", () => {
     render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
     await user.type(screen.getByRole("combobox"), "not spinning");
     expect(screen.getAllByRole("option").some((option) => option.textContent?.includes("LG Washer UE"))).toBe(true);
+  });
+
+  it("shows the actual source-check count for a diagnostic result", async () => {
+    const user = userEvent.setup();
+    render(<SearchDialog trees={globalSearchIndex} open onClose={vi.fn()} />);
+    await user.type(screen.getByRole("combobox"), "Bosch washer E18");
+    const coverageLabel = screen.getByText("Partially source-checked · 2/4");
+    expect(coverageLabel).toBeInTheDocument();
+    expect(coverageLabel).toHaveAttribute("aria-label", expect.stringContaining("Counts include only cited records already marked checked"));
   });
 
   it("searches utility tools and navigates to their route", async () => {

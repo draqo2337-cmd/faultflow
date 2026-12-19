@@ -1,10 +1,12 @@
 "use client";
 
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Search, ShieldAlert, Wrench, X } from "lucide-react";
 import { OPEN_SEARCH_EVENT } from "@/components/search/SearchTrigger";
+import { lockSearchDialog } from "@/components/search/search-dialog-lock";
 import type { SearchableItem } from "@/lib/search/trees";
 import { MARKET_CURRENCY_LABEL, MARKET_LABEL, MARKETS } from "@/lib/market/market";
 import { useMarket } from "@/lib/market/market-context";
@@ -42,6 +44,77 @@ function findIsActive(pathname: string): boolean {
 
 function toolsIsActive(pathname: string): boolean {
   return ["/tools", "/my-appliances", "/fix-or-replace"].some((href) => pathname === href || pathname.startsWith(`${href}/`));
+}
+
+function SearchDialogFallback({ loading, onClose, onRetry, closeLabel }: {
+  loading: boolean;
+  onClose: () => void;
+  onRetry: () => void;
+  closeLabel: string;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const releaseBackground = lockSearchDialog(rootRef.current);
+    panelRef.current?.focus();
+    return releaseBackground;
+  }, []);
+
+  function trapAndClose(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = panelRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), [href]");
+    if (!focusable?.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div
+      ref={rootRef}
+      data-search-dialog-root
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/60 p-4 pt-[8vh] backdrop-blur-sm sm:pt-[12vh]"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="search-loading-title"
+        tabIndex={-1}
+        onKeyDown={trapAndClose}
+        className="animate-dialog-in w-full max-w-xl rounded-2xl border border-line bg-canvas p-5 text-ink shadow-2xl"
+      >
+        <h2 id="search-loading-title" className="sr-only">Search FaultFlow</h2>
+        <p role="status" aria-live="polite" aria-busy={loading} className="text-sm leading-6 text-ink-soft">
+          {loading ? "Loading search…" : "Search could not be loaded."}
+        </p>
+        <div className="mt-4 flex justify-end gap-2">
+          {!loading && <button type="button" onClick={onRetry} className="min-h-11 rounded-md px-3 font-semibold text-primary-700 transition-colors hover:bg-primary-50 active:scale-[0.98] motion-reduce:transform-none focus-visible:outline">Try again</button>}
+          <button type="button" onClick={onClose} aria-label={closeLabel} className="min-h-11 rounded-md border border-line bg-canvas px-4 font-semibold text-ink transition-colors hover:bg-canvas-muted active:scale-[0.98] motion-reduce:transform-none focus-visible:outline">Close</button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
 }
 
 function MarketSelect({ id, market, setMarket, mobile = false }: {
@@ -85,8 +158,15 @@ export function Header() {
   const searchLoadRef = useRef<Promise<readonly SearchableItem[]> | null>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const findMenuRef = useRef<HTMLDetailsElement>(null);
+  const desktopSearchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchReturnFocusRef = useRef<HTMLElement | null>(null);
+  const wasSearchOpenRef = useRef(false);
 
   const openSearch = useCallback(() => {
+    searchReturnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!searchReturnFocusRef.current) searchReturnFocusRef.current = desktopSearchButtonRef.current;
+    if (findMenuRef.current) findMenuRef.current.open = false;
     setMenuOpen(false);
     setSearchOpen(true);
     setSearchLoadFailed(false);
@@ -102,6 +182,42 @@ export function Header() {
         return [];
       });
   }, [searchTrees]);
+
+  useEffect(() => {
+    function closeFindDropdown(event: PointerEvent): void {
+      const menu = findMenuRef.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    }
+    function closeFindDropdownOnEscape(event: KeyboardEvent): void {
+      const menu = findMenuRef.current;
+      if (event.key !== "Escape" || !menu?.open) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector<HTMLElement>("summary")?.focus();
+    }
+    document.addEventListener("pointerdown", closeFindDropdown);
+    document.addEventListener("keydown", closeFindDropdownOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeFindDropdown);
+      document.removeEventListener("keydown", closeFindDropdownOnEscape);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (findMenuRef.current) findMenuRef.current.open = false;
+  }, [pathname]);
+
+  useEffect(() => {
+    const wasOpen = wasSearchOpenRef.current;
+    wasSearchOpenRef.current = searchOpen;
+    if (!wasOpen || searchOpen) return;
+    const target = searchReturnFocusRef.current;
+    const restoreTimer = window.setTimeout(() => {
+      if (target?.isConnected && !target.closest("[inert]")) target.focus();
+      else desktopSearchButtonRef.current?.focus();
+    }, 0);
+    return () => window.clearTimeout(restoreTimer);
+  }, [searchOpen]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent): void {
@@ -177,10 +293,10 @@ export function Header() {
 
         <ul className="ms-2 hidden items-center gap-1 lg:flex">
           <li>
-            <details className="group relative">
+            <details ref={findMenuRef} className="group relative">
               <summary
                 aria-current={findIsActive(pathname) ? "page" : undefined}
-                className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors [&::-webkit-details-marker]:hidden ${findIsActive(pathname) ? "bg-primary-50 text-primary-800" : "text-ink-soft hover:bg-canvas-muted hover:text-ink"}`}
+                className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 [&::-webkit-details-marker]:hidden ${findIsActive(pathname) ? "bg-primary-50 text-primary-800" : "text-ink-soft hover:bg-canvas-muted hover:text-ink"}`}
               >
                 {t("nav.findProblem")} <ChevronDown aria-hidden="true" className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
@@ -207,11 +323,12 @@ export function Header() {
           <MarketSelect id="desktop-market" market={market} setMarket={setMarket} />
           <LanguageSwitcher />
           <button
+            ref={desktopSearchButtonRef}
             type="button"
             onClick={openSearch}
             aria-label={t("nav.searchAria")}
             aria-haspopup="dialog"
-            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-canvas px-2.5 text-sm text-ink-soft transition-colors hover:border-primary-500 hover:text-ink lg:px-3"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-canvas px-2.5 text-sm text-ink-soft transition-colors hover:border-primary-500 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 active:scale-[0.99] motion-reduce:transform-none lg:px-3"
           >
             <Search aria-hidden="true" className="h-5 w-5" />
             <span className="hidden lg:inline">{t("nav.search")}</span>
@@ -291,17 +408,11 @@ export function Header() {
       )}
 
       {searchOpen && !searchTrees && (
-        <div role="status" aria-live="polite" aria-busy={!searchLoadFailed} className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl border border-line bg-canvas p-4 text-sm text-ink shadow-xl">
-          <span>{searchLoadFailed ? "Search could not be loaded." : "Loading search…"}</span>
-          {searchLoadFailed && <button type="button" onClick={retrySearchLoad} className="min-h-11 rounded-md px-3 font-semibold text-primary-700">Try again</button>}
-          <button type="button" onClick={() => setSearchOpen(false)} aria-label={t("search.close")} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted">
-            <X aria-hidden="true" className="h-5 w-5" />
-          </button>
-        </div>
+        <SearchDialogFallback loading={!searchLoadFailed} onClose={() => setSearchOpen(false)} onRetry={retrySearchLoad} closeLabel={t("search.close")} />
       )}
       {searchOpen && searchTrees && (
-        <Suspense fallback={<p role="status" aria-live="polite" className="fixed inset-x-4 top-20 z-50 mx-auto max-w-xl rounded-xl border border-line bg-canvas p-4 text-sm text-ink shadow-xl">Loading search…</p>}>
-          <DeferredSearchDialog trees={searchTrees} open onClose={() => setSearchOpen(false)} />
+        <Suspense fallback={<SearchDialogFallback loading onClose={() => setSearchOpen(false)} onRetry={retrySearchLoad} closeLabel={t("search.close")} />}>
+          <DeferredSearchDialog trees={searchTrees} open onClose={() => setSearchOpen(false)} restoreFocus={false} />
         </Suspense>
       )}
     </header>

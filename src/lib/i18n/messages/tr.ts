@@ -103,7 +103,7 @@ export const tr: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "Mikrodalga",
   "home.category.airConditioner": "Klima ve split klima",
   "home.category.smallAppliances": "Küçük ev aleti",
-  "home.metricFree": "Ücretsiz ve reklamsız",
+  "home.metricFree": "Ücretsiz; sayfalarda reklam yok",
   "home.treeIntro": "Cihazınıza uyan arızayı seçin. Güvenlik durakları ve kaynak notları her adımda korunur.",
   "home.openGuide": "Kılavuzu aç",
   "home.trustSafety": "Önce güvenlik",

@@ -61,16 +61,15 @@ describe("catalog routes", () => {
     expect(structuredData.find((item) => item["@type"] === "CollectionPage")?.numberOfItems).toBe(metrics.errorCodeEntries);
   });
 
-  it("shows every listed brand in the directory, diagnosis facets, and error-code selector", () => {
+  it("keeps every brand discoverable through the directory and error-code selector", () => {
     const directory = render(<BrandsPage />);
     const directoryHrefs = new Set([...directory.container.querySelectorAll("a")].map((link) => link.getAttribute("href")));
     for (const brand of brands) expect(directoryHrefs.has(`/diagnose/${brand.slug}`), brand.slug).toBe(true);
     directory.unmount();
 
     const diagnosis = render(<DiagnoseIndexPage />);
-    for (const brand of brands) {
-      expect(within(diagnosis.container).getByRole("link", { name: new RegExp(`^${brand.name}$`) }), brand.slug).toHaveAttribute("href", `/diagnose/${brand.slug}`);
-    }
+    expect(diagnosis.container.textContent).toContain(`Browse all ${brands.length} manufacturers`);
+    expect(within(diagnosis.container).getByRole("link", { name: /brand directory/ })).toHaveAttribute("href", "/brands");
     diagnosis.unmount();
 
     const catalog = render(<ErrorCodeBrowser entries={browserEntries} />);
@@ -92,6 +91,17 @@ describe("catalog routes", () => {
     expect(guideLink).toHaveClass("min-h-11");
     expect(screen.getByRole("link", { name: /Manufacturer source/ })).toHaveClass("min-h-11");
     expect(filterErrorCodes({ query: "E61-04" })).toHaveLength(1);
+  });
+
+  it("uses a scan-friendly result list while keeping scope badges and manufacturer evidence visible", () => {
+    const entry = findErrorCode("samsung", "4c2");
+    expect(entry).toBeDefined();
+    const { container } = render(<ErrorCodeBrowser entries={makeErrorCodeBrowserEntries([entry!])} />);
+    const resultList = container.querySelector("section[aria-label='Error-code catalog'] > ul");
+    expect(resultList).toHaveClass("divide-y", "border-y");
+    expect(within(resultList as HTMLElement).getByRole("article")).not.toHaveClass("rounded-xl");
+    expect(within(resultList as HTMLElement).getByText("General brand guidance")).toBeInTheDocument();
+    expect(within(resultList as HTMLElement).getByRole("link", { name: /Manufacturer source/ })).toHaveAttribute("href", entry!.source.url);
   });
 
   it("filters by tree availability and sorts code entries by code", async () => {
@@ -137,6 +147,15 @@ describe("catalog routes", () => {
     expect(screen.getByText(/Page 1 of/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Next/ }));
     expect(screen.getByText(/Page 2 of/)).toBeInTheDocument();
+  });
+
+  it("mirrors catalog pagination chevrons in RTL", () => {
+    const { container } = render(<div dir="rtl"><ErrorCodeBrowser entries={browserEntries} /></div>);
+    const previous = screen.getByRole("button", { name: /Previous/ });
+    const next = screen.getByRole("button", { name: /Next/ });
+    expect(previous.querySelector("svg")).toHaveClass("rtl:rotate-180");
+    expect(next.querySelector("svg")).toHaveClass("rtl:rotate-180");
+    expect(container.querySelector("[dir='rtl']")).toBeInTheDocument();
   });
 
   it("statically enumerates unique canonical pages and legacy redirects for source-cited codes", async () => {

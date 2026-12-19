@@ -42,6 +42,33 @@ describe("Header", () => {
     expect(screen.getByText("Find a Problem").closest("summary")).toHaveAttribute("aria-current", "page");
   });
 
+  it("closes the desktop Find dropdown on outside click and Escape, restoring focus on Escape", async () => {
+    const user = userEvent.setup();
+    render(<Header />);
+    const summary = screen.getByText("Find a Problem");
+    const details = summary.closest("details") as HTMLDetailsElement;
+    await user.click(summary);
+    expect(details.open).toBe(true);
+    await user.keyboard("{Escape}");
+    expect(details.open).toBe(false);
+    expect(summary).toHaveFocus();
+    await user.click(summary);
+    await user.click(document.body);
+    expect(details.open).toBe(false);
+  });
+
+  it("closes the desktop Find dropdown when the route changes", async () => {
+    const user = userEvent.setup();
+    const view = render(<Header />);
+    const summary = screen.getByText("Find a Problem");
+    const details = summary.closest("details") as HTMLDetailsElement;
+    await user.click(summary);
+    expect(details.open).toBe(true);
+    pathname.value = "/tools";
+    view.rerender(<Header />);
+    expect(details.open).toBe(false);
+  });
+
   it("keeps every existing tool route reachable from the mobile menu", async () => {
     const user = userEvent.setup();
     render(<Header />);
@@ -69,7 +96,7 @@ describe("Header", () => {
 
     await user.keyboard("{Control>}k{/Control}");
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
-    await user.click(screen.getByRole("combobox", { name: /Search tools, diagnostics, and error codes by symptom/ }));
+    await user.click(await screen.findByRole("combobox", { name: /Search tools, diagnostics, and error codes by symptom/ }));
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
@@ -123,12 +150,12 @@ describe("Header", () => {
     const user = userEvent.setup();
     render(<Header />);
 
-    await user.click(screen.getByRole("button", { name: /Colour theme/ }));
+    await user.click(screen.getByRole("button", { name: /Color theme/ }));
     await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
     expect(document.documentElement).toHaveAttribute("data-theme", "dark");
     expect(window.localStorage.getItem("faultflow:theme")).toBe("dark");
 
-    await user.click(screen.getByRole("button", { name: /Colour theme/ }));
+    await user.click(screen.getByRole("button", { name: /Color theme/ }));
     await user.click(screen.getByRole("menuitemradio", { name: "System" }));
     expect(document.documentElement).toHaveAttribute("data-theme", "light");
   });

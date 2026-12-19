@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, BookOpenCheck, Search, ShieldCheck } from "lucide-react";
 import type { TriageResult } from "@/lib/search/triage-assistant";
+import { getSourceCoverageAccessibleLabel, getSourceCoverageLabel, SOURCE_COVERAGE_EXPLANATION } from "@/lib/diagnostics/provenance";
 
 const RISK_LABELS: Record<TriageResult["risks"][number], string> = {
   water: "Possible active water hazard",
@@ -68,14 +69,18 @@ export function SourceConstrainedHelper() {
             placeholder="e.g. Samsung washer has water left and shows 5E"
             minLength={3}
             maxLength={240}
+            aria-describedby="triage-query-feedback"
             autoComplete="off"
             className="min-h-[52px] min-w-0 flex-1 rounded-lg border border-line bg-canvas px-4 text-base text-ink placeholder:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           />
-          <button type="submit" disabled={isLoading || query.trim().length < 3} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-action px-5 font-semibold text-white hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-wait disabled:opacity-70">
+          <button type="submit" disabled={isLoading || query.trim().length < 3} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg bg-action px-5 font-semibold text-white transition-colors hover:bg-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:opacity-55">
             <Search aria-hidden="true" className="h-5 w-5" />{isLoading ? "Loading cited records…" : "Find sourced matches"}
           </button>
         </div>
-        <p className="mt-2 text-xs leading-5 text-ink-soft">No cloud AI or generated repair instructions. Matching runs against FaultFlow’s existing cited code and diagnostic records.</p>
+        <p id="triage-query-feedback" role="status" aria-live="polite" className="mt-2 text-xs leading-5 text-ink-soft">
+          {query.trim().length < 3 ? "Enter at least 3 characters to enable search. " : ""}
+          No cloud AI or generated repair instructions. Matching runs against FaultFlow’s existing cited code and diagnostic records.
+        </p>
         {loadFailed && <p role="alert" className="mt-2 text-sm text-pro-800">The cited records could not be loaded. Please try again.</p>}
       </form>
 
@@ -113,7 +118,7 @@ export function SourceConstrainedHelper() {
 
           {result.tree && (
             <article className="rounded-xl border border-diy-300 bg-diy-50 p-4 sm:p-5">
-              <div className="flex items-center gap-2 text-sm font-bold text-diy-950"><ShieldCheck aria-hidden="true" className="h-4 w-4" />Source-backed interactive diagnostic</div>
+              <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-diy-950"><ShieldCheck aria-hidden="true" className="h-4 w-4" />Interactive diagnostic · <span title={SOURCE_COVERAGE_EXPLANATION} aria-label={getSourceCoverageAccessibleLabel({ checked: result.tree.checkedSourceCount ?? 0, total: result.tree.sourceCount ?? result.tree.sources.length })}>{getSourceCoverageLabel({ checked: result.tree.checkedSourceCount ?? 0, total: result.tree.sourceCount ?? result.tree.sources.length })}</span></div>
               <h3 className="mt-2 text-lg font-semibold leading-6 text-ink">{result.tree.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">{result.tree.summary}</p>
               <Link href={result.tree.href} className="mt-4 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-action px-4 font-semibold text-white hover:bg-action-hover">
@@ -122,8 +127,8 @@ export function SourceConstrainedHelper() {
               <div className="mt-4 border-t border-diy-300 pt-3">
                 <h4 className="text-xs font-bold uppercase tracking-wide text-ink-soft">Cited tree sources</h4>
                 <ul className="mt-2 space-y-2">
-                  {result.tree.sources.map((source) => (
-                    <li key={source.url}>
+                  {result.tree.sources.map((source, index) => (
+                    <li key={`${source.url}-${index}`}>
                       <a href={source.url} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary-700 underline decoration-primary-300 underline-offset-2 hover:text-primary-900">
                         {source.title} <span className="text-ink-soft">({source.publisher})</span><ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                       </a>

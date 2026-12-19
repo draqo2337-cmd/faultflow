@@ -103,7 +103,7 @@ export const es: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "Microondas",
   "home.category.airConditioner": "Aire acondicionado y minisplit",
   "home.category.smallAppliances": "Pequeño electrodoméstico",
-  "home.metricFree": "Gratis y sin anuncios",
+  "home.metricFree": "Gratis; sin anuncios en las páginas",
   "home.treeIntro": "Elige el fallo que coincide con tu aparato. Cada recorrido conserva los controles de seguridad y las fuentes.",
   "home.openGuide": "Abrir guía",
   "home.trustSafety": "Primero, seguridad",
