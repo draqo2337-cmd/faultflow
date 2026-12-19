@@ -20,7 +20,7 @@ function setMedia({ reduced = false, systemDark = false }: { reduced?: boolean; 
 }
 
 function chooseTheme(label: "Light" | "Dark" | "System") {
-  fireEvent.click(screen.getByRole("button", { name: /Colour theme:/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Color theme:/i }));
   fireEvent.click(screen.getByRole("menuitemradio", { name: label }));
 }
 
@@ -107,7 +107,7 @@ describe("theme ripple transitions", () => {
     expect(ripple).toHaveAttribute("data-theme-ripple", "light");
     expect(ripple?.style.getPropertyValue("--theme-ripple-old-color")).toBe("#0b1220");
     expect(ripple?.style.getPropertyValue("--theme-ripple-edge-color")).toContain("255 247 210");
-    expect(screen.getByRole("button", { name: /Colour theme: light/i })).toHaveAttribute("data-flowy-theme-toggle", "true");
+    expect(screen.getByRole("button", { name: /Color theme: light/i })).toHaveAttribute("data-flowy-theme-toggle", "true");
   });
 
   it("resolves System according to the operating-system preference", () => {
@@ -130,7 +130,7 @@ describe("theme ripple transitions", () => {
     const listener = vi.fn();
     window.addEventListener("faultflow:flowy-theme-interaction", listener);
     render(<ThemeToggle />);
-    fireEvent.click(screen.getByRole("button", { name: /Colour theme:/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Color theme:/i }));
     expect(listener).toHaveBeenCalledOnce();
     window.removeEventListener("faultflow:flowy-theme-interaction", listener);
     signalFlowyThemeInteraction();

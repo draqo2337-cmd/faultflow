@@ -187,7 +187,7 @@ export const en = {
   "home.category.microwave": "Microwave",
   "home.category.airConditioner": "Air conditioner & mini-split",
   "home.category.smallAppliances": "Small appliance",
-  "home.metricFree": "Free & ad-free",
+  "home.metricFree": "Free; no on-page ads",
   "home.treeIntro": "Pick the fault that matches your machine. Safety gates and source notes stay with every path.",
   "home.openGuide": "Open guide",
   "home.trustSafety": "Safety gates first",

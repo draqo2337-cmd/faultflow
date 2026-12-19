@@ -103,7 +103,7 @@ export const fi: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "Mikroaaltouuni",
   "home.category.airConditioner": "Ilmastointilaite ja minisplit",
   "home.category.smallAppliances": "Pienkodinkone",
-  "home.metricFree": "Maksuton ja mainokseton",
+  "home.metricFree": "Maksuton; ei sivuilla näkyviä mainoksia",
   "home.treeIntro": "Valitse laitettasi vastaava vika. Turvarajat ja lähdeviitteet säilyvät jokaisessa vaiheessa.",
   "home.openGuide": "Avaa opas",
   "home.trustSafety": "Turvallisuus ensin",

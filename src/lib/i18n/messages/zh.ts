@@ -103,7 +103,7 @@ export const zh: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "微波炉",
   "home.category.airConditioner": "空调和分体式空调",
   "home.category.smallAppliances": "小型家电",
-  "home.metricFree": "免费且无广告",
+  "home.metricFree": "免费使用；页面不显示广告",
   "home.treeIntro": "选择与设备相符的故障。每条流程都会保留安全关卡和来源说明。",
   "home.openGuide": "打开指南",
   "home.trustSafety": "安全优先",

@@ -696,3 +696,27 @@ html {
   ::view-transition-new(root) { animation: none; }
   [data-theme-ripple] { display: none; }
 }
+
+.search-results-scrollbar {
+  scrollbar-color: #64748b transparent;
+  scrollbar-width: thin;
+}
+
+.search-results-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.search-results-scrollbar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #64748b;
+  background-clip: padding-box;
+}
+
+html[data-theme="dark"] .search-results-scrollbar {
+  scrollbar-color: #64748b #111a2e;
+}
+
+html[data-theme="dark"] .search-results-scrollbar::-webkit-scrollbar-track {
+  background: #111a2e;
+}

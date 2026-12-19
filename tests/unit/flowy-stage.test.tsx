@@ -274,6 +274,43 @@ describe("FlowyStage", () => {
     expect(screen.getByTestId("flowy-launcher").style.visibility).not.toBe("hidden");
   });
 
+  it("moves the open helper drawer clear of a fixed page action", async () => {
+    vi.useFakeTimers();
+    vi.mocked(usePathname).mockReturnValue("/about");
+    window.sessionStorage.setItem(FLOWY_WELCOME_SESSION_KEY, "true");
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function getRect(this: HTMLElement) {
+      const style = this.parentElement?.getAttribute("style") ?? "";
+      const offset = Number(style.match(/\+\s*(\d+)px\)/)?.[1] ?? 0);
+      if (this.dataset.testid === "flowy-launcher") {
+        const top = 700 - offset;
+        return { x: 319, y: top, left: 319, top, right: 375, bottom: top + 56, width: 56, height: 56, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.dataset.testid === "flowy-helper-drawer") {
+        const top = 430 - offset;
+        return { x: 100, y: top, left: 100, top, right: 375, bottom: top + 220, width: 275, height: 220, toJSON: () => ({}) } as DOMRect;
+      }
+      if (this.dataset.testid === "outside") {
+        return { x: 120, y: 500, left: 120, top: 500, right: 370, bottom: 550, width: 250, height: 50, toJSON: () => ({}) } as DOMRect;
+      }
+      return originalRect.call(this);
+    });
+    renderStage("/about");
+    screen.getByTestId("outside").style.position = "fixed";
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
+    fireEvent.click(screen.getByRole("button", { name: "open drawer state" }));
+    const drawer = screen.getByTestId("flowy-helper-drawer");
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+
+    const stage = document.querySelector("[data-flowy-stage]");
+    const drawerRect = drawer.getBoundingClientRect();
+    const blockerRect = screen.getByTestId("outside").getBoundingClientRect();
+    expect(stage?.getAttribute("style")).toMatch(/\+\s*\d+px\)/);
+    expect(drawerRect.bottom <= blockerRect.top || drawerRect.top >= blockerRect.bottom).toBe(true);
+    expect(stage).not.toHaveAttribute("data-flowy-dock-hidden");
+  });
+
   it("moves the mobile dock clear of form controls such as selects and text inputs", async () => {
     vi.useFakeTimers();
     vi.mocked(usePathname).mockReturnValue("/about");

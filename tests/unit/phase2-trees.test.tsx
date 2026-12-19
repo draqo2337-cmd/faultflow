@@ -61,10 +61,32 @@ describe("Phase 2 EU/UK diagnostic trees", () => {
     const tree = getTree("miele", "washer", "f11-drainage");
     expect(tree).toBeDefined();
     render(<SourceVerificationPanel tree={tree!} />);
-    expect(screen.getAllByText("Manufacturer-Sourced").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Source checks complete · \d+\/\d+/)).toBeInTheDocument();
+    expect(screen.queryByText("Manufacturer-Sourced")).not.toBeInTheDocument();
     expect(screen.queryByText("Source check needed")).not.toBeInTheDocument();
     expect(screen.queryByText(/Pending review|Pending technical review|Verified sources/i)).not.toBeInTheDocument();
     expect(screen.queryByText("Field-Verified")).not.toBeInTheDocument();
+  });
+
+  it("removes only the duplicate Bosch E18 sidebar list and retains other trees' safety prerequisites", async () => {
+    const boschPage = await DiagnosticTreePage({
+      params: Promise.resolve({ brand: "bosch", appliance: "washer", slug: "e18-not-draining" }),
+    });
+    const boschView = render(boschPage);
+    const boschAside = boschView.container.querySelector('aside[aria-label="Diagnostic information"]');
+    expect(boschAside?.textContent).not.toContain("Safety prerequisites");
+    expect(boschView.getByRole("checkbox", { name: "Washer unplugged from mains power" })).toBeInTheDocument();
+    expect(boschView.getByRole("checkbox", { name: "Both water supply valves turned off" })).toBeInTheDocument();
+    expect(boschView.getByRole("checkbox", { name: "Towels and a shallow pan placed under the service flap" })).toBeInTheDocument();
+    boschView.unmount();
+
+    const lgPage = await DiagnosticTreePage({
+      params: Promise.resolve({ brand: "lg", appliance: "washer", slug: "ue-unbalanced-load" }),
+    });
+    const lgView = render(lgPage);
+    const lgAside = lgView.container.querySelector('aside[aria-label="Diagnostic information"]');
+    expect(lgAside?.textContent).toContain("Safety prerequisites");
+    expect(lgAside?.textContent).toContain("No tools needed until the rear-inspection safety gate");
   });
 
   it("exposes each manufacturer/model alias while retaining a single canonical tree URL", async () => {

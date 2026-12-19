@@ -1,4 +1,31 @@
 import type { DiagnosticNode, DiagnosticTree, VerificationStatus } from "@/types/diagnostic";
+import type { SourceReference } from "@/types/diagnostic";
+
+export interface SourceCoverage {
+  checked: number;
+  total: number;
+}
+
+/** Counts only records already marked verified; this is presentation metadata, not a new verification claim. */
+export function getSourceCoverage(sources: readonly Pick<SourceReference, "verificationStatus">[]): SourceCoverage {
+  return {
+    checked: sources.filter((source) => source.verificationStatus === "verified").length,
+    total: sources.length,
+  };
+}
+
+export function getSourceCoverageLabel({ checked, total }: SourceCoverage): string {
+  if (total === 0) return "No cited sources";
+  if (checked === 0) return `Source checks needed · ${checked}/${total}`;
+  if (checked === total) return `Source checks complete · ${checked}/${total}`;
+  return `Partially source-checked · ${checked}/${total}`;
+}
+
+export const SOURCE_COVERAGE_EXPLANATION = "Counts include only cited records already marked checked; they do not indicate that every topic or model is covered.";
+
+export function getSourceCoverageAccessibleLabel(coverage: SourceCoverage): string {
+  return `${getSourceCoverageLabel(coverage)}. ${SOURCE_COVERAGE_EXPLANATION}`;
+}
 
 /**
  * Node-level provenance.

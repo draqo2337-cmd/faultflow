@@ -1,8 +1,16 @@
 import { normalizeErrorCode, normalizeSearchPhrase, splitErrorCodeValues, SYMPTOM_SYNONYMS } from "@/lib/search/synonyms";
 import type { ApplianceType } from "@/types/diagnostic";
 import type { CatalogAppliance } from "@/types/catalog";
+import type { VerificationStatus } from "@/types/diagnostic";
 
 export interface TriageSource {
+  title: string;
+  publisher: string;
+  url: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface TriageCodeSource {
   title: string;
   publisher: string;
   url: string;
@@ -34,6 +42,8 @@ export interface TriageTreeRecord {
   errorCodeAliases: readonly string[];
   symptomKeywords: readonly string[];
   sources: readonly TriageSource[];
+  checkedSourceCount: number;
+  sourceCount: number;
 }
 
 export interface TriageCodeRecord {
@@ -46,7 +56,7 @@ export interface TriageCodeRecord {
   aliases: readonly string[];
   title: string;
   meaning: string;
-  source: TriageSource;
+  source: TriageCodeSource;
 }
 
 export interface TriageIndex {

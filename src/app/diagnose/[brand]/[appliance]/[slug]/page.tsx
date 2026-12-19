@@ -27,6 +27,21 @@ interface TreeParams {
 
 type TreePageProps = { params: Promise<TreeParams> };
 
+const BOSCH_E18_SIDEBAR_PREREQUISITES = [
+  "Unplug the washer from mains power before any physical inspection",
+  "Turn off both water supply valves",
+  "Have towels and a shallow pan ready — residual water will spill",
+];
+const BOSCH_E18_GATE_CHECKLIST = [
+  "Washer unplugged from mains power",
+  "Both water supply valves turned off",
+  "Towels and a shallow pan placed under the service flap",
+];
+
+function matchesOrderedCopy(actual: readonly string[], expected: readonly string[]): boolean {
+  return actual.length === expected.length && actual.every((item, index) => item === expected[index]);
+}
+
 // Cache Components: wait for the complete static page on an unlisted URL so
 // notFound() can return a real 404 instead of a streamed 200 fallback.
 export const ensureStatic = "navigation";
@@ -78,6 +93,14 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
   const hubPath = `/diagnose/${tree.brand}/${tree.applianceType}`;
   const treePath = `/diagnose/${tree.brand}/${tree.applianceType}/${tree.slug}`;
   const calculatorHref = `/fix-or-replace?brand=${encodeURIComponent(brandName)}&code=${encodeURIComponent(tree.errorCode ?? tree.title)}`;
+  const startNode = tree.nodes[tree.startNodeId];
+  const safetyGateCoversSidebar = tree.id === "bosch-washer-e18"
+    && startNode?.type === "safety_gate"
+    && matchesOrderedCopy(tree.safetyPrerequisites, BOSCH_E18_SIDEBAR_PREREQUISITES)
+    && matchesOrderedCopy(
+      startNode.checklistItems.filter((item) => item.required).map((item) => item.label),
+      BOSCH_E18_GATE_CHECKLIST,
+    );
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
@@ -132,12 +155,12 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
         </div>
         <aside className="space-y-5 lg:sticky lg:top-24" aria-label="Diagnostic information">
           <SourceVerificationPanel tree={tree} />
-          <section aria-labelledby="safety-prerequisites" className="rounded-lg border border-safety-300 bg-safety-50 p-4">
+          {!safetyGateCoversSidebar && <section aria-labelledby="safety-prerequisites" className="rounded-lg border border-safety-300 bg-safety-50 p-4">
             <h2 id="safety-prerequisites" className="flex items-center gap-2 font-semibold text-ink"><ShieldCheck aria-hidden="true" className="h-5 w-5 text-safety-700" />Safety prerequisites</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-ink-soft">
               {tree.safetyPrerequisites.map((prerequisite, index) => <li key={`safety-${index}`}>{prerequisite}</li>)}
             </ul>
-          </section>
+          </section>}
           <section aria-labelledby="repair-or-replace" className="rounded-lg border border-line bg-canvas p-4">
             <h2 id="repair-or-replace" className="flex items-center gap-2 font-semibold text-ink"><Calculator aria-hidden="true" className="h-5 w-5 text-primary-600" />Repair or replace?</h2>
             <p className="mt-2 text-sm leading-6 text-ink-soft">
@@ -165,8 +188,8 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
       </section>}
 
       {hasVerifiedModelCompatibility(tree) && <section aria-labelledby="compatible-models" className="mt-10 rounded-xl border border-line p-5 sm:p-6">
-        <h2 id="compatible-models" className="text-xl font-semibold text-ink">Verified model compatibility index</h2>
-        <p className="mt-2 text-sm leading-6 text-ink-soft">Model-prefix mappings are shown with their review status. A pending entry is not a confirmed compatibility claim.</p>
+        <h2 id="compatible-models" className="text-xl font-semibold text-ink">Model compatibility entries</h2>
+        <p className="mt-2 text-sm leading-6 text-ink-soft">Only entries marked “Model match checked” have verified model-series compatibility. Entries needing review are not confirmed compatibility claims.</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-left text-sm">
             <caption className="sr-only">Model prefixes associated with this diagnostic tree</caption>
@@ -176,7 +199,7 @@ export default async function DiagnosticTreePage({ params }: TreePageProps) {
                 <tr key={model.prefix} className="border-b border-line last:border-0">
                   <th scope="row" className="py-3 pr-4 font-mono font-semibold text-ink">{model.prefix}</th>
                   <td className="px-4 py-3 text-ink-soft">{model.seriesName}</td>
-                  <td className="py-3 pl-4"><span className={model.verificationStatus === "verified" ? "text-diy-800" : "text-safety-900"}>{model.verificationStatus === "verified" ? "Verified" : "Needs review"}</span></td>
+                  <td className="py-3 pl-4"><span className={model.verificationStatus === "verified" ? "text-diy-800" : "text-safety-900"}>{model.verificationStatus === "verified" ? "Model match checked" : "Needs review"}</span></td>
                 </tr>
               ))}
             </tbody>

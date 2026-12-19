@@ -1,5 +1,5 @@
 import { ExternalLink, FileCheck, ShieldAlert } from "lucide-react";
-import { getNodeVerificationStatus } from "@/lib/diagnostics/provenance";
+import { getSourceCoverage, getSourceCoverageLabel, SOURCE_COVERAGE_EXPLANATION } from "@/lib/diagnostics/provenance";
 import type { DiagnosticNode, DiagnosticTree, VerificationStatus } from "@/types/diagnostic";
 
 interface SourceVerificationPanelProps {
@@ -9,7 +9,7 @@ interface SourceVerificationPanelProps {
 
 function VerificationBadge({ status, fieldVerified = false }: { status: VerificationStatus; fieldVerified?: boolean }) {
   const sourced = status === "verified";
-  const label = fieldVerified ? "Field-Verified" : sourced ? "Manufacturer-Sourced" : "Source check needed";
+  const label = fieldVerified ? "Field-Verified" : sourced ? "Source checked" : "Needs source check";
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -34,11 +34,7 @@ export function SourceVerificationPanel({ tree, node }: SourceVerificationPanelP
   const citedSources = node && node.type !== "safety_gate"
     ? tree.sources.filter((source) => node.sourceRefIds.includes(source.id))
     : tree.sources;
-  const status = node
-    ? getNodeVerificationStatus(tree, node)
-    : citedSources.length > 0 && citedSources.every((source) => source.verificationStatus === "verified")
-      ? "verified"
-      : "needs_review";
+  const coverage = getSourceCoverage(citedSources);
 
   return (
     <section
@@ -46,7 +42,10 @@ export function SourceVerificationPanel({ tree, node }: SourceVerificationPanelP
       className="rounded-lg border border-line bg-canvas-muted p-4 text-sm"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <VerificationBadge status={status} fieldVerified={Boolean(tree.humanReview)} />
+        <span className="inline-flex items-center rounded-full bg-canvas-muted px-2.5 py-1 text-xs font-semibold text-ink">
+          {getSourceCoverageLabel(coverage)}
+        </span>
+        {tree.humanReview && <VerificationBadge status="verified" fieldVerified />}
         {tree.humanReview ? (
           <span className="text-ink-soft">Technician review: {tree.humanReview.reviewerName} · {tree.humanReview.reviewedAt}</span>
         ) : (
@@ -54,7 +53,7 @@ export function SourceVerificationPanel({ tree, node }: SourceVerificationPanelP
         )}
       </div>
       <p className="mt-2 leading-6 text-ink-soft">
-        Manufacturer documents support only the topics they cover. Unless the Field-Verified badge and a named review record are shown, no technician sign-off is claimed for this tree.
+        {SOURCE_COVERAGE_EXPLANATION} No technician sign-off is claimed unless a named review record is shown.
       </p>
       <details className="mt-3">
         <summary className="cursor-pointer font-semibold text-primary-700">

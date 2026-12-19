@@ -7,11 +7,14 @@ import { ArrowRight, Clock3, Search, X } from "lucide-react";
 import { ZeroResultPaths } from "@/components/search/ZeroResultPaths";
 import { searchTrees, type SearchableItem } from "@/lib/search/trees";
 import { useI18n } from "@/lib/i18n/i18n-context";
+import { getSourceCoverageAccessibleLabel, getSourceCoverageLabel, SOURCE_COVERAGE_EXPLANATION } from "@/lib/diagnostics/provenance";
+import { lockSearchDialog } from "@/components/search/search-dialog-lock";
 
 interface SearchDialogProps {
   trees: readonly SearchableItem[];
   open: boolean;
   onClose: () => void;
+  restoreFocus?: boolean;
 }
 
 const SUGGESTED_QUERIES = ["E18", "F21", "E15", "Not draining", "Midea"];
@@ -25,16 +28,17 @@ const SUGGESTED_QUERIES = ["E18", "F21", "E15", "Not draining", "Midea"];
  * resets the query naturally. The overlay is portalled to `<body>` so the
  * sticky header's `backdrop-filter` cannot become its containing block.
  */
-export function SearchDialog({ trees, open, onClose }: SearchDialogProps) {
+export function SearchDialog({ trees, open, onClose, restoreFocus = true }: SearchDialogProps) {
   if (!open) return null;
-  return <SearchDialogContent trees={trees} onClose={onClose} />;
+  return <SearchDialogContent trees={trees} onClose={onClose} restoreFocus={restoreFocus} />;
 }
 
-function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">) {
+function SearchDialogContent({ trees, onClose, restoreFocus }: Omit<SearchDialogProps, "open">) {
   const router = useRouter();
   const { t } = useI18n();
   const dialogId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
@@ -46,15 +50,14 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
 
   useEffect(() => {
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockSearchDialog(overlayRef.current);
     const timer = window.setTimeout(() => inputRef.current?.focus(), 0);
     return () => {
       window.clearTimeout(timer);
-      document.body.style.overflow = previousOverflow;
-      previousFocusRef.current?.focus?.();
+      unlock();
+      if (restoreFocus) previousFocusRef.current?.focus?.();
     };
-  }, []);
+  }, [restoreFocus]);
 
   const go = useCallback(
     (tree: SearchableItem) => {
@@ -114,7 +117,8 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
 
   const overlay = (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/60 p-4 pt-[8vh] backdrop-blur-sm sm:pt-[12vh]"
+      ref={overlayRef}
+      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/60 p-4 pt-[8vh] backdrop-blur-sm sm:pt-[12vh]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -150,13 +154,13 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
             placeholder={t("search.placeholder")}
             autoComplete="off"
             spellCheck={false}
-            className="min-h-[60px] w-full bg-transparent text-base text-ink placeholder:text-ink-soft"
+            className="min-h-[60px] w-full bg-transparent text-base text-ink placeholder:text-ink-soft focus-visible:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={t("search.close")}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-canvas-muted hover:text-ink"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-canvas-muted hover:text-ink active:scale-95 motion-reduce:transform-none"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -175,7 +179,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                     setActiveIndex(0);
                     inputRef.current?.focus();
                   }}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm text-ink hover:border-primary-500 hover:bg-primary-50"
+                  className="rounded-full border border-line px-3 py-1.5 text-sm text-ink transition-colors hover:border-primary-500 hover:bg-primary-50 active:scale-[0.98] motion-reduce:transform-none"
                 >
                   {suggestion}
                 </button>
@@ -189,7 +193,7 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
         </p>
 
         {results.length > 0 ? (
-            <ul id={listId} role="listbox" aria-label={`${t("search.title")}: ${t("search.results")}`} className="max-h-[46vh] space-y-1 overflow-y-auto p-2">
+            <ul id={listId} role="listbox" aria-label={`${t("search.title")}: ${t("search.results")}`} className="search-results-scrollbar max-h-[46vh] space-y-1 overflow-y-auto p-2">
             {results.map((tree, index) => (
               <li key={tree.id}>
                 <button
@@ -224,6 +228,15 @@ function SearchDialogContent({ trees, onClose }: Omit<SearchDialogProps, "open">
                       </span>}
                     </span>
                     <span className="mt-1 block truncate font-medium text-ink">{tree.title}</span>
+                    {"applianceLabel" in tree && tree.sourceCount !== undefined && (
+                      <span
+                        className="mt-1 block text-xs text-ink-soft"
+                        title={SOURCE_COVERAGE_EXPLANATION}
+                        aria-label={getSourceCoverageAccessibleLabel({ checked: tree.checkedSourceCount ?? 0, total: tree.sourceCount })}
+                      >
+                        {getSourceCoverageLabel({ checked: tree.checkedSourceCount ?? 0, total: tree.sourceCount })}
+                      </span>
+                    )}
                   </span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary-600 rtl:rotate-180" />
                 </button>

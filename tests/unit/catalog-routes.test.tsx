@@ -61,16 +61,15 @@ describe("catalog routes", () => {
     expect(structuredData.find((item) => item["@type"] === "CollectionPage")?.numberOfItems).toBe(metrics.errorCodeEntries);
   });
 
-  it("shows every listed brand in the directory, diagnosis facets, and error-code selector", () => {
+  it("keeps every brand discoverable through the directory and error-code selector", () => {
     const directory = render(<BrandsPage />);
     const directoryHrefs = new Set([...directory.container.querySelectorAll("a")].map((link) => link.getAttribute("href")));
     for (const brand of brands) expect(directoryHrefs.has(`/diagnose/${brand.slug}`), brand.slug).toBe(true);
     directory.unmount();
 
     const diagnosis = render(<DiagnoseIndexPage />);
-    for (const brand of brands) {
-      expect(within(diagnosis.container).getByRole("link", { name: new RegExp(`^${brand.name}$`) }), brand.slug).toHaveAttribute("href", `/diagnose/${brand.slug}`);
-    }
+    expect(diagnosis.container.textContent).toContain(`Browse all ${brands.length} manufacturers`);
+    expect(within(diagnosis.container).getByRole("link", { name: /brand directory/ })).toHaveAttribute("href", "/brands");
     diagnosis.unmount();
 
     const catalog = render(<ErrorCodeBrowser entries={browserEntries} />);

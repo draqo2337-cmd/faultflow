@@ -30,6 +30,8 @@ export interface SearchableTree extends SearchableBase {
   estimatedTimeMinutes: number;
   verificationStatus: DiagnosticTree["verificationStatus"];
   hasHumanReview?: boolean;
+  checkedSourceCount?: number;
+  sourceCount?: number;
 }
 
 export interface SearchableTool extends SearchableBase {
@@ -198,5 +200,7 @@ export function toSearchableTree(
     estimatedTimeMinutes: tree.estimatedTimeMinutes,
     verificationStatus: tree.verificationStatus,
     hasHumanReview: Boolean(tree.humanReview),
+    checkedSourceCount: tree.sources.filter((source) => source.verificationStatus === "verified").length,
+    sourceCount: tree.sources.length,
   };
 }

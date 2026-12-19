@@ -53,7 +53,9 @@ export const triageIndex: TriageIndex = {
       ...(tree.errorCode ? { errorCode: tree.errorCode } : {}),
       errorCodeAliases: summary.errorCodeAliases ?? [],
       symptomKeywords: tree.symptomKeywords,
-      sources: tree.sources.map(({ title, publisher, url }) => ({ title, publisher, url })),
+      sources: tree.sources.map(({ title, publisher, url, verificationStatus }) => ({ title, publisher, url, verificationStatus })),
+      checkedSourceCount: tree.sources.filter((source) => source.verificationStatus === "verified").length,
+      sourceCount: tree.sources.length,
     }];
   }),
   codes: errorCodes.map((entry) => ({

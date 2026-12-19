@@ -110,7 +110,7 @@ export function FlowyStage() {
   const pathname = usePathname();
   const flowy = useFlowy();
   const { t } = useI18n();
-  const { say, setMood, setOpen } = flowy;
+  const { say, setMood, setOpen, isOpen } = flowy;
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const resolvedTheme = useSyncExternalStore(subscribeToTheme, getResolvedThemeSnapshot, getResolvedThemeServerSnapshot);
@@ -353,7 +353,7 @@ export function FlowyStage() {
   }, []);
 
   useEffect(() => {
-    if (!flowy.isReady || isEmergency || isDesktop) {
+    if (!flowy.isReady || isEmergency) {
       const resetTimer = window.setTimeout(() => {
         dockOffsetRef.current = 0;
         setDockOffset(0);
@@ -376,9 +376,13 @@ export function FlowyStage() {
       const height = buttonRect.bottom - buttonRect.top;
       if (width <= 0 || height <= 0) return;
 
-      const visibleStackRects = [buttonRect, ...Array.from(root.querySelectorAll<HTMLElement>(
-        ".flowy-welcome, .flowy-offline-badge",
-      )).map((element) => element.getBoundingClientRect())];
+      const drawer = root.querySelector<HTMLElement>("[data-testid=\"flowy-helper-drawer\"]");
+      const visibleStackRects = [
+        buttonRect,
+        ...Array.from(root.querySelectorAll<HTMLElement>(".flowy-welcome, .flowy-offline-badge"))
+          .map((element) => element.getBoundingClientRect()),
+        ...(drawer ? [drawer.getBoundingClientRect()] : []),
+      ];
       const base = {
         left: Math.min(...visibleStackRects.map((rect) => rect.left)),
         right: Math.max(...visibleStackRects.map((rect) => rect.right)),
@@ -390,6 +394,10 @@ export function FlowyStage() {
       )).filter((element) => {
         if (root?.contains(element)) return false;
         const styles = window.getComputedStyle(element);
+        const persistentOverlay = element.matches(
+          '[role="dialog"], [data-cookie-banner], [data-testid*="cookie"], [data-testid*="privacy"], [role="region"][aria-label]',
+        );
+        if (drawer && !persistentOverlay && styles.position !== "fixed" && styles.position !== "sticky") return false;
         const rect = element.getBoundingClientRect();
         return styles.display !== "none" && styles.visibility !== "hidden"
           && rect.right > rect.left && rect.bottom > rect.top;
@@ -411,6 +419,7 @@ export function FlowyStage() {
       }
 
       const nextOffset = fits ? Math.max(0, Math.ceil(raise)) : 0;
+      if (!fits && isOpen) setOpen(false);
       if (dockOffsetRef.current !== nextOffset) {
         dockOffsetRef.current = nextOffset;
         setDockOffset(nextOffset);
@@ -441,7 +450,7 @@ export function FlowyStage() {
       window.removeEventListener("resize", scheduleCheck);
       observer.disconnect();
     };
-  }, [flowy.isReady, flowy.isSnoozed, flowy.isOpen, isDesktop, isEmergency, pathname, showSpeech, skit, offline]);
+  }, [flowy.isReady, flowy.isSnoozed, isOpen, setOpen, isEmergency, pathname, showSpeech, skit, offline]);
 
   useEffect(() => {
     if (!canAnimate || flowy.isOpen || welcomeEvaluated.current || deferWelcome) return;

@@ -9,7 +9,7 @@ describe("theme-toggle redesign", () => {
     render(<ThemeToggle />);
 
     await user.click(screen.getByRole("button", { name: /Change theme/ }));
-    const menu = screen.getByRole("menu", { name: "Colour theme" });
+    const menu = screen.getByRole("menu", { name: "Color theme" });
     expect(menu).toHaveClass("end-0");
     expect(menu).not.toHaveClass("right-0");
 

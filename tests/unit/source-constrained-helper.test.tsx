@@ -75,7 +75,14 @@ describe("SourceConstrainedHelper", () => {
     expect(submit).toBeDisabled();
     await user.type(input, "ab");
     expect(submit).toBeDisabled();
+    expect(screen.getByText(/Enter at least 3 characters to enable search/)).toBeInTheDocument();
     expect(screen.queryByText("Your description")).not.toBeInTheDocument();
+  });
+
+  it("reports the real checked-source count alongside a matched diagnostic", async () => {
+    await searchFor("Bosch washer E18 not draining");
+    const coverage = screen.getByText("Partially source-checked · 2/4");
+    expect(coverage).toHaveAttribute("aria-label", expect.stringContaining("Counts include only cited records already marked checked"));
   });
 
   it("lists the dedicated helper from the tools hub", () => {

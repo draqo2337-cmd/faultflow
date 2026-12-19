@@ -51,7 +51,7 @@ const STEPS = [
 
 const BADGES = [
   {
-    label: "Manufacturer-Sourced",
+    label: "Source checked",
     className: "bg-diy-100 text-diy-800",
     body: "The linked public manufacturer document was checked for the cited topic. This does not mean a technician has approved the whole tree or every model.",
   },
@@ -61,7 +61,7 @@ const BADGES = [
     body: "Reserved for a tree with a named technician reviewer and a dated field-review record against its stated model scope.",
   },
   {
-    label: "Source check needed",
+    label: "Needs source check",
     className: "bg-safety-100 text-safety-900",
     body: "The linked documentation has not been fully checked for the cited topic. This is not a technician verdict or model-specific approval.",
   },

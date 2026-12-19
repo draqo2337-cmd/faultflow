@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, FilterX, Search, ShieldCheck } from "lucide-react";
 import { applianceCategories, brands, diagnosticAppliance } from "@/data/catalog";
 import { filterTrees, type SearchableTree } from "@/lib/search/trees";
+import { getSourceCoverageAccessibleLabel, getSourceCoverageLabel, SOURCE_COVERAGE_EXPLANATION } from "@/lib/diagnostics/provenance";
 
 const DIFFICULTIES = [
   { value: "easy", label: "Easy" },
@@ -83,9 +84,15 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search by error code, brand, or symptom — e.g. E18, not draining"
+          aria-describedby={`${inputId}-hint`}
           className="min-h-[56px] w-full rounded-xl border border-line bg-canvas pl-12 pr-4 text-ink shadow-sm placeholder:text-ink-soft hover:border-primary-300"
         />
       </div>
+      <p id={`${inputId}-hint`} aria-live="polite" className="mt-2 text-xs leading-5 text-ink-soft">
+        {query.trim().length > 0 && query.trim().length < 3
+          ? "Keep typing for a more useful match. Results update as you type."
+          : "Results update as you type; no empty search is submitted."}
+      </p>
 
       <div className="mt-4 flex flex-col gap-3">
         <fieldset className="flex flex-wrap items-center gap-2">
@@ -160,9 +167,13 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
                 <h3 className="mt-2 line-clamp-1 font-semibold text-ink">{tree.title}</h3>
                 <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-5 text-ink-soft">{tree.summary}</p>
                 <div className="mt-3 flex min-h-11 items-center justify-between gap-3 border-t border-line pt-2.5">
-                  <span className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold ${tree.hasHumanReview || tree.verificationStatus === "verified" ? "bg-diy-50 text-diy-800" : "bg-safety-50 text-safety-900"}`}>
+                  <span
+                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold ${tree.hasHumanReview ? "bg-diy-50 text-diy-800" : "bg-canvas-muted text-ink-soft"}`}
+                    title={tree.hasHumanReview ? undefined : SOURCE_COVERAGE_EXPLANATION}
+                    aria-label={tree.hasHumanReview ? undefined : getSourceCoverageAccessibleLabel({ checked: tree.checkedSourceCount ?? 0, total: tree.sourceCount ?? 0 })}
+                  >
                     <ShieldCheck aria-hidden="true" className="h-4 w-4" />
-                    {tree.hasHumanReview ? "Field-Verified" : tree.verificationStatus === "verified" ? "Manufacturer-Sourced" : "Source check needed"}
+                    {tree.hasHumanReview ? "Field-Verified" : getSourceCoverageLabel({ checked: tree.checkedSourceCount ?? 0, total: tree.sourceCount ?? 0 })}
                   </span>
                   <span className="inline-flex min-h-10 items-center gap-1 font-semibold text-primary-700">
                     Open diagnostic <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -176,7 +187,7 @@ export function DiagnosticFinder({ trees }: { trees: readonly SearchableTree[] }
         <div className="mt-4 rounded-xl border border-dashed border-line bg-canvas-muted p-8 text-center">
           <p className="font-semibold text-ink">No published tree matches those filters.</p>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
-            Clear the filters to see all {trees.length} listed trees. Their badges distinguish checked manufacturer sources from recorded technician sign-off.
+            Clear the filters to see all {trees.length} listed trees. Counts include cited source records already marked checked; Field-Verified is shown only when a named human review exists.
           </p>
           <button
             type="button"

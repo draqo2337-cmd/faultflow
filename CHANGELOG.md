@@ -4,6 +4,40 @@ All notable changes to FaultFlow are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.3] - 2026-12-18
+
+This targeted interface refactor improves navigation, search, provenance clarity,
+and responsive behavior while preserving diagnostic and safety behavior.
+
+### Changed
+
+- Close the desktop Find menu on outside click, Escape, and route navigation.
+  The Ctrl+K search loading shell now matches the modal interaction model, locks
+  background interaction, manages focus, compensates for the scrollbar, and sits
+  above Flowy and other overlays.
+- Resolve stored or system theme preference before first paint; keep empty/short
+  symptom queries disabled and provide a clear minimum-length hint.
+- Replace binary source labels with checked/total counts derived only from
+  existing verification metadata; do not infer verification status for code
+  citations that do not carry that field.
+- Replace the duplicated 30-brand row on `/diagnose` with a direct brand-directory
+  link, remove only the duplicate Bosch E18 sidebar prerequisites, and refine
+  tool, emergency-hazard, washer, and dryer icons.
+- Compact the privacy notice, clarify “Free; no on-page ads” in all ten locales,
+  standardize the English theme control to US spelling, and refine Flowy's
+  collision-aware dock and interactive states.
+- Preserve all diagnostic outcomes, trees, brands, codes, citations, safety gates,
+  Google Ads consent/CSP, RTL locale behavior, PWA, SQLite configuration, and
+  `railway.json`. No dependencies were added.
+
+### Verification
+
+- All 30 trees validated; 623 tests across 83 files passed; lint, typecheck, and
+  production build passed (715 pages generated).
+- Chromium smoke checks passed for desktop and 375px layouts, cold light/dark
+  theme, Arabic RTL, Flowy, navigation, modal search, empty-query handling, and
+  print output.
+
 ## [0.9.2] - 2026-12-18
 
 This visual redesign makes FaultFlow's catalog and tools easier to scan while

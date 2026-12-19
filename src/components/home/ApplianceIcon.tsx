@@ -29,13 +29,13 @@ const ICONS: Record<CatalogAppliance, ReactNode> = {
   ),
   dryer: (
     <>
-      <rect x="11" y="7" width="42" height="50" rx="6" />
-      <path d="M12 20h40" />
-      <circle cx="19" cy="13.5" r="1.5" />
-      <circle cx="25" cy="13.5" r="1.5" />
-      <circle cx="44" cy="13.5" r="3" />
-      <circle cx="32" cy="39" r="12" />
-      <path d="M23 38c4-6 14-7 19-1M25 45c5 3 11 3 15 0" />
+      <rect x="13" y="7" width="38" height="50" rx="5" />
+      <path d="M14 22h36" />
+      <rect x="19" y="12" width="15" height="5" rx="2" />
+      <circle cx="43" cy="14.5" r="2.5" />
+      <rect x="19" y="28" width="26" height="6" rx="2" />
+      <path d="M21 31h22M22 39h20M24 44h16M26 49h12" />
+      <path d="M22 54h20" />
     </>
   ),
   "oven-range": (

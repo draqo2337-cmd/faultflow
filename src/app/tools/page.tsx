@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpenCheck,
   Calculator,
   ChevronRight,
   CircleDollarSign,
   House,
   Lightbulb,
-  Search,
+  ScanSearch,
   Scale,
   Zap,
   type LucideIcon,
@@ -44,14 +45,14 @@ const TOOL_CARDS: readonly ToolCard[] = [
     title: "Source-constrained symptom helper",
     description: "Describe a fault in everyday language and match only existing cited codes and interactive diagnostics; it abstains rather than guessing.",
     category: "Cited fault helper",
-    icon: Search,
+    icon: BookOpenCheck,
   },
   {
     href: "/tools/model-finder",
     title: "Model number and rating-plate finder",
     description: "Find sourced label locations, get a cautious model-prefix hint, and open related brand or code guides.",
     category: "Model helper",
-    icon: Search,
+    icon: ScanSearch,
   },
   {
     href: "/tools/blink-counter",
@@ -145,14 +146,14 @@ export default function ToolsPage() {
       </header>
 
       <section aria-label="All FaultFlow tools" className="mt-8">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TOOL_CARDS.map((tool) => {
             const Icon = tool.icon;
             return (
               <li key={tool.href}>
                 <Link
                   href={tool.href}
-                  className="group flex min-h-60 h-full flex-col rounded-xl border border-line bg-canvas p-5 transition-colors hover:border-primary-500 hover:bg-canvas-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:p-6"
+                  className="group flex min-h-56 h-full flex-col rounded-xl border border-line bg-canvas p-5 transition-colors hover:border-primary-500 hover:bg-canvas-muted active:bg-canvas-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700">

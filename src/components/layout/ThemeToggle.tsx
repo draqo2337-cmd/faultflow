@@ -110,7 +110,7 @@ export function ThemeToggle() {
         }}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label={`Colour theme: ${preference}. Change theme`}
+        aria-label={`Color theme: ${preference}. Change theme`}
         className="inline-flex h-10 items-center gap-1 rounded-md border border-line bg-canvas px-2.5 text-ink-soft transition-colors hover:border-primary-500 hover:text-primary-700"
       >
         <Sun aria-hidden="true" className="theme-icon-light h-5 w-5" />
@@ -121,7 +121,7 @@ export function ThemeToggle() {
       {open && (
         <div
           role="menu"
-          aria-label="Colour theme"
+          aria-label="Color theme"
           onKeyDown={handleMenuKeyDown}
           className="absolute end-0 top-full z-50 mt-2 w-44 overflow-hidden rounded-lg border border-line bg-canvas p-1 shadow-lg"
         >

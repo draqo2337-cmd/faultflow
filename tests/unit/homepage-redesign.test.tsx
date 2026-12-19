@@ -31,12 +31,17 @@ describe("Phase 1 homepage redesign", () => {
 
   it("shows a real full-width mobile search control and opens the shared guide finder", async () => {
     const user = userEvent.setup();
+    const addListener = vi.spyOn(window, "addEventListener");
+    const dispatch = vi.spyOn(window, "dispatchEvent");
     render(<><Header /><Home /></>);
+    expect(addListener).toHaveBeenCalledWith("faultflow:open-search", expect.any(Function));
     const search = screen.getByRole("button", { name: /Search an error code, symptom, brand, or model/ });
     expect(search).toHaveClass("min-h-[56px]", "w-full");
 
     await user.click(search);
-    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: "faultflow:open-search" }));
+    expect(await screen.findByRole("combobox", { name: /Search tools, diagnostics, and error codes by symptom/ }, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
   });
 
   it("keeps the above-the-fold trust points concise and reports live catalog metrics", () => {
@@ -46,7 +51,7 @@ describe("Phase 1 homepage redesign", () => {
     expect(glance).toHaveTextContent(`${metrics.errorCodeEntries} code guides`);
     expect(glance).toHaveTextContent(`${metrics.brandsListed} brands`);
     expect(glance).toHaveTextContent(`${metrics.linkedSources} cited tree references`);
-    expect(glance).toHaveTextContent("Free & ad-free");
+    expect(glance).toHaveTextContent("Free; no on-page ads");
     expect(screen.getByText(/Cited, not guessed/)).toBeInTheDocument();
     expect(screen.queryByText(/reports to unlock percentages/i)).not.toBeInTheDocument();
   });

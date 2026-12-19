@@ -103,7 +103,7 @@ export const fa: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "مایکروویو",
   "home.category.airConditioner": "تهویهٔ مطبوع و اسپلیت",
   "home.category.smallAppliances": "لوازم خانگی کوچک",
-  "home.metricFree": "رایگان و بدون تبلیغ",
+  "home.metricFree": "رایگان؛ بدون نمایش تبلیغ در صفحات",
   "home.treeIntro": "ایرادی را انتخاب کنید که با دستگاه شما مطابقت دارد. موانع ایمنی و یادداشت منابع در تمام مسیر حفظ می‌شوند.",
   "home.openGuide": "بازکردن راهنما",
   "home.trustSafety": "اول ایمنی",

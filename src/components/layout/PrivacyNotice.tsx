@@ -99,8 +99,8 @@ export function PrivacyNotice() {
 
   return (
     <aside aria-label={t("privacy.noticeTitle")} className="border-b border-line bg-canvas-muted">
-      <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mx-auto w-full max-w-6xl px-4 py-3 sm:px-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <h2 className="font-semibold text-ink">{settingsOpen ? t("privacy.settingsTitle") : t("privacy.noticeTitle")}</h2>
             {!settingsOpen && (

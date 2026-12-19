@@ -103,7 +103,7 @@ export const nl: Partial<Record<MessageKey, string>> = {
   "home.category.microwave": "Magnetron",
   "home.category.airConditioner": "Airconditioner en mini-split",
   "home.category.smallAppliances": "Klein huishoudelijk apparaat",
-  "home.metricFree": "Gratis en advertentievrij",
+  "home.metricFree": "Gratis; geen advertenties op de pagina's",
   "home.treeIntro": "Kies de storing die bij je apparaat past. Veiligheidsstops en bronvermeldingen blijven bij elke stap zichtbaar.",
   "home.openGuide": "Handleiding openen",
   "home.trustSafety": "Veiligheid eerst",
